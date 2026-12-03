@@ -17,6 +17,7 @@
 !conda.recipe
 !conda.recipe/meta.yaml
 !pyproject.toml
+!/ruff.toml
 !MANIFEST.in
 !CHANGELOG.md
 !CITATION.cff

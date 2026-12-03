@@ -62,9 +62,6 @@ documentation = [
 
 dev = ["martinpdes-maintenance[quality]==0.2.4", "flake8 ==7.3.0"]
 
-[tool.ruff]
-extend-exclude = ["DeepPeak/_version.py"]
-
 [tool.mps-maintenance]
 version-file = "DeepPeak/_version.py"
 version-method = "literal"
