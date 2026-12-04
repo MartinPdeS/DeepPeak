@@ -27,9 +27,7 @@ class CholeskySolver(BaseAmplitudeSolver):
         self.last_gram_: NDArray[np.float64] | None = None
         self.last_amplitudes_: NDArray[np.float64] | None = None
 
-    def run(
-        self, centers: NDArray[np.float64], matched_responses: NDArray[np.float64]
-    ) -> NDArray[np.float64]:
+    def run(self, centers: NDArray[np.float64], matched_responses: NDArray[np.float64]) -> NDArray[np.float64]:
         """
         Solve (H + λ I) a = m.
 

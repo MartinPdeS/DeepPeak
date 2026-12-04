@@ -29,9 +29,7 @@ def reconstruct_gaussian_trace(
     if peak_indices.size == 0 or amplitudes.size == 0:
         return np.zeros(int(number_of_samples), dtype=float)
 
-    gaussian_matrix = np.exp(
-        -0.5 * ((x_values[:, None] - peak_indices[None, :]) / float(sigma_samples)) ** 2
-    )
+    gaussian_matrix = np.exp(-0.5 * ((x_values[:, None] - peak_indices[None, :]) / float(sigma_samples)) ** 2)
     return float(baseline) + gaussian_matrix @ amplitudes
 
 
@@ -95,9 +93,7 @@ def plot_detection_comparison(record: metrics.TraceRecord, **kwargs) -> plt.Figu
     threshold_line_width = kwargs.pop("threshold_line_width", 0.8)
     show_standard_peaks = kwargs.pop("show_standard_peaks", True)
     show_cnn_signal_peaks = kwargs.pop("show_cnn_signal_peaks", False)
-    show_cnn_recovered_signal_peaks = kwargs.pop(
-        "show_cnn_recovered_signal_peaks", False
-    )
+    show_cnn_recovered_signal_peaks = kwargs.pop("show_cnn_recovered_signal_peaks", False)
     show_cnn_reconstructed_trace = kwargs.pop("show_cnn_reconstructed_trace", False)
     show_cnn_prediction_peaks = kwargs.pop("show_cnn_prediction_peaks", True)
     show_standard_threshold = kwargs.pop("show_standard_threshold", True)
@@ -135,55 +131,27 @@ def plot_detection_comparison(record: metrics.TraceRecord, **kwargs) -> plt.Figu
         raise ValueError('x_axis must be either "sample" or "time".')
 
     standard_peak_indices = np.asarray(record.standard.peaks, dtype=int)
-    standard_peak_indices = standard_peak_indices[
-        (standard_peak_indices >= 0) & (standard_peak_indices < signal.size)
-    ]
+    standard_peak_indices = standard_peak_indices[(standard_peak_indices >= 0) & (standard_peak_indices < signal.size)]
     cnn_peak_indices_for_signal = np.asarray(record.cnn.peaks, dtype=int)
-    cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[
-        (cnn_peak_indices_for_signal >= 0) & (cnn_peak_indices_for_signal < signal.size)
-    ]
+    cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[(cnn_peak_indices_for_signal >= 0) & (cnn_peak_indices_for_signal < signal.size)]
     cnn_peak_indices_for_prediction = np.asarray(record.cnn.peaks, dtype=int)
-    cnn_peak_indices_for_prediction = cnn_peak_indices_for_prediction[
-        (cnn_peak_indices_for_prediction >= 0)
-        & (cnn_peak_indices_for_prediction < prediction.size)
-    ]
+    cnn_peak_indices_for_prediction = cnn_peak_indices_for_prediction[(cnn_peak_indices_for_prediction >= 0) & (cnn_peak_indices_for_prediction < prediction.size)]
     cnn_signal_peak_values = signal[cnn_peak_indices_for_signal]
-    cnn_signal_peak_label = (
-        f"CNN positions on signal ({cnn_peak_indices_for_signal.size})"
-    )
+    cnn_signal_peak_label = f"CNN positions on signal ({cnn_peak_indices_for_signal.size})"
     cnn_recovered_amplitudes = getattr(record.cnn, "amplitudes", None)
     reconstructed_trace = None
-    if (
-        (show_cnn_recovered_signal_peaks or show_cnn_reconstructed_trace)
-        and cnn_recovered_amplitudes is not None
-        and cnn_peak_indices_for_signal.size > 0
-    ):
-        cnn_recovered_amplitudes = np.asarray(
-            cnn_recovered_amplitudes, dtype=float
-        ).ravel()
-        if (
-            cnn_recovered_amplitudes.size
-            == np.asarray(record.cnn.peaks, dtype=int).size
-        ):
-            valid_signal_mask = (np.asarray(record.cnn.peaks, dtype=int) >= 0) & (
-                np.asarray(record.cnn.peaks, dtype=int) < signal.size
-            )
+    if (show_cnn_recovered_signal_peaks or show_cnn_reconstructed_trace) and cnn_recovered_amplitudes is not None and cnn_peak_indices_for_signal.size > 0:
+        cnn_recovered_amplitudes = np.asarray(cnn_recovered_amplitudes, dtype=float).ravel()
+        if cnn_recovered_amplitudes.size == np.asarray(record.cnn.peaks, dtype=int).size:
+            valid_signal_mask = (np.asarray(record.cnn.peaks, dtype=int) >= 0) & (np.asarray(record.cnn.peaks, dtype=int) < signal.size)
             recovered_signal_peak_values = cnn_recovered_amplitudes[valid_signal_mask]
             finite_recovered_mask = np.isfinite(recovered_signal_peak_values)
-            cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[
-                finite_recovered_mask
-            ]
-            recovered_baseline = float(
-                getattr(record.cnn, "properties", {}).get("recovered_baseline", 0.0)
-            )
-            cnn_signal_peak_values = (
-                recovered_signal_peak_values[finite_recovered_mask] + recovered_baseline
-            )
+            cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[finite_recovered_mask]
+            recovered_baseline = float(getattr(record.cnn, "properties", {}).get("recovered_baseline", 0.0))
+            cnn_signal_peak_values = recovered_signal_peak_values[finite_recovered_mask] + recovered_baseline
             cnn_signal_peak_label = f"CNN recovered amplitudes on signal ({cnn_peak_indices_for_signal.size})"
             if show_cnn_reconstructed_trace:
-                sigma_samples = getattr(record.cnn, "properties", {}).get(
-                    "recovered_sigma_samples"
-                )
+                sigma_samples = getattr(record.cnn, "properties", {}).get("recovered_sigma_samples")
                 if sigma_samples is not None and np.isfinite(float(sigma_samples)):
                     reconstructed_trace = reconstruct_gaussian_trace(
                         number_of_samples=signal.size,
@@ -195,9 +163,7 @@ def plot_detection_comparison(record: metrics.TraceRecord, **kwargs) -> plt.Figu
     standard_threshold = get_detection_threshold(record.standard)
     cnn_threshold = get_detection_threshold(record.cnn)
 
-    figure, axes = plt.subplots(
-        nrows=2, ncols=1, sharex=True, figsize=figsize, constrained_layout=False
-    )
+    figure, axes = plt.subplots(nrows=2, ncols=1, sharex=True, figsize=figsize, constrained_layout=False)
     standard_axis, cnn_axis = axes
 
     standard_axis.plot(
@@ -222,9 +188,7 @@ def plot_detection_comparison(record: metrics.TraceRecord, **kwargs) -> plt.Figu
         if x_axis == "sample":
             standard_peak_x_values = standard_peak_indices.astype(float)
         else:
-            standard_peak_x_values = standard_peak_indices.astype(float) * float(
-                record.dx
-            )
+            standard_peak_x_values = standard_peak_indices.astype(float) * float(record.dx)
         standard_axis.scatter(
             standard_peak_x_values,
             signal[standard_peak_indices],
@@ -275,15 +239,11 @@ def plot_detection_comparison(record: metrics.TraceRecord, **kwargs) -> plt.Figu
             label="CNN threshold",
             zorder=4,
         )
-    if (
-        show_cnn_signal_peaks or show_cnn_recovered_signal_peaks
-    ) and cnn_peak_indices_for_signal.size > 0:
+    if (show_cnn_signal_peaks or show_cnn_recovered_signal_peaks) and cnn_peak_indices_for_signal.size > 0:
         if x_axis == "sample":
             cnn_signal_peak_x_values = cnn_peak_indices_for_signal.astype(float)
         else:
-            cnn_signal_peak_x_values = cnn_peak_indices_for_signal.astype(
-                float
-            ) * float(record.dx)
+            cnn_signal_peak_x_values = cnn_peak_indices_for_signal.astype(float) * float(record.dx)
         cnn_axis.scatter(
             cnn_signal_peak_x_values,
             cnn_signal_peak_values,
@@ -298,9 +258,7 @@ def plot_detection_comparison(record: metrics.TraceRecord, **kwargs) -> plt.Figu
         if x_axis == "sample":
             cnn_prediction_peak_x_values = cnn_peak_indices_for_prediction.astype(float)
         else:
-            cnn_prediction_peak_x_values = cnn_peak_indices_for_prediction.astype(
-                float
-            ) * float(record.dx)
+            cnn_prediction_peak_x_values = cnn_peak_indices_for_prediction.astype(float) * float(record.dx)
         cnn_axis.scatter(
             cnn_prediction_peak_x_values,
             prediction[cnn_peak_indices_for_prediction],

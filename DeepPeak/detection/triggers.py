@@ -36,12 +36,8 @@ class BasePeakTrigger:
             "hysteresis": self.hysteresis,
             "pulse_polarity": self.pulse_polarity,
             "holdoff_samples": int(self.holdoff_samples),
-            "required_samples_above_threshold": int(
-                self.required_samples_above_threshold
-            ),
-            "required_samples_below_hysteresis": int(
-                self.required_samples_below_hysteresis
-            ),
+            "required_samples_above_threshold": int(self.required_samples_above_threshold),
+            "required_samples_below_hysteresis": int(self.required_samples_below_hysteresis),
         }
 
 
@@ -56,10 +52,7 @@ class HeightPeakTrigger(BasePeakTrigger):
         if not np.isfinite(float(self.height)):
             raise ValueError("height must be a finite float.")
         if self.hysteresis is not None and float(self.hysteresis) > float(self.height):
-            raise ValueError(
-                "hysteresis must be <= height (or None). "
-                f"Got hysteresis={self.hysteresis} and height={self.height}."
-            )
+            raise ValueError(f"hysteresis must be <= height (or None). Got hysteresis={self.hysteresis} and height={self.height}.")
 
     def to_kwargs(self) -> Dict[str, Any]:
         kwargs = super().to_kwargs()

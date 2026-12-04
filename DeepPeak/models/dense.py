@@ -55,9 +55,7 @@ class DenseNet(BaseDeconvolver):
 
     # filled after build()
     model: tf.keras.Model = field(init=False, repr=False, default=None)
-    history_: Optional[tf.keras.callbacks.History] = field(
-        init=False, repr=False, default=None
-    )
+    history_: Optional[tf.keras.callbacks.History] = field(init=False, repr=False, default=None)
 
     def __post_init__(self):
         if not isinstance(self.metrics, (tuple, list)):
@@ -84,14 +82,8 @@ class DenseNet(BaseDeconvolver):
                 name=f"conv_{i}",
             )(x)
 
-        reconstruction = layers.Conv1D(
-            1, kernel_size=1, activation="linear", padding="same", name="reconstruction"
-        )(x)
+        reconstruction = layers.Conv1D(1, kernel_size=1, activation="linear", padding="same", name="reconstruction")(x)
 
-        self.model = models.Model(
-            inputs=inputs, outputs=reconstruction, name="DenseNetDeconvolver"
-        )
-        self.model.compile(
-            optimizer=self.optimizer, loss=self.loss, metrics=list(self.metrics)
-        )
+        self.model = models.Model(inputs=inputs, outputs=reconstruction, name="DenseNetDeconvolver")
+        self.model.compile(optimizer=self.optimizer, loss=self.loss, metrics=list(self.metrics))
         return self.model

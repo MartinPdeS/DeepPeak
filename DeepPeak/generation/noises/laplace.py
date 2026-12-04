@@ -22,9 +22,7 @@ class LaplaceNoise(BaseNoise):
     mean: Union[float, Tuple[float, float]] = 0.0
 
     def __post_init__(self) -> None:
-        self._scale = self._normalize_range(
-            "scale", self.scale, minimum=0.0, inclusive_minimum=True
-        )
+        self._scale = self._normalize_range("scale", self.scale, minimum=0.0, inclusive_minimum=True)
         self._mean = self._normalize_range("mean", self.mean)
 
     def sample(self, shape: tuple[int, int], *, x_values=None, rng=None) -> np.ndarray:

@@ -58,9 +58,7 @@ class TwoLobeGaussian(BaseKernel):
             "secondary_offset",
             self.secondary_offset,
         )
-        secondary_width = (
-            self.width if self.secondary_width is None else self.secondary_width
-        )
+        secondary_width = self.width if self.secondary_width is None else self.secondary_width
         self._secondary_width = self._normalize_range(
             "secondary_width",
             secondary_width,
@@ -71,12 +69,8 @@ class TwoLobeGaussian(BaseKernel):
             "secondary_presence",
             self.secondary_presence,
         )
-        self._rise_scale = self._normalize_range(
-            "rise_scale", self.rise_scale, minimum=0.0, inclusive_minimum=False
-        )
-        self._decay_scale = self._normalize_range(
-            "decay_scale", self.decay_scale, minimum=0.0, inclusive_minimum=False
-        )
+        self._rise_scale = self._normalize_range("rise_scale", self.rise_scale, minimum=0.0, inclusive_minimum=False)
+        self._decay_scale = self._normalize_range("decay_scale", self.decay_scale, minimum=0.0, inclusive_minimum=False)
 
     def get_kwargs(self) -> dict:
         return self._state_dict(
@@ -107,9 +101,7 @@ class TwoLobeGaussian(BaseKernel):
         left = float(position_low) - 4.0 * float(main_width_high)
         right = max(
             float(position_high) + 4.0 * float(main_width_high),
-            float(position_high)
-            + float(offset_high)
-            + 4.0 * float(secondary_width_high),
+            float(position_high) + float(offset_high) + 4.0 * float(secondary_width_high),
         )
         return (left, right)
 
@@ -168,25 +160,15 @@ class TwoLobeGaussian(BaseKernel):
         assert wid_ is not None
         shape = self.amplitudes.shape
 
-        secondary_ratios = self._sample_uniform(
-            self._secondary_ratio, size=shape, rng=rng
-        )
-        secondary_offsets = self._sample_uniform(
-            self._secondary_offset, size=shape, rng=rng
-        )
-        secondary_widths = self._sample_uniform(
-            self._secondary_width, size=shape, rng=rng
-        )
-        secondary_presence = self._sample_uniform(
-            self._secondary_presence, size=shape, rng=rng
-        )
+        secondary_ratios = self._sample_uniform(self._secondary_ratio, size=shape, rng=rng)
+        secondary_offsets = self._sample_uniform(self._secondary_offset, size=shape, rng=rng)
+        secondary_widths = self._sample_uniform(self._secondary_width, size=shape, rng=rng)
+        secondary_presence = self._sample_uniform(self._secondary_presence, size=shape, rng=rng)
         secondary_active = rng.uniform(0.0, 1.0, size=shape) <= secondary_presence
         rise_scales = self._sample_uniform(self._rise_scale, size=shape, rng=rng)
         decay_scales = self._sample_uniform(self._decay_scale, size=shape, rng=rng)
 
-        secondary_ratios = np.where(
-            active_mask & secondary_active, secondary_ratios, 0.0
-        )
+        secondary_ratios = np.where(active_mask & secondary_active, secondary_ratios, 0.0)
         secondary_offsets = np.where(active_mask, secondary_offsets, np.nan)
         secondary_widths = np.where(active_mask, secondary_widths, np.nan)
         rise_scales[~active_mask] = np.nan
@@ -255,14 +237,10 @@ class TwoLobeGaussian(BaseKernel):
             Sum of the main and secondary Gaussian lobe values with shape
             ``(n_samples, max_peaks, M)``.
         """
-        main_lobe = self._split_gaussian(
-            x_values, amplitudes, centers, widths, rise_scales, decay_scales
-        )
+        main_lobe = self._split_gaussian(x_values, amplitudes, centers, widths, rise_scales, decay_scales)
 
         secondary_centers = centers + secondary_offsets
         secondary_amplitudes = amplitudes * secondary_ratios
-        secondary_lobe = secondary_amplitudes * np.exp(
-            -0.5 * ((x_values - secondary_centers) / secondary_widths) ** 2
-        )
+        secondary_lobe = secondary_amplitudes * np.exp(-0.5 * ((x_values - secondary_centers) / secondary_widths) ** 2)
 
         return main_lobe + secondary_lobe

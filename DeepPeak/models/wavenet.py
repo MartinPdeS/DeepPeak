@@ -84,11 +84,7 @@ def _resolve_loss_identifier(identifier: Any, custom_objects: Mapping[str, Any])
                 "config",
                 serialized_identifier.get("class_name", serialized_identifier),
             )
-            raise ValueError(
-                "Unknown loss identifier during WaveNet.load(): "
-                f"{loss_name!r}. Pass it via custom_objects, for example "
-                f"WaveNet.load(path, custom_objects={{'{loss_name}': your_loss}})."
-            ) from exc
+            raise ValueError(f"Unknown loss identifier during WaveNet.load(): {loss_name!r}. Pass it via custom_objects, for example WaveNet.load(path, custom_objects={{'{loss_name}': your_loss}}).") from exc
         raise
 
     if not isinstance(identifier, str):
@@ -100,11 +96,7 @@ def _resolve_loss_identifier(identifier: Any, custom_objects: Mapping[str, Any])
                 )
             except (TypeError, ValueError) as exc:
                 loss_name = identifier.get("class_name", identifier)
-                raise ValueError(
-                    "Unknown loss identifier during WaveNet.load(): "
-                    f"{loss_name!r}. Pass it via custom_objects, for example "
-                    f"WaveNet.load(path, custom_objects={{'{loss_name}': your_loss}})."
-                ) from exc
+                raise ValueError(f"Unknown loss identifier during WaveNet.load(): {loss_name!r}. Pass it via custom_objects, for example WaveNet.load(path, custom_objects={{'{loss_name}': your_loss}}).") from exc
         return identifier
 
     if identifier in custom_objects:
@@ -114,18 +106,12 @@ def _resolve_loss_identifier(identifier: Any, custom_objects: Mapping[str, Any])
     try:
         tf.keras.losses.get(identifier)
     except ValueError as exc:
-        raise ValueError(
-            "Unknown loss identifier during WaveNet.load(): "
-            f"{identifier!r}. Pass it via custom_objects, for example "
-            f"WaveNet.load(path, custom_objects={{'{identifier}': your_loss}})."
-        ) from exc
+        raise ValueError(f"Unknown loss identifier during WaveNet.load(): {identifier!r}. Pass it via custom_objects, for example WaveNet.load(path, custom_objects={{'{identifier}': your_loss}}).") from exc
 
     return identifier
 
 
-def _resolve_metric_identifier(
-    identifier: Any, custom_objects: Mapping[str, Any]
-) -> Any:
+def _resolve_metric_identifier(identifier: Any, custom_objects: Mapping[str, Any]) -> Any:
     identifier = _deserialize_compile_identifier(identifier, custom_objects)
 
     if not isinstance(identifier, str):
@@ -202,9 +188,7 @@ class WaveNet(BaseDeconvolver):
 
     # filled after build()
     model: tf.keras.Model = field(init=False, repr=False, default=None)
-    history_: Optional[tf.keras.callbacks.History] = field(
-        init=False, repr=False, default=None
-    )
+    history_: Optional[tf.keras.callbacks.History] = field(init=False, repr=False, default=None)
 
     def __post_init__(self):
         if not isinstance(self.metrics, (tuple, list)):
@@ -225,9 +209,7 @@ class WaveNet(BaseDeconvolver):
         inputs = layers.Input(shape=(self.sequence_length, 1), name="input")
 
         # Project input to the working channel dimension for residual additions
-        x = layers.Conv1D(self.num_filters, 1, padding="same", name="input_projection")(
-            inputs
-        )
+        x = layers.Conv1D(self.num_filters, 1, padding="same", name="input_projection")(inputs)
 
         skip_paths = []
 
@@ -252,9 +234,7 @@ class WaveNet(BaseDeconvolver):
             x = layers.Add(name=f"residual_add_{i}")([x, res])
 
             # Skip path (1x1) from the block output
-            skip = layers.Conv1D(self.num_filters, 1, padding="same", name=f"skip_{i}")(
-                h
-            )
+            skip = layers.Conv1D(self.num_filters, 1, padding="same", name=f"skip_{i}")(h)
             skip_paths.append(skip)
 
         # Aggregate all skip connections
@@ -269,12 +249,8 @@ class WaveNet(BaseDeconvolver):
             name="output",
         )(s)
 
-        self.model = models.Model(
-            inputs=inputs, outputs=outputs, name="WaveNetDeconvolver"
-        )
-        self.model.compile(
-            optimizer=self.optimizer, loss=self.loss, metrics=list(self.metrics)
-        )
+        self.model = models.Model(inputs=inputs, outputs=outputs, name="WaveNetDeconvolver")
+        self.model.compile(optimizer=self.optimizer, loss=self.loss, metrics=list(self.metrics))
         return self.model
 
     def save(self, path: str):
@@ -350,19 +326,11 @@ class WaveNet(BaseDeconvolver):
 
         # Case 1 — direct .h5 or .keras model file
         if os.path.isfile(path) and (path.endswith(".h5") or path.endswith(".keras")):
-            model = keras.models.load_model(
-                path, custom_objects=resolved_custom_objects
-            )
+            model = keras.models.load_model(path, custom_objects=resolved_custom_objects)
             instance = cls(
                 sequence_length=model.input_shape[1],
                 num_filters=model.get_layer("input_projection").filters,
-                num_dilation_layers=len(
-                    [
-                        layer
-                        for layer in model.layers
-                        if layer.name.startswith("dilated_conv_")
-                    ]
-                ),
+                num_dilation_layers=len([layer for layer in model.layers if layer.name.startswith("dilated_conv_")]),
                 kernel_size=model.get_layer("dilated_conv_0").kernel_size[0],
                 output_activation=model.get_layer("output")
                 .get_config()
@@ -391,10 +359,7 @@ class WaveNet(BaseDeconvolver):
             config = json.load(f)
 
         # Map metric names back to instances
-        metrics = [
-            _resolve_metric_identifier(metric, resolved_custom_objects)
-            for metric in config["metrics"]
-        ]
+        metrics = [_resolve_metric_identifier(metric, resolved_custom_objects) for metric in config["metrics"]]
         loss = _resolve_loss_identifier(config["loss"], resolved_custom_objects)
         optimizer = _deserialize_optimizer_identifier(
             config["optimizer"],

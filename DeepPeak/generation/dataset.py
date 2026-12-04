@@ -102,11 +102,7 @@ class DataSet:
                 inferred_sequence_length = int(signals.shape[-1])
 
         x_values = getattr(self, "x_values", None)
-        if (
-            inferred_sequence_length is None
-            and isinstance(x_values, np.ndarray)
-            and x_values.ndim == 1
-        ):
+        if inferred_sequence_length is None and isinstance(x_values, np.ndarray) and x_values.ndim == 1:
             inferred_sequence_length = int(x_values.size)
 
         if inferred_n_samples is not None:
@@ -134,42 +130,24 @@ class DataSet:
             return
         signals = np.asarray(signals)
         if signals.ndim != 2:
-            raise ValueError(
-                "signals must have shape (n_samples, sequence_length); "
-                f"received shape {signals.shape}."
-            )
-        if (
-            signals.shape[0] != self.n_samples
-            or signals.shape[1] != self.sequence_length
-        ):
-            raise ValueError(
-                "signals shape does not match n_samples and sequence_length."
-            )
+            raise ValueError(f"signals must have shape (n_samples, sequence_length); received shape {signals.shape}.")
+        if signals.shape[0] != self.n_samples or signals.shape[1] != self.sequence_length:
+            raise ValueError("signals shape does not match n_samples and sequence_length.")
 
         x_values = getattr(self, "x_values", None)
         if x_values is not None:
             x_values = np.asarray(x_values)
             if x_values.ndim != 1 or x_values.size != self.sequence_length:
-                raise ValueError(
-                    "x_values must have shape (sequence_length,) and match signals."
-                )
+                raise ValueError("x_values must have shape (sequence_length,) and match signals.")
 
         for name in ("clean_signals", "labels"):
             values = getattr(self, name, None)
             if values is not None:
                 values = np.asarray(values)
-                if (
-                    values.shape[0] != self.n_samples
-                    or values.shape[-1] != self.sequence_length
-                ):
-                    raise ValueError(
-                        f"{name} must be sample-aligned with shape "
-                        "(n_samples, sequence_length)."
-                    )
+                if values.shape[0] != self.n_samples or values.shape[-1] != self.sequence_length:
+                    raise ValueError(f"{name} must be sample-aligned with shape (n_samples, sequence_length).")
 
-    def to_model_inputs(
-        self, *, normalization: str = "none", add_channel: bool = True
-    ) -> np.ndarray:
+    def to_model_inputs(self, *, normalization: str = "none", add_channel: bool = True) -> np.ndarray:
         """Convert signals to the channel-last shape expected by neural models.
 
         Parameters
@@ -201,11 +179,7 @@ class DataSet:
         >>> inputs.shape
         (8, 128, 1)
         """
-        values = (
-            self.get_normalized_signal(normalization)
-            if normalization != "none"
-            else np.asarray(self.signals, dtype=float).copy()
-        )
+        values = self.get_normalized_signal(normalization) if normalization != "none" else np.asarray(self.signals, dtype=float).copy()
         if values.ndim != 2:
             raise ValueError("Model inputs require signals with two dimensions.")
         return values[..., None] if add_channel else values
@@ -291,9 +265,7 @@ class DataSet:
             )
         else:
             if target not in {"labels", "clean_signals"}:
-                raise ValueError(
-                    "target must be 'auto', 'labels', 'clean_signals', or 'reference'."
-                )
+                raise ValueError("target must be 'auto', 'labels', 'clean_signals', or 'reference'.")
             if not hasattr(self, target):
                 raise ValueError(f"Dataset does not contain {target!r} targets.")
             values = np.asarray(getattr(self, target), dtype=float)
@@ -349,9 +321,7 @@ class DataSet:
         elif isinstance(test_size, (int, np.integer)):
             n_test = int(test_size)
             if not 0 < n_test < self.n_samples:
-                raise ValueError(
-                    "An integer test_size must be between 1 and n_samples - 1."
-                )
+                raise ValueError("An integer test_size must be between 1 and n_samples - 1.")
         else:
             raise TypeError("test_size must be a float or integer.")
 
@@ -364,11 +334,7 @@ class DataSet:
             values = {}
             for name in self.list_of_attributes:
                 value = getattr(self, name)
-                if (
-                    isinstance(value, np.ndarray)
-                    and value.ndim >= 1
-                    and value.shape[0] == self.n_samples
-                ):
+                if isinstance(value, np.ndarray) and value.ndim >= 1 and value.shape[0] == self.n_samples:
                     values[name] = value[selected].copy()
                 elif name not in {"n_samples", "sequence_length"}:
                     values[name] = self._copy_attribute_value(value)
@@ -414,20 +380,12 @@ class DataSet:
         if inplace:
             target = self
         else:
-            copied_attributes = {
-                key: self._copy_attribute_value(getattr(self, key))
-                for key in self.list_of_attributes
-                if hasattr(self, key)
-            }
+            copied_attributes = {key: self._copy_attribute_value(getattr(self, key)) for key in self.list_of_attributes if hasattr(self, key)}
             target = DataSet(**copied_attributes)
 
         for key in target.list_of_attributes:
             value = getattr(target, key)
-            if (
-                isinstance(value, np.ndarray)
-                and value.ndim >= 1
-                and value.shape[0] == n_samples
-            ):
+            if isinstance(value, np.ndarray) and value.ndim >= 1 and value.shape[0] == n_samples:
                 setattr(target, key, value[permutation].copy())
 
         return target
@@ -440,9 +398,7 @@ class DataSet:
         if isinstance(signals, np.ndarray) and signals.ndim >= 1:
             return int(signals.shape[0])
 
-        raise AttributeError(
-            "Cannot determine n_samples for shuffle(); provide n_samples in the DataSet constructor or include a sample-aligned signals array."
-        )
+        raise AttributeError("Cannot determine n_samples for shuffle(); provide n_samples in the DataSet constructor or include a sample-aligned signals array.")
 
     @staticmethod
     def _copy_attribute_value(value):
@@ -498,9 +454,7 @@ class DataSet:
         >>> normalized.shape
         (8, 128)
         """
-        return processing.normalize_signal(
-            self.signals, normalization=normalization, axis=1
-        )
+        return processing.normalize_signal(self.signals, normalization=normalization, axis=1)
 
     @helper.post_mpl_plot
     def plot(
@@ -538,9 +492,7 @@ class DataSet:
             number_of_samples = sample_count
 
         if randomize_signal:
-            indices = np.random.default_rng().choice(
-                sample_count, size=number_of_samples, replace=False
-            )
+            indices = np.random.default_rng().choice(sample_count, size=number_of_samples, replace=False)
         else:
             indices = np.arange(min(number_of_samples, sample_count))
 
@@ -706,9 +658,7 @@ class DataSet:
         """
         signals = np.asarray(signals, dtype=float)
         if signals.ndim != 2:
-            raise ValueError(
-                "signals must be 2D with shape (n_samples, sequence_length)"
-            )
+            raise ValueError("signals must be 2D with shape (n_samples, sequence_length)")
 
         x_values = np.asarray(x_values, dtype=float)
         if x_values.ndim != 1:
@@ -718,23 +668,17 @@ class DataSet:
         amplitudes = np.asarray(amplitudes, dtype=float)
 
         if positions.ndim != 2 or amplitudes.ndim != 2:
-            raise ValueError(
-                "positions and amplitudes must both be 2D with shape (n_samples, n_peaks)"
-            )
+            raise ValueError("positions and amplitudes must both be 2D with shape (n_samples, n_peaks)")
 
         if positions.shape != amplitudes.shape:
             raise ValueError("positions and amplitudes must have the same shape")
 
         n_samples, sequence_length = signals.shape
         if x_values.shape[0] != sequence_length:
-            raise ValueError(
-                "x_values length must match signals second dimension (sequence_length)"
-            )
+            raise ValueError("x_values length must match signals second dimension (sequence_length)")
 
         if positions.shape[0] != n_samples:
-            raise ValueError(
-                "positions and amplitudes must have n_samples rows, matching signals"
-            )
+            raise ValueError("positions and amplitudes must have n_samples rows, matching signals")
 
         return signals, x_values, positions, amplitudes
 
@@ -928,18 +872,13 @@ class DataSet:
             if threshold_mode == "absolute":
                 threshold = np.full_like(abs_amplitudes, min_peak_amplitude)
             elif threshold_mode == "sample_max_amplitude":
-                sample_max_amplitude = np.max(
-                    np.where(valid, abs_amplitudes, 0.0), axis=1, keepdims=True
-                )
+                sample_max_amplitude = np.max(np.where(valid, abs_amplitudes, 0.0), axis=1, keepdims=True)
                 threshold = min_peak_amplitude * sample_max_amplitude
             elif threshold_mode == "signal_max":
                 signal_max = np.max(np.abs(self.signals), axis=1, keepdims=True)
                 threshold = min_peak_amplitude * signal_max
             else:
-                raise ValueError(
-                    "amplitude_threshold_reference must be 'absolute', "
-                    "'sample_max_amplitude', or 'signal_max'"
-                )
+                raise ValueError("amplitude_threshold_reference must be 'absolute', 'sample_max_amplitude', or 'signal_max'")
 
             valid &= abs_amplitudes >= threshold
 
@@ -998,13 +937,9 @@ class DataSet:
         delta = x_values[None, None, :] - positions_safe[:, :, None]
 
         if profile.lower() == "gaussian":
-            pulse = self._gaussian_pulse(
-                delta=delta, width=width, width_definition=width_definition
-            )  # type: ignore[arg-type]
+            pulse = self._gaussian_pulse(delta=delta, width=width, width_definition=width_definition)  # type: ignore[arg-type]
         elif profile.lower() == "lorentzian":
-            pulse = self._lorentzian_pulse(
-                delta=delta, width=width, width_definition=width_definition
-            )  # type: ignore[arg-type]
+            pulse = self._lorentzian_pulse(delta=delta, width=width, width_definition=width_definition)  # type: ignore[arg-type]
         else:
             raise ValueError("profile must be 'gaussian' or 'lorentzian'")
 
@@ -1016,9 +951,7 @@ class DataSet:
             if mode == "sampled":
                 sampled_max = np.max(pulse, axis=2)  # (n_samples, n_peaks)
                 sampled_max = np.where(valid, sampled_max, 1.0)
-                sampled_max = np.maximum(
-                    sampled_max, float(sampled_normalization_epsilon)
-                )
+                sampled_max = np.maximum(sampled_max, float(sampled_normalization_epsilon))
                 pulse = pulse / sampled_max[:, :, None]
 
         # Ensure invalid peaks contribute exactly 0.

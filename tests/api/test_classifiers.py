@@ -320,12 +320,11 @@ def test_wavenet_load_requires_custom_objects_for_unknown_notebook_loss(tmp_path
     save_path = tmp_path / "notebook-loss-wavenet"
     model.save(str(save_path))
 
-    loaded_without_custom_objects = WaveNet.load(str(save_path))
-
     with pytest.raises(
         (ValueError, TypeError),
         match="notebook_weighted_loss|custom_objects|Could not interpret",
     ):
+        loaded_without_custom_objects = WaveNet.load(str(save_path))
         loaded_without_custom_objects.fit(x, y, epochs=1, batch_size=4, verbose=0)
 
     loaded = WaveNet.load(
@@ -387,11 +386,7 @@ def test_wavenet_load_accepts_dict_serialized_compile_config(tmp_path):
 
     config["optimizer"] = tf.keras.optimizers.serialize(tf.keras.optimizers.Adam())
     config["loss"] = tf.keras.losses.serialize(WeightedBinaryCrossentropy(alpha=2.0))
-    config["metrics"] = [
-        tf.keras.metrics.serialize(
-            tf.keras.metrics.BinaryAccuracy(name="BinaryAccuracy")
-        )
-    ]
+    config["metrics"] = [tf.keras.metrics.serialize(tf.keras.metrics.BinaryAccuracy(name="BinaryAccuracy"))]
 
     with config_path.open("w") as handle:
         json.dump(config, handle, indent=2)

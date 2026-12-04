@@ -34,17 +34,11 @@ class Gaussian(BaseKernel):
 
     def __post_init__(self):
         self._initialize_common_ranges(has_width=True)
-        self._rise_scale = self._normalize_range(
-            "rise_scale", self.rise_scale, minimum=0.0, inclusive_minimum=False
-        )
-        self._decay_scale = self._normalize_range(
-            "decay_scale", self.decay_scale, minimum=0.0, inclusive_minimum=False
-        )
+        self._rise_scale = self._normalize_range("rise_scale", self.rise_scale, minimum=0.0, inclusive_minimum=False)
+        self._decay_scale = self._normalize_range("decay_scale", self.decay_scale, minimum=0.0, inclusive_minimum=False)
 
     def get_kwargs(self) -> dict:
-        return self._state_dict(
-            "amplitudes", "positions", "widths", "rise_scales", "decay_scales"
-        )
+        return self._state_dict("amplitudes", "positions", "widths", "rise_scales", "decay_scales")
 
     def evaluate(
         self,
@@ -111,6 +105,4 @@ class Gaussian(BaseKernel):
         rise_scales: NDArray,
         decay_scales: NDArray,
     ) -> NDArray:
-        return self._split_gaussian(
-            x_values, amplitudes, centers, widths, rise_scales, decay_scales
-        )
+        return self._split_gaussian(x_values, amplitudes, centers, widths, rise_scales, decay_scales)

@@ -96,9 +96,7 @@ def test_typed_configuration_objects_validate_and_are_usable():
     from DeepPeak.analysis import StandardTraceAnalyzer
     from DeepPeak.detection import HeightPeakTrigger
 
-    trace_config = TraceConfig(
-        sequence_length=4, normalization="zscore", sampling_rate_hz=2.0
-    )
+    trace_config = TraceConfig(sequence_length=4, normalization="zscore", sampling_rate_hz=2.0)
     assert trace_config.sequence_length == 4
     assert trace_config.normalization == "zscore"
 

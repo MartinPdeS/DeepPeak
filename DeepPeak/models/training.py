@@ -83,9 +83,7 @@ class TrainingConfig:
         if self.checkpoint_path is not None and not str(self.checkpoint_path):
             raise ValueError("checkpoint_path must not be empty")
 
-    def callbacks(
-        self, *, validation_available: bool = False
-    ) -> list[tf.keras.callbacks.Callback]:
+    def callbacks(self, *, validation_available: bool = False) -> list[tf.keras.callbacks.Callback]:
         """Build fresh callbacks for this training run.
 
         Parameters

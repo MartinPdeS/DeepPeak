@@ -152,9 +152,7 @@ class DetectionResult:
             raise ValueError("peaks cannot contain negative indices.")
         self.properties = dict(self.properties)
         self.detection_kwargs = dict(self.detection_kwargs)
-        self.peak_count = int(
-            self.peaks.size if self.peak_count is None else self.peak_count
-        )
+        self.peak_count = int(self.peaks.size if self.peak_count is None else self.peak_count)
         if self.peak_count != self.peaks.size:
             raise ValueError("peak_count must match the number of peak indices.")
         if self.threshold is not None:
@@ -166,9 +164,7 @@ class DetectionResult:
                 name="amplitudes",
             )
             if self.amplitudes.size not in {0, self.peaks.size}:
-                raise ValueError(
-                    "amplitudes must be empty or match the number of peaks."
-                )
+                raise ValueError("amplitudes must be empty or match the number of peaks.")
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible representation of the detection.
@@ -312,10 +308,7 @@ class SeriesResult:
         self.records.append(record)
 
     def to_dict(self) -> dict[str, Any]:
-        serialized = [
-            record.to_dict() if hasattr(record, "to_dict") else _jsonable(record)
-            for record in self.records
-        ]
+        serialized = [record.to_dict() if hasattr(record, "to_dict") else _jsonable(record) for record in self.records]
         return {"records": serialized, "metadata": _jsonable(self.metadata)}
 
     @classmethod

@@ -199,9 +199,7 @@ def test_cnn_amplitude_recovery_exposes_configured_cluster_radius():
     record = analyzer.analyze_processed_signal(signal, dx=0.1)
 
     assert analyzer.cnn_amplitude_cluster_radius_sigma == pytest.approx(10.0)
-    assert record.cnn.properties["recovered_cluster_radius_sigma"] == pytest.approx(
-        10.0
-    )
+    assert record.cnn.properties["recovered_cluster_radius_sigma"] == pytest.approx(10.0)
 
 
 def test_standard_amplitude_metrics_ignore_recovered_amplitudes_field():
@@ -282,15 +280,9 @@ def test_amplitude_accessor_can_compare_standard_and_cnn_sources():
     accessor = StandardDilutionSeries.AmplitudeAnalysisAccessor(DummySeries(record))
     comparison = accessor.compare_sources(index=0)
 
-    assert comparison["standard_amplitudes"].tolist() == pytest.approx(
-        np.asarray(record.signal, dtype=float).ravel()[record.standard.peaks]
-    )
-    assert comparison["cnn_raw_signal_amplitudes"].tolist() == pytest.approx(
-        np.asarray(record.signal, dtype=float).ravel()[record.cnn.peaks]
-    )
-    assert comparison["cnn_recovered_amplitudes"].tolist() == pytest.approx(
-        [2.0, 3.0], abs=0.2
-    )
+    assert comparison["standard_amplitudes"].tolist() == pytest.approx(np.asarray(record.signal, dtype=float).ravel()[record.standard.peaks])
+    assert comparison["cnn_raw_signal_amplitudes"].tolist() == pytest.approx(np.asarray(record.signal, dtype=float).ravel()[record.cnn.peaks])
+    assert comparison["cnn_recovered_amplitudes"].tolist() == pytest.approx([2.0, 3.0], abs=0.2)
 
 
 def test_plot_standard_detection_with_histogram_uses_standard_peak_amplitudes():
@@ -330,9 +322,7 @@ def test_plot_standard_detection_with_histogram_uses_standard_peak_amplitudes():
     assert isinstance(figure, Figure)
     assert len(figure.axes) == 2
     histogram_axis = figure.axes[1]
-    assert sum(patch.get_width() for patch in histogram_axis.patches) == pytest.approx(
-        2.0
-    )
+    assert sum(patch.get_width() for patch in histogram_axis.patches) == pytest.approx(2.0)
     assert histogram_axis.get_xlabel() == "Peak count"
     figure.clf()
 
@@ -413,11 +403,7 @@ def test_plot_wavenet_detection_with_histogram_prefers_recovered_amplitudes():
     assert isinstance(figure, Figure)
     assert len(figure.axes) == 2
     histogram_axis = figure.axes[1]
-    histogram_patch_positions = sorted(
-        round(patch.get_y() + patch.get_height() / 2.0, 6)
-        for patch in histogram_axis.patches
-        if patch.get_width() > 0.0
-    )
+    histogram_patch_positions = sorted(round(patch.get_y() + patch.get_height() / 2.0, 6) for patch in histogram_axis.patches if patch.get_width() > 0.0)
     assert histogram_patch_positions == [7.25, 7.75]
     figure.clf()
 
@@ -462,11 +448,7 @@ def test_plot_wavenet_detection_with_histogram_restores_recovered_baseline():
 
     assert isinstance(figure, Figure)
     histogram_axis = figure.axes[1]
-    histogram_patch_positions = sorted(
-        round(patch.get_y() + patch.get_height() / 2.0, 6)
-        for patch in histogram_axis.patches
-        if patch.get_width() > 0.0
-    )
+    histogram_patch_positions = sorted(round(patch.get_y() + patch.get_height() / 2.0, 6) for patch in histogram_axis.patches if patch.get_width() > 0.0)
     assert histogram_patch_positions == [7.75, 8.25]
     figure.clf()
 
@@ -508,11 +490,7 @@ def test_plot_wavenet_detection_with_histogram_falls_back_to_signal_amplitudes()
     assert isinstance(figure, Figure)
     assert len(figure.axes) == 2
     histogram_axis = figure.axes[1]
-    histogram_patch_positions = sorted(
-        round(patch.get_y() + patch.get_height() / 2.0, 6)
-        for patch in histogram_axis.patches
-        if patch.get_width() > 0.0
-    )
+    histogram_patch_positions = sorted(round(patch.get_y() + patch.get_height() / 2.0, 6) for patch in histogram_axis.patches if patch.get_width() > 0.0)
     assert histogram_patch_positions == [2.25, 2.75]
     figure.clf()
 

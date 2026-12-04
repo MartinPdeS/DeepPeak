@@ -23,11 +23,7 @@ def _build_asymmetric_pulse_signal() -> tuple[np.ndarray, np.ndarray]:
 def test_pulse_shape_analyzer_extracts_windows_and_statistics():
     time, signal = _build_asymmetric_pulse_signal()
 
-    analyzer = (
-        PulseShapeAnalyzer(signal=signal, time=time)
-        .detect_peaks(height=0.2, distance=40)
-        .extract_windows(left_samples=8, right_samples=12)
-    )
+    analyzer = PulseShapeAnalyzer(signal=signal, time=time).detect_peaks(height=0.2, distance=40).extract_windows(left_samples=8, right_samples=12)
 
     statistics = analyzer.shape_statistics()
 
@@ -42,14 +38,10 @@ def test_pulse_shape_analyzer_extracts_windows_and_statistics():
 def test_pulse_shape_analyzer_peak_selection_and_summary_are_intuitive():
     time, signal = _build_asymmetric_pulse_signal()
 
-    analyzer = PulseShapeAnalyzer(signal=signal, time=time).detect_peaks(
-        height=0.2, distance=40
-    )
+    analyzer = PulseShapeAnalyzer(signal=signal, time=time).detect_peaks(height=0.2, distance=40)
     assert analyzer.peak_indices.size == 2
 
-    analyzer.select_peaks(min_amplitude=1.25).extract_windows(
-        left_samples=8, right_samples=12
-    )
+    analyzer.select_peaks(min_amplitude=1.25).extract_windows(left_samples=8, right_samples=12)
 
     assert analyzer.peak_indices.size == 1
     assert analyzer.pulse_windows.shape == (1, 21)
@@ -65,15 +57,9 @@ def test_pulse_shape_analyzer_peak_selection_and_summary_are_intuitive():
 def test_pulse_shape_analyzer_plot_methods_return_figures():
     time, signal = _build_asymmetric_pulse_signal()
 
-    analyzer = (
-        PulseShapeAnalyzer(signal=signal, time=time)
-        .detect_peaks(height=0.2, distance=40)
-        .extract_windows(left_samples=8, right_samples=12)
-    )
+    analyzer = PulseShapeAnalyzer(signal=signal, time=time).detect_peaks(height=0.2, distance=40).extract_windows(left_samples=8, right_samples=12)
 
-    overlay = analyzer.plot_pulses(
-        normalize=True, show_mean=True, show_gaussian_reference=True
-    )
+    overlay = analyzer.plot_pulses(normalize=True, show_mean=True, show_gaussian_reference=True)
     scatter = analyzer.plot_amplitude_vs_width()
 
     assert isinstance(overlay, Figure)
@@ -83,11 +69,7 @@ def test_pulse_shape_analyzer_plot_methods_return_figures():
 def test_pulse_shape_analyzer_uses_sample_units_by_default():
     _, signal = _build_asymmetric_pulse_signal()
 
-    analyzer = (
-        PulseShapeAnalyzer(signal=signal)
-        .detect_peaks(height=0.2, distance=40)
-        .extract_windows(left_samples=8, right_samples=12)
-    )
+    analyzer = PulseShapeAnalyzer(signal=signal).detect_peaks(height=0.2, distance=40).extract_windows(left_samples=8, right_samples=12)
 
     statistics = analyzer.shape_statistics()
 
@@ -100,11 +82,7 @@ def test_pulse_shape_analyzer_uses_sample_units_by_default():
 def test_pulse_shape_analyzer_extracts_kernel():
     _, signal = _build_asymmetric_pulse_signal()
 
-    analyzer = (
-        PulseShapeAnalyzer(signal=signal)
-        .detect_peaks(height=0.2, distance=40)
-        .extract_windows(left_samples=8, right_samples=12)
-    )
+    analyzer = PulseShapeAnalyzer(signal=signal).detect_peaks(height=0.2, distance=40).extract_windows(left_samples=8, right_samples=12)
 
     kernel = analyzer.extract_kernel(aggregation="median", noise_floor=0.05)
 
@@ -165,17 +143,11 @@ def test_extract_kernel_library_rejects_unknown_recenter_mode():
 def test_pulse_shape_analyzer_uses_sampling_rate_for_second_units():
     _, signal = _build_asymmetric_pulse_signal()
 
-    analyzer = (
-        PulseShapeAnalyzer(signal=signal, sampling_rate=10.0)
-        .detect_peaks(height=0.2, distance=40)
-        .extract_windows(left_samples=8, right_samples=12)
-    )
+    analyzer = PulseShapeAnalyzer(signal=signal, sampling_rate=10.0).detect_peaks(height=0.2, distance=40).extract_windows(left_samples=8, right_samples=12)
 
     statistics = analyzer.shape_statistics()
 
     assert analyzer.unit_label == "s"
     assert analyzer.local_time[0] == pytest.approx(-0.8)
     assert np.allclose(analyzer.peak_widths, analyzer.peak_widths_samples / 10.0)
-    assert np.allclose(
-        statistics["peak_width"], statistics["peak_width_samples"] / 10.0
-    )
+    assert np.allclose(statistics["peak_width"], statistics["peak_width_samples"] / 10.0)

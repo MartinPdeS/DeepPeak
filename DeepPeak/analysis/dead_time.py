@@ -85,11 +85,7 @@ def correct_observed_flow(
 
     max_observable = 1.0 / (np.e * tau)
     if np.any(lambda_obs > max_observable):
-        raise ValueError(
-            f"lambda_obs contains values above the theoretical maximum "
-            f"observable rate 1/(e×τ) ≈ {max_observable:.6g}. "
-            "The dead-time model cannot be inverted above this rate."
-        )
+        raise ValueError(f"lambda_obs contains values above the theoretical maximum observable rate 1/(e×τ) ≈ {max_observable:.6g}. The dead-time model cannot be inverted above this rate.")
 
     scalar_input = lambda_obs.ndim == 0
     lambda_obs = np.atleast_1d(lambda_obs)
@@ -231,9 +227,7 @@ def plot_dead_time_saturation(
     for i, tau in enumerate(tau_values):
         lambda_obs = expected_observed_flow(lambda_true, tau)
         label = f"τ = {tau:.3g}"
-        axis.plot(
-            lambda_true, lambda_obs, linewidth=line_width, color=f"C{i}", label=label
-        )
+        axis.plot(lambda_true, lambda_obs, linewidth=line_width, color=f"C{i}", label=label)
 
     axis.legend(
         loc="upper left",

@@ -79,11 +79,7 @@ class ShapeAwarePulseLoss(tf.keras.losses.Loss):
         true_diff = y_true[:, 1:] - y_true[:, :-1]
         pred_diff = y_pred[:, 1:] - y_pred[:, :-1]
         smoothness_loss = tf.reduce_mean(tf.square(true_diff - pred_diff))
-        return (
-            self.amplitude_weight * amplitude_loss
-            + self.shape_weight * shape_loss
-            + self.smoothness_weight * smoothness_loss
-        )
+        return self.amplitude_weight * amplitude_loss + self.shape_weight * shape_loss + self.smoothness_weight * smoothness_loss
 
     def get_config(self):
         return {
@@ -146,19 +142,13 @@ class SmoothBinaryCrossentropy(WeightedBinaryCrossentropy):
 
     def call(self, y_true: tf.Tensor, y_pred: tf.Tensor) -> tf.Tensor:
         y_true, y_pred = _prepare(y_true, y_pred)
-        bce = tf.keras.backend.binary_crossentropy(
-            y_true, y_pred, from_logits=self.from_logits
-        )
+        bce = tf.keras.backend.binary_crossentropy(y_true, y_pred, from_logits=self.from_logits)
         weighted_bce = tf.reduce_mean((1.0 + self.alpha * y_true) * bce)
         prediction_diff = y_pred[:, 1:] - y_pred[:, :-1]
         target_diff = y_true[:, 1:] - y_true[:, :-1]
         smoothness = tf.reduce_mean(tf.square(prediction_diff - target_diff))
         confidence = tf.reduce_mean(y_pred * (1.0 - y_pred))
-        return (
-            weighted_bce
-            + self.smoothness_weight * smoothness
-            + self.confidence_weight * confidence
-        )
+        return weighted_bce + self.smoothness_weight * smoothness + self.confidence_weight * confidence
 
     def get_config(self):
         return {

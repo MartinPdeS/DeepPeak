@@ -166,9 +166,7 @@ class Pipeline:
             detection = self._detection_from_record(record, config.detector)
         else:
             if self.detector is None:
-                raise ValueError(
-                    "A detector is required when analyzer returns no record."
-                )
+                raise ValueError("A detector is required when analyzer returns no record.")
             try:
                 detection = self.detector.detect(trace, detector=config.detector)
             except TypeError:
@@ -216,13 +214,8 @@ class Pipeline:
         config = config or self.generation_config
         kwargs = {} if config is None else config.signal_kwargs()
         kwargs.update(overrides)
-        if (
-            config is not None
-            and config.sequence_length != self.generator.sequence_length
-        ):
-            raise ValueError(
-                "GenerationConfig sequence_length does not match the generator."
-            )
+        if config is not None and config.sequence_length != self.generator.sequence_length:
+            raise ValueError("GenerationConfig sequence_length does not match the generator.")
         return self.generator.generate(
             n_samples=n_samples,
             kernel=kernel,
@@ -249,11 +242,7 @@ class Pipeline:
             results.append(
                 self.run(
                     signal,
-                    dx=(
-                        float(np.diff(dataset.x_values)[0])
-                        if len(dataset.x_values) > 1
-                        else 1.0
-                    ),
+                    dx=(float(np.diff(dataset.x_values)[0]) if len(dataset.x_values) > 1 else 1.0),
                     metadata={"dataset_index": index},
                 )
             )
@@ -284,9 +273,7 @@ class Pipeline:
         attribute = "cnn" if detector == "cnn" else "standard"
         detection = getattr(record, attribute, None)
         if not isinstance(detection, DetectionResult):
-            raise TypeError(
-                f"Analyzer record must expose a DetectionResult as {attribute!r}."
-            )
+            raise TypeError(f"Analyzer record must expose a DetectionResult as {attribute!r}.")
         return detection
 
 

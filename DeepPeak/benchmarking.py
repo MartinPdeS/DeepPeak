@@ -90,20 +90,14 @@ def make_benchmark_dataset(
                     start = int(rng.integers(30, maximum_start))
                     centers = start + spacing * np.arange(count)
                 else:
-                    centers = np.sort(
-                        rng.choice(
-                            np.arange(30, sequence_length - 30), count, replace=False
-                        )
-                    )
+                    centers = np.sort(rng.choice(np.arange(30, sequence_length - 30), count, replace=False))
                 amplitudes = rng.uniform(0.75, 1.25, count)
                 signal = np.zeros_like(x)
                 for center, amplitude in zip(centers, amplitudes):
                     distance = (x - center) / 5.0
                     gaussian = np.exp(-0.5 * distance**2)
                     if scenario == "domain_shift":
-                        tail = np.exp(-(x - center) / (8.0 + 10.0 * level)) * (
-                            x >= center
-                        )
+                        tail = np.exp(-(x - center) / (8.0 + 10.0 * level)) * (x >= center)
                         pulse = (1.0 - level) * gaussian + level * tail
                     else:
                         pulse = gaussian
@@ -112,9 +106,7 @@ def make_benchmark_dataset(
                 signal += rng.normal(0.0, noise_scale, sequence_length)
                 if scenario == "baseline_drift":
                     phase = rng.uniform(0, 2 * np.pi)
-                    signal += (
-                        0.55 * level * np.sin(2 * np.pi * x / sequence_length + phase)
-                    )
+                    signal += 0.55 * level * np.sin(2 * np.pi * x / sequence_length + phase)
                 cases.append(
                     BenchmarkCase(
                         scenario,
@@ -127,18 +119,12 @@ def make_benchmark_dataset(
     return cases
 
 
-def classical_detector(
-    *, threshold: float = 0.25, minimum_distance: int = 7
-) -> Detector:
+def classical_detector(*, threshold: float = 0.25, minimum_distance: int = 7) -> Detector:
     """Create a robust SciPy-prominence classical baseline."""
 
     def detect(signal: Array) -> NDArray[np.int64]:
         differences = np.diff(signal)
-        noise = (
-            1.4826
-            * np.median(np.abs(differences - np.median(differences)))
-            / np.sqrt(2)
-        )
+        noise = 1.4826 * np.median(np.abs(differences - np.median(differences))) / np.sqrt(2)
         prominence = max(float(threshold), 4.0 * float(noise))
         peaks, _ = find_peaks(signal, prominence=prominence, distance=minimum_distance)
         return peaks.astype(np.int64)
@@ -146,9 +132,7 @@ def classical_detector(
     return detect
 
 
-def _match_peaks(
-    truth: NDArray[np.int64], predicted: NDArray[np.int64], tolerance: int
-):
+def _match_peaks(truth: NDArray[np.int64], predicted: NDArray[np.int64], tolerance: int):
     if truth.size == 0 or predicted.size == 0:
         return np.array([], dtype=int), np.array([], dtype=int)
     distances = np.abs(truth[:, None] - predicted[None, :])
@@ -157,9 +141,7 @@ def _match_peaks(
     return truth_rows[accepted], predicted_columns[accepted]
 
 
-def expected_calibration_error(
-    probabilities: Array, outcomes: Array, *, bins: int = 10
-) -> float:
+def expected_calibration_error(probabilities: Array, outcomes: Array, *, bins: int = 10) -> float:
     """Compute weighted expected calibration error for binary predictions."""
 
     probabilities = np.asarray(probabilities, dtype=float).ravel()
@@ -174,9 +156,7 @@ def expected_calibration_error(
     for index in range(bins):
         selected = indices == index
         if np.any(selected):
-            error += np.mean(selected) * abs(
-                np.mean(probabilities[selected]) - np.mean(outcomes[selected])
-            )
+            error += np.mean(selected) * abs(np.mean(probabilities[selected]) - np.mean(outcomes[selected]))
     return float(error)
 
 
@@ -201,24 +181,15 @@ def evaluate_detector(
         start = perf_counter()
         for case in group:
             predicted = np.asarray(list(detector(case.signal)), dtype=np.int64)
-            truth_rows, predicted_columns = _match_peaks(
-                case.peak_indices, predicted, tolerance
-            )
+            truth_rows, predicted_columns = _match_peaks(case.peak_indices, predicted, tolerance)
             matches = truth_rows.size
             true_positives += matches
             false_positives += predicted.size - matches
             false_negatives += case.peak_indices.size - matches
             count_errors.append(abs(predicted.size - case.peak_indices.size))
             if matches:
-                timing_errors.extend(
-                    abs(case.peak_indices[truth_rows] - predicted[predicted_columns])
-                )
-                amplitude_errors.extend(
-                    abs(
-                        case.signal[predicted[predicted_columns]]
-                        - case.peak_amplitudes[truth_rows]
-                    )
-                )
+                timing_errors.extend(abs(case.peak_indices[truth_rows] - predicted[predicted_columns]))
+                amplitude_errors.extend(abs(case.signal[predicted[predicted_columns]] - case.peak_amplitudes[truth_rows]))
         elapsed = max(perf_counter() - start, np.finfo(float).eps)
         output.append(
             DetectionMetrics(
@@ -247,13 +218,9 @@ def bootstrap_interval(
 
     values = np.asarray(list(values), dtype=float)
     if values.size == 0 or samples < 1 or not 0.0 < confidence < 1.0:
-        raise ValueError(
-            "values/samples must be non-empty and confidence must lie in (0, 1)"
-        )
+        raise ValueError("values/samples must be non-empty and confidence must lie in (0, 1)")
     rng = np.random.default_rng(seed)
-    means = np.mean(
-        rng.choice(values, size=(samples, values.size), replace=True), axis=1
-    )
+    means = np.mean(rng.choice(values, size=(samples, values.size), replace=True), axis=1)
     alpha = (1.0 - confidence) / 2.0
     low, high = np.quantile(means, [alpha, 1.0 - alpha])
     return float(low), float(high)

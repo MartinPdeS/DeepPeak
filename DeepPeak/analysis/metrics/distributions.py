@@ -15,11 +15,7 @@ class _MetricResultMixin:
     """Expose analysis-specific metrics through the stable core contract."""
 
     def to_metric_result(self) -> MetricResult:
-        values = {
-            field.name: getattr(self, field.name)
-            for field in dataclass_fields(self)
-            if field.name != "label"
-        }
+        values = {field.name: getattr(self, field.name) for field in dataclass_fields(self) if field.name != "label"}
         units = getattr(self, "width_unit_label", None)
         return MetricResult(
             name=f"{type(self).__name__}:{self.label}",
@@ -120,9 +116,7 @@ class EventArrivalDistribution(_MetricResultMixin):
                 color="black",
                 zorder=2,
             )
-            axis.set_xlim(
-                self._metrics.observation_start, self._metrics.observation_end
-            )
+            axis.set_xlim(self._metrics.observation_start, self._metrics.observation_end)
             axis.set_ylim(0.0, 1.0)
             axis.set_yticks([])
             axis.set_xlabel("Event time")
@@ -170,16 +164,12 @@ class EventArrivalDistribution(_MetricResultMixin):
                 created_figure = True
             inter_arrival_times = self._metrics.inter_arrival_times
             if inter_arrival_times.size > 0:
-                histogram_upper = float(
-                    np.percentile(inter_arrival_times, max_percentile)
-                )
+                histogram_upper = float(np.percentile(inter_arrival_times, max_percentile))
                 histogram_upper = max(histogram_upper, 1e-12)
                 x_limit = histogram_upper
                 if xlim_quantile is not None:
                     if not 0.0 < xlim_quantile <= 1.0:
-                        raise ValueError(
-                            "xlim_quantile must be in the interval (0, 1]."
-                        )
+                        raise ValueError("xlim_quantile must be in the interval (0, 1].")
                     x_limit = float(np.quantile(inter_arrival_times, xlim_quantile))
                     x_limit = max(x_limit, 1e-12)
                 x_values = np.linspace(0.0, histogram_upper, 400)
@@ -195,9 +185,7 @@ class EventArrivalDistribution(_MetricResultMixin):
                     zorder=2,
                 )
                 if self._metrics.lambda_hat > 0.0:
-                    exponential_density = stats.expon.pdf(
-                        x_values, loc=0.0, scale=1.0 / self._metrics.lambda_hat
-                    )
+                    exponential_density = stats.expon.pdf(x_values, loc=0.0, scale=1.0 / self._metrics.lambda_hat)
                     axis.plot(
                         x_values,
                         exponential_density,
@@ -209,9 +197,7 @@ class EventArrivalDistribution(_MetricResultMixin):
                 if expected_lambda_hat is not None:
                     expected_lambda_hat = float(expected_lambda_hat)
                     if expected_lambda_hat > 0.0:
-                        expected_density = stats.expon.pdf(
-                            x_values, loc=0.0, scale=1.0 / expected_lambda_hat
-                        )
+                        expected_density = stats.expon.pdf(x_values, loc=0.0, scale=1.0 / expected_lambda_hat)
                         axis.plot(
                             x_values,
                             expected_density,
@@ -266,17 +252,10 @@ class EventArrivalDistribution(_MetricResultMixin):
             else:
                 figure, axis = plt.subplots(figsize=figsize)
                 created_figure = True
-            if (
-                self._metrics.inter_arrival_times.size > 0
-                and self._metrics.lambda_hat > 0.0
-            ):
-                rescaled_uniform_values = 1.0 - np.exp(
-                    -self._metrics.lambda_hat * self._metrics.inter_arrival_times
-                )
+            if self._metrics.inter_arrival_times.size > 0 and self._metrics.lambda_hat > 0.0:
+                rescaled_uniform_values = 1.0 - np.exp(-self._metrics.lambda_hat * self._metrics.inter_arrival_times)
                 rescaled_uniform_values = np.sort(rescaled_uniform_values)
-                expected_uniform_quantiles = (
-                    np.arange(1, rescaled_uniform_values.size + 1, dtype=float) - 0.5
-                ) / rescaled_uniform_values.size
+                expected_uniform_quantiles = (np.arange(1, rescaled_uniform_values.size + 1, dtype=float) - 0.5) / rescaled_uniform_values.size
                 axis.scatter(
                     expected_uniform_quantiles,
                     rescaled_uniform_values,
@@ -356,10 +335,7 @@ class EventArrivalDistribution(_MetricResultMixin):
                     label="Observed",
                     zorder=2,
                 )
-                expected_frequency = (
-                    stats.poisson.pmf(count_values, self._metrics.mean_count_per_bin)
-                    * self._metrics.number_of_count_bins
-                )
+                expected_frequency = stats.poisson.pmf(count_values, self._metrics.mean_count_per_bin) * self._metrics.number_of_count_bins
                 axis.plot(
                     count_values,
                     expected_frequency,
@@ -487,14 +463,8 @@ class PeakAmplitudeDistribution(_MetricResultMixin):
                         bins=bins,
                         range=histogram_range,
                     )
-                    bin_width = (
-                        float(np.median(np.diff(edges))) if edges.size > 1 else 1.0
-                    )
-                    fitted_values = (
-                        normal_density
-                        * float(self._metrics.amplitudes.size)
-                        * bin_width
-                    )
+                    bin_width = float(np.median(np.diff(edges))) if edges.size > 1 else 1.0
+                    fitted_values = normal_density * float(self._metrics.amplitudes.size) * bin_width
                 axis.plot(
                     x_values,
                     fitted_values,
@@ -550,9 +520,7 @@ class PeakAmplitudeDistribution(_MetricResultMixin):
                 created_figure = True
             amplitudes = np.sort(self._metrics.amplitudes)
             if amplitudes.size > 0:
-                probabilities = (
-                    np.arange(1, amplitudes.size + 1, dtype=float) - 0.5
-                ) / amplitudes.size
+                probabilities = (np.arange(1, amplitudes.size + 1, dtype=float) - 0.5) / amplitudes.size
                 if self._metrics.fitted_normal_standard_deviation > 0.0:
                     expected_quantiles = stats.norm.ppf(
                         probabilities,
@@ -560,9 +528,7 @@ class PeakAmplitudeDistribution(_MetricResultMixin):
                         scale=self._metrics.fitted_normal_standard_deviation,
                     )
                 else:
-                    expected_quantiles = np.full_like(
-                        amplitudes, self._metrics.fitted_normal_mean
-                    )
+                    expected_quantiles = np.full_like(amplitudes, self._metrics.fitted_normal_mean)
                 axis.scatter(
                     expected_quantiles,
                     amplitudes,
@@ -625,9 +591,7 @@ class PeakAmplitudeDistribution(_MetricResultMixin):
                 figure, axis = plt.subplots(figsize=figsize)
                 created_figure = True
             amplitudes = np.sort(self._metrics.amplitudes)
-            empirical_cdf = (
-                np.arange(1, amplitudes.size + 1, dtype=float) - 0.5
-            ) / amplitudes.size
+            empirical_cdf = (np.arange(1, amplitudes.size + 1, dtype=float) - 0.5) / amplitudes.size
             axis.step(
                 amplitudes,
                 empirical_cdf,
@@ -757,10 +721,7 @@ class PeakWidthDistribution(_MetricResultMixin):
                 label="Observed",
                 zorder=2,
             )
-            if (
-                self._metrics.fitted_lognormal_shape > 0.0
-                and self._metrics.fitted_lognormal_scale > 0.0
-            ):
+            if self._metrics.fitted_lognormal_shape > 0.0 and self._metrics.fitted_lognormal_scale > 0.0:
                 x_values = np.linspace(
                     self._metrics.minimum_width,
                     self._metrics.maximum_width,
@@ -781,12 +742,8 @@ class PeakWidthDistribution(_MetricResultMixin):
                         bins=bins,
                         range=histogram_range,
                     )
-                    bin_width = (
-                        float(np.median(np.diff(edges))) if edges.size > 1 else 1.0
-                    )
-                    fitted_values = (
-                        lognormal_density * float(self._metrics.widths.size) * bin_width
-                    )
+                    bin_width = float(np.median(np.diff(edges))) if edges.size > 1 else 1.0
+                    fitted_values = lognormal_density * float(self._metrics.widths.size) * bin_width
                 axis.plot(
                     x_values,
                     fitted_values,
@@ -842,13 +799,8 @@ class PeakWidthDistribution(_MetricResultMixin):
                 created_figure = True
             widths = np.sort(self._metrics.widths)
             if widths.size > 0:
-                probabilities = (
-                    np.arange(1, widths.size + 1, dtype=float) - 0.5
-                ) / widths.size
-                if (
-                    self._metrics.fitted_lognormal_shape > 0.0
-                    and self._metrics.fitted_lognormal_scale > 0.0
-                ):
+                probabilities = (np.arange(1, widths.size + 1, dtype=float) - 0.5) / widths.size
+                if self._metrics.fitted_lognormal_shape > 0.0 and self._metrics.fitted_lognormal_scale > 0.0:
                     expected_quantiles = stats.lognorm.ppf(
                         probabilities,
                         self._metrics.fitted_lognormal_shape,
@@ -876,9 +828,7 @@ class PeakWidthDistribution(_MetricResultMixin):
                     label="Ideal lognormal",
                     zorder=2,
                 )
-            axis.set_xlabel(
-                f"Expected lognormal quantile [{self._metrics.width_unit_label}]"
-            )
+            axis.set_xlabel(f"Expected lognormal quantile [{self._metrics.width_unit_label}]")
             axis.set_ylabel(f"Observed peak width [{self._metrics.width_unit_label}]")
             if title is not None:
                 axis.set_title(title)
@@ -921,9 +871,7 @@ class PeakWidthDistribution(_MetricResultMixin):
                 figure, axis = plt.subplots(figsize=figsize)
                 created_figure = True
             widths = np.sort(self._metrics.widths)
-            empirical_cdf = (
-                np.arange(1, widths.size + 1, dtype=float) - 0.5
-            ) / widths.size
+            empirical_cdf = (np.arange(1, widths.size + 1, dtype=float) - 0.5) / widths.size
             axis.step(
                 widths,
                 empirical_cdf,
@@ -933,10 +881,7 @@ class PeakWidthDistribution(_MetricResultMixin):
                 label="Empirical CDF",
                 zorder=3,
             )
-            if (
-                self._metrics.fitted_lognormal_shape > 0.0
-                and self._metrics.fitted_lognormal_scale > 0.0
-            ):
+            if self._metrics.fitted_lognormal_shape > 0.0 and self._metrics.fitted_lognormal_scale > 0.0:
                 x_values = np.linspace(
                     self._metrics.minimum_width,
                     self._metrics.maximum_width,

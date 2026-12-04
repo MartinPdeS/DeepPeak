@@ -61,9 +61,7 @@ def plot_predictions(
     """
     signals = np.asarray(dataset.signals)
     if signals.ndim != 2:
-        raise ValueError(
-            "dataset.signals must have shape (n_samples, sequence_length)."
-        )
+        raise ValueError("dataset.signals must have shape (n_samples, sequence_length).")
     if n_samples < 1 or n_columns < 1:
         raise ValueError("n_samples and n_columns must be positive.")
 
@@ -71,28 +69,18 @@ def plot_predictions(
     if sample_count == 0:
         raise ValueError("dataset.signals must contain at least one sample.")
     if randomize:
-        indices = np.random.default_rng(seed).choice(
-            signals.shape[0], size=sample_count, replace=False
-        )
+        indices = np.random.default_rng(seed).choice(signals.shape[0], size=sample_count, replace=False)
     else:
         indices = np.arange(sample_count)
 
-    plotted_signals = (
-        np.asarray(dataset.get_normalized_signal(normalization), dtype=float)
-        if normalization != "none"
-        else signals.astype(float, copy=True)
-    )
+    plotted_signals = np.asarray(dataset.get_normalized_signal(normalization), dtype=float) if normalization != "none" else signals.astype(float, copy=True)
     model_inputs = plotted_signals[indices]
     if model_inputs.ndim == 2:
         model_inputs = model_inputs[..., None]
-    predictions = np.asarray(
-        model.predict(model_inputs, batch_size=batch_size, verbose=0)
-    )
+    predictions = np.asarray(model.predict(model_inputs, batch_size=batch_size, verbose=0))
     predictions = _as_traces(predictions, sample_count, "model predictions")
 
-    x_values = np.asarray(
-        getattr(dataset, "x_values", np.arange(signals.shape[1])), dtype=float
-    )
+    x_values = np.asarray(getattr(dataset, "x_values", np.arange(signals.shape[1])), dtype=float)
     if x_values.ndim != 1 or x_values.size != signals.shape[1]:
         raise ValueError("dataset.x_values must match the signal sequence length.")
 
@@ -117,13 +105,9 @@ def plot_predictions(
     )
 
     for panel, (sample_index, axis) in enumerate(zip(indices, axes.flat)):
-        axis.plot(
-            x_values, plotted_signals[sample_index], color="black", label="Signal"
-        )
+        axis.plot(x_values, plotted_signals[sample_index], color="black", label="Signal")
         if target is not None:
-            target_label = (
-                "Clean signal" if hasattr(dataset, "clean_signals") else "Target"
-            )
+            target_label = "Clean signal" if hasattr(dataset, "clean_signals") else "Target"
             axis.plot(x_values, target[panel], color="tab:orange", label=target_label)
         axis.plot(x_values, predictions[panel], color="tab:blue", label="Prediction")
         axis.set_title(f"Sample {sample_index}")

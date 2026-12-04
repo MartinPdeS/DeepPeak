@@ -124,19 +124,14 @@ class CustomKernel(BaseKernel):
                 kernel = raw
             else:
                 if isinstance(csv_column, str):
-                    names = np.genfromtxt(
-                        path, delimiter=",", names=True, max_rows=1
-                    ).dtype.names
+                    names = np.genfromtxt(path, delimiter=",", names=True, max_rows=1).dtype.names
                     col_idx = list(names).index(csv_column)
                 else:
                     col_idx = int(csv_column)
                 kernel = raw[:, col_idx]
 
         else:
-            raise ValueError(
-                f"Unsupported file extension {suffix!r}. "
-                "Expected one of: .npy, .npz, .csv, .txt"
-            )
+            raise ValueError(f"Unsupported file extension {suffix!r}. Expected one of: .npy, .npz, .csv, .txt")
 
         kernel = np.asarray(kernel, dtype=float).ravel()
         return cls(
@@ -158,9 +153,7 @@ class CustomKernel(BaseKernel):
 
         self._initialize_common_ranges(has_width=False)
         self._center_shift = self._normalize_range("center_shift", self.center_shift)
-        self._width_scale = self._normalize_range(
-            "width_scale", self.width_scale, minimum=0.0, inclusive_minimum=False
-        )
+        self._width_scale = self._normalize_range("width_scale", self.width_scale, minimum=0.0, inclusive_minimum=False)
         self._left_width_scale = self._normalize_range(
             "left_width_scale",
             self.left_width_scale,
@@ -223,16 +216,10 @@ class CustomKernel(BaseKernel):
         )
 
         shape = (n_samples, max_peaks)
-        self.center_shifts = self._sample_uniform(
-            self._center_shift, size=shape, rng=rng
-        )
+        self.center_shifts = self._sample_uniform(self._center_shift, size=shape, rng=rng)
         self.width_scales = self._sample_uniform(self._width_scale, size=shape, rng=rng)
-        self.left_width_scales = self._sample_uniform(
-            self._left_width_scale, size=shape, rng=rng
-        )
-        self.right_width_scales = self._sample_uniform(
-            self._right_width_scale, size=shape, rng=rng
-        )
+        self.left_width_scales = self._sample_uniform(self._left_width_scale, size=shape, rng=rng)
+        self.right_width_scales = self._sample_uniform(self._right_width_scale, size=shape, rng=rng)
         self.center_shifts[~active_mask] = np.nan
         self.width_scales[~active_mask] = np.nan
         self.left_width_scales[~active_mask] = np.nan
@@ -321,26 +308,14 @@ class CustomKernel(BaseKernel):
                 kernel_support_x = np.empty(self.kernel.size, dtype=float)
                 left_mask = normalized_support < 0.0
                 right_mask = normalized_support > 0.0
-                kernel_support_x[left_mask] = (
-                    normalized_support[left_mask]
-                    * base_kernel_width
-                    * scale
-                    * left_scale
-                )
-                kernel_support_x[right_mask] = (
-                    normalized_support[right_mask]
-                    * base_kernel_width
-                    * scale
-                    * right_scale
-                )
+                kernel_support_x[left_mask] = normalized_support[left_mask] * base_kernel_width * scale * left_scale
+                kernel_support_x[right_mask] = normalized_support[right_mask] * base_kernel_width * scale * right_scale
                 kernel_support_x[~(left_mask | right_mask)] = 0.0
 
                 # Apply center shift then place at x0
                 shifted_support = kernel_support_x + x0 + shift
 
-                vals = np.interp(
-                    x_grid, shifted_support, self.kernel, left=0.0, right=0.0
-                )
+                vals = np.interp(x_grid, shifted_support, self.kernel, left=0.0, right=0.0)
 
                 y[i, j, :] = A * vals
 
@@ -446,9 +421,7 @@ class CustomKernels(BaseKernel):
 
         self._initialize_common_ranges(has_width=False)
         self._center_shift = self._normalize_range("center_shift", self.center_shift)
-        self._width_scale = self._normalize_range(
-            "width_scale", self.width_scale, minimum=0.0, inclusive_minimum=False
-        )
+        self._width_scale = self._normalize_range("width_scale", self.width_scale, minimum=0.0, inclusive_minimum=False)
         self._left_width_scale = self._normalize_range(
             "left_width_scale",
             self.left_width_scale,
@@ -486,16 +459,10 @@ class CustomKernels(BaseKernel):
         )
 
         shape = (n_samples, max_peaks)
-        self.center_shifts = self._sample_uniform(
-            self._center_shift, size=shape, rng=rng
-        )
+        self.center_shifts = self._sample_uniform(self._center_shift, size=shape, rng=rng)
         self.width_scales = self._sample_uniform(self._width_scale, size=shape, rng=rng)
-        self.left_width_scales = self._sample_uniform(
-            self._left_width_scale, size=shape, rng=rng
-        )
-        self.right_width_scales = self._sample_uniform(
-            self._right_width_scale, size=shape, rng=rng
-        )
+        self.left_width_scales = self._sample_uniform(self._left_width_scale, size=shape, rng=rng)
+        self.right_width_scales = self._sample_uniform(self._right_width_scale, size=shape, rng=rng)
         self.center_shifts[~active_mask] = np.nan
         self.width_scales[~active_mask] = np.nan
         self.left_width_scales[~active_mask] = np.nan
@@ -558,18 +525,8 @@ class CustomKernels(BaseKernel):
                 kernel = self.kernel_set[kernel_indices[i, j]]
 
                 kernel_support_x = np.empty(K, dtype=float)
-                kernel_support_x[left_mask] = (
-                    normalized_support[left_mask]
-                    * base_kernel_width
-                    * scale
-                    * left_scale
-                )
-                kernel_support_x[right_mask] = (
-                    normalized_support[right_mask]
-                    * base_kernel_width
-                    * scale
-                    * right_scale
-                )
+                kernel_support_x[left_mask] = normalized_support[left_mask] * base_kernel_width * scale * left_scale
+                kernel_support_x[right_mask] = normalized_support[right_mask] * base_kernel_width * scale * right_scale
                 kernel_support_x[~(left_mask | right_mask)] = 0.0
 
                 shifted_support = kernel_support_x + x0 + shift

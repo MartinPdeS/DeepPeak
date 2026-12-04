@@ -7,9 +7,7 @@ from DeepPeak.detection import find_peaks_prominence, find_peaks_standard
 from DeepPeak.generation import Gaussian, SignalGenerator, UniformCount
 
 
-def _benchmark_trace(
-    rng: np.random.Generator, noise_std: float
-) -> tuple[np.ndarray, np.ndarray]:
+def _benchmark_trace(rng: np.random.Generator, noise_std: float) -> tuple[np.ndarray, np.ndarray]:
     x_values = np.arange(256, dtype=float)
     centers = np.array([40, 90, 140, 200], dtype=int)
     signal = np.zeros_like(x_values)

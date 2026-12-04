@@ -22,9 +22,7 @@ class SignalGenerator:
     training.
     """
 
-    def __init__(
-        self, sequence_length: int, x_values: Optional[np.ndarray] = None
-    ) -> None:
+    def __init__(self, sequence_length: int, x_values: Optional[np.ndarray] = None) -> None:
         """Initialize a generator on a shared one-dimensional sampling grid.
 
         Parameters
@@ -35,14 +33,9 @@ class SignalGenerator:
             Explicit one-dimensional sampling coordinates.
         """
         self.sequence_length = sequence_length
-        self.x_values = (
-            x_values if x_values is not None else np.arange(self.sequence_length)
-        )
+        self.x_values = x_values if x_values is not None else np.arange(self.sequence_length)
 
-        assert self.x_values.ndim == 1 and len(self.x_values) == self.sequence_length, (
-            "x_values must be a 1D array of length sequence_length "
-            f"[{self.sequence_length}] got shape {self.x_values.shape}"
-        )
+        assert self.x_values.ndim == 1 and len(self.x_values) == self.sequence_length, f"x_values must be a 1D array of length sequence_length [{self.sequence_length}] got shape {self.x_values.shape}"
         self._dataset_parts: list[DataSet] = []
 
     def add_to_set(self, **generate_kwargs: Any) -> DataSet:
@@ -78,9 +71,7 @@ class SignalGenerator:
         """
 
         if len(self._dataset_parts) == 0:
-            raise RuntimeError(
-                "No generated batches are buffered. Call add_to_set() first."
-            )
+            raise RuntimeError("No generated batches are buffered. Call add_to_set() first.")
 
         return self._merge_datasets(self._dataset_parts)
 
@@ -142,12 +133,8 @@ class SignalGenerator:
         n_peaks = self._ensure_tuple(peak_count.bounds)
         noise_std = self._ensure_tuple(noise_std) if noise_std is not None else None
         drift = self._ensure_tuple(drift) if drift is not None else None
-        minimum_level = (
-            self._ensure_tuple(minimum_level) if minimum_level is not None else None
-        )
-        baseline_level = (
-            self._ensure_tuple(baseline_level) if baseline_level is not None else None
-        )
+        minimum_level = self._ensure_tuple(minimum_level) if minimum_level is not None else None
+        baseline_level = self._ensure_tuple(baseline_level) if baseline_level is not None else None
         response = self._validate_instrument_response(instrument_response)
         saturation_bounds = self._resolve_saturation(saturation)
         if quantization_step is not None and quantization_step <= 0:
@@ -155,16 +142,12 @@ class SignalGenerator:
         if noise_profile not in {"constant", "linear"}:
             raise ValueError("noise_profile must be 'constant' or 'linear'.")
         if noise is not None and noise_profile != "constant":
-            raise ValueError(
-                "noise_profile is only supported with noise_std, not a custom noise object."
-            )
+            raise ValueError("noise_profile is only supported with noise_std, not a custom noise object.")
         if not 0.0 <= float(missing_peak_probability) <= 1.0:
             raise ValueError("missing_peak_probability must be between 0 and 1.")
 
         if shift_min_to_zero and minimum_level is not None:
-            raise ValueError(
-                "shift_min_to_zero and minimum_level are mutually exclusive."
-            )
+            raise ValueError("shift_min_to_zero and minimum_level are mutually exclusive.")
         if noise is not None and noise_std is not None:
             raise ValueError("noise and noise_std are mutually exclusive.")
 
@@ -228,9 +211,7 @@ class SignalGenerator:
             signals = signals + baseline
 
         if baseline_level is not None:
-            baseline_levels = rng.uniform(
-                baseline_level[0], baseline_level[1], size=(self.n_samples, 1)
-            )
+            baseline_levels = rng.uniform(baseline_level[0], baseline_level[1], size=(self.n_samples, 1))
             signals = signals + baseline_levels
 
         if shift_min_to_zero:
@@ -238,9 +219,7 @@ class SignalGenerator:
             signals = signals - np.minimum(minimum_per_trace, 0.0)
 
         if minimum_level is not None:
-            target_minimum = rng.uniform(
-                minimum_level[0], minimum_level[1], size=(self.n_samples, 1)
-            )
+            target_minimum = rng.uniform(minimum_level[0], minimum_level[1], size=(self.n_samples, 1))
             minimum_per_trace = np.min(signals, axis=1, keepdims=True)
             signals = signals + (target_minimum - minimum_per_trace)
 
@@ -272,25 +251,15 @@ class SignalGenerator:
     def _merge_datasets(self, datasets: list[DataSet]) -> DataSet:
         first_dataset = datasets[0]
         reference_x_values = np.asarray(first_dataset.x_values)
-        sample_counts = [
-            int(np.asarray(dataset.signals).shape[0]) for dataset in datasets
-        ]
+        sample_counts = [int(np.asarray(dataset.signals).shape[0]) for dataset in datasets]
         total_samples = int(np.sum(sample_counts))
 
         for dataset in datasets[1:]:
             current_x_values = np.asarray(dataset.x_values)
-            if current_x_values.shape != reference_x_values.shape or not np.allclose(
-                current_x_values, reference_x_values
-            ):
-                raise ValueError(
-                    "All buffered datasets must share the same x_values to be merged."
-                )
+            if current_x_values.shape != reference_x_values.shape or not np.allclose(current_x_values, reference_x_values):
+                raise ValueError("All buffered datasets must share the same x_values to be merged.")
 
-        attribute_names = {
-            attribute
-            for dataset in datasets
-            for attribute in getattr(dataset, "list_of_attributes", [])
-        }
+        attribute_names = {attribute for dataset in datasets for attribute in getattr(dataset, "list_of_attributes", [])}
 
         merged_attributes: dict[str, Any] = {"x_values": reference_x_values.copy()}
         for attribute_name in sorted(attribute_names):
@@ -303,12 +272,10 @@ class SignalGenerator:
                 continue
 
             if self._is_sample_aligned_attribute(present_values[0], sample_counts[0]):
-                merged_attributes[attribute_name] = (
-                    self._merge_sample_aligned_attribute(
-                        attribute_name,
-                        values,
-                        sample_counts,
-                    )
+                merged_attributes[attribute_name] = self._merge_sample_aligned_attribute(
+                    attribute_name,
+                    values,
+                    sample_counts,
                 )
                 continue
 
@@ -323,11 +290,7 @@ class SignalGenerator:
 
     @staticmethod
     def _is_sample_aligned_attribute(value: Any, sample_count: int) -> bool:
-        return (
-            isinstance(value, np.ndarray)
-            and value.ndim >= 1
-            and value.shape[0] == sample_count
-        )
+        return isinstance(value, np.ndarray) and value.ndim >= 1 and value.shape[0] == sample_count
 
     def _merge_sample_aligned_attribute(
         self,
@@ -342,15 +305,9 @@ class SignalGenerator:
 
         for array in present_arrays[1:]:
             if array.ndim != target_ndim:
-                raise ValueError(
-                    f"Cannot merge attribute {attribute_name!r} with incompatible ranks: "
-                    f"{template.shape} and {array.shape}."
-                )
+                raise ValueError(f"Cannot merge attribute {attribute_name!r} with incompatible ranks: {template.shape} and {array.shape}.")
 
-        target_shape = tuple(
-            max(array.shape[axis] for array in present_arrays)
-            for axis in range(1, target_ndim)
-        )
+        target_shape = tuple(max(array.shape[axis] for array in present_arrays) for axis in range(1, target_ndim))
         merged_dtype = np.result_type(*[array.dtype for array in present_arrays])
 
         if np.issubdtype(merged_dtype, np.bool_):
@@ -359,53 +316,34 @@ class SignalGenerator:
         elif not np.issubdtype(merged_dtype, np.number):
             for array in present_arrays[1:]:
                 if array.shape[1:] != template_shape:
-                    raise ValueError(
-                        f"Cannot merge non-numeric attribute {attribute_name!r} with incompatible shapes: "
-                        f"{template.shape} and {array.shape}."
-                    )
+                    raise ValueError(f"Cannot merge non-numeric attribute {attribute_name!r} with incompatible shapes: {template.shape} and {array.shape}.")
             target_shape = template_shape
             fill_dtype = merged_dtype
             fill_value = None
         else:
-            fill_dtype = (
-                np.result_type(merged_dtype, np.float64)
-                if np.issubdtype(merged_dtype, np.integer)
-                else merged_dtype
-            )
+            fill_dtype = np.result_type(merged_dtype, np.float64) if np.issubdtype(merged_dtype, np.integer) else merged_dtype
             fill_value = np.nan if np.issubdtype(fill_dtype, np.floating) else 0
 
         merged_parts = []
         for sample_count, value in zip(sample_counts, values):
             if value is None:
                 if fill_value is None:
-                    raise ValueError(
-                        f"Cannot fill missing non-numeric attribute {attribute_name!r} while merging datasets."
-                    )
-                merged_parts.append(
-                    np.full((sample_count, *target_shape), fill_value, dtype=fill_dtype)
-                )
+                    raise ValueError(f"Cannot fill missing non-numeric attribute {attribute_name!r} while merging datasets.")
+                merged_parts.append(np.full((sample_count, *target_shape), fill_value, dtype=fill_dtype))
                 continue
 
             array = np.asarray(value)
             if array.ndim != target_ndim:
-                raise ValueError(
-                    f"Cannot merge attribute {attribute_name!r} with incompatible ranks: "
-                    f"{template.shape} and {array.shape}."
-                )
+                raise ValueError(f"Cannot merge attribute {attribute_name!r} with incompatible ranks: {template.shape} and {array.shape}.")
 
             if array.shape[1:] == target_shape:
                 merged_parts.append(array.astype(fill_dtype, copy=False))
                 continue
 
             if fill_value is None:
-                raise ValueError(
-                    f"Cannot merge non-numeric attribute {attribute_name!r} with incompatible shapes: "
-                    f"{template.shape} and {array.shape}."
-                )
+                raise ValueError(f"Cannot merge non-numeric attribute {attribute_name!r} with incompatible shapes: {template.shape} and {array.shape}.")
 
-            padded = np.full(
-                (array.shape[0], *target_shape), fill_value, dtype=fill_dtype
-            )
+            padded = np.full((array.shape[0], *target_shape), fill_value, dtype=fill_dtype)
             slices = (slice(None),) + tuple(slice(0, size) for size in array.shape[1:])
             padded[slices] = array
             merged_parts.append(padded)
@@ -417,9 +355,7 @@ class SignalGenerator:
         first_value = values[0]
         for value in values[1:]:
             if isinstance(first_value, np.ndarray) and isinstance(value, np.ndarray):
-                if first_value.shape != value.shape or not np.array_equal(
-                    first_value, value, equal_nan=True
-                ):
+                if first_value.shape != value.shape or not np.array_equal(first_value, value, equal_nan=True):
                     return False
                 continue
             if value != first_value:

@@ -27,9 +27,7 @@ class BatchedResults:
     amplitudes: NDArray[np.float64]
 
     @helper.post_mpl_plot
-    def compare_plot(
-        self, true_amplitudes: NDArray[np.float64], ncols: int = 2, max_plots: int = 6
-    ) -> plt.Figure:
+    def compare_plot(self, true_amplitudes: NDArray[np.float64], ncols: int = 2, max_plots: int = 6) -> plt.Figure:
         """
         Compare the mesured and true amplitudes in a grid of bar plots.
 
@@ -133,9 +131,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
         elif A == 5:
             Ahat = self._solve_order5(G, Yc)
         else:
-            raise ValueError(
-                f"Number of estimated peaks must be 1 - 5, got {A}. Higher orders not implemented."
-            )
+            raise ValueError(f"Number of estimated peaks must be 1 - 5, got {A}. Higher orders not implemented.")
 
         # cache for plotting
         self.last_centers_ = centers
@@ -155,9 +151,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
         """
         return Yc.copy()
 
-    def _solve_order2(
-        self, G: NDArray[np.float64], Yc: NDArray[np.float64]
-    ) -> NDArray[np.float64]:
+    def _solve_order2(self, G: NDArray[np.float64], Yc: NDArray[np.float64]) -> NDArray[np.float64]:
         """
         Closed-form solver for A=2 using analytic inverse of the 2x2 correlation matrix.
 
@@ -174,9 +168,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
         a2 = (Yc[:, 1] - r12 * Yc[:, 0]) / det
         return np.stack([a1, a2], axis=1)
 
-    def _solve_order3(
-        self, G: NDArray[np.float64], Yc: NDArray[np.float64]
-    ) -> NDArray[np.float64]:
+    def _solve_order3(self, G: NDArray[np.float64], Yc: NDArray[np.float64]) -> NDArray[np.float64]:
         """
         Closed-form solver for A=3 using analytic inverse of the 3x3 correlation matrix.
 
@@ -216,9 +208,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
 
         return np.einsum("bij,bj->bi", Ginv, Yc)
 
-    def _solve_order4(
-        self, G: NDArray[np.float64], Yc: NDArray[np.float64]
-    ) -> NDArray[np.float64]:
+    def _solve_order4(self, G: NDArray[np.float64], Yc: NDArray[np.float64]) -> NDArray[np.float64]:
         """
         Closed-form solver for A=4.
         Uses block partitioning:
@@ -254,9 +244,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
         a3 = Ay - Ab * a4[:, None]
         return np.concatenate([a3, a4[:, None]], axis=1)
 
-    def _solve_order5(
-        self, G: NDArray[np.float64], Yc: NDArray[np.float64]
-    ) -> NDArray[np.float64]:
+    def _solve_order5(self, G: NDArray[np.float64], Yc: NDArray[np.float64]) -> NDArray[np.float64]:
         """
         Closed-form solver for A=5.
         Uses block partitioning:
@@ -360,9 +348,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
         inv = adj / det4[:, None, None]
         return inv, det4
 
-    def run_batch(
-        self, centers: NDArray[np.float64], center_samples: NDArray[np.float64]
-    ) -> NDArray[np.float64]:
+    def run_batch(self, centers: NDArray[np.float64], center_samples: NDArray[np.float64]) -> NDArray[np.float64]:
         """
         Batched closed-form solve for ``G a = y_c`` with A ∈ {1,2,3,4}.
 
@@ -391,9 +377,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
         if centers.ndim != 2 or center_samples.ndim != 2:
             raise ValueError("centers and center_samples must both be 2D: (B, A).")
         if centers.shape != center_samples.shape:
-            raise ValueError(
-                "centers and center_samples must have the same shape (B, A)."
-            )
+            raise ValueError("centers and center_samples must have the same shape (B, A).")
 
         number_of_estimated_peaks = centers.shape[1]
 
@@ -413,9 +397,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
 
             case 3:
                 r12, r13, r23 = G[:, 0, 1], G[:, 0, 2], G[:, 1, 2]
-                det = (1 + 2 * r12 * r13 * r23 - r12**2 - r13**2 - r23**2).clip(
-                    min=self.eps
-                )
+                det = (1 + 2 * r12 * r13 * r23 - r12**2 - r13**2 - r23**2).clip(min=self.eps)
 
                 inv00 = 1 - r23**2
                 inv11 = 1 - r13**2
@@ -444,9 +426,7 @@ class ClosedFormSolver(BaseAmplitudeSolver):
                 r13 = G[:, 0, 2]
                 r23 = G[:, 1, 2]
 
-                det3 = (1 + 2 * r12 * r13 * r23 - r12**2 - r13**2 - r23**2).clip(
-                    min=self.eps
-                )
+                det3 = (1 + 2 * r12 * r13 * r23 - r12**2 - r13**2 - r23**2).clip(min=self.eps)
 
                 inv00 = 1 - r23**2
                 inv11 = 1 - r13**2
@@ -488,8 +468,6 @@ class ClosedFormSolver(BaseAmplitudeSolver):
                 Ahat = np.stack([a0, a1, a2, a4], axis=1)
 
             case _:
-                raise ValueError(
-                    f"Number of estimated peaks must be between 1 and 4, got {number_of_estimated_peaks}."
-                )
+                raise ValueError(f"Number of estimated peaks must be between 1 and 4, got {number_of_estimated_peaks}.")
 
         return BatchedResults(centers=centers, matrix=G, amplitudes=Ahat)

@@ -25,9 +25,7 @@ class PeakCount(ABC):
         return self.bounds[1]
 
     @abstractmethod
-    def sample(
-        self, n_samples: int, *, rng: np.random.Generator | None = None
-    ) -> np.ndarray:
+    def sample(self, n_samples: int, *, rng: np.random.Generator | None = None) -> np.ndarray:
         raise NotImplementedError
 
     def _clip(self, counts: np.ndarray) -> np.ndarray:
@@ -57,9 +55,7 @@ class PeakCount(ABC):
             low = float(value[0])
             high = float(value[1])
             if not np.isfinite(low) or not np.isfinite(high) or low < 0.0 or high < low:
-                raise ValueError(
-                    f"{name} range must contain finite non-negative values with low <= high."
-                )
+                raise ValueError(f"{name} range must contain finite non-negative values with low <= high.")
             return rng.uniform(low, high, size=n_samples)
 
         scalar = float(value)
@@ -85,9 +81,7 @@ class PoissonCount(PeakCount):
 
     def sample(self, n_samples: int, *, rng=None) -> np.ndarray:
         rng = np.random.default_rng() if rng is None else rng
-        rate = self._sample_scalar_or_range(
-            self.rate, int(n_samples), name="rate", rng=rng
-        )
+        rate = self._sample_scalar_or_range(self.rate, int(n_samples), name="rate", rng=rng)
         return self._clip(rng.poisson(lam=rate, size=int(n_samples)))
 
 
@@ -99,12 +93,8 @@ class NegativeBinomialCount(PeakCount):
     def sample(self, n_samples: int, *, rng=None) -> np.ndarray:
         rng = np.random.default_rng() if rng is None else rng
         sample_count = int(n_samples)
-        mean = self._sample_scalar_or_range(
-            self.mean, sample_count, name="mean", rng=rng
-        )
-        dispersion = self._sample_scalar_or_range(
-            self.dispersion, sample_count, name="dispersion", rng=rng
-        )
+        mean = self._sample_scalar_or_range(self.mean, sample_count, name="mean", rng=rng)
+        dispersion = self._sample_scalar_or_range(self.dispersion, sample_count, name="dispersion", rng=rng)
         if np.any(dispersion <= 0.0):
             raise ValueError("dispersion must be strictly positive.")
 

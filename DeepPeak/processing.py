@@ -24,9 +24,7 @@ def _validate_cutoff_hz(cutoff_hz: float, sampling_rate: float) -> float:
     if not np.isfinite(cutoff_hz) or cutoff_hz < 0.0:
         raise ValueError("bandlimit must be a finite number >= 0.")
     if cutoff_hz > nyquist_hz:
-        raise ValueError(
-            f"bandlimit must be <= Nyquist ({nyquist_hz:g} Hz) for sampling_rate={sampling_rate:g}."
-        )
+        raise ValueError(f"bandlimit must be <= Nyquist ({nyquist_hz:g} Hz) for sampling_rate={sampling_rate:g}.")
     return cutoff_hz
 
 
@@ -64,9 +62,7 @@ def _cosine_taper_low_pass(
 
     transition_mask = (frequencies_hz > pass_edge_hz) & (frequencies_hz < stop_edge_hz)
     if np.any(transition_mask):
-        x = (frequencies_hz[transition_mask] - pass_edge_hz) / (
-            stop_edge_hz - pass_edge_hz
-        )
+        x = (frequencies_hz[transition_mask] - pass_edge_hz) / (stop_edge_hz - pass_edge_hz)
         response[transition_mask] = 0.5 * (1.0 + np.cos(np.pi * x))
 
     return response
@@ -187,9 +183,7 @@ def low_pass_filter(
     if response_shape == "brickwall" or transition_width_hz == 0.0:
         magnitude_response = (frequencies_hz <= cutoff_hz).astype(float)
     elif response_shape == "cosine":
-        magnitude_response = _cosine_taper_low_pass(
-            frequencies_hz, cutoff_hz, transition_width_hz
-        )
+        magnitude_response = _cosine_taper_low_pass(frequencies_hz, cutoff_hz, transition_width_hz)
 
     reshape_shape = [1] * spectrum.ndim
     reshape_shape[axis] = magnitude_response.shape[0]
@@ -203,11 +197,7 @@ def low_pass_filter(
             slicer = [slice(None)] * filtered.ndim
             slicer[axis] = slice(0, original_length)
             filtered = filtered[tuple(slicer)]
-        return (
-            filtered.astype(adata.dtype, copy=False)
-            if not return_complex
-            else filtered.astype(np.complex128, copy=False)
-        )
+        return filtered.astype(adata.dtype, copy=False) if not return_complex else filtered.astype(np.complex128, copy=False)
 
     filtered = np.fft.ifft(spectrum_filtered, axis=axis)
     if pad_to_length is not None:
@@ -311,9 +301,7 @@ def high_pass_filter(
     if response_shape == "brickwall" or transition_width_hz == 0.0:
         magnitude_response = (frequencies_hz >= cutoff_hz).astype(float)
     elif response_shape == "cosine":
-        magnitude_response = _cosine_taper_high_pass(
-            frequencies_hz, cutoff_hz, transition_width_hz
-        )
+        magnitude_response = _cosine_taper_high_pass(frequencies_hz, cutoff_hz, transition_width_hz)
 
     reshape_shape = [1] * spectrum.ndim
     reshape_shape[axis] = magnitude_response.shape[0]
@@ -327,11 +315,7 @@ def high_pass_filter(
             slicer = [slice(None)] * filtered.ndim
             slicer[axis] = slice(0, original_length)
             filtered = filtered[tuple(slicer)]
-        return (
-            filtered.astype(adata.dtype, copy=False)
-            if not return_complex
-            else filtered.astype(np.complex128, copy=False)
-        )
+        return filtered.astype(adata.dtype, copy=False) if not return_complex else filtered.astype(np.complex128, copy=False)
 
     filtered = np.fft.ifft(spectrum_filtered, axis=axis)
     if pad_to_length is not None:
@@ -343,9 +327,7 @@ def high_pass_filter(
     return np.real(filtered)
 
 
-def normalize_signal(
-    signals, normalization: str = "zscore", axis: int = 1
-) -> np.ndarray:
+def normalize_signal(signals, normalization: str = "zscore", axis: int = 1) -> np.ndarray:
     """
     Normalize dataset signals on given axis.
 
@@ -407,7 +389,4 @@ def normalize_signal(
         max_abs_vals = np.max(np.abs(signals), axis=1, keepdims=True)
         return signals / (max_abs_vals + epsilon)
 
-    raise ValueError(
-        f"Unknown normalization method: {normalization}. "
-        "Use one of: none, l1, l2, minmax, zscore, robust_zscore, maxabs."
-    )
+    raise ValueError(f"Unknown normalization method: {normalization}. Use one of: none, l1, l2, minmax, zscore, robust_zscore, maxabs.")

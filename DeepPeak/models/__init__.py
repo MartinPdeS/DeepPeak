@@ -52,17 +52,13 @@ def __getattr__(name: str) -> Any:
     try:
         module_name, attribute_name = _EXPORTS[name]
     except KeyError as error:
-        raise AttributeError(
-            f"module 'DeepPeak.models' has no attribute {name!r}"
-        ) from error
+        raise AttributeError(f"module 'DeepPeak.models' has no attribute {name!r}") from error
 
     try:
         value = getattr(import_module(f"{__name__}.{module_name}"), attribute_name)
     except ModuleNotFoundError as error:
         if error.name in {"tensorflow", "sklearn"}:
-            raise ModuleNotFoundError(
-                f"{name} requires the optional DeepPeak machine-learning dependencies."
-            ) from error
+            raise ModuleNotFoundError(f"{name} requires the optional DeepPeak machine-learning dependencies.") from error
         raise
 
     globals()[name] = value

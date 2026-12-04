@@ -39,12 +39,8 @@ def _poisson_counts_chi2(
     max_count = int(np.max(counts_per_bin)) if counts_per_bin.size else 0
     count_values = np.arange(0, max_count + 1)
 
-    expected_frequency = (
-        stats.poisson.pmf(count_values, mu_hat_per_bin) * number_of_bins
-    )
-    observed_frequency = np.bincount(counts_per_bin, minlength=max_count + 1).astype(
-        float
-    )
+    expected_frequency = stats.poisson.pmf(count_values, mu_hat_per_bin) * number_of_bins
+    observed_frequency = np.bincount(counts_per_bin, minlength=max_count + 1).astype(float)
 
     grouped_observed_frequency = []
     grouped_expected_frequency = []
@@ -71,12 +67,7 @@ def _poisson_counts_chi2(
     if grouped_observed_frequency.size < 3:
         return np.nan, 0, np.nan, mu_hat_per_bin, bin_width, counts_per_bin
 
-    chi2_counts_stat = float(
-        np.sum(
-            (grouped_observed_frequency - grouped_expected_frequency) ** 2
-            / grouped_expected_frequency
-        )
-    )
+    chi2_counts_stat = float(np.sum((grouped_observed_frequency - grouped_expected_frequency) ** 2 / grouped_expected_frequency))
     chi2_counts_dof = max(int(grouped_observed_frequency.size - 2), 1)
     chi2_counts_p_value = float(stats.chi2.sf(chi2_counts_stat, chi2_counts_dof))
 
@@ -109,9 +100,7 @@ def compute_event_arrival_distribution_metrics(
     else:
         raise ValueError('detector must be either "standard" or "cnn".')
 
-    def compute_metrics_for_label(
-        label: str, raw_event_times: np.ndarray, dx: float
-    ) -> metrics.EventArrivalDistribution:
+    def compute_metrics_for_label(label: str, raw_event_times: np.ndarray, dx: float) -> metrics.EventArrivalDistribution:
         event_times = _clean_sorted_event_time(raw_event_times)
 
         if x_axis == "time":
@@ -120,29 +109,16 @@ def compute_event_arrival_distribution_metrics(
             raise ValueError('x_axis must be either "sample" or "time".')
 
         if event_times.size < 2:
-            raise ValueError(
-                f"{label}: at least two events are required to compute arrival statistics."
-            )
+            raise ValueError(f"{label}: at least two events are required to compute arrival statistics.")
 
-        observation_start_value = float(
-            event_times[0] if observation_start is None else observation_start
-        )
-        observation_end_value = float(
-            event_times[-1] if observation_end is None else observation_end
-        )
+        observation_start_value = float(event_times[0] if observation_start is None else observation_start)
+        observation_end_value = float(event_times[-1] if observation_end is None else observation_end)
         if observation_end_value <= observation_start_value:
-            raise ValueError(
-                f"{label}: observation_end must be greater than observation_start."
-            )
+            raise ValueError(f"{label}: observation_end must be greater than observation_start.")
 
-        event_times = event_times[
-            (event_times >= observation_start_value)
-            & (event_times <= observation_end_value)
-        ]
+        event_times = event_times[(event_times >= observation_start_value) & (event_times <= observation_end_value)]
         if event_times.size < 2:
-            raise ValueError(
-                f"{label}: fewer than two events remain inside the observation window."
-            )
+            raise ValueError(f"{label}: fewer than two events remain inside the observation window.")
 
         observation_duration = float(observation_end_value - observation_start_value)
         number_of_events = int(event_times.size)
@@ -154,28 +130,16 @@ def compute_event_arrival_distribution_metrics(
             raise ValueError(f"{label}: no positive inter-arrival times were found.")
 
         mean_inter_arrival_time = float(np.mean(inter_arrival_times))
-        standard_deviation_inter_arrival_time = (
-            float(np.std(inter_arrival_times, ddof=1))
-            if number_of_inter_arrival_times > 1
-            else np.nan
-        )
-        if mean_inter_arrival_time > 0.0 and np.isfinite(
-            standard_deviation_inter_arrival_time
-        ):
-            coefficient_of_variation_inter_arrival_time = float(
-                standard_deviation_inter_arrival_time / mean_inter_arrival_time
-            )
+        standard_deviation_inter_arrival_time = float(np.std(inter_arrival_times, ddof=1)) if number_of_inter_arrival_times > 1 else np.nan
+        if mean_inter_arrival_time > 0.0 and np.isfinite(standard_deviation_inter_arrival_time):
+            coefficient_of_variation_inter_arrival_time = float(standard_deviation_inter_arrival_time / mean_inter_arrival_time)
         else:
             coefficient_of_variation_inter_arrival_time = np.nan
 
         if number_of_inter_arrival_times >= 5 and lambda_hat > 0.0:
-            ks_exponential_statistic, ks_exponential_p_value = stats.kstest(
-                inter_arrival_times, "expon", args=(0.0, 1.0 / lambda_hat)
-            )
+            ks_exponential_statistic, ks_exponential_p_value = stats.kstest(inter_arrival_times, "expon", args=(0.0, 1.0 / lambda_hat))
             rescaled_uniform_values = 1.0 - np.exp(-lambda_hat * inter_arrival_times)
-            ks_rescaled_uniform_statistic, ks_rescaled_uniform_p_value = stats.kstest(
-                rescaled_uniform_values, "uniform", args=(0.0, 1.0)
-            )
+            ks_rescaled_uniform_statistic, ks_rescaled_uniform_p_value = stats.kstest(rescaled_uniform_values, "uniform", args=(0.0, 1.0))
         else:
             ks_exponential_statistic = np.nan
             ks_exponential_p_value = np.nan
@@ -196,16 +160,10 @@ def compute_event_arrival_distribution_metrics(
             lambda_hat_value=lambda_hat,
         )
 
-        mean_count_per_bin = (
-            float(np.mean(counts_per_bin)) if counts_per_bin.size else np.nan
-        )
-        variance_count_per_bin = (
-            float(np.var(counts_per_bin, ddof=1)) if counts_per_bin.size > 1 else np.nan
-        )
+        mean_count_per_bin = float(np.mean(counts_per_bin)) if counts_per_bin.size else np.nan
+        variance_count_per_bin = float(np.var(counts_per_bin, ddof=1)) if counts_per_bin.size > 1 else np.nan
         if mean_count_per_bin > 0.0 and np.isfinite(variance_count_per_bin):
-            fano_factor_count_per_bin = float(
-                variance_count_per_bin / mean_count_per_bin
-            )
+            fano_factor_count_per_bin = float(variance_count_per_bin / mean_count_per_bin)
         else:
             fano_factor_count_per_bin = np.nan
 
@@ -243,9 +201,7 @@ def compute_event_arrival_distribution_metrics(
             record.standard.peaks if label == "standard" else record.cnn.peaks,
             dtype=float,
         )
-        metrics_by_label[label] = compute_metrics_for_label(
-            label, raw_event_times, record.dx
-        )
+        metrics_by_label[label] = compute_metrics_for_label(label, raw_event_times, record.dx)
 
     return metrics_by_label
 

@@ -60,9 +60,7 @@ def test_classical_detector_finds_clear_pulses():
 
 
 def test_calibration_and_bootstrap_are_deterministic():
-    assert expected_calibration_error(
-        np.array([0.1, 0.9]), np.array([0, 1]), bins=2
-    ) == pytest.approx(0.1)
+    assert expected_calibration_error(np.array([0.1, 0.9]), np.array([0, 1]), bins=2) == pytest.approx(0.1)
     first = bootstrap_interval([1, 2, 3], samples=100, seed=8)
     assert first == bootstrap_interval([1, 2, 3], samples=100, seed=8)
     assert first[0] <= 2 <= first[1]

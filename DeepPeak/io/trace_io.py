@@ -34,9 +34,7 @@ class CsvTrace:
     """
 
     def __init__(self, filename, n_rows: int | None = None):
-        self.x, self.y_raw = self.load_csv_two_line_header(
-            filename=filename, n_rows=n_rows
-        )
+        self.x, self.y_raw = self.load_csv_two_line_header(filename=filename, n_rows=n_rows)
         # Pandas 3 may expose a read-only NumPy view. Avoid in-place mutation
         # so trace loading works with both writable arrays and read-only views.
         self.x = self.x * 1e-3
@@ -88,9 +86,7 @@ class CsvTrace:
         """
 
         if not hasattr(self, "y_processed"):
-            raise RuntimeError(
-                "Call low_pass_filter or create y_processed before DC removal"
-            )
+            raise RuntimeError("Call low_pass_filter or create y_processed before DC removal")
         mean_value = float(np.mean(self.y_processed))
         self.y_processed = self.y_processed - mean_value
 
@@ -124,13 +120,7 @@ class CsvTrace:
             nrows=n_rows,
         )
 
-        y_raw = (
-            df["Channel A"]
-            .astype(str)
-            .str.replace("∞", "0", regex=False)
-            .astype(float)
-            .to_numpy()
-        )
+        y_raw = df["Channel A"].astype(str).str.replace("∞", "0", regex=False).astype(float).to_numpy()
         x_raw = df["Time"].astype(float).to_numpy()
 
         assert not np.any(np.isnan(y_raw)), "NaN value found in y array"
@@ -235,9 +225,7 @@ class CsvTrace:
         height_threshold = self._process_height(height)
         y = self.y_processed if use_processed else self.y_raw
         self.peaks_index, _ = find_peaks(y, prominence=height_threshold, **kwargs)
-        self.peaks_widths, _, _, _ = peak_widths(
-            self.y_processed, self.peaks_index, rel_height=0.15
-        )
+        self.peaks_widths, _, _, _ = peak_widths(self.y_processed, self.peaks_index, rel_height=0.15)
         self.peaks_heights = y[self.peaks_index]
         self.peaks_positions = self.x[self.peaks_index]
 
@@ -289,9 +277,7 @@ class CsvTrace:
             ph = self.peaks_heights[mask]
             axes[0].scatter(px, ph, color="black", zorder=20, label="peaks")
 
-        axes[0].set_title(
-            f"Signal and detected peaks [particle flow: {self.particle_flow}]"
-        )
+        axes[0].set_title(f"Signal and detected peaks [particle flow: {self.particle_flow}]")
         axes[0].legend()
 
         axes[1].hist(self.y_raw[:end_idx], bins=nbins)

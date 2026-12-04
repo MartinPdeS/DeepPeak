@@ -113,9 +113,7 @@ class BaseDeconvolver:
         p = self.model.predict(signal, batch_size=batch_size, verbose=verbose)
         return p
 
-    def evaluate(
-        self, x: np.ndarray, y: np.ndarray, *, batch_size: int = 32, verbose: int = 0
-    ) -> dict:
+    def evaluate(self, x: np.ndarray, y: np.ndarray, *, batch_size: int = 32, verbose: int = 0) -> dict:
         """Evaluate the model and return its named metric values.
 
         Parameters
@@ -143,9 +141,7 @@ class BaseDeconvolver:
         y = np.asarray(y)
         self._validate_model_arrays(x, y)
         self._ensure_built()
-        results = self.model.evaluate(
-            x, y, batch_size=batch_size, verbose=verbose, return_dict=True
-        )
+        results = self.model.evaluate(x, y, batch_size=batch_size, verbose=verbose, return_dict=True)
         return results
 
     def fit_dataset(
@@ -237,14 +233,9 @@ class BaseDeconvolver:
         metrics = self.evaluate(inputs, targets, batch_size=batch_size, verbose=verbose)
         predictions = None
         if return_arrays:
-            predictions = np.asarray(
-                self.predict(inputs, batch_size=batch_size, verbose=verbose)
-            )
+            predictions = np.asarray(self.predict(inputs, batch_size=batch_size, verbose=verbose))
             if predictions.shape != targets.shape:
-                raise ValueError(
-                    "Model predictions must match target shape; "
-                    f"received {predictions.shape}, expected {targets.shape}."
-                )
+                raise ValueError(f"Model predictions must match target shape; received {predictions.shape}, expected {targets.shape}.")
         return ModelEvaluationResult(
             metrics={name: float(value) for name, value in metrics.items()},
             inputs=inputs if return_arrays else None,
@@ -262,18 +253,12 @@ class BaseDeconvolver:
         if isinstance(target, str):
             return dataset.targets(target, **(target_kwargs or {}))
         if target_kwargs:
-            raise ValueError(
-                "target_kwargs can only be used when target is a target name."
-            )
+            raise ValueError("target_kwargs can only be used when target is a target name.")
         values = np.asarray(target, dtype=float)
         if values.ndim == 2:
             values = values[..., None]
         if values.ndim != 3:
-            raise ValueError(
-                "Precomputed targets must have shape "
-                "(n_samples, sequence_length) or "
-                "(n_samples, sequence_length, 1)."
-            )
+            raise ValueError("Precomputed targets must have shape (n_samples, sequence_length) or (n_samples, sequence_length, 1).")
         return values
 
     def _validate_model_arrays(self, inputs: np.ndarray, targets: np.ndarray) -> None:
@@ -281,19 +266,14 @@ class BaseDeconvolver:
         if inputs.ndim != 3 or targets.ndim != 3:
             raise ValueError("Model inputs and targets must be 3D channel-last arrays.")
         if inputs.shape[0] != targets.shape[0] or inputs.shape[1] != targets.shape[1]:
-            raise ValueError(
-                "Model inputs and targets must share samples and sequence length."
-            )
+            raise ValueError("Model inputs and targets must share samples and sequence length.")
 
     def _validate_model_input(self, inputs: np.ndarray) -> None:
         """Validate a channel-last input batch before prediction."""
         if inputs.ndim != 3:
             raise ValueError("Model inputs must be a 3D channel-last array.")
         if hasattr(self, "sequence_length") and inputs.shape[1] != self.sequence_length:
-            raise ValueError(
-                "Model input sequence length does not match the model: "
-                f"received {inputs.shape[1]}, expected {self.sequence_length}."
-            )
+            raise ValueError(f"Model input sequence length does not match the model: received {inputs.shape[1]}, expected {self.sequence_length}.")
 
     def receptive_field(self) -> int:
         """Return the causal receptive-field length in time steps.
@@ -308,9 +288,7 @@ class BaseDeconvolver:
         For dilation rates ``d_i = 2**i`` and kernel size ``K``, the field is
         ``1 + sum((K - 1) * d_i)`` over all dilation layers.
         """
-        rf = 1 + sum(
-            (self.kernel_size - 1) * (2**i) for i in range(self.num_dilation_layers)
-        )
+        rf = 1 + sum((self.kernel_size - 1) * (2**i) for i in range(self.num_dilation_layers))
         return rf
 
     def fit(
@@ -345,9 +323,7 @@ class BaseDeconvolver:
             config_kwargs = config.fit_kwargs()
             config_kwargs.update(kwargs)
             kwargs = config_kwargs
-            configured_callbacks.extend(
-                config.callbacks(validation_available="validation_data" in kwargs)
-            )
+            configured_callbacks.extend(config.callbacks(validation_available="validation_data" in kwargs))
             if config.seed is not None:
                 tf.keras.utils.set_random_seed(config.seed)
         if callbacks is not None:
@@ -628,9 +604,7 @@ class BaseDeconvolver:
         for history in histories:
             hist_dict = getattr(history, "history", history)
             if not isinstance(hist_dict, dict):
-                raise ValueError(
-                    "Each history must be a Keras History or a dict of lists."
-                )
+                raise ValueError("Each history must be a Keras History or a dict of lists.")
             all_keys |= set(hist_dict.keys())
 
         for key in all_keys:
@@ -656,9 +630,7 @@ class BaseDeconvolver:
         if not series_map:
             raise ValueError("No plottable series found in history.")
 
-        losses = {
-            b: s for b, s in series_map.items() if (b == "loss" or b.endswith("_loss"))
-        }
+        losses = {b: s for b, s in series_map.items() if (b == "loss" or b.endswith("_loss"))}
         metrics = {b: s for b, s in series_map.items() if b not in losses}
 
         if filter_regex:
@@ -671,19 +643,13 @@ class BaseDeconvolver:
 
         if not show_losses and not show_metrics:
             available = ", ".join(sorted(series_map.keys()))
-            raise ValueError(
-                f"Nothing to plot with current filters. Available: {available}"
-            )
+            raise ValueError(f"Nothing to plot with current filters. Available: {available}")
 
         n_panels = int(show_losses) + int(show_metrics)
-        fig, axes = plt.subplots(
-            n_panels, 1, figsize=(9, 3.6 * n_panels), squeeze=False
-        )
+        fig, axes = plt.subplots(n_panels, 1, figsize=(9, 3.6 * n_panels), squeeze=False)
         axes = axes.flatten()
 
-        def plot_group(
-            ax, group: dict[str, dict[str, list[float] | None]], title: str
-        ) -> None:
+        def plot_group(ax, group: dict[str, dict[str, list[float] | None]], title: str) -> None:
             max_len = 0
             for splits in group.values():
                 for series in splits.values():

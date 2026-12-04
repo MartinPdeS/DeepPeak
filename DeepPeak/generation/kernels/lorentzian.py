@@ -80,9 +80,7 @@ class Lorentzian(BaseKernel):
         assert gam_ is not None
         return self._kernel(x_values=x_, amplitudes=amp_, centers=pos_, widths=gam_)
 
-    def _kernel(
-        self, x_values: NDArray, amplitudes: NDArray, centers: NDArray, widths: NDArray
-    ) -> NDArray:
+    def _kernel(self, x_values: NDArray, amplitudes: NDArray, centers: NDArray, widths: NDArray) -> NDArray:
         r"""
         Compute Lorentzian kernel values.
 

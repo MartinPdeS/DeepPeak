@@ -123,18 +123,14 @@ class TraceConfig(SerializableConfig):
 
     def __post_init__(self) -> None:
         if self.sequence_length is not None and int(self.sequence_length) <= 0:
-            raise InvalidConfigurationError(
-                "sequence_length must be positive when provided."
-            )
+            raise InvalidConfigurationError("sequence_length must be positive when provided.")
         normalized = str(self.normalization).strip().lower()
         if normalized not in _NORMALIZATIONS:
             choices = ", ".join(sorted(_NORMALIZATIONS))
             raise InvalidConfigurationError(f"normalization must be one of {choices}.")
         object.__setattr__(self, "normalization", normalized)
         if self.sampling_rate_hz is not None and float(self.sampling_rate_hz) <= 0:
-            raise InvalidConfigurationError(
-                "sampling_rate_hz must be positive when provided."
-            )
+            raise InvalidConfigurationError("sampling_rate_hz must be positive when provided.")
 
 
 @dataclass(frozen=True)
@@ -166,24 +162,14 @@ class DetectionConfig(TraceConfig):
         for name in ("low_pass", "amplitude_sigma_samples"):
             value = getattr(self, name)
             if value is not None and float(value) <= 0:
-                raise InvalidConfigurationError(
-                    f"{name} must be positive when provided."
-                )
+                raise InvalidConfigurationError(f"{name} must be positive when provided.")
         if float(self.amplitude_cluster_radius_sigma) <= 0:
-            raise InvalidConfigurationError(
-                "amplitude_cluster_radius_sigma must be positive."
-            )
+            raise InvalidConfigurationError("amplitude_cluster_radius_sigma must be positive.")
         if isinstance(self.amplitude_baseline, str):
             if self.amplitude_baseline.strip().lower() != "median":
-                raise InvalidConfigurationError(
-                    'amplitude_baseline must be a number, "median", or None.'
-                )
-        elif self.amplitude_baseline is not None and not isinstance(
-            self.amplitude_baseline, (int, float)
-        ):
-            raise InvalidConfigurationError(
-                'amplitude_baseline must be a number, "median", or None.'
-            )
+                raise InvalidConfigurationError('amplitude_baseline must be a number, "median", or None.')
+        elif self.amplitude_baseline is not None and not isinstance(self.amplitude_baseline, (int, float)):
+            raise InvalidConfigurationError('amplitude_baseline must be a number, "median", or None.')
 
 
 @dataclass(frozen=True)
@@ -216,9 +202,7 @@ class SeriesConfig(TraceConfig):
         for name in ("low_pass", "cnn_low_pass"):
             value = getattr(self, name)
             if value is not None and float(value) <= 0:
-                raise InvalidConfigurationError(
-                    f"{name} must be positive when provided."
-                )
+                raise InvalidConfigurationError(f"{name} must be positive when provided.")
 
 
 @dataclass(frozen=True)
@@ -299,19 +283,13 @@ class GenerationConfig(SerializableConfig):
         if int(self.sequence_length) <= 0:
             raise InvalidConfigurationError("sequence_length must be positive.")
         if self.noise_profile not in {"constant", "linear"}:
-            raise InvalidConfigurationError(
-                "noise_profile must be 'constant' or 'linear'."
-            )
+            raise InvalidConfigurationError("noise_profile must be 'constant' or 'linear'.")
         if not 0.0 <= float(self.missing_peak_probability) <= 1.0:
-            raise InvalidConfigurationError(
-                "missing_peak_probability must be between 0 and 1."
-            )
+            raise InvalidConfigurationError("missing_peak_probability must be between 0 and 1.")
         if self.quantization_step is not None and float(self.quantization_step) <= 0:
             raise InvalidConfigurationError("quantization_step must be positive.")
         if self.shift_min_to_zero and self.minimum_level is not None:
-            raise InvalidConfigurationError(
-                "shift_min_to_zero and minimum_level are mutually exclusive."
-            )
+            raise InvalidConfigurationError("shift_min_to_zero and minimum_level are mutually exclusive.")
 
     def signal_kwargs(self) -> dict[str, Any]:
         """Return keyword arguments accepted by ``SignalGenerator.generate``.
@@ -345,9 +323,7 @@ class NoiseConfig(SerializableConfig):
         Correlation length for correlated Gaussian noise.
     """
 
-    kind: Literal[
-        "gaussian", "laplace", "nonstationary_gaussian", "correlated_gaussian"
-    ] = "gaussian"
+    kind: Literal["gaussian", "laplace", "nonstationary_gaussian", "correlated_gaussian"] = "gaussian"
     scale: float | tuple[float, float] = 0.0
     mean: float | tuple[float, float] = 0.0
     end_scale: float | tuple[float, float] = 1.0
@@ -426,9 +402,7 @@ class ModelConfig(SerializableConfig):
 
     def __post_init__(self) -> None:
         if self.architecture not in {"dense", "wavenet", "unet1d"}:
-            raise InvalidConfigurationError(
-                "architecture must be dense, wavenet, or unet1d."
-            )
+            raise InvalidConfigurationError("architecture must be dense, wavenet, or unet1d.")
         if int(self.sequence_length) <= 0:
             raise InvalidConfigurationError("sequence_length must be positive.")
 

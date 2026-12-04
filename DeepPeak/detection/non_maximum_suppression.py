@@ -66,11 +66,7 @@ class SingleResult:
             "threshold_used": float(self.threshold_used),
             "win_samples": int(self.suppression_half_window_in_samples),
             "sigma": float(self.detector.gaussian_sigma),
-            "max_matched": (
-                float(np.max(self.matched_filter_output))
-                if self.sequence_length
-                else np.nan
-            ),
+            "max_matched": (float(np.max(self.matched_filter_output)) if self.sequence_length else np.nan),
         }
 
     def to_dict(self) -> dict[str, object]:
@@ -139,9 +135,7 @@ class SingleResult:
                 )
 
             # add a single legend entry for the kernel
-            kernel_proxy = plt.Line2D(
-                [0], [0], linestyle="--", color=color_kernel, linewidth=1.4, alpha=0.85
-            )
+            kernel_proxy = plt.Line2D([0], [0], linestyle="--", color=color_kernel, linewidth=1.4, alpha=0.85)
         else:
             kernel_proxy = None
 
@@ -271,9 +265,7 @@ class BatchResult:
         if k is None or k.size == 0:
             return
 
-        idxs = (
-            self.peak_indices[example_number] if hasattr(self, "peak_indices") else None
-        )
+        idxs = self.peak_indices[example_number] if hasattr(self, "peak_indices") else None
         if idxs is None:
             return
 
@@ -293,9 +285,7 @@ class BatchResult:
             alpha = (amp / kmax) if kmax > 0 else amp
             t_k = m + (np.arange(-half, half + 1, dtype=float) * dt)
             y_k = alpha * k
-            ax.plot(
-                t_k, y_k, linestyle="--", linewidth=1.4, alpha=0.85, color=color_kernel
-            )
+            ax.plot(t_k, y_k, linestyle="--", linewidth=1.4, alpha=0.85, color=color_kernel)
 
     def _plot_signal_and_filter(self, ax, example_number: int) -> None:
         """Plot raw signal and matched filter output for one sample."""
@@ -318,9 +308,7 @@ class BatchResult:
         if k is None or k.size == 0:
             return
 
-        idxs = (
-            self.peak_indices[example_number] if hasattr(self, "peak_indices") else None
-        )
+        idxs = self.peak_indices[example_number] if hasattr(self, "peak_indices") else None
         if idxs is None or not np.any(idxs >= 0):
             return
 
@@ -337,9 +325,7 @@ class BatchResult:
             y_k = alpha * k
             ax.plot(t_k, y_k, linestyle="--", linewidth=1.4, alpha=0.85, color="C3")
 
-    def _plot_true_positions(
-        self, ax, example_number: int, true_position: np.ndarray
-    ) -> None:
+    def _plot_true_positions(self, ax, example_number: int, true_position: np.ndarray) -> None:
         """Overlay ground-truth positions if provided."""
         gt = true_position[example_number]
         for j, gt_t in enumerate(gt[np.isfinite(gt)]):
@@ -381,9 +367,7 @@ class BatchResult:
         ncols = max(1, int(ncols))
         nrows = int(np.ceil(n / ncols))
 
-        fig, axes = plt.subplots(
-            nrows, ncols, figsize=(6.5 * ncols, 2.8 * nrows), squeeze=False
-        )
+        fig, axes = plt.subplots(nrows, ncols, figsize=(6.5 * ncols, 2.8 * nrows), squeeze=False)
         axes_flat = axes.ravel()
 
         for panel_idx, (example_number, ax) in enumerate(zip(batch_index, axes_flat)):
@@ -469,9 +453,7 @@ class NonMaximumSuppression:
         self.threshold = threshold
         self.minimum_separation = minimum_separation
         self.maximum_number_of_pulses = int(maximum_number_of_pulses)
-        self.kernel_truncation_radius_in_sigmas = float(
-            kernel_truncation_radius_in_sigmas
-        )
+        self.kernel_truncation_radius_in_sigmas = float(kernel_truncation_radius_in_sigmas)
 
         # Results after detection (coarse, no quadratic refinement)
         self.gaussian_kernel_: NDArray[np.float64] | None = None
@@ -482,9 +464,7 @@ class NonMaximumSuppression:
         self.threshold_used_: float | None = None
         self.suppression_half_window_in_samples_: int | None = None
 
-    def run(
-        self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]
-    ) -> SingleResult:
+    def run(self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]) -> SingleResult:
         r"""
         Run the detection pipeline (matched filter + non-maximum suppression) on a single signal.
 
@@ -502,11 +482,7 @@ class NonMaximumSuppression:
         """
         signal = signal.squeeze()
         time_samples = time_samples.squeeze()
-        assert (
-            signal.ndim == 1
-            and time_samples.ndim == 1
-            and len(signal) == len(time_samples)
-        ), "signal and time_samples must be one-dimensional arrays of the same length"
+        assert signal.ndim == 1 and time_samples.ndim == 1 and len(signal) == len(time_samples), "signal and time_samples must be one-dimensional arrays of the same length"
 
         sample_interval = float(time_samples[1] - time_samples[0])
 
@@ -519,11 +495,7 @@ class NonMaximumSuppression:
         matched_filter_output = self._correlate(signal, gaussian_kernel)
 
         # 2) Window & threshold
-        minimum_separation = (
-            self.gaussian_sigma
-            if self.minimum_separation is None
-            else self.minimum_separation
-        )
+        minimum_separation = self.gaussian_sigma if self.minimum_separation is None else self.minimum_separation
         win = int(max(1, np.round(minimum_separation / sample_interval / 2.0)))
 
         if self.threshold == "auto":
@@ -614,20 +586,14 @@ class NonMaximumSuppression:
         truncation_radius_in_sigmas : float
             Kernel radius in multiples of :math:`\sigma`.
         """
-        half_length = int(
-            np.ceil(truncation_radius_in_sigmas * gaussian_sigma / sample_interval)
-        )
-        time_axis = (
-            np.arange(-half_length, half_length + 1, dtype=float) * sample_interval
-        )
+        half_length = int(np.ceil(truncation_radius_in_sigmas * gaussian_sigma / sample_interval))
+        time_axis = np.arange(-half_length, half_length + 1, dtype=float) * sample_interval
         kernel = np.exp(-0.5 * (time_axis / gaussian_sigma) ** 2)
         kernel /= np.sqrt(np.sum(kernel**2))
         return kernel
 
     @staticmethod
-    def _correlate(
-        signal: NDArray[np.float64], kernel: NDArray[np.float64]
-    ) -> NDArray[np.float64]:
+    def _correlate(signal: NDArray[np.float64], kernel: NDArray[np.float64]) -> NDArray[np.float64]:
         r"""
         Discrete correlation (matched filter):
 
@@ -647,9 +613,7 @@ class NonMaximumSuppression:
         return np.convolve(signal, kernel[::-1], mode="same")
 
     @staticmethod
-    def _non_maximum_suppression(
-        values: NDArray[np.float64], half_window: int, threshold: float, max_peaks: int
-    ) -> NDArray[np.int_]:
+    def _non_maximum_suppression(values: NDArray[np.float64], half_window: int, threshold: float, max_peaks: int) -> NDArray[np.int_]:
         r"""
         Non-maximum suppression.
 
@@ -675,11 +639,7 @@ class NonMaximumSuppression:
             Maximum number of peaks to return.  If more are found, the top ``max_peaks``
         """
         if half_window < 1:
-            core = (
-                (values[1:-1] > values[:-2])
-                & (values[1:-1] >= values[2:])
-                & (values[1:-1] >= threshold)
-            )
+            core = (values[1:-1] > values[:-2]) & (values[1:-1] >= values[2:]) & (values[1:-1] >= threshold)
             idx = np.where(core)[0] + 1
         else:
             window_len = 2 * half_window + 1
@@ -717,9 +677,7 @@ class NonMaximumSuppression:
 
     # ---------------- Local replacement for sliding_window_view ----------------
     @staticmethod
-    def _sliding_window_view_1d(
-        array: NDArray[np.float64], window_length: int
-    ) -> NDArray[np.float64]:
+    def _sliding_window_view_1d(array: NDArray[np.float64], window_length: int) -> NDArray[np.float64]:
         r"""
         Create a 2D strided view of 1D ``array`` with a moving window of length ``window_length``.
 
@@ -757,9 +715,7 @@ class NonMaximumSuppression:
         return view
 
     # ---------------- Batch methods ----------------
-    def run_batch(
-        self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]
-    ) -> BatchResult:
+    def run_batch(self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]) -> BatchResult:
         r"""
         Run the detection pipeline on one or many signals.
 
@@ -796,11 +752,7 @@ class NonMaximumSuppression:
         r = self._correlate_batch(sig, gaussian_kernel[::-1])  # (B, N)
 
         # ---- window & threshold per sample
-        min_sep = (
-            self.gaussian_sigma
-            if self.minimum_separation is None
-            else self.minimum_separation
-        )
+        min_sep = self.gaussian_sigma if self.minimum_separation is None else self.minimum_separation
         win = int(max(1, np.round(min_sep / dt / 2.0)))  # NMS half-window
 
         if self.threshold == "auto":

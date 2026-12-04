@@ -6,9 +6,7 @@ import matplotlib.pyplot as plt
 
 class BaseAmplitudeSolver:
     @staticmethod
-    def _gram_from_centers(
-        centers_2d: NDArray[np.float64], sigma: float
-    ) -> NDArray[np.float64]:
+    def _gram_from_centers(centers_2d: NDArray[np.float64], sigma: float) -> NDArray[np.float64]:
         """
         Vectorized Gram matrix from centers for a unit-energy Gaussian template:
 
@@ -58,9 +56,7 @@ class BaseAmplitudeSolver:
 
     # --- Amplitudes-only plot ----------------------------------------------------
     @helper.post_mpl_plot
-    def plot(
-        self, true_amplitudes: NDArray[np.float64], sample_index: int = 0
-    ) -> plt.Figure:
+    def plot(self, true_amplitudes: NDArray[np.float64], sample_index: int = 0) -> plt.Figure:
         """
         Plot recovered amplitudes for one sample (bar plot only).
 
@@ -108,10 +104,7 @@ class BaseAmplitudeSolver:
         # Use centers as x tick labels if available
         if getattr(self, "last_centers_", None) is not None:
             centers = self.last_centers_[sample_index]
-            labels = [
-                f"μ{j}={centers[j]:.3f}" if j < centers.shape[0] else f"μ{j}"
-                for j in range(A)
-            ]
+            labels = [f"μ{j}={centers[j]:.3f}" if j < centers.shape[0] else f"μ{j}" for j in range(A)]
         else:
             labels = [str(j) for j in range(A)]
 
@@ -188,9 +181,7 @@ class BaseAmplitudeSolver:
         return figure
 
     @staticmethod
-    def _response_matrix_from_centers(
-        centers_2d: NDArray[np.float64], sigma: float
-    ) -> NDArray[np.float64]:
+    def _response_matrix_from_centers(centers_2d: NDArray[np.float64], sigma: float) -> NDArray[np.float64]:
         r"""
         Build the batched *response* matrix G for equal-width Gaussian peaks sampled at centers.
 

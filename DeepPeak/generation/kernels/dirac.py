@@ -87,9 +87,7 @@ class Dirac(BaseKernel):
         # Assume uniform, ascending grid
         dx = np.diff(x_grid)
         if not (np.all(dx > 0) and np.allclose(dx, dx[0], rtol=1e-6, atol=1e-12)):
-            raise ValueError(
-                "Dirac.evaluate expects a uniform, strictly ascending x_values grid."
-            )
+            raise ValueError("Dirac.evaluate expects a uniform, strictly ascending x_values grid.")
         dt = float(dx[0])
         x0 = float(x_grid[0])
 
@@ -106,9 +104,7 @@ class Dirac(BaseKernel):
 
         return y
 
-    def _kernel(
-        self, x_values: NDArray, amplitudes: NDArray, centers: NDArray, widths: NDArray
-    ) -> NDArray:
+    def _kernel(self, x_values: NDArray, amplitudes: NDArray, centers: NDArray, widths: NDArray) -> NDArray:
         """
         Compute rectangle-indicator values for a Dirac-like pulse approximation.
 

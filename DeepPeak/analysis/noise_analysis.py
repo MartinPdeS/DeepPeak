@@ -150,14 +150,8 @@ class NoiseAnalyzer:
                 "median": float(np.median(noise)),
                 "std": float(np.std(noise, ddof=1)) if noise.size > 1 else 0.0,
                 "robust_sigma": float(utils.robust_sigma_from_diff(noise)),
-                "skewness": (
-                    float(stats.skew(noise, bias=False)) if noise.size > 2 else np.nan
-                ),
-                "kurtosis": (
-                    float(stats.kurtosis(noise, fisher=True, bias=False))
-                    if noise.size > 3
-                    else np.nan
-                ),
+                "skewness": (float(stats.skew(noise, bias=False)) if noise.size > 2 else np.nan),
+                "kurtosis": (float(stats.kurtosis(noise, fisher=True, bias=False)) if noise.size > 3 else np.nan),
                 "min": float(np.min(noise)),
                 "max": float(np.max(noise)),
             },
@@ -189,9 +183,7 @@ class NoiseAnalyzer:
                 if lag >= centered.size:
                     autocorrelation[lag] = np.nan
                 else:
-                    autocorrelation[lag] = float(
-                        np.dot(centered[:-lag], centered[lag:]) / denominator
-                    )
+                    autocorrelation[lag] = float(np.dot(centered[:-lag], centered[lag:]) / denominator)
 
         lags = np.arange(max_lag + 1, dtype=int)
         frame = pd.DataFrame(
@@ -214,9 +206,7 @@ class NoiseAnalyzer:
         noise = self.noise_samples
         nperseg = min(noise.size, 256 if nperseg is None else int(nperseg))
         if nperseg < 2:
-            raise RuntimeError(
-                "Need at least two retained noise samples for a power spectrum."
-            )
+            raise RuntimeError("Need at least two retained noise samples for a power spectrum.")
 
         sampling_rate = self.sampling_rate if self.sampling_rate is not None else 1.0
         frequency, power = welch(noise, fs=sampling_rate, nperseg=nperseg)
@@ -227,11 +217,7 @@ class NoiseAnalyzer:
     def summary(self, percentiles: Sequence[float] = (0.1, 0.5, 0.9)) -> pd.DataFrame:
         """Return a compact summary table for the retained noise."""
         self._require_noise_detected()
-        summary = (
-            pd.DataFrame({"noise": self.noise_samples})
-            .describe(percentiles=list(percentiles))
-            .T
-        )
+        summary = pd.DataFrame({"noise": self.noise_samples}).describe(percentiles=list(percentiles)).T
         statistics = self.noise_statistics()
         summary["robust_sigma"] = statistics["robust_sigma"]
         summary["skewness"] = statistics["skewness"]
@@ -345,17 +331,11 @@ class NoiseAnalyzer:
         figure, ax = plt.subplots(figsize=(8, 4.5))
         plot = ax.loglog if loglog else ax.plot
         if len(frame) > 1:
-            plot(
-                frame["frequency"].iloc[1:], frame["power"].iloc[1:], color="C2", lw=1.5
-            )
+            plot(frame["frequency"].iloc[1:], frame["power"].iloc[1:], color="C2", lw=1.5)
         else:
             plot(frame["frequency"], frame["power"], color="C2", lw=1.5)
 
-        xlabel = (
-            "Frequency [Hz]"
-            if self.sampling_rate is not None
-            else "Frequency [cycles/sample]"
-        )
+        xlabel = "Frequency [Hz]" if self.sampling_rate is not None else "Frequency [cycles/sample]"
         ax.set_title("Noise power spectral density")
         ax.set_xlabel(xlabel)
         ax.set_ylabel("Power")
@@ -366,9 +346,7 @@ class NoiseAnalyzer:
         if isinstance(height, str):
             normalized = height.strip().lower().replace(" ", "")
             if not normalized.endswith("sigma"):
-                raise ValueError(
-                    "String thresholds must be of the form '<number>sigma', for example '5sigma'."
-                )
+                raise ValueError("String thresholds must be of the form '<number>sigma', for example '5sigma'.")
             sigma_multiplier = float(normalized[:-5])
             return float(sigma_multiplier) * utils.robust_sigma_from_diff(self.signal)
         return float(height)
@@ -380,10 +358,6 @@ class NoiseAnalyzer:
 
     def _require_noise_detected(self) -> None:
         if self._noise_mask.size == 0:
-            raise RuntimeError(
-                "Noise regions have not been detected yet. Call detect_noise(...) first."
-            )
+            raise RuntimeError("Noise regions have not been detected yet. Call detect_noise(...) first.")
         if not np.any(self._noise_mask):
-            raise RuntimeError(
-                "No retained noise samples remain after masking. Reduce the guard region or threshold."
-            )
+            raise RuntimeError("No retained noise samples remain after masking. Reduce the guard region or threshold.")

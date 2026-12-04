@@ -6,9 +6,7 @@ from ..core.config import PlotConfig
 from ..analysis.metrics.trace_record import TraceRecord
 
 
-def standard_detection(
-    record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any
-):
+def standard_detection(record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any):
     """Render standard detection annotations for one trace record."""
 
     if config is not None:
@@ -16,9 +14,7 @@ def standard_detection(
     return record.plot_standard_detection(**kwargs)
 
 
-def wavenet_detection(
-    record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any
-):
+def wavenet_detection(record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any):
     """Render CNN/WaveNet detection annotations for one trace record."""
 
     if config is not None:
@@ -26,9 +22,7 @@ def wavenet_detection(
     return record.plot_wavenet_detection(**kwargs)
 
 
-def standard_detection_with_histogram(
-    record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any
-):
+def standard_detection_with_histogram(record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any):
     """Render standard detection and its amplitude histogram."""
 
     if config is not None:
@@ -36,9 +30,7 @@ def standard_detection_with_histogram(
     return record.plot_standard_detection_with_histogram(**kwargs)
 
 
-def wavenet_detection_with_histogram(
-    record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any
-):
+def wavenet_detection_with_histogram(record: TraceRecord, *, config: PlotConfig | None = None, **kwargs: Any):
     """Render CNN/WaveNet detection and its amplitude histogram."""
 
     if config is not None:

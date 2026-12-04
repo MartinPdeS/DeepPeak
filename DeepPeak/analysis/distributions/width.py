@@ -18,18 +18,14 @@ def _resolve_single_label_metrics(
 ) -> metrics.PeakWidthDistribution:
     if label is None:
         if len(metrics_by_label) != 1:
-            raise ValueError(
-                "label must be provided when multiple detector entries are present."
-            )
+            raise ValueError("label must be provided when multiple detector entries are present.")
         return next(iter(metrics_by_label.values()))
 
     try:
         return metrics_by_label[label]
     except KeyError as error:
         available_labels = ", ".join(sorted(metrics_by_label))
-        raise ValueError(
-            f"Unknown label {label!r}. Available labels: {available_labels}."
-        ) from error
+        raise ValueError(f"Unknown label {label!r}. Available labels: {available_labels}.") from error
 
 
 def _detector_labels(detector: DetectorLabel) -> tuple[str, ...]:
@@ -40,26 +36,16 @@ def _detector_labels(detector: DetectorLabel) -> tuple[str, ...]:
     raise ValueError('detector must be either "standard" or "cnn".')
 
 
-def _extract_peak_widths(
-    detection: object, dx: float, x_axis: XAxisLabel
-) -> np.ndarray:
+def _extract_peak_widths(detection: object, dx: float, x_axis: XAxisLabel) -> np.ndarray:
     properties = getattr(detection, "properties", {})
     widths = None
     if isinstance(properties, dict):
         widths = properties.get("widths_pixels")
 
     if widths is None:
-        start_indices = np.asarray(
-            properties.get("start_indices", np.asarray([])), dtype=float
-        )
-        end_indices = np.asarray(
-            properties.get("end_indices", np.asarray([])), dtype=float
-        )
-        if (
-            start_indices.size
-            and end_indices.size
-            and start_indices.size == end_indices.size
-        ):
+        start_indices = np.asarray(properties.get("start_indices", np.asarray([])), dtype=float)
+        end_indices = np.asarray(properties.get("end_indices", np.asarray([])), dtype=float)
+        if start_indices.size and end_indices.size and start_indices.size == end_indices.size:
             widths = end_indices - start_indices + 1.0
         else:
             widths = np.asarray([])
@@ -99,22 +85,10 @@ def compute_peak_width_distribution_metrics(
         median_width = float(np.median(widths))
         minimum_width = float(np.min(widths))
         maximum_width = float(np.max(widths))
-        standard_deviation_width = (
-            float(np.std(widths, ddof=1)) if widths.size > 1 else np.nan
-        )
-        coefficient_of_variation_width = (
-            float(standard_deviation_width / mean_width)
-            if np.isfinite(standard_deviation_width) and mean_width != 0.0
-            else np.nan
-        )
-        skewness_width = (
-            float(stats.skew(widths, bias=False)) if widths.size > 2 else np.nan
-        )
-        kurtosis_width = (
-            float(stats.kurtosis(widths, fisher=True, bias=False))
-            if widths.size > 3
-            else np.nan
-        )
+        standard_deviation_width = float(np.std(widths, ddof=1)) if widths.size > 1 else np.nan
+        coefficient_of_variation_width = float(standard_deviation_width / mean_width) if np.isfinite(standard_deviation_width) and mean_width != 0.0 else np.nan
+        skewness_width = float(stats.skew(widths, bias=False)) if widths.size > 2 else np.nan
+        kurtosis_width = float(stats.kurtosis(widths, fisher=True, bias=False)) if widths.size > 3 else np.nan
 
         fitted_shape, fitted_loc, fitted_scale = stats.lognorm.fit(widths, floc=0.0)
         fitted_shape = float(fitted_shape)

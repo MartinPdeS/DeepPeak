@@ -30,9 +30,7 @@ class CorrelatedGaussianNoise(BaseNoise):
     mean: Union[float, Tuple[float, float]] = 0.0
 
     def __post_init__(self) -> None:
-        self._std = self._normalize_range(
-            "std", self.std, minimum=0.0, inclusive_minimum=True
-        )
+        self._std = self._normalize_range("std", self.std, minimum=0.0, inclusive_minimum=True)
         self._mean = self._normalize_range("mean", self.mean)
         if not np.isfinite(self.correlation_length) or self.correlation_length < 0:
             raise ValueError("correlation_length must be finite and non-negative.")
@@ -74,7 +72,5 @@ class CorrelatedGaussianNoise(BaseNoise):
         correlated[:, 0] = white[:, 0]
         innovation_scale = np.sqrt(1.0 - rho**2)
         for index in range(1, sequence_length):
-            correlated[:, index] = (
-                rho * correlated[:, index - 1] + innovation_scale * white[:, index]
-            )
+            correlated[:, index] = rho * correlated[:, index - 1] + innovation_scale * white[:, index]
         return means + correlated * stds

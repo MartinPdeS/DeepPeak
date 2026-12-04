@@ -21,9 +21,7 @@ class BinaryIoU(tf.keras.metrics.Metric):
         self.intersection = self.add_weight(name="intersection", initializer="zeros")
         self.union = self.add_weight(name="union", initializer="zeros")
 
-    def update_state(
-        self, y_true: tf.Tensor, y_pred: tf.Tensor, sample_weight=None
-    ) -> None:
+    def update_state(self, y_true: tf.Tensor, y_pred: tf.Tensor, sample_weight=None) -> None:
         y_true = tf.cast(y_true >= self.threshold, self.dtype)
         y_pred = tf.cast(y_pred >= self.threshold, self.dtype)
         intersection = tf.reduce_sum(y_true * y_pred)

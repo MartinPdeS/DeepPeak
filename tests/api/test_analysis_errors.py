@@ -44,9 +44,7 @@ def test_configuration_errors_are_specific():
 
 
 def test_detector_selection_errors_are_specific():
-    analyzer = StandardTraceAnalyzer(
-        config=DetectionConfig(trigger=HeightPeakTrigger(height=0.5), sequence_length=1)
-    )
+    analyzer = StandardTraceAnalyzer(config=DetectionConfig(trigger=HeightPeakTrigger(height=0.5), sequence_length=1))
 
     with pytest.raises(InvalidDetectorError):
         analyzer.detect(Trace(signal=[0.0], dx=1.0), detector="cnn")

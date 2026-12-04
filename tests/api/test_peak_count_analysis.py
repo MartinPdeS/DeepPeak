@@ -132,36 +132,22 @@ def test_analysis_package_exports_renamed_loader_and_specific_plotters():
     assert callable(StandardDilutionSeries.PlotAccessor.peak_counts)
     assert callable(StandardDilutionSeries.PlotAccessor.particle_flows)
     assert callable(StandardDilutionSeries.PlotAccessor.measured_particle_flows)
-    assert callable(
-        StandardDilutionSeries.PlotAccessor.measured_vs_expected_particle_flows
-    )
-    assert callable(
-        StandardDilutionSeries.PlotAccessor.detected_peaks_per_second_vs_expected_throughput
-    )
+    assert callable(StandardDilutionSeries.PlotAccessor.measured_vs_expected_particle_flows)
+    assert callable(StandardDilutionSeries.PlotAccessor.detected_peaks_per_second_vs_expected_throughput)
     assert callable(analysis_metrics.TraceRecord.plot_standard_detection)
     assert callable(analysis_metrics.TraceRecord.plot_wavenet_detection)
     assert callable(analysis_metrics.TraceRecord.plot_standard_detection_with_histogram)
     assert callable(analysis_metrics.TraceRecord.plot_wavenet_detection_with_histogram)
     assert callable(compute_peak_amplitude_distribution_metrics)
     assert callable(compute_peak_width_distribution_metrics)
-    assert callable(
-        StandardDilutionSeries.PoissonAnalysisAccessor.PlotAccessor.histogram
-    )
-    assert callable(
-        StandardDilutionSeries.PoissonAnalysisAccessor.PlotAccessor.expected_histogram
-    )
+    assert callable(StandardDilutionSeries.PoissonAnalysisAccessor.PlotAccessor.histogram)
+    assert callable(StandardDilutionSeries.PoissonAnalysisAccessor.PlotAccessor.expected_histogram)
     assert callable(StandardDilutionSeries.PoissonAnalysisAccessor.PlotAccessor.qq)
-    assert callable(
-        StandardDilutionSeries.PoissonAnalysisAccessor.PlotAccessor.count_distribution
-    )
-    assert callable(
-        StandardDilutionSeries.AmplitudeAnalysisAccessor.PlotAccessor.histogram
-    )
+    assert callable(StandardDilutionSeries.PoissonAnalysisAccessor.PlotAccessor.count_distribution)
+    assert callable(StandardDilutionSeries.AmplitudeAnalysisAccessor.PlotAccessor.histogram)
     assert callable(StandardDilutionSeries.AmplitudeAnalysisAccessor.PlotAccessor.qq)
     assert callable(StandardDilutionSeries.AmplitudeAnalysisAccessor.PlotAccessor.ecdf)
-    assert callable(
-        StandardDilutionSeries.AmplitudeAnalysisAccessor.PlotAccessor.local_crowding
-    )
+    assert callable(StandardDilutionSeries.AmplitudeAnalysisAccessor.PlotAccessor.local_crowding)
     assert callable(StandardDilutionSeries.WidthAnalysisAccessor.PlotAccessor.histogram)
     assert callable(StandardDilutionSeries.WidthAnalysisAccessor.PlotAccessor.qq)
     assert callable(StandardDilutionSeries.WidthAnalysisAccessor.PlotAccessor.ecdf)
@@ -186,9 +172,7 @@ def test_series_plot_accessors_support_width_comparison_and_local_crowding():
         concentration=1.0,
         dx=0.1,
         signal=np.array([0.0, 0.2, 0.6, 0.1, 0.4, 0.8, 0.2, 0.5, 0.0], dtype=float),
-        standard=make_detection(
-            peaks=[2, 5, 7], amplitudes=[0.6, 0.8, 0.5], widths_pixels=[3.0, 4.0, 3.5]
-        ),
+        standard=make_detection(peaks=[2, 5, 7], amplitudes=[0.6, 0.8, 0.5], widths_pixels=[3.0, 4.0, 3.5]),
         prediction=np.zeros(9, dtype=float),
         cnn=make_detection(
             peaks=[2, 4, 5, 7],
@@ -216,16 +200,12 @@ def test_series_plot_accessors_support_width_comparison_and_local_crowding():
         x_axis="time",
         plot="histogram",
     )
-    crowding_figure = StandardDilutionSeries.AmplitudeAnalysisAccessor(
-        series
-    ).plot.local_crowding(
+    crowding_figure = StandardDilutionSeries.AmplitudeAnalysisAccessor(series).plot.local_crowding(
         index=0,
         detector="cnn",
         x_axis="time",
     )
-    throughput_figure = StandardDilutionSeries.PlotAccessor(
-        series
-    ).detected_peaks_per_second_vs_expected_throughput(
+    throughput_figure = StandardDilutionSeries.PlotAccessor(series).detected_peaks_per_second_vs_expected_throughput(
         show_ideal_line=False,
     )
 
@@ -311,9 +291,7 @@ def test_histogram_plots_accept_edge_styling_and_have_no_title_by_default():
     )
     amplitude_patch = amplitude_figure.axes[0].patches[0]
     assert amplitude_figure.axes[0].get_title() == ""
-    assert amplitude_patch.get_facecolor() == pytest.approx(
-        (1.0, 0.6470588235294118, 0.0, 0.75)
-    )
+    assert amplitude_patch.get_facecolor() == pytest.approx((1.0, 0.6470588235294118, 0.0, 0.75))
     assert amplitude_patch.get_edgecolor() == (1.0, 0.0, 0.0, 1.0)
     assert amplitude_patch.get_linewidth() == pytest.approx(2.5)
 
@@ -393,9 +371,7 @@ def test_histogram_plots_accept_edge_styling_and_have_no_title_by_default():
     )
     count_patch = count_figure.axes[0].patches[0]
     assert count_figure.axes[0].get_title() == ""
-    assert count_patch.get_facecolor() == pytest.approx(
-        (0.5019607843137255, 0.0, 0.5019607843137255, 0.75)
-    )
+    assert count_patch.get_facecolor() == pytest.approx((0.5019607843137255, 0.0, 0.5019607843137255, 0.75))
     assert count_patch.get_edgecolor() == (1.0, 0.0, 1.0, 1.0)
     assert count_patch.get_linewidth() == pytest.approx(3.0)
 
@@ -456,9 +432,7 @@ def test_expected_particle_flow_scales_from_reference_trace(monkeypatch, tmp_pat
 
     series.run()
 
-    expected_flow = _BaseDilutionSeries.get_expected_particle_flow_for_result(
-        series, index=1, base_index=0
-    )
+    expected_flow = _BaseDilutionSeries.get_expected_particle_flow_for_result(series, index=1, base_index=0)
 
     assert expected_flow == 5.0
     assert series.get_expected_particle_flow(index=1, base_index=0) == expected_flow
@@ -778,9 +752,7 @@ def test_expected_particle_flow_requires_reference_other_than_target():
         )
 
 
-def test_plot_expected_poisson_inter_arrival_histogram_overlays_expected_curve(
-    monkeypatch, tmp_path
-):
+def test_plot_expected_poisson_inter_arrival_histogram_overlays_expected_curve(monkeypatch, tmp_path):
     filenames = [tmp_path / "replicate_1.csv", tmp_path / "replicate_2.csv"]
     for filename in filenames:
         filename.write_text("placeholder")
@@ -902,9 +874,7 @@ def test_peak_histograms_can_limit_xlim_by_quantile():
     assert width_figure.axes[0].get_xlim() == pytest.approx((0.0, 3.0))
 
 
-def test_plot_measured_vs_expected_particle_flows_adds_ideal_line(
-    monkeypatch, tmp_path
-):
+def test_plot_measured_vs_expected_particle_flows_adds_ideal_line(monkeypatch, tmp_path):
     filenames = [tmp_path / "replicate_1.csv", tmp_path / "replicate_2.csv"]
     for filename in filenames:
         filename.write_text("placeholder")
@@ -939,9 +909,7 @@ def test_plot_measured_vs_expected_particle_flows_adds_ideal_line(
     assert ideal_line.get_xdata().tolist() == ideal_line.get_ydata().tolist()
 
 
-def test_plot_measured_vs_expected_particle_flows_applies_affine_calibration(
-    monkeypatch, tmp_path
-):
+def test_plot_measured_vs_expected_particle_flows_applies_affine_calibration(monkeypatch, tmp_path):
     filenames = [tmp_path / "replicate_1.csv", tmp_path / "replicate_2.csv"]
     for filename in filenames:
         filename.write_text("placeholder")
@@ -1051,9 +1019,7 @@ def test_dilution_series_poisson_accessor_wraps_arrival_api(monkeypatch, tmp_pat
     assert len(figure.axes[0].lines) == 2
 
 
-def test_dilution_series_amplitude_and_width_accessors_wrap_distribution_api(
-    monkeypatch, tmp_path
-):
+def test_dilution_series_amplitude_and_width_accessors_wrap_distribution_api(monkeypatch, tmp_path):
     filename = tmp_path / "replicate_1.csv"
     filename.write_text("placeholder")
 
@@ -1075,13 +1041,9 @@ def test_dilution_series_amplitude_and_width_accessors_wrap_distribution_api(
     series.run()
 
     amplitude_metrics = series.amplitude.diagnose(index=0, detector="standard")
-    amplitude_figure = series.amplitude.plot.histogram(
-        index=0, detector="standard", label="standard"
-    )
+    amplitude_figure = series.amplitude.plot.histogram(index=0, detector="standard", label="standard")
     width_metrics = series.width.diagnose(index=0, detector="standard", x_axis="time")
-    width_figure = series.width.plot.histogram(
-        index=0, detector="standard", x_axis="time", label="standard"
-    )
+    width_figure = series.width.plot.histogram(index=0, detector="standard", x_axis="time", label="standard")
 
     assert set(amplitude_metrics) == {"standard"}
     assert amplitude_metrics["standard"].number_of_peaks == 2
@@ -1120,9 +1082,7 @@ def test_dilution_series_records_expose_trace_plot_methods(monkeypatch, tmp_path
     assert len(wavenet_figure.axes) == 1
 
 
-def test_dilution_series_plot_accessor_exposes_series_level_plots(
-    monkeypatch, tmp_path
-):
+def test_dilution_series_plot_accessor_exposes_series_level_plots(monkeypatch, tmp_path):
     filename = tmp_path / "replicate_1.csv"
     filename.write_text("placeholder")
 
@@ -1150,9 +1110,7 @@ def test_dilution_series_plot_accessor_exposes_series_level_plots(
     assert len(measured_flow_figure.axes) == 1
 
 
-def test_trace_record_wavenet_detection_histogram_adds_inset_and_throughput(
-    monkeypatch, tmp_path
-):
+def test_trace_record_wavenet_detection_histogram_adds_inset_and_throughput(monkeypatch, tmp_path):
     filenames = [tmp_path / "replicate_1.csv", tmp_path / "replicate_2.csv"]
     for filename in filenames:
         filename.write_text("placeholder")
@@ -1208,9 +1166,7 @@ def test_trace_record_wavenet_detection_histogram_adds_inset_and_throughput(
     assert "Throughput:" in figure._suptitle.get_text()
 
 
-def test_trace_record_standard_detection_histogram_adds_inset_and_throughput(
-    monkeypatch, tmp_path
-):
+def test_trace_record_standard_detection_histogram_adds_inset_and_throughput(monkeypatch, tmp_path):
     filenames = [tmp_path / "replicate_1.csv", tmp_path / "replicate_2.csv"]
     for filename in filenames:
         filename.write_text("placeholder")
@@ -1236,9 +1192,7 @@ def test_trace_record_standard_detection_histogram_adds_inset_and_throughput(
     monkeypatch.setattr(_BaseDilutionSeries, "_load_signal", fake_load_signal)
 
     series.run()
-    record, expected_particle_flow = series.get_record_with_expected_particle_flow(
-        index=0
-    )
+    record, expected_particle_flow = series.get_record_with_expected_particle_flow(index=0)
 
     figure = record.plot_standard_detection_with_histogram(
         x_axis="time",
@@ -1263,9 +1217,7 @@ def test_trace_record_standard_detection_histogram_adds_inset_and_throughput(
     assert "Throughput:" in figure._suptitle.get_text()
 
 
-def test_dilution_series_can_return_record_with_expected_particle_flow(
-    monkeypatch, tmp_path
-):
+def test_dilution_series_can_return_record_with_expected_particle_flow(monkeypatch, tmp_path):
     filenames = [tmp_path / "replicate_1.csv", tmp_path / "replicate_2.csv"]
     for filename in filenames:
         filename.write_text("placeholder")
@@ -1292,9 +1244,7 @@ def test_dilution_series_can_return_record_with_expected_particle_flow(
 
     series.run()
 
-    record, expected_particle_flow = series.get_record_with_expected_particle_flow(
-        index=0
-    )
+    record, expected_particle_flow = series.get_record_with_expected_particle_flow(index=0)
 
     assert record is series.get_record(index=0)
     assert expected_particle_flow == series.get_expected_particle_flow(index=0)
@@ -1448,9 +1398,7 @@ def test_flash_dilution_series_uses_flash_specific_api(monkeypatch, tmp_path):
     assert series.flash_analyzer is series.cnn_analyzer
     assert series.flash_analyzer is not None
     assert series.flash_analyzer.cnn_amplitude_sigma_samples == pytest.approx(2.0)
-    assert series.flash_analyzer.cnn_amplitude_cluster_radius_sigma == pytest.approx(
-        10.0
-    )
+    assert series.flash_analyzer.cnn_amplitude_cluster_radius_sigma == pytest.approx(10.0)
     assert series.flash_analyzer.cnn_amplitude_baseline == pytest.approx(0.25)
     assert np.isnan(result.standard_particle_count[0])
     assert result.cnn_particle_count.tolist() == [1.0]
@@ -1477,33 +1425,15 @@ def test_distribution_plot_accessors_expose_namespaced_plot_api(monkeypatch, tmp
 
     series.run()
 
-    poisson_histogram = series.poisson.plot.histogram(
-        index=0, detector="standard", x_axis="time", label="standard"
-    )
-    poisson_qq = series.poisson.plot.qq(
-        index=0, detector="standard", x_axis="time", label="standard"
-    )
-    poisson_counts = series.poisson.plot.count_distribution(
-        index=0, detector="standard", x_axis="time", label="standard"
-    )
-    amplitude_histogram = series.amplitude.plot.histogram(
-        index=0, detector="standard", label="standard"
-    )
-    amplitude_qq = series.amplitude.plot.qq(
-        index=0, detector="standard", label="standard"
-    )
-    amplitude_ecdf = series.amplitude.plot.ecdf(
-        index=0, detector="standard", label="standard"
-    )
-    width_histogram = series.width.plot.histogram(
-        index=0, detector="standard", x_axis="time", label="standard"
-    )
-    width_qq = series.width.plot.qq(
-        index=0, detector="standard", x_axis="time", label="standard"
-    )
-    width_ecdf = series.width.plot.ecdf(
-        index=0, detector="standard", x_axis="time", label="standard"
-    )
+    poisson_histogram = series.poisson.plot.histogram(index=0, detector="standard", x_axis="time", label="standard")
+    poisson_qq = series.poisson.plot.qq(index=0, detector="standard", x_axis="time", label="standard")
+    poisson_counts = series.poisson.plot.count_distribution(index=0, detector="standard", x_axis="time", label="standard")
+    amplitude_histogram = series.amplitude.plot.histogram(index=0, detector="standard", label="standard")
+    amplitude_qq = series.amplitude.plot.qq(index=0, detector="standard", label="standard")
+    amplitude_ecdf = series.amplitude.plot.ecdf(index=0, detector="standard", label="standard")
+    width_histogram = series.width.plot.histogram(index=0, detector="standard", x_axis="time", label="standard")
+    width_qq = series.width.plot.qq(index=0, detector="standard", x_axis="time", label="standard")
+    width_ecdf = series.width.plot.ecdf(index=0, detector="standard", x_axis="time", label="standard")
 
     assert len(poisson_histogram.axes) == 1
     assert len(poisson_qq.axes) == 1
@@ -1709,20 +1639,8 @@ def test_trace_record_legends_render_above_peak_markers():
 
     assert standard_legend is not None
     assert wavenet_legend is not None
-    assert (
-        standard_legend.get_zorder()
-        > record.plot_standard_detection(show_legend=False)
-        .axes[0]
-        .collections[0]
-        .get_zorder()
-    )
-    assert (
-        wavenet_legend.get_zorder()
-        > record.plot_wavenet_detection(show_legend=False)
-        .axes[0]
-        .collections[0]
-        .get_zorder()
-    )
+    assert standard_legend.get_zorder() > record.plot_standard_detection(show_legend=False).axes[0].collections[0].get_zorder()
+    assert wavenet_legend.get_zorder() > record.plot_wavenet_detection(show_legend=False).axes[0].collections[0].get_zorder()
 
 
 def test_trace_record_can_show_cnn_recovered_signal_peaks():
@@ -1764,9 +1682,7 @@ def test_trace_record_can_show_cnn_recovered_signal_peaks():
     assert offsets.shape == (1, 2)
     assert offsets[0, 0] == pytest.approx(2.0)
     assert offsets[0, 1] == pytest.approx(3.5)
-    assert figure.axes[0].collections[0].get_label() == (
-        "CNN recovered amplitudes on signal (1)"
-    )
+    assert figure.axes[0].collections[0].get_label() == ("CNN recovered amplitudes on signal (1)")
 
 
 def test_trace_record_can_show_cnn_reconstructed_trace():
@@ -1877,9 +1793,7 @@ def test_accessor_single_axis_plots_accept_existing_axes(monkeypatch, tmp_path):
     figure, axes = plt.subplots(nrows=1, ncols=2, figsize=(8.0, 4.0))
     left_axis, right_axis = axes
 
-    amplitude_figure = series.amplitude.plot.qq(
-        index=0, detector="standard", label="standard", ax=left_axis
-    )
+    amplitude_figure = series.amplitude.plot.qq(index=0, detector="standard", label="standard", ax=left_axis)
     trace_figure = series.get_record(index=0).plot_wavenet_detection(ax=right_axis)
 
     assert amplitude_figure is figure

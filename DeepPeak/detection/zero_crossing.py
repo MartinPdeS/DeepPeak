@@ -56,9 +56,7 @@ class ZCSingleResult:
             "K_detected": self.number_of_peaks,
             "sigma_smooth": float(self.detector.gaussian_sigma),
             "threshold_used": float(self.threshold_used),
-            "require_negative_curvature": bool(
-                self.detector.require_negative_curvature
-            ),
+            "require_negative_curvature": bool(self.detector.require_negative_curvature),
         }
 
     @helper.post_mpl_plot
@@ -69,9 +67,7 @@ class ZCSingleResult:
         """
         t = self.time_samples
 
-        fig, (ax1, ax2) = plt.subplots(
-            2, 1, figsize=(7.5, 5.8), sharex=True, gridspec_kw={"height_ratios": [2, 1]}
-        )
+        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.5, 5.8), sharex=True, gridspec_kw={"height_ratios": [2, 1]})
 
         # --- Top subplot: signal, smoothed, threshold, peaks ---
         ax1.plot(t, self.signal, label="signal", linewidth=1.2)
@@ -200,9 +196,7 @@ class ZCBatchResult:
         ncols = max(1, int(ncols))
         nrows = int(np.ceil(n / ncols))
 
-        fig, axes = plt.subplots(
-            nrows, ncols, figsize=(6.5 * ncols, 2.8 * nrows), squeeze=False
-        )
+        fig, axes = plt.subplots(nrows, ncols, figsize=(6.5 * ncols, 2.8 * nrows), squeeze=False)
         axes_flat = axes.ravel()
 
         for k, (example_number, ax) in enumerate(zip(batch_index, axes_flat)):
@@ -235,9 +229,7 @@ class ZCBatchResult:
 
             if ground_truth is not None:
                 ground_truth_times = ground_truth[example_number]
-                for idx, ground_truth_time in enumerate(
-                    ground_truth_times[np.isfinite(ground_truth_times)]
-                ):
+                for idx, ground_truth_time in enumerate(ground_truth_times[np.isfinite(ground_truth_times)]):
                     ax.axvline(
                         ground_truth_time,
                         color="black",
@@ -294,16 +286,12 @@ class ZeroCrossing:
         self.gaussian_sigma = float(gaussian_sigma)
         self.threshold = threshold
         self.threshold_k = float(threshold_k)
-        self.kernel_truncation_radius_in_sigmas = float(
-            kernel_truncation_radius_in_sigmas
-        )
+        self.kernel_truncation_radius_in_sigmas = float(kernel_truncation_radius_in_sigmas)
         self.require_negative_curvature = bool(require_negative_curvature)
         self.maximum_number_of_peaks = int(maximum_number_of_peaks)
 
     # -------- public API --------
-    def run(
-        self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]
-    ) -> ZCSingleResult:
+    def run(self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]) -> ZCSingleResult:
         """
         Run zero-crossing detection (no NMS).
 
@@ -351,9 +339,7 @@ class ZeroCrossing:
 
         # 6) Enforce top-K (for consistent shapes), then sort by time
         if keep.size > self.maximum_number_of_peaks:
-            top = np.argpartition(y_s[keep], -self.maximum_number_of_peaks)[
-                -self.maximum_number_of_peaks :
-            ]
+            top = np.argpartition(y_s[keep], -self.maximum_number_of_peaks)[-self.maximum_number_of_peaks :]
             keep = keep[top]
         keep = np.sort(keep)
 
@@ -375,9 +361,7 @@ class ZeroCrossing:
             peak_amplitude_smoothed=peak_amp_smooth,
         )
 
-    def run_batch(
-        self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]
-    ) -> ZCBatchResult:
+    def run_batch(self, time_samples: NDArray[np.float64], signal: NDArray[np.float64]) -> ZCBatchResult:
         """
         Run zero-crossing detection on a batch of signals.
 
@@ -420,9 +404,7 @@ class ZeroCrossing:
 
         # ---- zero-crossing candidates per row: + -> <= 0
         mask = (dy[:, :-1] > 0.0) & (dy[:, 1:] <= 0.0)
-        cand_lists = [
-            np.where(mask[b])[0] + 1 for b in range(B)
-        ]  # list of 1D int arrays
+        cand_lists = [np.where(mask[b])[0] + 1 for b in range(B)]  # list of 1D int arrays
 
         # ---- curvature check (FIX: no Python and/or with arrays)
         if self.require_negative_curvature:
@@ -453,9 +435,7 @@ class ZeroCrossing:
             else:
                 kept = c
             if kept.size > self.maximum_number_of_peaks:
-                top = np.argpartition(y_s[b, kept], -self.maximum_number_of_peaks)[
-                    -self.maximum_number_of_peaks :
-                ]
+                top = np.argpartition(y_s[b, kept], -self.maximum_number_of_peaks)[-self.maximum_number_of_peaks :]
                 kept = kept[top]
             kept_lists.append(np.sort(kept))
 
@@ -505,9 +485,7 @@ class ZeroCrossing:
         """
         L1-normalized Gaussian FIR for smoothing (area = 1).
         """
-        half_len = int(
-            np.ceil(truncation_radius_in_sigmas * gaussian_sigma / sample_interval)
-        )
+        half_len = int(np.ceil(truncation_radius_in_sigmas * gaussian_sigma / sample_interval))
         t_axis = np.arange(-half_len, half_len + 1, dtype=float) * sample_interval
         k = np.exp(-0.5 * (t_axis / gaussian_sigma) ** 2)
         k /= np.sum(k) if np.sum(k) > 0 else 1.0

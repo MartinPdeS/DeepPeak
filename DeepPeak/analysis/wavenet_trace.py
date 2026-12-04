@@ -40,9 +40,7 @@ class _BaseTraceAnalyzer:
         if sequence_length is not None:
             sequence_length = int(sequence_length)
             if sequence_length <= 0:
-                raise InvalidConfigurationError(
-                    "sequence_length must be a strictly positive integer."
-                )
+                raise InvalidConfigurationError("sequence_length must be a strictly positive integer.")
             return sequence_length
 
         if wavenet is not None:
@@ -54,19 +52,12 @@ class _BaseTraceAnalyzer:
 
             model = getattr(wavenet, "model", None)
             input_shape = getattr(model, "input_shape", None)
-            if (
-                input_shape is not None
-                and len(input_shape) >= 2
-                and input_shape[1] is not None
-            ):
+            if input_shape is not None and len(input_shape) >= 2 and input_shape[1] is not None:
                 candidate = int(input_shape[1])
                 if candidate > 0:
                     return candidate
 
-        raise InvalidConfigurationError(
-            "Unable to infer the sequence length. Provide sequence_length explicitly "
-            "or expose `wavenet.sequence_length`."
-        )
+        raise InvalidConfigurationError("Unable to infer the sequence length. Provide sequence_length explicitly or expose `wavenet.sequence_length`.")
 
     @staticmethod
     def _coerce_signal_batch(
@@ -81,14 +72,10 @@ class _BaseTraceAnalyzer:
             return utils.segment_signal(signal, window_size=sequence_length)
 
         if signal.ndim != 2:
-            raise InvalidConfigurationError(
-                "signal must be either a 1D trace or a 2D batch of windows."
-            )
+            raise InvalidConfigurationError("signal must be either a 1D trace or a 2D batch of windows.")
 
         if signal.shape[1] != int(sequence_length):
-            raise InvalidConfigurationError(
-                f"Expected signal windows of length {sequence_length}, got {signal.shape[1]}."
-            )
+            raise InvalidConfigurationError(f"Expected signal windows of length {sequence_length}, got {signal.shape[1]}.")
 
         return signal
 
@@ -103,9 +90,7 @@ class _BaseTraceAnalyzer:
 
         sigma_samples = float(sigma_samples)
         if not np.isfinite(sigma_samples) or sigma_samples <= 0.0:
-            raise InvalidConfigurationError(
-                "cnn_amplitude_sigma_samples must be a finite positive number when provided."
-            )
+            raise InvalidConfigurationError("cnn_amplitude_sigma_samples must be a finite positive number when provided.")
         return sigma_samples
 
     @staticmethod
@@ -114,9 +99,7 @@ class _BaseTraceAnalyzer:
 
         cluster_radius_sigma = float(cluster_radius_sigma)
         if not np.isfinite(cluster_radius_sigma) or cluster_radius_sigma <= 0.0:
-            raise InvalidConfigurationError(
-                "cnn_amplitude_cluster_radius_sigma must be a finite positive number."
-            )
+            raise InvalidConfigurationError("cnn_amplitude_cluster_radius_sigma must be a finite positive number.")
         return cluster_radius_sigma
 
     @staticmethod
@@ -131,16 +114,12 @@ class _BaseTraceAnalyzer:
         if isinstance(baseline, str):
             normalized = baseline.strip().lower()
             if normalized != "median":
-                raise InvalidConfigurationError(
-                    'cnn_amplitude_baseline must be None, a finite float, or "median".'
-                )
+                raise InvalidConfigurationError('cnn_amplitude_baseline must be None, a finite float, or "median".')
             return normalized
 
         baseline = float(baseline)
         if not np.isfinite(baseline):
-            raise InvalidConfigurationError(
-                'cnn_amplitude_baseline must be None, a finite float, or "median".'
-            )
+            raise InvalidConfigurationError('cnn_amplitude_baseline must be None, a finite float, or "median".')
         return baseline
 
     @staticmethod
@@ -168,9 +147,7 @@ class _BaseTraceAnalyzer:
         if trigger is None:
             return None
         if not isinstance(trigger, BasePeakTrigger):
-            raise InvalidConfigurationError(
-                f"{name} must be a BasePeakTrigger instance or None."
-            )
+            raise InvalidConfigurationError(f"{name} must be a BasePeakTrigger instance or None.")
         return trigger
 
     @staticmethod
@@ -206,9 +183,7 @@ class _BaseTraceAnalyzer:
     ) -> Optional[np.ndarray]:
         r"""Recover amplitudes from local Gaussian interaction clusters analytically."""
 
-        sigma_samples = _BaseTraceAnalyzer._validate_optional_sigma_samples(
-            sigma_samples
-        )
+        sigma_samples = _BaseTraceAnalyzer._validate_optional_sigma_samples(sigma_samples)
         if sigma_samples is None:
             return None
 
@@ -220,9 +195,7 @@ class _BaseTraceAnalyzer:
         amplitudes = np.full(peak_indices.shape, np.nan, dtype=float)
         cluster_gap = max(1.0, float(cluster_radius_sigma) * sigma_samples)
 
-        for cluster in _BaseTraceAnalyzer._cluster_peak_indices(
-            peak_indices, max_gap=cluster_gap
-        ):
+        for cluster in _BaseTraceAnalyzer._cluster_peak_indices(peak_indices, max_gap=cluster_gap):
             if cluster.size == 0:
                 continue
 
@@ -236,11 +209,7 @@ class _BaseTraceAnalyzer:
             fit_stop = min(signal.size, int(valid_cluster.max()) + fit_radius + 1)
             fit_indices = np.arange(fit_start, fit_stop, dtype=float)
             fit_signal = signal[fit_start:fit_stop]
-            design_matrix = np.exp(
-                -0.5
-                * ((fit_indices[:, None] - cluster_centers[None, :]) / sigma_samples)
-                ** 2
-            )
+            design_matrix = np.exp(-0.5 * ((fit_indices[:, None] - cluster_centers[None, :]) / sigma_samples) ** 2)
 
             try:
                 cluster_amplitudes, *_ = np.linalg.lstsq(
@@ -252,9 +221,7 @@ class _BaseTraceAnalyzer:
                 cluster_amplitudes = np.linalg.pinv(design_matrix) @ fit_signal
 
             for peak_index, amplitude in zip(valid_cluster, cluster_amplitudes):
-                amplitudes[np.where(peak_indices == peak_index)[0][0]] = float(
-                    amplitude
-                )
+                amplitudes[np.where(peak_indices == peak_index)[0][0]] = float(amplitude)
 
         return amplitudes
 
@@ -275,9 +242,7 @@ class _BaseTraceAnalyzer:
         self.wavenet = wavenet
         self.detection_config = config
         self.config = metrics.WaveNetAnalyzerConfig(
-            sequence_length=self._infer_sequence_length(
-                wavenet, sequence_length=sequence_length
-            ),
+            sequence_length=self._infer_sequence_length(wavenet, sequence_length=sequence_length),
             signal_normalization=str(signal_normalization),
             prediction_sampling_rate_hz=float(prediction_sampling_rate_hz),
         )
@@ -307,11 +272,7 @@ class _BaseTraceAnalyzer:
             dx=float(dx),
             signal=np.asarray(signal_batch, dtype=float),
             standard=self._empty_detection_result() if standard is None else standard,
-            prediction=(
-                np.asarray([], dtype=float)
-                if prediction is None
-                else np.asarray(prediction, dtype=float)
-            ),
+            prediction=(np.asarray([], dtype=float) if prediction is None else np.asarray(prediction, dtype=float)),
             cnn=self._empty_detection_result() if cnn is None else cnn,
         )
 
@@ -364,22 +325,13 @@ class _BaseTraceAnalyzer:
             threshold = float(float(sigma) * sigma_noise + signal_median)
             resolved_kwargs["height"] = threshold
             if hysteresis is not None:
-                resolved_kwargs["hysteresis"] = float(
-                    float(hysteresis) * sigma_noise + signal_median
-                )
+                resolved_kwargs["hysteresis"] = float(float(hysteresis) * sigma_noise + signal_median)
         elif "height" in resolved_kwargs and resolved_kwargs["height"] is not None:
             threshold = float(resolved_kwargs["height"])
 
         hysteresis = resolved_kwargs.get("hysteresis", None)
-        if (
-            threshold is not None
-            and hysteresis is not None
-            and float(hysteresis) > float(threshold)
-        ):
-            raise InvalidConfigurationError(
-                "hysteresis must be <= the resolved detection threshold (or None). "
-                f"Got hysteresis={hysteresis} and threshold={threshold}."
-            )
+        if threshold is not None and hysteresis is not None and float(hysteresis) > float(threshold):
+            raise InvalidConfigurationError(f"hysteresis must be <= the resolved detection threshold (or None). Got hysteresis={hysteresis} and threshold={threshold}.")
 
         return resolved_kwargs, threshold
 
@@ -400,9 +352,7 @@ class StandardTraceAnalyzer(_BaseTraceAnalyzer):
         if std_trigger is None and config is not None:
             std_trigger = config.trigger
         if std_trigger is None:
-            raise MissingDetectorError(
-                "std_trigger or a DetectionConfig with trigger is required."
-            )
+            raise MissingDetectorError("std_trigger or a DetectionConfig with trigger is required.")
         super().__init__(
             wavenet=wavenet,
             sequence_length=sequence_length,
@@ -420,9 +370,7 @@ class StandardTraceAnalyzer(_BaseTraceAnalyzer):
         """Detect standard peaks from a canonical :class:`~DeepPeak.core.Trace`."""
 
         if detector != "standard":
-            raise InvalidDetectorError(
-                'StandardTraceAnalyzer only supports detector="standard".'
-            )
+            raise InvalidDetectorError('StandardTraceAnalyzer only supports detector="standard".')
         return self.detect_standard_peaks(trace.signal)
 
     def detect_standard_peaks(self, signal: np.ndarray) -> DetectionResult:
@@ -445,12 +393,8 @@ class StandardTraceAnalyzer(_BaseTraceAnalyzer):
             detection_kwargs = working_kwargs
         else:
             working_kwargs.pop("wlen", None)
-            detection_kwargs, threshold = self._resolve_detection_kwargs(
-                flattened_signal, working_kwargs
-            )
-            peaks, properties = find_peaks_standard(
-                flattened_signal, **detection_kwargs
-            )
+            detection_kwargs, threshold = self._resolve_detection_kwargs(flattened_signal, working_kwargs)
+            peaks, properties = find_peaks_standard(flattened_signal, **detection_kwargs)
 
         return DetectionResult(
             peaks=np.asarray(peaks, dtype=int),
@@ -507,15 +451,11 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
             if cnn_amplitude_sigma_samples is None:
                 cnn_amplitude_sigma_samples = config.amplitude_sigma_samples
             if config.amplitude_cluster_radius_sigma != 4.0:
-                cnn_amplitude_cluster_radius_sigma = (
-                    config.amplitude_cluster_radius_sigma
-                )
+                cnn_amplitude_cluster_radius_sigma = config.amplitude_cluster_radius_sigma
             if cnn_amplitude_baseline is None:
                 cnn_amplitude_baseline = config.amplitude_baseline
         if cnn_trigger is None:
-            raise MissingDetectorError(
-                "cnn_trigger or a DetectionConfig with trigger is required."
-            )
+            raise MissingDetectorError("cnn_trigger or a DetectionConfig with trigger is required.")
         super().__init__(
             wavenet=wavenet,
             sequence_length=sequence_length,
@@ -529,23 +469,15 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
         )
         self.cnn_kwargs = self.cnn_trigger.to_kwargs()
         self.cnn_low_pass = None if cnn_low_pass is None else float(cnn_low_pass)
-        self.cnn_amplitude_sigma_samples = self._validate_optional_sigma_samples(
-            cnn_amplitude_sigma_samples
-        )
-        self.cnn_amplitude_cluster_radius_sigma = self._validate_cluster_radius_sigma(
-            cnn_amplitude_cluster_radius_sigma
-        )
-        self.cnn_amplitude_baseline = self._validate_optional_amplitude_baseline(
-            cnn_amplitude_baseline
-        )
+        self.cnn_amplitude_sigma_samples = self._validate_optional_sigma_samples(cnn_amplitude_sigma_samples)
+        self.cnn_amplitude_cluster_radius_sigma = self._validate_cluster_radius_sigma(cnn_amplitude_cluster_radius_sigma)
+        self.cnn_amplitude_baseline = self._validate_optional_amplitude_baseline(cnn_amplitude_baseline)
 
     def detect(self, trace: Trace, *, detector: str = "cnn") -> DetectionResult:
         """Detect CNN peaks from a canonical :class:`~DeepPeak.core.Trace`."""
 
         if detector != "cnn":
-            raise InvalidDetectorError(
-                'NeuralTraceAnalyzer only supports detector="cnn".'
-            )
+            raise InvalidDetectorError('NeuralTraceAnalyzer only supports detector="cnn".')
         record = self.analyze_processed_signal(
             trace.signal,
             dx=trace.dx,
@@ -605,9 +537,7 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
             sampling_rate=self.config.prediction_sampling_rate_hz,
             bandlimit=low_pass,
         )
-        return np.asarray(filtered_prediction, dtype=float).ravel() - np.median(
-            filtered_prediction
-        )
+        return np.asarray(filtered_prediction, dtype=float).ravel() - np.median(filtered_prediction)
 
     def detect_cnn_peaks(
         self,
@@ -633,12 +563,8 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
             threshold = None
         else:
             working_kwargs.pop("wlen", None)
-            working_kwargs, threshold = self._resolve_detection_kwargs(
-                postprocessed_prediction, working_kwargs
-            )
-            peaks, properties = find_peaks_standard(
-                postprocessed_prediction, **working_kwargs
-            )
+            working_kwargs, threshold = self._resolve_detection_kwargs(postprocessed_prediction, working_kwargs)
+            peaks, properties = find_peaks_standard(postprocessed_prediction, **working_kwargs)
         amplitudes = None
         amplitude_baseline = 0.0
         if signal is not None:
@@ -655,12 +581,8 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
             )
         detection_properties = dict(properties)
         if self.cnn_amplitude_sigma_samples is not None:
-            detection_properties["recovered_sigma_samples"] = float(
-                self.cnn_amplitude_sigma_samples
-            )
-            detection_properties["recovered_cluster_radius_sigma"] = float(
-                self.cnn_amplitude_cluster_radius_sigma
-            )
+            detection_properties["recovered_sigma_samples"] = float(self.cnn_amplitude_sigma_samples)
+            detection_properties["recovered_cluster_radius_sigma"] = float(self.cnn_amplitude_cluster_radius_sigma)
             detection_properties["recovered_baseline"] = float(amplitude_baseline)
 
         detection = DetectionResult(
@@ -701,15 +623,11 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
 
         window_size = self.config.sequence_length
         norm_signal = self.normalize_flat_signal(flat_signal)
-        windows, starts = utils.segment_signal(
-            norm_signal, window_size=window_size, stride=stride
-        )
+        windows, starts = utils.segment_signal(norm_signal, window_size=window_size, stride=stride)
 
         normalized = windows[..., np.newaxis].astype(np.float32)
         raw_pred = self.predict(normalized)
-        flat_pred_windows = np.asarray(raw_pred, dtype=float).reshape(
-            len(windows), window_size
-        )
+        flat_pred_windows = np.asarray(raw_pred, dtype=float).reshape(len(windows), window_size)
 
         merged = np.zeros(flat_signal.size, dtype=float)
         for win_pred, start in zip(flat_pred_windows, starts):
@@ -757,22 +675,14 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
             merged_pred = self._predict_with_stride(flat, stride=int(stride))
             # Re-segment into non-overlapping windows so the rest of the
             # pipeline (amplitude recovery, record building) is unchanged.
-            signal_batch = utils.segment_signal(
-                flat, window_size=self.config.sequence_length
-            )
-            padded_pred = utils.segment_signal(
-                merged_pred, window_size=self.config.sequence_length
-            )
+            signal_batch = utils.segment_signal(flat, window_size=self.config.sequence_length)
+            padded_pred = utils.segment_signal(merged_pred, window_size=self.config.sequence_length)
             prediction, cnn = self.detect_cnn_peaks(padded_pred, signal=signal_batch)
         else:
             flat = np.asarray(signal, dtype=float).ravel()
             norm_flat = self.normalize_flat_signal(flat)
-            signal_batch = utils.segment_signal(
-                flat, window_size=self.config.sequence_length
-            )
-            norm_batch = utils.segment_signal(
-                norm_flat, window_size=self.config.sequence_length
-            )
+            signal_batch = utils.segment_signal(flat, window_size=self.config.sequence_length)
+            norm_batch = utils.segment_signal(norm_flat, window_size=self.config.sequence_length)
             norm_batch = norm_batch[..., np.newaxis].astype(np.float32)
             raw_prediction = self.predict(norm_batch)
             prediction, cnn = self.detect_cnn_peaks(raw_prediction, signal=signal_batch)
@@ -842,40 +752,14 @@ class TraceAnalyzer(_BaseTraceAnalyzer):
                 cnn_amplitude_baseline=cnn_amplitude_baseline,
             )
         )
-        self.std_trigger = (
-            None
-            if self.standard_analyzer is None
-            else self.standard_analyzer.std_trigger
-        )
-        self.cnn_trigger = (
-            None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_trigger
-        )
-        self.std_kwargs = (
-            None
-            if self.standard_analyzer is None
-            else dict(self.standard_analyzer.std_kwargs)
-        )
-        self.cnn_kwargs = (
-            None if self.cnn_analyzer is None else dict(self.cnn_analyzer.cnn_kwargs)
-        )
-        self.cnn_low_pass = (
-            None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_low_pass
-        )
-        self.cnn_amplitude_sigma_samples = (
-            None
-            if self.cnn_analyzer is None
-            else self.cnn_analyzer.cnn_amplitude_sigma_samples
-        )
-        self.cnn_amplitude_cluster_radius_sigma = (
-            None
-            if self.cnn_analyzer is None
-            else self.cnn_analyzer.cnn_amplitude_cluster_radius_sigma
-        )
-        self.cnn_amplitude_baseline = (
-            None
-            if self.cnn_analyzer is None
-            else self.cnn_analyzer.cnn_amplitude_baseline
-        )
+        self.std_trigger = None if self.standard_analyzer is None else self.standard_analyzer.std_trigger
+        self.cnn_trigger = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_trigger
+        self.std_kwargs = None if self.standard_analyzer is None else dict(self.standard_analyzer.std_kwargs)
+        self.cnn_kwargs = None if self.cnn_analyzer is None else dict(self.cnn_analyzer.cnn_kwargs)
+        self.cnn_low_pass = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_low_pass
+        self.cnn_amplitude_sigma_samples = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_amplitude_sigma_samples
+        self.cnn_amplitude_cluster_radius_sigma = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_amplitude_cluster_radius_sigma
+        self.cnn_amplitude_baseline = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_amplitude_baseline
 
     def detect(self, trace: Trace, *, detector: str = "standard") -> DetectionResult:
         """Detect peaks from a canonical trace using the selected detector."""
@@ -897,36 +781,28 @@ class TraceAnalyzer(_BaseTraceAnalyzer):
         """Run the standard peak detector on the processed signal."""
 
         if self.standard_analyzer is None:
-            raise AnalysisStateError(
-                "Standard peak detection is not configured for this analyzer."
-            )
+            raise AnalysisStateError("Standard peak detection is not configured for this analyzer.")
         return self.standard_analyzer.detect_standard_peaks(signal)
 
     def prepare_model_input(self, signal: np.ndarray) -> np.ndarray:
         """Normalize processed windows into the format expected by the WaveNet."""
 
         if self.cnn_analyzer is None:
-            raise AnalysisStateError(
-                "CNN peak detection is not configured for this analyzer."
-            )
+            raise AnalysisStateError("CNN peak detection is not configured for this analyzer.")
         return self.cnn_analyzer.prepare_model_input(signal)
 
     def predict(self, signal: np.ndarray) -> np.ndarray:
         """Run the WaveNet model on a normalized batch and return its prediction."""
 
         if self.cnn_analyzer is None:
-            raise AnalysisStateError(
-                "CNN peak detection is not configured for this analyzer."
-            )
+            raise AnalysisStateError("CNN peak detection is not configured for this analyzer.")
         return self.cnn_analyzer.predict(signal)
 
     def postprocess_prediction(self, prediction: np.ndarray) -> np.ndarray:
         """Apply optional low-pass filtering to the WaveNet prediction."""
 
         if self.cnn_analyzer is None:
-            raise AnalysisStateError(
-                "CNN peak detection is not configured for this analyzer."
-            )
+            raise AnalysisStateError("CNN peak detection is not configured for this analyzer.")
         return self.cnn_analyzer.postprocess_prediction(prediction)
 
     def detect_cnn_peaks(
@@ -938,9 +814,7 @@ class TraceAnalyzer(_BaseTraceAnalyzer):
         """Postprocess a prediction and detect peaks on the resulting 1D signal."""
 
         if self.cnn_analyzer is None:
-            raise AnalysisStateError(
-                "CNN peak detection is not configured for this analyzer."
-            )
+            raise AnalysisStateError("CNN peak detection is not configured for this analyzer.")
         return self.cnn_analyzer.detect_cnn_peaks(prediction, signal=signal)
 
     def analyze_processed_signal(

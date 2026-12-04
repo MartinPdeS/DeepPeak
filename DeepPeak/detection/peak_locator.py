@@ -65,9 +65,7 @@ def _compute_peak_prominence(
             if signal[j] > peak_height:
                 left_stop = j + 1
                 break
-        left_base = (
-            float(np.min(signal[left_stop:peak])) if left_stop < peak else peak_height
-        )
+        left_base = float(np.min(signal[left_stop:peak])) if left_stop < peak else peak_height
 
         # Right base: scan right until a strictly higher sample or the boundary.
         right_stop = right_bound
@@ -75,11 +73,7 @@ def _compute_peak_prominence(
             if signal[j] > peak_height:
                 right_stop = j - 1
                 break
-        right_base = (
-            float(np.min(signal[peak + 1 : right_stop + 1]))
-            if peak + 1 <= right_stop
-            else peak_height
-        )
+        right_base = float(np.min(signal[peak + 1 : right_stop + 1])) if peak + 1 <= right_stop else peak_height
 
         prominences[i] = peak_height - max(left_base, right_base)
 
@@ -294,9 +288,7 @@ def find_peaks_standard(
                 consecutive_above_threshold = 0
 
             if consecutive_above_threshold >= required_samples_above_threshold:
-                start_candidate_index = (
-                    sample_index - required_samples_above_threshold + 1
-                )
+                start_candidate_index = sample_index - required_samples_above_threshold + 1
                 in_event = True
                 consecutive_below_end_level = 0
 

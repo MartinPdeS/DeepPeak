@@ -31,11 +31,7 @@ def _peak_amplitudes(
     *,
     use_detection_amplitudes: bool,
 ) -> np.ndarray:
-    if (
-        use_detection_amplitudes
-        and detection.amplitudes is not None
-        and detection.amplitudes.size
-    ):
+    if use_detection_amplitudes and detection.amplitudes is not None and detection.amplitudes.size:
         amplitudes = _finite(detection.amplitudes)
         if amplitudes.size:
             return amplitudes
@@ -65,9 +61,7 @@ class TraceComparisonResult:
 
     def __post_init__(self) -> None:
         if self.deconvolved_signal is not None:
-            self.deconvolved_signal = np.asarray(
-                self.deconvolved_signal, dtype=float
-            ).ravel()
+            self.deconvolved_signal = np.asarray(self.deconvolved_signal, dtype=float).ravel()
         self.metadata = dict(self.metadata)
 
     @property
@@ -122,23 +116,14 @@ class TraceComparisonResult:
         return _compare_values(standard, deconvolved)
 
     def compare(self) -> dict[str, dict[str, float]]:
-        return {
-            name: self.compare_distribution(name)
-            for name in ("arrival", "amplitude", "width")
-        }
+        return {name: self.compare_distribution(name) for name in ("arrival", "amplitude", "width")}
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "trace": self.trace.to_dict(),
             "standard": self.standard.to_dict(),
-            "deconvolved": (
-                None if self.deconvolved is None else self.deconvolved.to_dict()
-            ),
-            "deconvolved_signal": (
-                None
-                if self.deconvolved_signal is None
-                else self.deconvolved_signal.tolist()
-            ),
+            "deconvolved": (None if self.deconvolved is None else self.deconvolved.to_dict()),
+            "deconvolved_signal": (None if self.deconvolved_signal is None else self.deconvolved_signal.tolist()),
             "metadata": self.metadata,
         }
 
@@ -170,10 +155,7 @@ class SeriesComparisonResult:
         return _finite(np.concatenate(values))
 
     def summary(self, branch: Branch) -> dict[str, Any]:
-        return {
-            name: _summary(self.distribution(name, branch))
-            for name in ("arrival", "amplitude", "width")
-        }
+        return {name: _summary(self.distribution(name, branch)) for name in ("arrival", "amplitude", "width")}
 
     def compare_distribution(self, name: DistributionName) -> dict[str, float]:
         if not self.has_deconvolved_branch:
@@ -184,10 +166,7 @@ class SeriesComparisonResult:
         )
 
     def compare(self) -> dict[str, dict[str, float]]:
-        return {
-            name: self.compare_distribution(name)
-            for name in ("arrival", "amplitude", "width")
-        }
+        return {name: self.compare_distribution(name) for name in ("arrival", "amplitude", "width")}
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -233,9 +212,7 @@ class TraceComparisonAnalyzer:
         self.prediction_sampling_rate_hz = prediction_sampling_rate_hz
         self.deconvolved_low_pass = deconvolved_low_pass
         self.deconvolved_amplitude_sigma_samples = deconvolved_amplitude_sigma_samples
-        self.deconvolved_amplitude_cluster_radius_sigma = (
-            deconvolved_amplitude_cluster_radius_sigma
-        )
+        self.deconvolved_amplitude_cluster_radius_sigma = deconvolved_amplitude_cluster_radius_sigma
         self.deconvolved_amplitude_baseline = deconvolved_amplitude_baseline
 
     def compare(self, trace: Trace) -> TraceComparisonResult:
@@ -259,9 +236,7 @@ class TraceComparisonAnalyzer:
             prediction_sampling_rate_hz=self.prediction_sampling_rate_hz,
             cnn_low_pass=self.deconvolved_low_pass,
             cnn_amplitude_sigma_samples=self.deconvolved_amplitude_sigma_samples,
-            cnn_amplitude_cluster_radius_sigma=(
-                self.deconvolved_amplitude_cluster_radius_sigma
-            ),
+            cnn_amplitude_cluster_radius_sigma=(self.deconvolved_amplitude_cluster_radius_sigma),
             cnn_amplitude_baseline=self.deconvolved_amplitude_baseline,
         )
         record = deconvolved_analyzer.analyze_processed_signal(
@@ -295,9 +270,7 @@ def _summary(values: np.ndarray) -> dict[str, Any]:
         "count": int(values.size),
         "mean": float(np.mean(values)),
         "median": float(np.median(values)),
-        "standard_deviation": (
-            float(np.std(values, ddof=1)) if values.size > 1 else np.nan
-        ),
+        "standard_deviation": (float(np.std(values, ddof=1)) if values.size > 1 else np.nan),
         "quantiles": {
             "q05": float(np.quantile(values, 0.05)),
             "q25": float(np.quantile(values, 0.25)),
@@ -320,19 +293,11 @@ def _compare_values(first: np.ndarray, second: np.ndarray) -> dict[str, float]:
         "ks_p_value": np.nan,
     }
     if first.size:
-        result["mean_difference"] = (
-            float(np.mean(second) - np.mean(first)) if second.size else np.nan
-        )
-        result["median_difference"] = (
-            float(np.median(second) - np.median(first)) if second.size else np.nan
-        )
+        result["mean_difference"] = float(np.mean(second) - np.mean(first)) if second.size else np.nan
+        result["median_difference"] = float(np.median(second) - np.median(first)) if second.size else np.nan
     if first.size > 1 and second.size > 1:
-        result["standard_deviation_difference"] = float(
-            np.std(second, ddof=1) - np.std(first, ddof=1)
-        )
-        result["wasserstein_distance"] = float(
-            stats.wasserstein_distance(first, second)
-        )
+        result["standard_deviation_difference"] = float(np.std(second, ddof=1) - np.std(first, ddof=1))
+        result["wasserstein_distance"] = float(stats.wasserstein_distance(first, second))
         ks = stats.ks_2samp(first, second)
         result["ks_statistic"] = float(ks.statistic)
         result["ks_p_value"] = float(ks.pvalue)

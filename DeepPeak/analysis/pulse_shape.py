@@ -87,18 +87,14 @@ def _gaussian_reference(time: np.ndarray, centroid: float, sigma: float) -> np.n
     if not np.isfinite(sigma) or float(sigma) <= 0.0:
         return np.full_like(time, np.nan, dtype=float)
 
-    gaussian = np.exp(
-        -0.5 * ((np.asarray(time, dtype=float) - float(centroid)) / float(sigma)) ** 2
-    )
+    gaussian = np.exp(-0.5 * ((np.asarray(time, dtype=float) - float(centroid)) / float(sigma)) ** 2)
     maximum = float(np.max(gaussian))
     if maximum <= 0.0:
         return np.full_like(time, np.nan, dtype=float)
     return gaussian / maximum
 
 
-def _shift_with_fill(
-    values: np.ndarray, shift: int, *, fill_value: float = 0.0
-) -> np.ndarray:
+def _shift_with_fill(values: np.ndarray, shift: int, *, fill_value: float = 0.0) -> np.ndarray:
     """Shift a 1-D array without wrap-around, filling vacated samples."""
 
     values = np.asarray(values, dtype=float).ravel()
@@ -141,14 +137,9 @@ def _recenter_kernel(kernel: np.ndarray, method: Optional[str]) -> np.ndarray:
         if total_weight <= 0.0:
             return kernel.copy()
         sample_indices = np.arange(kernel.size, dtype=float)
-        source_index = int(
-            np.rint(np.sum(sample_indices * positive_kernel) / total_weight)
-        )
+        source_index = int(np.rint(np.sum(sample_indices * positive_kernel) / total_weight))
     else:
-        raise ValueError(
-            "recenter must be one of None, 'none', 'max', or 'centroid'. "
-            f"Got {method!r}."
-        )
+        raise ValueError(f"recenter must be one of None, 'none', 'max', or 'centroid'. Got {method!r}.")
 
     return _shift_with_fill(kernel, target_index - source_index, fill_value=0.0)
 
@@ -247,9 +238,7 @@ class PulseShapeAnalyzer:
     def peak_indices(self) -> np.ndarray:
         """Return the currently selected peak indices."""
 
-        return np.asarray(
-            self._detected_peak_indices[self._selected_peak_mask], dtype=int
-        )
+        return np.asarray(self._detected_peak_indices[self._selected_peak_mask], dtype=int)
 
     @property
     def peak_times(self) -> np.ndarray:
@@ -267,9 +256,7 @@ class PulseShapeAnalyzer:
     def peak_widths_samples(self) -> np.ndarray:
         """Return the widths of the currently selected peaks in samples."""
 
-        return np.asarray(
-            self._detected_peak_widths_samples[self._selected_peak_mask], dtype=float
-        )
+        return np.asarray(self._detected_peak_widths_samples[self._selected_peak_mask], dtype=float)
 
     @property
     def peak_widths_time(self) -> np.ndarray:
@@ -315,12 +302,8 @@ class PulseShapeAnalyzer:
         """
 
         prominence = self._resolve_threshold(height)
-        peak_indices, _ = find_peaks(
-            self.signal, prominence=prominence, **find_peaks_kwargs
-        )
-        widths_samples, _, _, _ = peak_widths(
-            self.signal, peak_indices, rel_height=float(rel_height)
-        )
+        peak_indices, _ = find_peaks(self.signal, prominence=prominence, **find_peaks_kwargs)
+        widths_samples, _, _, _ = peak_widths(self.signal, peak_indices, rel_height=float(rel_height))
 
         self._detected_peak_indices = np.asarray(peak_indices, dtype=int)
         self._detected_peak_widths_samples = np.asarray(widths_samples, dtype=float)
@@ -334,9 +317,7 @@ class PulseShapeAnalyzer:
         if self._detected_peak_indices.size == 0:
             self._selected_peak_mask = np.asarray([], dtype=bool)
         else:
-            self._selected_peak_mask = np.ones(
-                self._detected_peak_indices.size, dtype=bool
-            )
+            self._selected_peak_mask = np.ones(self._detected_peak_indices.size, dtype=bool)
         self._reset_windows()
         return self
 
@@ -383,9 +364,7 @@ class PulseShapeAnalyzer:
         left_samples = int(left_samples)
         right_samples = int(right_samples)
         if left_samples < 0 or right_samples < 0:
-            raise ValueError(
-                "left_samples and right_samples must be non-negative integers."
-            )
+            raise ValueError("left_samples and right_samples must be non-negative integers.")
 
         if baseline_samples is None:
             baseline_samples = max(1, left_samples)
@@ -420,28 +399,18 @@ class PulseShapeAnalyzer:
             if baseline_slice.size == 0:
                 baseline = 0.0
             else:
-                baseline = float(
-                    np.median(
-                        baseline_slice[: min(baseline_samples, baseline_slice.size)]
-                    )
-                )
+                baseline = float(np.median(baseline_slice[: min(baseline_samples, baseline_slice.size)]))
 
             windows.append(window - baseline)
             window_peak_indices.append(int(peak_index))
             window_peak_widths.append(float(peak_width))
             baselines.append(baseline)
 
-        self._pulse_windows = (
-            np.asarray(windows, dtype=float)
-            if windows
-            else np.empty((0, window_size), dtype=float)
-        )
+        self._pulse_windows = np.asarray(windows, dtype=float) if windows else np.empty((0, window_size), dtype=float)
         self._window_peak_indices = np.asarray(window_peak_indices, dtype=int)
         self._window_peak_widths_samples = np.asarray(window_peak_widths, dtype=float)
         self._window_baselines = np.asarray(baselines, dtype=float)
-        self._local_time = (
-            np.arange(window_size, dtype=float) - float(left_samples)
-        ) * self.dx
+        self._local_time = (np.arange(window_size, dtype=float) - float(left_samples)) * self.dx
         self._shape_statistics_cache = None
         return self
 
@@ -487,15 +456,9 @@ class PulseShapeAnalyzer:
                     "peak_index": peak_index,
                     "peak_time": float(self.time[peak_index]),
                     "peak_value": float(self.signal[peak_index]),
-                    "peak_width_samples": float(
-                        self._window_peak_widths_samples[row_index]
-                    ),
-                    "peak_width_time": float(
-                        self._window_peak_widths_samples[row_index] * self.dx
-                    ),
-                    "peak_width": float(
-                        self._window_peak_widths_samples[row_index] * self.dx
-                    ),
+                    "peak_width_samples": float(self._window_peak_widths_samples[row_index]),
+                    "peak_width_time": float(self._window_peak_widths_samples[row_index] * self.dx),
+                    "peak_width": float(self._window_peak_widths_samples[row_index] * self.dx),
                     "baseline": float(self._window_baselines[row_index]),
                 }
             )
@@ -535,9 +498,7 @@ class PulseShapeAnalyzer:
             ax.plot(self._local_time, window, color="C0", alpha=0.14, lw=1.0)
 
         median_pulse = np.median(pulse_windows, axis=0)
-        ax.plot(
-            self._local_time, median_pulse, color="black", lw=2.2, label="median pulse"
-        )
+        ax.plot(self._local_time, median_pulse, color="black", lw=2.2, label="median pulse")
 
         if show_mean:
             ax.plot(
@@ -549,9 +510,7 @@ class PulseShapeAnalyzer:
             )
 
         if show_gaussian_reference:
-            reference_statistics = self._shape_statistics_for_window(
-                median_pulse, self._local_time
-            )
+            reference_statistics = self._shape_statistics_for_window(median_pulse, self._local_time)
             if reference_statistics is not None:
                 gaussian = _gaussian_reference(
                     self._local_time,
@@ -571,9 +530,7 @@ class PulseShapeAnalyzer:
         ax.axvline(0.0, color="0.3", ls=":", lw=1.0)
         ax.set_title("Extracted pulse shapes")
         ax.set_xlabel(f"Time relative to peak [{self.unit_label}]")
-        ax.set_ylabel(
-            "Normalized amplitude" if normalize else "Amplitude above local baseline"
-        )
+        ax.set_ylabel("Normalized amplitude" if normalize else "Amplitude above local baseline")
         ax.legend(loc="best")
         return figure
 
@@ -636,9 +593,7 @@ class PulseShapeAnalyzer:
         elif aggregation == "mean":
             kernel = self.mean_pulse(normalize=True)
         else:
-            raise ValueError(
-                f"aggregation must be 'median' or 'mean', got {aggregation!r}."
-            )
+            raise ValueError(f"aggregation must be 'median' or 'mean', got {aggregation!r}.")
 
         if kernel.size == 0:
             raise RuntimeError("No pulse windows available after aggregation.")
@@ -739,21 +694,14 @@ class PulseShapeAnalyzer:
             "com",
             "center_of_mass",
         }:
-            raise ValueError(
-                "recenter must be one of None, 'none', 'max', or 'centroid'. "
-                f"Got {recenter!r}."
-            )
+            raise ValueError(f"recenter must be one of None, 'none', 'max', or 'centroid'. Got {recenter!r}.")
         smooth_sigma = float(smooth_sigma)
         if smooth_sigma < 0.0:
             raise ValueError("smooth_sigma must be non-negative.")
 
         accepted = []
         for window in self._pulse_windows:
-            k = (
-                window.astype(float).copy()
-                if smooth_sigma == 0.0
-                else gaussian_filter1d(window.astype(float), sigma=smooth_sigma)
-            )
+            k = window.astype(float).copy() if smooth_sigma == 0.0 else gaussian_filter1d(window.astype(float), sigma=smooth_sigma)
             baseline = float(np.median(k[: int(baseline_samples)]))
             k = k - baseline
             k = np.clip(k, 0.0, None)
@@ -776,11 +724,7 @@ class PulseShapeAnalyzer:
             accepted.append(k)
 
         if not accepted:
-            raise RuntimeError(
-                "No kernels passed quality filters. "
-                "Try lowering smooth_sigma, disabling reject_saturated, or "
-                "checking that extract_windows() captured the full pulse shape."
-            )
+            raise RuntimeError("No kernels passed quality filters. Try lowering smooth_sigma, disabling reject_saturated, or checking that extract_windows() captured the full pulse shape.")
 
         library = np.array(accepted, dtype=float)
 
@@ -799,9 +743,7 @@ class PulseShapeAnalyzer:
             n_kernels = len(library)
             n_cols = min(5, n_kernels)
             n_rows = int(np.ceil(n_kernels / n_cols))
-            fig, axes = plt.subplots(
-                n_rows, n_cols, figsize=(4 * n_cols, 3 * n_rows), sharey=True
-            )
+            fig, axes = plt.subplots(n_rows, n_cols, figsize=(4 * n_cols, 3 * n_rows), sharey=True)
             axes_flat = np.array(axes).ravel()
             for i, (ax, k) in enumerate(zip(axes_flat, library)):
                 ax.plot(k)
@@ -820,9 +762,7 @@ class PulseShapeAnalyzer:
         if isinstance(height, str):
             normalized = height.strip().lower().replace(" ", "")
             if not normalized.endswith("sigma"):
-                raise ValueError(
-                    "String thresholds must be of the form '<number>sigma', for example '5sigma'."
-                )
+                raise ValueError("String thresholds must be of the form '<number>sigma', for example '5sigma'.")
             sigma_multiplier = float(normalized[:-5])
             return float(sigma_multiplier) * utils.robust_sigma_from_diff(self.signal)
         return float(height)
@@ -847,14 +787,10 @@ class PulseShapeAnalyzer:
         """Ensure pulse windows were extracted before downstream analysis."""
 
         if self._pulse_windows.size == 0:
-            raise RuntimeError(
-                "No pulse windows are available. Call extract_windows(...) after selecting peaks."
-            )
+            raise RuntimeError("No pulse windows are available. Call extract_windows(...) after selecting peaks.")
 
     @staticmethod
-    def _shape_statistics_for_window(
-        window: np.ndarray, local_time: np.ndarray
-    ) -> Optional[dict[str, float]]:
+    def _shape_statistics_for_window(window: np.ndarray, local_time: np.ndarray) -> Optional[dict[str, float]]:
         """Compute shape metrics for one baseline-corrected pulse window."""
 
         values = np.asarray(window, dtype=float)
@@ -874,9 +810,7 @@ class PulseShapeAnalyzer:
         peak_index = int(np.argmax(normalized))
         peak_time = float(time[peak_index])
         centroid = _trapezoid(time * normalized_positive, time) / area
-        variance = (
-            _trapezoid(((time - centroid) ** 2) * normalized_positive, time) / area
-        )
+        variance = _trapezoid(((time - centroid) ** 2) * normalized_positive, time) / area
         sigma_moment = float(np.sqrt(max(variance, 0.0)))
 
         t10_left = _crossing_time(time, normalized, 0.10, side="left")
@@ -886,62 +820,22 @@ class PulseShapeAnalyzer:
         t50_right = _crossing_time(time, normalized, 0.50, side="right")
         t10_right = _crossing_time(time, normalized, 0.10, side="right")
 
-        rise_10_90 = (
-            float(t90_left - t10_left)
-            if np.isfinite(t10_left) and np.isfinite(t90_left)
-            else float("nan")
-        )
-        decay_90_10 = (
-            float(t10_right - t90_right)
-            if np.isfinite(t10_right) and np.isfinite(t90_right)
-            else float("nan")
-        )
-        fwhm = (
-            float(t50_right - t50_left)
-            if np.isfinite(t50_left) and np.isfinite(t50_right)
-            else float("nan")
-        )
-        width_10pct = (
-            float(t10_right - t10_left)
-            if np.isfinite(t10_left) and np.isfinite(t10_right)
-            else float("nan")
-        )
+        rise_10_90 = float(t90_left - t10_left) if np.isfinite(t10_left) and np.isfinite(t90_left) else float("nan")
+        decay_90_10 = float(t10_right - t90_right) if np.isfinite(t10_right) and np.isfinite(t90_right) else float("nan")
+        fwhm = float(t50_right - t50_left) if np.isfinite(t50_left) and np.isfinite(t50_right) else float("nan")
+        width_10pct = float(t10_right - t10_left) if np.isfinite(t10_left) and np.isfinite(t10_right) else float("nan")
 
         left_mask = time <= 0.0
         right_mask = time >= 0.0
-        left_area = (
-            _trapezoid(normalized_positive[left_mask], time[left_mask])
-            if np.any(left_mask)
-            else float("nan")
-        )
-        right_area = (
-            _trapezoid(normalized_positive[right_mask], time[right_mask])
-            if np.any(right_mask)
-            else float("nan")
-        )
+        left_area = _trapezoid(normalized_positive[left_mask], time[left_mask]) if np.any(left_mask) else float("nan")
+        right_area = _trapezoid(normalized_positive[right_mask], time[right_mask]) if np.any(right_mask) else float("nan")
 
-        asymmetry_ratio = (
-            float(decay_90_10 / rise_10_90)
-            if np.isfinite(rise_10_90) and rise_10_90 > 0.0 and np.isfinite(decay_90_10)
-            else float("nan")
-        )
-        area_ratio_right_left = (
-            float(right_area / left_area)
-            if np.isfinite(left_area) and left_area > 0.0 and np.isfinite(right_area)
-            else float("nan")
-        )
-        tail_ratio = (
-            float(width_10pct / fwhm)
-            if np.isfinite(fwhm) and fwhm > 0.0 and np.isfinite(width_10pct)
-            else float("nan")
-        )
+        asymmetry_ratio = float(decay_90_10 / rise_10_90) if np.isfinite(rise_10_90) and rise_10_90 > 0.0 and np.isfinite(decay_90_10) else float("nan")
+        area_ratio_right_left = float(right_area / left_area) if np.isfinite(left_area) and left_area > 0.0 and np.isfinite(right_area) else float("nan")
+        tail_ratio = float(width_10pct / fwhm) if np.isfinite(fwhm) and fwhm > 0.0 and np.isfinite(width_10pct) else float("nan")
 
         gaussian = _gaussian_reference(time, centroid=centroid, sigma=sigma_moment)
-        gaussian_rmse = (
-            float(np.sqrt(np.mean((normalized - gaussian) ** 2)))
-            if np.all(np.isfinite(gaussian))
-            else float("nan")
-        )
+        gaussian_rmse = float(np.sqrt(np.mean((normalized - gaussian) ** 2))) if np.all(np.isfinite(gaussian)) else float("nan")
 
         return {
             "peak_height": peak_height,

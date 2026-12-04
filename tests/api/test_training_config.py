@@ -31,10 +31,7 @@ def test_training_config_supports_explicit_validation_data_callbacks():
     callbacks = config.callbacks(validation_available=True)
 
     assert len(callbacks) == 2
-    assert all(
-        type(callback).__name__ in {"EarlyStopping", "ReduceLROnPlateau"}
-        for callback in callbacks
-    )
+    assert all(type(callback).__name__ in {"EarlyStopping", "ReduceLROnPlateau"} for callback in callbacks)
 
 
 def test_training_config_does_not_create_val_checkpoint_without_validation(tmp_path):

@@ -103,9 +103,7 @@ def __getattr__(name: str) -> Any:
         value = getattr(import_module(f"{__name__}.{module_name}"), attribute_name)
     except ModuleNotFoundError as error:
         if error.name in {"tensorflow", "sklearn"}:
-            raise ModuleNotFoundError(
-                f"{name} requires the optional DeepPeak machine-learning dependencies."
-            ) from error
+            raise ModuleNotFoundError(f"{name} requires the optional DeepPeak machine-learning dependencies.") from error
         raise
 
     globals()[name] = value

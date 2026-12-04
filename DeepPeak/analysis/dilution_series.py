@@ -80,18 +80,14 @@ class _BaseDilutionSeries:
     ) -> Any:
         if label is None:
             if len(metrics_by_label) != 1:
-                raise InvalidConfigurationError(
-                    "label must be provided when multiple detector entries are present."
-                )
+                raise InvalidConfigurationError("label must be provided when multiple detector entries are present.")
             return next(iter(metrics_by_label.values()))
 
         try:
             return metrics_by_label[label]
         except KeyError as error:
             available_labels = ", ".join(sorted(metrics_by_label))
-            raise InvalidConfigurationError(
-                f"Unknown label {label!r}. Available labels: {available_labels}."
-            ) from error
+            raise InvalidConfigurationError(f"Unknown label {label!r}. Available labels: {available_labels}.") from error
 
     class PoissonAnalysisAccessor:
         """Namespace exposing Poisson-style diagnostics for one dilution series."""
@@ -99,9 +95,7 @@ class _BaseDilutionSeries:
         class PlotAccessor:
             """Namespace exposing Poisson-style plots for one dilution series."""
 
-            def __init__(
-                self, accessor: "_BaseDilutionSeries.PoissonAnalysisAccessor"
-            ) -> None:
+            def __init__(self, accessor: "_BaseDilutionSeries.PoissonAnalysisAccessor") -> None:
                 self._accessor = accessor
 
             def histogram(
@@ -125,9 +119,7 @@ class _BaseDilutionSeries:
                     observation_start=observation_start,
                     observation_end=observation_end,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.histogram(ax=ax, **plot_kwargs)
 
             def expected_histogram(
@@ -155,23 +147,15 @@ class _BaseDilutionSeries:
                     observation_start=observation_start,
                     observation_end=observation_end,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
-                expected_particle_flow = (
-                    self._accessor._series.get_expected_particle_flow(
-                        index=index,
-                        base_index=base_index,
-                        reference_indices=reference_indices,
-                        use_water_baseline=use_water_baseline,
-                    )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
+                expected_particle_flow = self._accessor._series.get_expected_particle_flow(
+                    index=index,
+                    base_index=base_index,
+                    reference_indices=reference_indices,
+                    use_water_baseline=use_water_baseline,
                 )
                 record = self._accessor._series.get_record(index=index)
-                expected_lambda_hat = (
-                    expected_particle_flow
-                    if x_axis == "time"
-                    else expected_particle_flow * float(record.dx)
-                )
+                expected_lambda_hat = expected_particle_flow if x_axis == "time" else expected_particle_flow * float(record.dx)
                 return metrics.plot.histogram(
                     expected_lambda_hat=expected_lambda_hat,
                     expected_label=expected_label,
@@ -200,9 +184,7 @@ class _BaseDilutionSeries:
                     observation_start=observation_start,
                     observation_end=observation_end,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.qq(ax=ax, **plot_kwargs)
 
             def count_distribution(
@@ -226,9 +208,7 @@ class _BaseDilutionSeries:
                     observation_start=observation_start,
                     observation_end=observation_end,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.count_distribution(ax=ax, **plot_kwargs)
 
         def __init__(self, series: "_BaseDilutionSeries") -> None:
@@ -259,9 +239,7 @@ class _BaseDilutionSeries:
         class PlotAccessor:
             """Namespace exposing peak-amplitude plots for one dilution series."""
 
-            def __init__(
-                self, accessor: "_BaseDilutionSeries.AmplitudeAnalysisAccessor"
-            ) -> None:
+            def __init__(self, accessor: "_BaseDilutionSeries.AmplitudeAnalysisAccessor") -> None:
                 self._accessor = accessor
 
             def histogram(
@@ -277,9 +255,7 @@ class _BaseDilutionSeries:
                     index=index,
                     detector=detector,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.histogram(ax=ax, **plot_kwargs)
 
             def qq(
@@ -295,9 +271,7 @@ class _BaseDilutionSeries:
                     index=index,
                     detector=detector,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.qq(ax=ax, **plot_kwargs)
 
             def ecdf(
@@ -313,9 +287,7 @@ class _BaseDilutionSeries:
                     index=index,
                     detector=detector,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.ecdf(ax=ax, **plot_kwargs)
 
             def local_crowding(
@@ -340,31 +312,19 @@ class _BaseDilutionSeries:
                 amplitude_sources = self._accessor.compare_sources(index=index)
 
                 if detector == "standard":
-                    peak_indices = np.asarray(
-                        amplitude_sources["standard_peak_indices"], dtype=float
-                    )
-                    amplitudes = np.asarray(
-                        amplitude_sources["standard_amplitudes"], dtype=float
-                    )
+                    peak_indices = np.asarray(amplitude_sources["standard_peak_indices"], dtype=float)
+                    amplitudes = np.asarray(amplitude_sources["standard_amplitudes"], dtype=float)
                     resolved_color = marker_color or "C0"
                 elif detector == "cnn":
-                    peak_indices = np.asarray(
-                        amplitude_sources["cnn_peak_indices"], dtype=float
-                    )
-                    recovered_amplitudes = amplitude_sources.get(
-                        "cnn_recovered_amplitudes"
-                    )
+                    peak_indices = np.asarray(amplitude_sources["cnn_peak_indices"], dtype=float)
+                    recovered_amplitudes = amplitude_sources.get("cnn_recovered_amplitudes")
                     if recovered_amplitudes is not None:
                         amplitudes = np.asarray(recovered_amplitudes, dtype=float)
                     else:
-                        amplitudes = np.asarray(
-                            amplitude_sources["cnn_raw_signal_amplitudes"], dtype=float
-                        )
+                        amplitudes = np.asarray(amplitude_sources["cnn_raw_signal_amplitudes"], dtype=float)
                     resolved_color = marker_color or "C1"
                 else:
-                    raise InvalidDetectorError(
-                        'detector must be either "standard" or "cnn".'
-                    )
+                    raise InvalidDetectorError('detector must be either "standard" or "cnn".')
 
                 peak_indices = peak_indices[np.isfinite(peak_indices)]
                 amplitudes = amplitudes[np.isfinite(amplitudes)]
@@ -382,26 +342,18 @@ class _BaseDilutionSeries:
                     right_distance = np.full(sorted_peaks.size, np.inf, dtype=float)
                     left_distance[1:] = np.diff(sorted_peaks)
                     right_distance[:-1] = np.diff(sorted_peaks)
-                    nearest_neighbor_distance = np.minimum(
-                        left_distance, right_distance
-                    )
+                    nearest_neighbor_distance = np.minimum(left_distance, right_distance)
                     peak_indices = sorted_peaks
                     amplitudes = sorted_amplitudes
 
-                finite_mask = np.isfinite(nearest_neighbor_distance) & np.isfinite(
-                    amplitudes
-                )
+                finite_mask = np.isfinite(nearest_neighbor_distance) & np.isfinite(amplitudes)
                 if x_axis == "time":
-                    nearest_neighbor_distance = nearest_neighbor_distance * float(
-                        record.dx
-                    )
+                    nearest_neighbor_distance = nearest_neighbor_distance * float(record.dx)
                     x_label = "Nearest-neighbor distance [Time]"
                 elif x_axis == "sample":
                     x_label = "Nearest-neighbor distance [Samples]"
                 else:
-                    raise InvalidConfigurationError(
-                        'x_axis must be either "sample" or "time".'
-                    )
+                    raise InvalidConfigurationError('x_axis must be either "sample" or "time".')
 
                 if ax is not None:
                     figure, axis = ax.figure, ax
@@ -431,9 +383,7 @@ class _BaseDilutionSeries:
 
                 axis.set_xlabel(x_label)
                 axis.set_ylabel("Peak amplitude")
-                axis.set_title(
-                    title or f"{detector.capitalize()} amplitude vs local crowding"
-                )
+                axis.set_title(title or f"{detector.capitalize()} amplitude vs local crowding")
                 if show_grid:
                     axis.grid(True, which="both", alpha=0.2, zorder=0)
                 if created_figure:
@@ -479,19 +429,13 @@ class _BaseDilutionSeries:
             record = self._series.get_record(index=index)
             signal = np.asarray(record.signal, dtype=float).ravel()
             standard_peak_indices = np.asarray(record.standard.peaks, dtype=int)
-            standard_peak_indices = standard_peak_indices[
-                (standard_peak_indices >= 0) & (standard_peak_indices < signal.size)
-            ]
+            standard_peak_indices = standard_peak_indices[(standard_peak_indices >= 0) & (standard_peak_indices < signal.size)]
             cnn_peak_indices = np.asarray(record.cnn.peaks, dtype=int)
-            cnn_peak_indices = cnn_peak_indices[
-                (cnn_peak_indices >= 0) & (cnn_peak_indices < signal.size)
-            ]
+            cnn_peak_indices = cnn_peak_indices[(cnn_peak_indices >= 0) & (cnn_peak_indices < signal.size)]
 
             cnn_recovered_amplitudes = getattr(record.cnn, "amplitudes", None)
             if cnn_recovered_amplitudes is not None:
-                cnn_recovered_amplitudes = np.asarray(
-                    cnn_recovered_amplitudes, dtype=float
-                ).ravel()
+                cnn_recovered_amplitudes = np.asarray(cnn_recovered_amplitudes, dtype=float).ravel()
 
             return {
                 "standard_peak_indices": standard_peak_indices,
@@ -507,9 +451,7 @@ class _BaseDilutionSeries:
         class PlotAccessor:
             """Namespace exposing peak-width plots for one dilution series."""
 
-            def __init__(
-                self, accessor: "_BaseDilutionSeries.WidthAnalysisAccessor"
-            ) -> None:
+            def __init__(self, accessor: "_BaseDilutionSeries.WidthAnalysisAccessor") -> None:
                 self._accessor = accessor
 
             def histogram(
@@ -527,9 +469,7 @@ class _BaseDilutionSeries:
                     detector=detector,
                     x_axis=x_axis,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.histogram(ax=ax, **plot_kwargs)
 
             def qq(
@@ -547,9 +487,7 @@ class _BaseDilutionSeries:
                     detector=detector,
                     x_axis=x_axis,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.qq(ax=ax, **plot_kwargs)
 
             def ecdf(
@@ -567,9 +505,7 @@ class _BaseDilutionSeries:
                     detector=detector,
                     x_axis=x_axis,
                 )
-                metrics = _BaseDilutionSeries._resolve_single_label_metrics(
-                    metrics_by_label, label
-                )
+                metrics = _BaseDilutionSeries._resolve_single_label_metrics(metrics_by_label, label)
                 return metrics.plot.ecdf(ax=ax, **plot_kwargs)
 
             def compare(
@@ -637,9 +573,7 @@ class _BaseDilutionSeries:
                         **cnn_kwargs,
                     )
                 else:
-                    raise InvalidConfigurationError(
-                        'plot must be either "histogram" or "ecdf".'
-                    )
+                    raise InvalidConfigurationError('plot must be either "histogram" or "ecdf".')
 
                 standard_axis.set_title("Standard")
                 cnn_axis.set_title("WaveNet")
@@ -698,9 +632,7 @@ class _BaseDilutionSeries:
                 x_values = np.asarray(result.dilution, dtype=float)
                 x_label = "Dilution"
             else:
-                raise InvalidConfigurationError(
-                    'x_axis must be either "concentration" or "dilution".'
-                )
+                raise InvalidConfigurationError('x_axis must be either "concentration" or "dilution".')
 
             figure, axis = plt.subplots(figsize=figsize)
             axis.plot(
@@ -774,9 +706,7 @@ class _BaseDilutionSeries:
                 x_values = np.asarray(result.concentration, dtype=float)
                 x_label = "Concentration"
             else:
-                raise InvalidConfigurationError(
-                    'x_axis must be either "dilution" or "concentration".'
-                )
+                raise InvalidConfigurationError('x_axis must be either "dilution" or "concentration".')
 
             figure, axis = plt.subplots(figsize=figsize)
             axis.plot(
@@ -907,9 +837,7 @@ class _BaseDilutionSeries:
                 plt.close(figure)
             return figure
 
-        def detected_peaks_per_second_vs_expected_throughput(
-            self, **plot_kwargs
-        ) -> plt.Figure:
+        def detected_peaks_per_second_vs_expected_throughput(self, **plot_kwargs) -> plt.Figure:
             """Plot detected peaks per second against dilution-scaled expected throughput.
 
             Wraps :meth:`measured_vs_expected_particle_flows` and adds optional
@@ -989,9 +917,7 @@ class _BaseDilutionSeries:
                 x_values = np.asarray(result.dilution, dtype=float)
                 x_label = "Dilution"
             else:
-                raise InvalidConfigurationError(
-                    'x_axis must be either "concentration" or "dilution".'
-                )
+                raise InvalidConfigurationError('x_axis must be either "concentration" or "dilution".')
 
             figure, axis = plt.subplots(figsize=figsize)
             axis.plot(
@@ -1061,24 +987,16 @@ class _BaseDilutionSeries:
                 prediction_sampling_rate_hz = config.sampling_rate_hz
             cnn_low_pass = config.cnn_low_pass
         if files is None or len(files) == 0:
-            raise InvalidConfigurationError(
-                "files must contain at least one (filename, dilution) pair."
-            )
+            raise InvalidConfigurationError("files must contain at least one (filename, dilution) pair.")
         if trigger is None and cnn is None:
-            raise MissingDetectorError(
-                "At least one detector trigger or model must be provided."
-            )
+            raise MissingDetectorError("At least one detector trigger or model must be provided.")
 
         self.files = list(files)
         self.folder = None if folder is None else Path(folder)
         self.trigger = trigger
         self.cnn = cnn
         self.cnn_trigger = cnn_trigger or trigger
-        self.detector = detector_mode or (
-            "flash"
-            if cnn is not None and sequence_length is not None
-            else ("both" if cnn is not None else "standard")
-        )
+        self.detector = detector_mode or ("flash" if cnn is not None and sequence_length is not None else ("both" if cnn is not None else "standard"))
         self.initial_concentration = float(initial_concentration)
         self.nrows = int(nrows)
         self.low_pass = low_pass
@@ -1118,9 +1036,7 @@ class _BaseDilutionSeries:
 
         analyzer = self.standard_analyzer or self.cnn_analyzer
         if analyzer is None:
-            raise AnalysisStateError(
-                "No analyzer is configured. Provide a detector trigger before running the series."
-            )
+            raise AnalysisStateError("No analyzer is configured. Provide a detector trigger before running the series.")
 
         return analyzer.load_processed_signal(
             filename=filename,
@@ -1251,9 +1167,7 @@ class _BaseDilutionSeries:
     ) -> TraceRecord:
         source_record = standard_record if standard_record is not None else cnn_record
         if source_record is None:
-            raise AnalysisStateError(
-                "At least one detector result is required to build a trace record."
-            )
+            raise AnalysisStateError("At least one detector result is required to build a trace record.")
 
         return TraceRecord(
             filename=Path(filename),
@@ -1261,19 +1175,9 @@ class _BaseDilutionSeries:
             concentration=float(concentration),
             dx=float(dx),
             signal=np.asarray(source_record.signal, dtype=float),
-            standard=(
-                self._empty_detection_result()
-                if standard_record is None
-                else standard_record.standard
-            ),
-            prediction=(
-                np.asarray([], dtype=float)
-                if cnn_record is None
-                else np.asarray(cnn_record.prediction, dtype=float)
-            ),
-            cnn=(
-                self._empty_detection_result() if cnn_record is None else cnn_record.cnn
-            ),
+            standard=(self._empty_detection_result() if standard_record is None else standard_record.standard),
+            prediction=(np.asarray([], dtype=float) if cnn_record is None else np.asarray(cnn_record.prediction, dtype=float)),
+            cnn=(self._empty_detection_result() if cnn_record is None else cnn_record.cnn),
         )
 
     def compute_record(
@@ -1349,15 +1253,7 @@ class _BaseDilutionSeries:
         if self.water_file is None:
             return None
 
-        water_path = (
-            self.water_file
-            if self.water_file.is_absolute()
-            else (
-                self.folder / self.water_file
-                if self.folder is not None
-                else self.water_file
-            )
-        )
+        water_path = self.water_file if self.water_file.is_absolute() else (self.folder / self.water_file if self.folder is not None else self.water_file)
         if not water_path.exists():
             return None
 
@@ -1413,24 +1309,12 @@ class _BaseDilutionSeries:
                 records=[],
             )
 
-        dilution_series = np.asarray(
-            [record.dilution for record in records], dtype=float
-        )
+        dilution_series = np.asarray([record.dilution for record in records], dtype=float)
         sort_index = np.argsort(dilution_series)[::-1]
         records_sorted = [records[index] for index in sort_index]
-        dilution_values = np.asarray(
-            [record.dilution for record in records_sorted], dtype=float
-        )
-        concentration_values = np.asarray(
-            [record.concentration for record in records_sorted], dtype=float
-        )
-        standard_particle_count = (
-            np.asarray(
-                [record.standard.peak_count for record in records_sorted], dtype=float
-            )
-            if include_standard
-            else np.full(len(records_sorted), np.nan, dtype=float)
-        )
+        dilution_values = np.asarray([record.dilution for record in records_sorted], dtype=float)
+        concentration_values = np.asarray([record.concentration for record in records_sorted], dtype=float)
+        standard_particle_count = np.asarray([record.standard.peak_count for record in records_sorted], dtype=float) if include_standard else np.full(len(records_sorted), np.nan, dtype=float)
         standard_particle_flow = (
             np.asarray(
                 [record.standard_particle_flow for record in records_sorted],
@@ -1439,20 +1323,8 @@ class _BaseDilutionSeries:
             if include_standard
             else np.full(len(records_sorted), np.nan, dtype=float)
         )
-        cnn_particle_count = (
-            np.asarray(
-                [record.cnn.peak_count for record in records_sorted], dtype=float
-            )
-            if include_cnn
-            else np.full(len(records_sorted), np.nan, dtype=float)
-        )
-        cnn_particle_flow = (
-            np.asarray(
-                [record.cnn_particle_flow for record in records_sorted], dtype=float
-            )
-            if include_cnn
-            else np.full(len(records_sorted), np.nan, dtype=float)
-        )
+        cnn_particle_count = np.asarray([record.cnn.peak_count for record in records_sorted], dtype=float) if include_cnn else np.full(len(records_sorted), np.nan, dtype=float)
+        cnn_particle_flow = np.asarray([record.cnn_particle_flow for record in records_sorted], dtype=float) if include_cnn else np.full(len(records_sorted), np.nan, dtype=float)
 
         return PeakCountSeriesResult(
             dilution=dilution_values,
@@ -1486,10 +1358,7 @@ class _BaseDilutionSeries:
                 include_cnn=include_cnn,
             )
             if include_standard and include_cnn:
-                print(
-                    f"Standard particle flow: {record.standard_particle_flow}"
-                    f"\tFLASH particle flow: {record.cnn_particle_flow}"
-                )
+                print(f"Standard particle flow: {record.standard_particle_flow}\tFLASH particle flow: {record.cnn_particle_flow}")
             elif include_standard:
                 print(f"Standard particle flow: {record.standard_particle_flow}")
             elif include_cnn:
@@ -1513,18 +1382,10 @@ class _BaseDilutionSeries:
         PeakCountSeriesResult
             Sorted result bundle containing arrays and per-trace records.
         """
-        include_standard = (
-            self.detector in {"standard", "both"} and self.trigger is not None
-        )
-        include_cnn = (
-            self.detector in {"flash", "both"}
-            and self.cnn_trigger is not None
-            and self.cnn is not None
-        )
+        include_standard = self.detector in {"standard", "both"} and self.trigger is not None
+        include_cnn = self.detector in {"flash", "both"} and self.cnn_trigger is not None and self.cnn is not None
         if not (include_standard or include_cnn):
-            raise MissingDetectorError(
-                "No detector is configured. Provide a standard or CNN trigger."
-            )
+            raise MissingDetectorError("No detector is configured. Provide a standard or CNN trigger.")
         return self._run_selected_detectors(
             include_standard=include_standard,
             include_cnn=include_cnn,
@@ -1566,9 +1427,7 @@ class _BaseDilutionSeries:
         if result is None:
             result = self.get_last_result()
         if len(result.records) == 0:
-            raise IndexError(
-                "No trace records are available. Call run() first and make sure files were found."
-            )
+            raise IndexError("No trace records are available. Call run() first and make sure files were found.")
         return result.records[index]
 
     def get_expected_particle_flow(

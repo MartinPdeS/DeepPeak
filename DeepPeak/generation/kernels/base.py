@@ -326,9 +326,7 @@ class BaseKernel(ABC):
             self.widths[~active_mask] = np.nan
 
         if categorical_peak_count:
-            self.num_peaks = self._one_hot_numpy(
-                self.num_peaks, max_peaks + 1, dtype=np.float32
-            )
+            self.num_peaks = self._one_hot_numpy(self.num_peaks, max_peaks + 1, dtype=np.float32)
 
         return (
             x_values.reshape(1, 1, -1),
@@ -343,9 +341,7 @@ class BaseKernel(ABC):
         missing = [name for name in names if not hasattr(self, name)]
         if missing:
             missing_names = ", ".join(missing)
-            raise AttributeError(
-                f"{self.__class__.__name__} has no sampled state for {missing_names}; call evaluate() first."
-            )
+            raise AttributeError(f"{self.__class__.__name__} has no sampled state for {missing_names}; call evaluate() first.")
         return {name: getattr(self, name) for name in names}
 
     @staticmethod

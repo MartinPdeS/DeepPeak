@@ -31,12 +31,8 @@ class NonstationaryGaussianNoise(BaseNoise):
     mean: Union[float, Tuple[float, float]] = 0.0
 
     def __post_init__(self) -> None:
-        self._std = self._normalize_range(
-            "std", self.std, minimum=0.0, inclusive_minimum=True
-        )
-        self._end_scale = self._normalize_range(
-            "end_scale", self.end_scale, minimum=0.0, inclusive_minimum=True
-        )
+        self._std = self._normalize_range("std", self.std, minimum=0.0, inclusive_minimum=True)
+        self._end_scale = self._normalize_range("end_scale", self.end_scale, minimum=0.0, inclusive_minimum=True)
         self._mean = self._normalize_range("mean", self.mean)
 
     def sample(

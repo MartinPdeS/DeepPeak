@@ -23,18 +23,14 @@ def _resolve_single_label_metrics(
 ) -> metrics.PeakAmplitudeDistribution:
     if label is None:
         if len(metrics_by_label) != 1:
-            raise ValueError(
-                "label must be provided when multiple detector entries are present."
-            )
+            raise ValueError("label must be provided when multiple detector entries are present.")
         return next(iter(metrics_by_label.values()))
 
     try:
         return metrics_by_label[label]
     except KeyError as error:
         available_labels = ", ".join(sorted(metrics_by_label))
-        raise ValueError(
-            f"Unknown label {label!r}. Available labels: {available_labels}."
-        ) from error
+        raise ValueError(f"Unknown label {label!r}. Available labels: {available_labels}.") from error
 
 
 def _detector_labels(detector: DetectorLabel) -> tuple[str, ...]:
@@ -55,17 +51,11 @@ def _extract_peak_amplitudes(
         recovered_amplitudes = getattr(detection, "amplitudes", None)
         if recovered_amplitudes is not None:
             recovered_amplitudes = np.asarray(recovered_amplitudes, dtype=float).ravel()
-            recovered_amplitudes = recovered_amplitudes[
-                np.isfinite(recovered_amplitudes)
-            ]
+            recovered_amplitudes = recovered_amplitudes[np.isfinite(recovered_amplitudes)]
             if recovered_amplitudes.size > 0:
                 return recovered_amplitudes
 
-        raise ValueError(
-            "cnn: recovered amplitudes are unavailable. "
-            "Provide cnn_amplitude_sigma_samples when analyzing the trace so CNN amplitude plots "
-            "use overlap-corrected amplitudes instead of raw signal samples."
-        )
+        raise ValueError("cnn: recovered amplitudes are unavailable. Provide cnn_amplitude_sigma_samples when analyzing the trace so CNN amplitude plots use overlap-corrected amplitudes instead of raw signal samples.")
 
     peak_indices = np.asarray(getattr(detection, "peaks", np.asarray([])), dtype=int)
     peak_indices = peak_indices[(peak_indices >= 0) & (peak_indices < values.size)]
@@ -116,34 +106,18 @@ def compute_peak_amplitude_distribution_metrics(
             use_recovered_amplitudes=(label == "cnn"),
         )
         if amplitudes.size == 0:
-            raise ValueError(
-                f"{label}: at least one detected peak amplitude is required."
-            )
+            raise ValueError(f"{label}: at least one detected peak amplitude is required.")
 
         mean_amplitude = float(np.mean(amplitudes))
         median_amplitude = float(np.median(amplitudes))
         minimum_amplitude = float(np.min(amplitudes))
         maximum_amplitude = float(np.max(amplitudes))
-        standard_deviation_amplitude = (
-            float(np.std(amplitudes, ddof=1)) if amplitudes.size > 1 else np.nan
-        )
-        coefficient_of_variation_amplitude = (
-            float(standard_deviation_amplitude / mean_amplitude)
-            if np.isfinite(standard_deviation_amplitude) and mean_amplitude != 0.0
-            else np.nan
-        )
-        skewness_amplitude = (
-            float(stats.skew(amplitudes, bias=False)) if amplitudes.size > 2 else np.nan
-        )
-        kurtosis_amplitude = (
-            float(stats.kurtosis(amplitudes, fisher=True, bias=False))
-            if amplitudes.size > 3
-            else np.nan
-        )
+        standard_deviation_amplitude = float(np.std(amplitudes, ddof=1)) if amplitudes.size > 1 else np.nan
+        coefficient_of_variation_amplitude = float(standard_deviation_amplitude / mean_amplitude) if np.isfinite(standard_deviation_amplitude) and mean_amplitude != 0.0 else np.nan
+        skewness_amplitude = float(stats.skew(amplitudes, bias=False)) if amplitudes.size > 2 else np.nan
+        kurtosis_amplitude = float(stats.kurtosis(amplitudes, fisher=True, bias=False)) if amplitudes.size > 3 else np.nan
 
-        fitted_normal_mean, fitted_normal_standard_deviation = stats.norm.fit(
-            amplitudes
-        )
+        fitted_normal_mean, fitted_normal_standard_deviation = stats.norm.fit(amplitudes)
         fitted_normal_mean = float(fitted_normal_mean)
         fitted_normal_standard_deviation = float(fitted_normal_standard_deviation)
 

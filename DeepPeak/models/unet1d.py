@@ -47,9 +47,7 @@ class UNet1D(BaseDeconvolver):
     seed: Optional[int] = None
 
     model: tf.keras.Model = field(init=False, repr=False, default=None)
-    history_: Optional[tf.keras.callbacks.History] = field(
-        init=False, repr=False, default=None
-    )
+    history_: Optional[tf.keras.callbacks.History] = field(init=False, repr=False, default=None)
 
     def __post_init__(self):
         if not isinstance(self.metrics, (tuple, list)):
@@ -113,16 +111,12 @@ class UNet1D(BaseDeconvolver):
                 skips[level],
                 name=f"decoder_match_{level}",
             )
-            x = layers.Concatenate(axis=-1, name=f"decoder_concat_{level}")(
-                [x, skips[level]]
-            )
+            x = layers.Concatenate(axis=-1, name=f"decoder_concat_{level}")([x, skips[level]])
             x = self._conv_block(x, filters, prefix=f"decoder_{level}")
 
         outputs = layers.Conv1D(1, 1, activation="linear", name="reconstruction")(x)
 
-        self.model = models.Model(
-            inputs=inputs, outputs=outputs, name="UNet1DDeconvolver"
-        )
+        self.model = models.Model(inputs=inputs, outputs=outputs, name="UNet1DDeconvolver")
         self.model.compile(
             optimizer=self.optimizer,
             loss=self.loss,
@@ -183,13 +177,7 @@ class UNet1D(BaseDeconvolver):
             instance = cls(
                 sequence_length=model.input_shape[1],
                 num_filters=model.get_layer("encoder_0_conv_a").filters,
-                num_levels=len(
-                    [
-                        layer
-                        for layer in model.layers
-                        if layer.name.startswith("encoder_pool_")
-                    ]
-                ),
+                num_levels=len([layer for layer in model.layers if layer.name.startswith("encoder_pool_")]),
                 kernel_size=model.get_layer("encoder_0_conv_a").kernel_size[0],
                 optimizer=model.optimizer,
                 loss=model.loss,
@@ -209,10 +197,7 @@ class UNet1D(BaseDeconvolver):
         with open(config_path, "r") as f:
             config = json.load(f)
 
-        metrics = [
-            _resolve_metric_identifier(metric, resolved_custom_objects)
-            for metric in config["metrics"]
-        ]
+        metrics = [_resolve_metric_identifier(metric, resolved_custom_objects) for metric in config["metrics"]]
         loss = _resolve_loss_identifier(config["loss"], resolved_custom_objects)
         optimizer = _deserialize_optimizer_identifier(
             config["optimizer"],

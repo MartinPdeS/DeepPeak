@@ -24,9 +24,7 @@ def test_plot_predictions_builds_requested_grid_and_overlays_target():
         x_values=np.arange(8),
     )
 
-    figure = plot_predictions(
-        FakeModel(), dataset, n_samples=5, n_columns=3, batch_size=4, show=False
-    )
+    figure = plot_predictions(FakeModel(), dataset, n_samples=5, n_columns=3, batch_size=4, show=False)
 
     assert len(figure.axes) == 6
     assert sum(axis.get_visible() for axis in figure.axes) == 5

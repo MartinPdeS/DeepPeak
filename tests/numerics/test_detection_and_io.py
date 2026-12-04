@@ -36,21 +36,15 @@ def test_solvers_reject_bad_shapes_and_orders():
 
 def test_non_maximum_suppression_result_and_plots():
     x = np.arange(128, dtype=float)
-    signal = np.exp(-0.5 * ((x - 32) / 3) ** 2) + 0.8 * np.exp(
-        -0.5 * ((x - 91) / 3) ** 2
-    )
-    detector = NonMaximumSuppression(
-        gaussian_sigma=3, threshold=0.5, maximum_number_of_pulses=3
-    )
+    signal = np.exp(-0.5 * ((x - 32) / 3) ** 2) + 0.8 * np.exp(-0.5 * ((x - 91) / 3) ** 2)
+    detector = NonMaximumSuppression(gaussian_sigma=3, threshold=0.5, maximum_number_of_pulses=3)
     result = detector.run(x, signal)
     np.testing.assert_allclose(result.peak_indices, [32, 91], atol=1)
     assert result.number_of_peaks == 2
     assert result.summary()["K_detected"] == 2
     assert result.to_dict()["signal"] is signal
     assert len(result.plot(show_kernel=True).axes) == 1
-    assert detector.full_width_half_maximum_to_sigma(2.35482) == pytest.approx(
-        1.0, rel=1e-4
-    )
+    assert detector.full_width_half_maximum_to_sigma(2.35482) == pytest.approx(1.0, rel=1e-4)
 
 
 def test_csv_trace_load_process_detect_and_plot(tmp_path):
@@ -78,6 +72,4 @@ def test_csv_trace_sigma_height_and_row_limit(tmp_path):
     path.write_text("Time,Channel A\nms,V\n0,0\n1,1\n2,0\n3,1\n", encoding="utf-8")
     trace = CsvTrace(path, n_rows=3)
     assert len(trace.x) == 3
-    assert trace._process_height("2sigma") == pytest.approx(
-        2 * trace.robust_sigma_from_diff()
-    )
+    assert trace._process_height("2sigma") == pytest.approx(2 * trace.robust_sigma_from_diff())

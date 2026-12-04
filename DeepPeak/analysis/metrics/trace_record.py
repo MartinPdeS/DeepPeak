@@ -187,18 +187,14 @@ class TraceRecord:
             x_label = "Sample index"
         elif x_axis == "time":
             if x_units not in _X_UNIT_CONFIG or x_units == "sample":
-                raise ValueError(
-                    f"x_units must be one of {[k for k in _X_UNIT_CONFIG if k != 'sample']}"
-                )
+                raise ValueError(f"x_units must be one of {[k for k in _X_UNIT_CONFIG if k != 'sample']}")
             time_scale, x_label = _X_UNIT_CONFIG[x_units]
             x_values = np.arange(signal.size, dtype=float) * float(self.dx) * time_scale
         else:
             raise ValueError('x_axis must be either "sample" or "time".')
 
         standard_peak_indices = np.asarray(self.standard.peaks, dtype=int)
-        standard_peak_indices = standard_peak_indices[
-            (standard_peak_indices >= 0) & (standard_peak_indices < signal.size)
-        ]
+        standard_peak_indices = standard_peak_indices[(standard_peak_indices >= 0) & (standard_peak_indices < signal.size)]
         standard_threshold = get_detection_threshold(self.standard)
 
         if ax is not None:
@@ -232,9 +228,7 @@ class TraceRecord:
             if x_axis == "sample":
                 standard_peak_x_values = standard_peak_indices.astype(float)
             else:
-                standard_peak_x_values = (
-                    standard_peak_indices.astype(float) * float(self.dx) * time_scale
-                )
+                standard_peak_x_values = standard_peak_indices.astype(float) * float(self.dx) * time_scale
             axis.scatter(
                 standard_peak_x_values,
                 signal[standard_peak_indices],
@@ -247,9 +241,7 @@ class TraceRecord:
                 rasterized=rasterize_dense_artists,
             )
 
-        figure.subplots_adjust(
-            left=0.10, right=0.97, bottom=0.14, top=0.88 if show_title else 0.95
-        )
+        figure.subplots_adjust(left=0.10, right=0.97, bottom=0.14, top=0.88 if show_title else 0.95)
         if xlim is not None:
             axis.set_xlim(xlim)
         if ylim is not None:
@@ -370,12 +362,8 @@ class TraceRecord:
         show_signal = plot_kwargs.pop("show_signal", True)
         show_prediction = plot_kwargs.pop("show_prediction", True)
         show_cnn_signal_peaks = plot_kwargs.pop("show_cnn_signal_peaks", False)
-        show_cnn_recovered_signal_peaks = plot_kwargs.pop(
-            "show_cnn_recovered_signal_peaks", False
-        )
-        show_cnn_reconstructed_trace = plot_kwargs.pop(
-            "show_cnn_reconstructed_trace", False
-        )
+        show_cnn_recovered_signal_peaks = plot_kwargs.pop("show_cnn_recovered_signal_peaks", False)
+        show_cnn_reconstructed_trace = plot_kwargs.pop("show_cnn_reconstructed_trace", False)
         show_cnn_prediction_peaks = plot_kwargs.pop("show_cnn_prediction_peaks", True)
         show_cnn_threshold = plot_kwargs.pop("show_cnn_threshold", True)
         show_legend = plot_kwargs.pop("show_legend", True)
@@ -384,12 +372,8 @@ class TraceRecord:
         title = plot_kwargs.pop("title", None)
         expected_particle_flow = plot_kwargs.pop("expected_particle_flow", None)
         show_throughput = plot_kwargs.pop("show_throughput", False)
-        throughput_template = plot_kwargs.pop(
-            "throughput_template", "Throughput: {label} / second"
-        )
-        throughput_label_formatter = plot_kwargs.pop(
-            "throughput_label_formatter", get_throughput_label
-        )
+        throughput_template = plot_kwargs.pop("throughput_template", "Throughput: {label} / second")
+        throughput_label_formatter = plot_kwargs.pop("throughput_label_formatter", get_throughput_label)
         suptitle_kwargs = dict(plot_kwargs.pop("suptitle_kwargs", {}))
         show_inset = plot_kwargs.pop("show_inset", False)
         inset_width = plot_kwargs.pop("inset_width", "52%")
@@ -430,9 +414,7 @@ class TraceRecord:
         dpi = plot_kwargs.pop("dpi", 300)
         if plot_kwargs:
             unexpected_arguments = ", ".join(sorted(plot_kwargs))
-            raise TypeError(
-                f"plot_wavenet_detection() got unexpected keyword argument(s): {unexpected_arguments}"
-            )
+            raise TypeError(f"plot_wavenet_detection() got unexpected keyword argument(s): {unexpected_arguments}")
 
         signal = np.asarray(self.signal).ravel()
         prediction = np.asarray(self.prediction).ravel()
@@ -448,67 +430,33 @@ class TraceRecord:
             time_scale = 1.0
         elif x_axis == "time":
             if x_units not in _X_UNIT_CONFIG or x_units == "sample":
-                raise ValueError(
-                    f"x_units must be one of {[k for k in _X_UNIT_CONFIG if k != 'sample']}"
-                )
+                raise ValueError(f"x_units must be one of {[k for k in _X_UNIT_CONFIG if k != 'sample']}")
             time_scale, x_label = _X_UNIT_CONFIG[x_units]
             x_values = np.arange(signal.size, dtype=float) * float(self.dx) * time_scale
-            prediction_x_values = (
-                np.arange(prediction.size, dtype=float) * float(self.dx) * time_scale
-            )
+            prediction_x_values = np.arange(prediction.size, dtype=float) * float(self.dx) * time_scale
         else:
             raise ValueError('x_axis must be either "sample" or "time".')
 
         cnn_peak_indices_for_signal = np.asarray(self.cnn.peaks, dtype=int)
-        cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[
-            (cnn_peak_indices_for_signal >= 0)
-            & (cnn_peak_indices_for_signal < signal.size)
-        ]
+        cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[(cnn_peak_indices_for_signal >= 0) & (cnn_peak_indices_for_signal < signal.size)]
         cnn_peak_indices_for_prediction = np.asarray(self.cnn.peaks, dtype=int)
-        cnn_peak_indices_for_prediction = cnn_peak_indices_for_prediction[
-            (cnn_peak_indices_for_prediction >= 0)
-            & (cnn_peak_indices_for_prediction < prediction.size)
-        ]
+        cnn_peak_indices_for_prediction = cnn_peak_indices_for_prediction[(cnn_peak_indices_for_prediction >= 0) & (cnn_peak_indices_for_prediction < prediction.size)]
         cnn_signal_peak_values = signal[cnn_peak_indices_for_signal]
-        cnn_signal_peak_label = (
-            f"CNN positions on signal ({cnn_peak_indices_for_signal.size})"
-        )
+        cnn_signal_peak_label = f"CNN positions on signal ({cnn_peak_indices_for_signal.size})"
         cnn_recovered_amplitudes = getattr(self.cnn, "amplitudes", None)
         reconstructed_trace = None
-        if (
-            (show_cnn_recovered_signal_peaks or show_cnn_reconstructed_trace)
-            and cnn_recovered_amplitudes is not None
-            and cnn_peak_indices_for_signal.size > 0
-        ):
-            cnn_recovered_amplitudes = np.asarray(
-                cnn_recovered_amplitudes, dtype=float
-            ).ravel()
-            if (
-                cnn_recovered_amplitudes.size
-                == np.asarray(self.cnn.peaks, dtype=int).size
-            ):
-                valid_signal_mask = (np.asarray(self.cnn.peaks, dtype=int) >= 0) & (
-                    np.asarray(self.cnn.peaks, dtype=int) < signal.size
-                )
-                recovered_signal_peak_values = cnn_recovered_amplitudes[
-                    valid_signal_mask
-                ]
+        if (show_cnn_recovered_signal_peaks or show_cnn_reconstructed_trace) and cnn_recovered_amplitudes is not None and cnn_peak_indices_for_signal.size > 0:
+            cnn_recovered_amplitudes = np.asarray(cnn_recovered_amplitudes, dtype=float).ravel()
+            if cnn_recovered_amplitudes.size == np.asarray(self.cnn.peaks, dtype=int).size:
+                valid_signal_mask = (np.asarray(self.cnn.peaks, dtype=int) >= 0) & (np.asarray(self.cnn.peaks, dtype=int) < signal.size)
+                recovered_signal_peak_values = cnn_recovered_amplitudes[valid_signal_mask]
                 finite_recovered_mask = np.isfinite(recovered_signal_peak_values)
-                cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[
-                    finite_recovered_mask
-                ]
-                recovered_baseline = float(
-                    getattr(self.cnn, "properties", {}).get("recovered_baseline", 0.0)
-                )
-                cnn_signal_peak_values = (
-                    recovered_signal_peak_values[finite_recovered_mask]
-                    + recovered_baseline
-                )
+                cnn_peak_indices_for_signal = cnn_peak_indices_for_signal[finite_recovered_mask]
+                recovered_baseline = float(getattr(self.cnn, "properties", {}).get("recovered_baseline", 0.0))
+                cnn_signal_peak_values = recovered_signal_peak_values[finite_recovered_mask] + recovered_baseline
                 cnn_signal_peak_label = f"CNN recovered amplitudes on signal ({cnn_peak_indices_for_signal.size})"
                 if show_cnn_reconstructed_trace:
-                    sigma_samples = getattr(self.cnn, "properties", {}).get(
-                        "recovered_sigma_samples"
-                    )
+                    sigma_samples = getattr(self.cnn, "properties", {}).get("recovered_sigma_samples")
                     if sigma_samples is not None and np.isfinite(float(sigma_samples)):
                         reconstructed_trace = reconstruct_gaussian_trace(
                             number_of_samples=signal.size,
@@ -566,16 +514,8 @@ class TraceRecord:
                 label="CNN threshold",
                 zorder=4,
             )
-        if (
-            show_cnn_signal_peaks or show_cnn_recovered_signal_peaks
-        ) and cnn_peak_indices_for_signal.size > 0:
-            cnn_signal_peak_x_values = (
-                cnn_peak_indices_for_signal.astype(float)
-                if x_axis == "sample"
-                else cnn_peak_indices_for_signal.astype(float)
-                * float(self.dx)
-                * time_scale
-            )
+        if (show_cnn_signal_peaks or show_cnn_recovered_signal_peaks) and cnn_peak_indices_for_signal.size > 0:
+            cnn_signal_peak_x_values = cnn_peak_indices_for_signal.astype(float) if x_axis == "sample" else cnn_peak_indices_for_signal.astype(float) * float(self.dx) * time_scale
             axis.scatter(
                 cnn_signal_peak_x_values,
                 cnn_signal_peak_values,
@@ -587,13 +527,7 @@ class TraceRecord:
                 rasterized=rasterize_dense_artists,
             )
         if show_cnn_prediction_peaks and cnn_peak_indices_for_prediction.size > 0:
-            cnn_prediction_peak_x_values = (
-                cnn_peak_indices_for_prediction.astype(float)
-                if x_axis == "sample"
-                else cnn_peak_indices_for_prediction.astype(float)
-                * float(self.dx)
-                * time_scale
-            )
+            cnn_prediction_peak_x_values = cnn_peak_indices_for_prediction.astype(float) if x_axis == "sample" else cnn_peak_indices_for_prediction.astype(float) * float(self.dx) * time_scale
             axis.scatter(
                 cnn_prediction_peak_x_values,
                 prediction[cnn_peak_indices_for_prediction],
@@ -638,52 +572,28 @@ class TraceRecord:
                 "x_axis": inset_plot_kwargs.pop("x_axis", x_axis),
                 "x_units": inset_plot_kwargs.pop("x_units", x_units),
                 "xlim": inset_plot_kwargs.pop("xlim", inset_xlim),
-                "ylim": inset_plot_kwargs.pop(
-                    "ylim", inset_ylim if inset_ylim is not None else ylim
-                ),
+                "ylim": inset_plot_kwargs.pop("ylim", inset_ylim if inset_ylim is not None else ylim),
                 "figsize": inset_plot_kwargs.pop("figsize", figsize),
                 "line_width": inset_plot_kwargs.pop("line_width", line_width),
                 "marker_size": inset_plot_kwargs.pop("marker_size", marker_size),
-                "threshold_line_width": inset_plot_kwargs.pop(
-                    "threshold_line_width", threshold_line_width
-                ),
+                "threshold_line_width": inset_plot_kwargs.pop("threshold_line_width", threshold_line_width),
                 "show_signal": inset_plot_kwargs.pop("show_signal", show_signal),
-                "show_prediction": inset_plot_kwargs.pop(
-                    "show_prediction", show_prediction
-                ),
-                "show_cnn_signal_peaks": inset_plot_kwargs.pop(
-                    "show_cnn_signal_peaks", show_cnn_signal_peaks
-                ),
-                "show_cnn_recovered_signal_peaks": inset_plot_kwargs.pop(
-                    "show_cnn_recovered_signal_peaks", show_cnn_recovered_signal_peaks
-                ),
-                "show_cnn_reconstructed_trace": inset_plot_kwargs.pop(
-                    "show_cnn_reconstructed_trace", show_cnn_reconstructed_trace
-                ),
-                "show_cnn_prediction_peaks": inset_plot_kwargs.pop(
-                    "show_cnn_prediction_peaks", show_cnn_prediction_peaks
-                ),
-                "show_cnn_threshold": inset_plot_kwargs.pop(
-                    "show_cnn_threshold", show_cnn_threshold
-                ),
+                "show_prediction": inset_plot_kwargs.pop("show_prediction", show_prediction),
+                "show_cnn_signal_peaks": inset_plot_kwargs.pop("show_cnn_signal_peaks", show_cnn_signal_peaks),
+                "show_cnn_recovered_signal_peaks": inset_plot_kwargs.pop("show_cnn_recovered_signal_peaks", show_cnn_recovered_signal_peaks),
+                "show_cnn_reconstructed_trace": inset_plot_kwargs.pop("show_cnn_reconstructed_trace", show_cnn_reconstructed_trace),
+                "show_cnn_prediction_peaks": inset_plot_kwargs.pop("show_cnn_prediction_peaks", show_cnn_prediction_peaks),
+                "show_cnn_threshold": inset_plot_kwargs.pop("show_cnn_threshold", show_cnn_threshold),
                 "show_legend": inset_plot_kwargs.pop("show_legend", False),
                 "show_grid": inset_plot_kwargs.pop("show_grid", inset_show_grid),
                 "show_title": inset_plot_kwargs.pop("show_title", False),
                 "title": inset_plot_kwargs.pop("title", None),
                 "signal_color": inset_plot_kwargs.pop("signal_color", signal_color),
-                "prediction_color": inset_plot_kwargs.pop(
-                    "prediction_color", prediction_color
-                ),
-                "reconstructed_trace_color": inset_plot_kwargs.pop(
-                    "reconstructed_trace_color", reconstructed_trace_color
-                ),
+                "prediction_color": inset_plot_kwargs.pop("prediction_color", prediction_color),
+                "reconstructed_trace_color": inset_plot_kwargs.pop("reconstructed_trace_color", reconstructed_trace_color),
                 "marker_color": inset_plot_kwargs.pop("marker_color", marker_color),
-                "threshold_color": inset_plot_kwargs.pop(
-                    "threshold_color", threshold_color
-                ),
-                "rasterize_dense_artists": inset_plot_kwargs.pop(
-                    "rasterize_dense_artists", rasterize_dense_artists
-                ),
+                "threshold_color": inset_plot_kwargs.pop("threshold_color", threshold_color),
+                "rasterize_dense_artists": inset_plot_kwargs.pop("rasterize_dense_artists", rasterize_dense_artists),
             }
             inset_call_kwargs.update(inset_plot_kwargs)
             self.plot_wavenet_detection(
@@ -707,9 +617,7 @@ class TraceRecord:
             default_suptitle_kwargs = {"x": 0.5, "y": 0.98}
             default_suptitle_kwargs.update(suptitle_kwargs)
             figure.suptitle(
-                throughput_template.format(
-                    flow=expected_particle_flow, label=throughput_label
-                ),
+                throughput_template.format(flow=expected_particle_flow, label=throughput_label),
                 **default_suptitle_kwargs,
             )
 
@@ -845,12 +753,8 @@ class TraceRecord:
         title = plot_kwargs.pop("title", None)
         expected_particle_flow = plot_kwargs.pop("expected_particle_flow", None)
         show_throughput = plot_kwargs.pop("show_throughput", False)
-        throughput_template = plot_kwargs.pop(
-            "throughput_template", "Throughput: {label} / second"
-        )
-        throughput_label_formatter = plot_kwargs.pop(
-            "throughput_label_formatter", get_throughput_label
-        )
+        throughput_template = plot_kwargs.pop("throughput_template", "Throughput: {label} / second")
+        throughput_label_formatter = plot_kwargs.pop("throughput_label_formatter", get_throughput_label)
         suptitle_kwargs = dict(plot_kwargs.pop("suptitle_kwargs", {}))
         show_inset = plot_kwargs.pop("show_inset", False)
         inset_width = plot_kwargs.pop("inset_width", "52%")
@@ -890,18 +794,14 @@ class TraceRecord:
         dpi = plot_kwargs.pop("dpi", 300)
         if plot_kwargs:
             unexpected_arguments = ", ".join(sorted(plot_kwargs))
-            raise TypeError(
-                f"plot_standard_detection_with_histogram() got unexpected keyword argument(s): {unexpected_arguments}"
-            )
+            raise TypeError(f"plot_standard_detection_with_histogram() got unexpected keyword argument(s): {unexpected_arguments}")
 
         signal = np.asarray(self.signal, dtype=float).ravel()
         if signal.size == 0:
             raise ValueError("Cannot plot an empty signal.")
 
         standard_peak_indices = np.asarray(self.standard.peaks, dtype=int)
-        standard_peak_indices = standard_peak_indices[
-            (standard_peak_indices >= 0) & (standard_peak_indices < signal.size)
-        ]
+        standard_peak_indices = standard_peak_indices[(standard_peak_indices >= 0) & (standard_peak_indices < signal.size)]
         standard_amplitudes = signal[standard_peak_indices]
         standard_amplitudes = standard_amplitudes[np.isfinite(standard_amplitudes)]
         histogram_bin_spec = histogram_bins if bins is None else bins
@@ -994,18 +894,12 @@ class TraceRecord:
                 "x_axis": inset_plot_kwargs.pop("x_axis", x_axis),
                 "x_units": inset_plot_kwargs.pop("x_units", x_units),
                 "xlim": inset_plot_kwargs.pop("xlim", inset_xlim),
-                "ylim": inset_plot_kwargs.pop(
-                    "ylim", inset_ylim if inset_ylim is not None else ylim
-                ),
+                "ylim": inset_plot_kwargs.pop("ylim", inset_ylim if inset_ylim is not None else ylim),
                 "figsize": inset_plot_kwargs.pop("figsize", figsize),
                 "line_width": inset_plot_kwargs.pop("line_width", line_width),
                 "marker_size": inset_plot_kwargs.pop("marker_size", marker_size),
-                "threshold_line_width": inset_plot_kwargs.pop(
-                    "threshold_line_width", threshold_line_width
-                ),
-                "show_threshold": inset_plot_kwargs.pop(
-                    "show_threshold", show_threshold
-                ),
+                "threshold_line_width": inset_plot_kwargs.pop("threshold_line_width", threshold_line_width),
+                "show_threshold": inset_plot_kwargs.pop("show_threshold", show_threshold),
                 "show_peaks": inset_plot_kwargs.pop("show_peaks", show_peaks),
                 "show_legend": inset_plot_kwargs.pop("show_legend", show_legend),
                 "show_grid": inset_plot_kwargs.pop("show_grid", inset_show_grid),
@@ -1013,12 +907,8 @@ class TraceRecord:
                 "title": inset_plot_kwargs.pop("title", None),
                 "signal_color": inset_plot_kwargs.pop("signal_color", signal_color),
                 "marker_color": inset_plot_kwargs.pop("marker_color", marker_color),
-                "threshold_color": inset_plot_kwargs.pop(
-                    "threshold_color", threshold_color
-                ),
-                "rasterize_dense_artists": inset_plot_kwargs.pop(
-                    "rasterize_dense_artists", rasterize_dense_artists
-                ),
+                "threshold_color": inset_plot_kwargs.pop("threshold_color", threshold_color),
+                "rasterize_dense_artists": inset_plot_kwargs.pop("rasterize_dense_artists", rasterize_dense_artists),
             }
             inset_kwargs.update(inset_plot_kwargs)
             self.plot_standard_detection(
@@ -1182,12 +1072,8 @@ class TraceRecord:
         show_signal = plot_kwargs.pop("show_signal", True)
         show_prediction = plot_kwargs.pop("show_prediction", True)
         show_cnn_signal_peaks = plot_kwargs.pop("show_cnn_signal_peaks", False)
-        show_cnn_recovered_signal_peaks = plot_kwargs.pop(
-            "show_cnn_recovered_signal_peaks", False
-        )
-        show_cnn_reconstructed_trace = plot_kwargs.pop(
-            "show_cnn_reconstructed_trace", False
-        )
+        show_cnn_recovered_signal_peaks = plot_kwargs.pop("show_cnn_recovered_signal_peaks", False)
+        show_cnn_reconstructed_trace = plot_kwargs.pop("show_cnn_reconstructed_trace", False)
         show_cnn_prediction_peaks = plot_kwargs.pop("show_cnn_prediction_peaks", True)
         show_cnn_threshold = plot_kwargs.pop("show_cnn_threshold", True)
         show_legend = plot_kwargs.pop("show_legend", True)
@@ -1196,12 +1082,8 @@ class TraceRecord:
         title = plot_kwargs.pop("title", None)
         expected_particle_flow = plot_kwargs.pop("expected_particle_flow", None)
         show_throughput = plot_kwargs.pop("show_throughput", False)
-        throughput_template = plot_kwargs.pop(
-            "throughput_template", "Throughput: {label} / second"
-        )
-        throughput_label_formatter = plot_kwargs.pop(
-            "throughput_label_formatter", get_throughput_label
-        )
+        throughput_template = plot_kwargs.pop("throughput_template", "Throughput: {label} / second")
+        throughput_label_formatter = plot_kwargs.pop("throughput_label_formatter", get_throughput_label)
         suptitle_kwargs = dict(plot_kwargs.pop("suptitle_kwargs", {}))
         show_inset = plot_kwargs.pop("show_inset", False)
         inset_width = plot_kwargs.pop("inset_width", "52%")
@@ -1243,9 +1125,7 @@ class TraceRecord:
         dpi = plot_kwargs.pop("dpi", 300)
         if plot_kwargs:
             unexpected_arguments = ", ".join(sorted(plot_kwargs))
-            raise TypeError(
-                f"plot_wavenet_detection_with_histogram() got unexpected keyword argument(s): {unexpected_arguments}"
-            )
+            raise TypeError(f"plot_wavenet_detection_with_histogram() got unexpected keyword argument(s): {unexpected_arguments}")
 
         signal = np.asarray(self.signal, dtype=float).ravel()
         prediction = np.asarray(self.prediction, dtype=float).ravel()
@@ -1266,13 +1146,9 @@ class TraceRecord:
             recovered_amplitudes = np.asarray(recovered_amplitudes, dtype=float).ravel()
             original_peak_indices = np.asarray(self.cnn.peaks, dtype=int)
             if recovered_amplitudes.size == original_peak_indices.size:
-                recovered_baseline = float(
-                    getattr(self.cnn, "properties", {}).get("recovered_baseline", 0.0)
-                )
+                recovered_baseline = float(getattr(self.cnn, "properties", {}).get("recovered_baseline", 0.0))
                 recovered_amplitudes = recovered_amplitudes[valid_peak_mask]
-                recovered_amplitudes = recovered_amplitudes[
-                    np.isfinite(recovered_amplitudes)
-                ]
+                recovered_amplitudes = recovered_amplitudes[np.isfinite(recovered_amplitudes)]
                 if recovered_amplitudes.size > 0:
                     cnn_amplitudes = recovered_amplitudes + recovered_baseline
 
@@ -1371,22 +1247,14 @@ class TraceRecord:
                 "x_axis": inset_plot_kwargs.pop("x_axis", x_axis),
                 "x_units": inset_plot_kwargs.pop("x_units", x_units),
                 "xlim": inset_plot_kwargs.pop("xlim", inset_xlim),
-                "ylim": inset_plot_kwargs.pop(
-                    "ylim", inset_ylim if inset_ylim is not None else ylim
-                ),
+                "ylim": inset_plot_kwargs.pop("ylim", inset_ylim if inset_ylim is not None else ylim),
                 "figsize": inset_plot_kwargs.pop("figsize", figsize),
                 "line_width": inset_plot_kwargs.pop("line_width", line_width),
                 "marker_size": inset_plot_kwargs.pop("marker_size", marker_size),
-                "threshold_line_width": inset_plot_kwargs.pop(
-                    "threshold_line_width", threshold_line_width
-                ),
+                "threshold_line_width": inset_plot_kwargs.pop("threshold_line_width", threshold_line_width),
                 "show_signal": inset_plot_kwargs.pop("show_signal", show_signal),
-                "show_prediction": inset_plot_kwargs.pop(
-                    "show_prediction", show_prediction
-                ),
-                "show_cnn_signal_peaks": inset_plot_kwargs.pop(
-                    "show_cnn_signal_peaks", show_cnn_signal_peaks
-                ),
+                "show_prediction": inset_plot_kwargs.pop("show_prediction", show_prediction),
+                "show_cnn_signal_peaks": inset_plot_kwargs.pop("show_cnn_signal_peaks", show_cnn_signal_peaks),
                 "show_cnn_recovered_signal_peaks": inset_plot_kwargs.pop(
                     "show_cnn_recovered_signal_peaks",
                     show_cnn_recovered_signal_peaks,
@@ -1395,30 +1263,18 @@ class TraceRecord:
                     "show_cnn_reconstructed_trace",
                     show_cnn_reconstructed_trace,
                 ),
-                "show_cnn_prediction_peaks": inset_plot_kwargs.pop(
-                    "show_cnn_prediction_peaks", show_cnn_prediction_peaks
-                ),
-                "show_cnn_threshold": inset_plot_kwargs.pop(
-                    "show_cnn_threshold", show_cnn_threshold
-                ),
+                "show_cnn_prediction_peaks": inset_plot_kwargs.pop("show_cnn_prediction_peaks", show_cnn_prediction_peaks),
+                "show_cnn_threshold": inset_plot_kwargs.pop("show_cnn_threshold", show_cnn_threshold),
                 "show_legend": inset_plot_kwargs.pop("show_legend", show_legend),
                 "show_grid": inset_plot_kwargs.pop("show_grid", inset_show_grid),
                 "show_title": inset_plot_kwargs.pop("show_title", False),
                 "title": inset_plot_kwargs.pop("title", None),
                 "signal_color": inset_plot_kwargs.pop("signal_color", signal_color),
-                "prediction_color": inset_plot_kwargs.pop(
-                    "prediction_color", prediction_color
-                ),
-                "reconstructed_trace_color": inset_plot_kwargs.pop(
-                    "reconstructed_trace_color", reconstructed_trace_color
-                ),
+                "prediction_color": inset_plot_kwargs.pop("prediction_color", prediction_color),
+                "reconstructed_trace_color": inset_plot_kwargs.pop("reconstructed_trace_color", reconstructed_trace_color),
                 "marker_color": inset_plot_kwargs.pop("marker_color", marker_color),
-                "threshold_color": inset_plot_kwargs.pop(
-                    "threshold_color", threshold_color
-                ),
-                "rasterize_dense_artists": inset_plot_kwargs.pop(
-                    "rasterize_dense_artists", rasterize_dense_artists
-                ),
+                "threshold_color": inset_plot_kwargs.pop("threshold_color", threshold_color),
+                "rasterize_dense_artists": inset_plot_kwargs.pop("rasterize_dense_artists", rasterize_dense_artists),
             }
             inset_kwargs.update(inset_plot_kwargs)
             self.plot_wavenet_detection(

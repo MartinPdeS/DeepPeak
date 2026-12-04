@@ -35,9 +35,7 @@ def test_generator_accepts_gaussian_noise_object():
 
     clean_signals = _collapse(np.asarray(clean.signals))
     noisy_signals = _collapse(np.asarray(noisy.signals))
-    assert np.mean(np.var(noisy_signals, axis=1)) > np.mean(
-        np.var(clean_signals, axis=1)
-    )
+    assert np.mean(np.var(noisy_signals, axis=1)) > np.mean(np.var(clean_signals, axis=1))
 
 
 def test_generator_accepts_laplace_noise_object():
@@ -75,9 +73,7 @@ def test_nonstationary_gaussian_noise_increases_variance_across_trace():
     noise = NonstationaryGaussianNoise(std=0.1, end_scale=3.0)
     samples = noise.sample((2000, 128), rng=np.random.default_rng(10))
 
-    assert np.mean(np.var(samples[:, -16:], axis=1)) > 5.0 * np.mean(
-        np.var(samples[:, :16], axis=1)
-    )
+    assert np.mean(np.var(samples[:, -16:], axis=1)) > 5.0 * np.mean(np.var(samples[:, :16], axis=1))
 
 
 def test_generator_applies_instrument_response_baseline_saturation_and_quantization():

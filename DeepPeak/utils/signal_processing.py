@@ -15,9 +15,7 @@ def filter_with_wavelet_transform(
     try:
         import pywt  # type: ignore
     except ImportError as error:
-        raise ImportError(
-            "filter_with_wavelet_transform requires the optional 'PyWavelets' dependency."
-        ) from error
+        raise ImportError("filter_with_wavelet_transform requires the optional 'PyWavelets' dependency.") from error
 
     signals = np.atleast_2d(np.asarray(signals, dtype=float))
     if low_boundary < 1 or high_boundary < low_boundary:
@@ -27,18 +25,14 @@ def filter_with_wavelet_transform(
     scale_mask = (all_scales >= low_boundary) & (all_scales <= high_boundary)
     number_of_selected_scales = int(np.sum(scale_mask))
     if number_of_selected_scales == 0:
-        raise ValueError(
-            "The requested scale range does not overlap the available scales."
-        )
+        raise ValueError("The requested scale range does not overlap the available scales.")
 
     coefficients = np.stack(
         [pywt.cwt(signal, all_scales, kernel)[0] for signal in signals],
         axis=0,
     )
     filtered_coefficients = coefficients * scale_mask[None, :, None]
-    filtered_signals = np.sum(filtered_coefficients, axis=1) / np.sqrt(
-        number_of_selected_scales
-    )
+    filtered_signals = np.sum(filtered_coefficients, axis=1) / np.sqrt(number_of_selected_scales)
 
     return filtered_signals, coefficients
 
@@ -109,9 +103,7 @@ def segment_signal(
 
     stride = int(stride)
     if not (1 <= stride <= window_size):
-        raise ValueError(
-            f"stride must satisfy 1 <= stride <= window_size, got stride={stride}."
-        )
+        raise ValueError(f"stride must satisfy 1 <= stride <= window_size, got stride={stride}.")
 
     starts = np.arange(0, flattened.size - window_size + 1, stride)
     windows = np.stack([flattened[s : s + window_size] for s in starts])
