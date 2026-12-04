@@ -48,19 +48,19 @@ include = ["DeepPeak", "DeepPeak.*"]
 "*" = ["*.h5", "**/*.h5"]
 
 [project.optional-dependencies]
-release = ["martinpdes-maintenance==0.2.4"]
+release = ["martinpdes-maintenance"]
 ml = [
     "tensorflow>=2.16",
     "scikit-learn>=1.4",
 ]
 
-testing = ["martinpdes-maintenance[testing]==0.2.4"]
+testing = ["martinpdes-maintenance[testing]"]
 
 documentation = [
-    "MartinPdeS-docs==0.6.1",
+    "MartinPdeS-docs",
 ]
 
-dev = ["martinpdes-maintenance[quality]==0.2.4", "flake8 ==7.3.0"]
+dev = ["martinpdes-maintenance[quality]"]
 
 [tool.mps-maintenance]
 version-file = "DeepPeak/_version.py"
@@ -69,4 +69,4 @@ conda-recipe = "conda.recipe/meta.yaml"
 citation = "CITATION.cff"
 
 [dependency-groups]
-readme = ["martinpdes-maintenance==0.2.4"]
+readme = ["martinpdes-maintenance"]
