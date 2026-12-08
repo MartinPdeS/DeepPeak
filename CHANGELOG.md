@@ -19,6 +19,13 @@ All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
 - Compatibility adapters, legacy analyzer aliases, combined dilution-series arguments, and legacy notebooks.
 
+## 0.6.0
+
+- Detect events in one trace with `detect_peaks` and inspect their sample indices, observed values, and widths.
+- CSV processing steps compose. CSV peak detection returns a `DetectionResult` and treats height and prominence as separate criteria.
+- Pipelines require a detector. Downstream analysis receives the trace and detection result.
+- Browse examples by task, including waveform reconstruction and training on overlapping pulse pairs.
+
 ## 0.2.0
 
 - Established Packlab-style automated versioning, tagging, and release workflows.
