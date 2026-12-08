@@ -20,7 +20,7 @@ Install ``DeepPeak[ml]`` to run the example.
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.signal import find_peaks
-from DeepPeak import TrainingConfig, WaveNet, WeightedBinaryCrossentropy
+from DeepPeak.models import TrainingConfig, WaveNet, WeightedBinaryCrossentropy
 
 samples = np.arange(128)
 

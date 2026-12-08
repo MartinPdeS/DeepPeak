@@ -18,7 +18,8 @@ input and the known clean waveform. Install the optional dependencies with
 # network learn absolute pulse heights.
 import matplotlib.pyplot as plt
 import numpy as np
-from DeepPeak import Gaussian, SignalGenerator, TrainingConfig, UniformCount, WaveNet
+from DeepPeak import Gaussian, SignalGenerator, UniformCount
+from DeepPeak.models import TrainingConfig, WaveNet
 
 generator = SignalGenerator(sequence_length=128)
 settings = dict(
