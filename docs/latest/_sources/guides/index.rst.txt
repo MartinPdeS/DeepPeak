@@ -5,5 +5,6 @@ Task-oriented guides
    :maxdepth: 1
 
    synthetic_traces
+   /neural_workflow
    train_wavenet
    experimental_traces

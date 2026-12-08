@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DeepPeak.analysis.wavenet_trace &#8212; DeepPeak 0.5.9 documentation</title>
+    <title>DeepPeak.analysis.wavenet_trace &#8212; DeepPeak 0.6.1 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/branding.css?v=31c1c469" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/branding.css?v=3549c3e0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=93eceeb8"></script>
+    <script src="../../../_static/documentation_options.js?v=74e82e83"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.9" />
+  <meta name="docsearch:version" content="0.6.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -191,8 +191,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
   </a>
 </li>
 
@@ -360,8 +360,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
   </a>
 </li>
 
@@ -534,7 +534,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="kn">import</span> <span class="n">processing</span><span class="p">,</span> <span class="n">utils</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.detection.peak_locator</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_peaks_prominence</span><span class="p">,</span> <span class="n">find_peaks_standard</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.detection.classical</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_peaks</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.io.trace_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">CsvTrace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.core.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionResult</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionConfig</span>
@@ -542,7 +542,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AnalysisStateError</span><span class="p">,</span>
     <span class="n">InvalidConfigurationError</span><span class="p">,</span>
-    <span class="n">InvalidDetectorError</span><span class="p">,</span>
     <span class="n">MissingDetectorError</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -552,6 +551,8 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_BaseTraceAnalyzer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Shared processed-trace utilities used by standard and CNN analyzers."""</span>
+
+    <span class="n">_window_optional</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_infer_sequence_length</span><span class="p">(</span>
@@ -765,7 +766,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">wavenet</span> <span class="o">=</span> <span class="n">wavenet</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">detection_config</span> <span class="o">=</span> <span class="n">config</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">WaveNetAnalyzerConfig</span><span class="p">(</span>
-            <span class="n">sequence_length</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_infer_sequence_length</span><span class="p">(</span><span class="n">wavenet</span><span class="p">,</span> <span class="n">sequence_length</span><span class="o">=</span><span class="n">sequence_length</span><span class="p">),</span>
+            <span class="n">sequence_length</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_window_optional</span> <span class="ow">and</span> <span class="n">sequence_length</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">wavenet</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_infer_sequence_length</span><span class="p">(</span><span class="n">wavenet</span><span class="p">,</span> <span class="n">sequence_length</span><span class="o">=</span><span class="n">sequence_length</span><span class="p">)),</span>
             <span class="n">signal_normalization</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">signal_normalization</span><span class="p">),</span>
             <span class="n">prediction_sampling_rate_hz</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">prediction_sampling_rate_hz</span><span class="p">),</span>
         <span class="p">)</span>
@@ -813,7 +814,7 @@
         <span class="k">if</span> <span class="n">low_pass</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">data</span><span class="o">.</span><span class="n">low_pass_filter</span><span class="p">(</span><span class="n">low_pass</span><span class="p">)</span>
 
-        <span class="n">signal</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">process_signal</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sequence_length</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">)</span>
+        <span class="n">signal</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">process_signal</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sequence_length</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y_processed</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">dx</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
@@ -829,40 +830,13 @@
             <span class="n">amplitudes</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_detection_kwargs</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-        <span class="n">kwargs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Resolve threshold-related detection settings into explicit kwargs."""</span>
-
-        <span class="n">resolved_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">threshold</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">sigma</span> <span class="o">=</span> <span class="n">resolved_kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"sigma"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">hysteresis</span> <span class="o">=</span> <span class="n">resolved_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hysteresis"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">sigma</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">flattened_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-            <span class="n">sigma_noise</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">robust_sigma_from_diff</span><span class="p">(</span><span class="n">flattened_values</span><span class="p">)</span>
-            <span class="n">signal_median</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">flattened_values</span><span class="p">))</span>
-            <span class="n">threshold</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span> <span class="o">*</span> <span class="n">sigma_noise</span> <span class="o">+</span> <span class="n">signal_median</span><span class="p">)</span>
-            <span class="n">resolved_kwargs</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">=</span> <span class="n">threshold</span>
-            <span class="k">if</span> <span class="n">hysteresis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">resolved_kwargs</span><span class="p">[</span><span class="s2">"hysteresis"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">hysteresis</span><span class="p">)</span> <span class="o">*</span> <span class="n">sigma_noise</span> <span class="o">+</span> <span class="n">signal_median</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="s2">"height"</span> <span class="ow">in</span> <span class="n">resolved_kwargs</span> <span class="ow">and</span> <span class="n">resolved_kwargs</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">threshold</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">resolved_kwargs</span><span class="p">[</span><span class="s2">"height"</span><span class="p">])</span>
-
-        <span class="n">hysteresis</span> <span class="o">=</span> <span class="n">resolved_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hysteresis"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">threshold</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">hysteresis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">hysteresis</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">threshold</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">InvalidConfigurationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"hysteresis must be &lt;= the resolved detection threshold (or None). Got hysteresis=</span><span class="si">{</span><span class="n">hysteresis</span><span class="si">}</span><span class="s2"> and threshold=</span><span class="si">{</span><span class="n">threshold</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">resolved_kwargs</span><span class="p">,</span> <span class="n">threshold</span>
-
 
 <div class="viewcode-block" id="StandardTraceAnalyzer">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.StandardTraceAnalyzer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StandardTraceAnalyzer</span><span class="p">(</span><span class="n">_BaseTraceAnalyzer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Analyze one processed trace with the standard peak detector only."""</span>
+
+    <span class="n">_window_optional</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -893,46 +867,16 @@
 
 <div class="viewcode-block" id="StandardTraceAnalyzer.detect">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.StandardTraceAnalyzer.detect">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">Trace</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">detector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"standard"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DetectionResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Detect standard peaks from a canonical :class:`~DeepPeak.core.Trace`."""</span>
-
-        <span class="k">if</span> <span class="n">detector</span> <span class="o">!=</span> <span class="s2">"standard"</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">InvalidDetectorError</span><span class="p">(</span><span class="s1">'StandardTraceAnalyzer only supports detector="standard".'</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_standard_peaks</span><span class="p">(</span><span class="n">trace</span><span class="o">.</span><span class="n">signal</span><span class="p">)</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">Trace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DetectionResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Detect classical events on the supplied trace."""</span>
+        <span class="k">return</span> <span class="n">detect_peaks</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">std_trigger</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="StandardTraceAnalyzer.detect_standard_peaks">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.StandardTraceAnalyzer.detect_standard_peaks">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">detect_standard_peaks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DetectionResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Run the standard peak detector on the processed signal."""</span>
-
-        <span class="n">flattened_signal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-        <span class="n">working_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">std_kwargs</span><span class="p">)</span>
-        <span class="n">min_prominence</span> <span class="o">=</span> <span class="n">working_kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"prominence"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">min_prominence</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">wlen</span> <span class="o">=</span> <span class="n">working_kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"wlen"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="n">peaks</span><span class="p">,</span> <span class="n">properties</span> <span class="o">=</span> <span class="n">find_peaks_prominence</span><span class="p">(</span>
-                <span class="n">flattened_signal</span><span class="p">,</span>
-                <span class="n">min_prominence</span><span class="o">=</span><span class="n">min_prominence</span><span class="p">,</span>
-                <span class="n">wlen</span><span class="o">=</span><span class="n">wlen</span><span class="p">,</span>
-                <span class="n">pulse_polarity</span><span class="o">=</span><span class="n">working_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pulse_polarity"</span><span class="p">,</span> <span class="s2">"positive"</span><span class="p">),</span>
-                <span class="n">holdoff_samples</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">working_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"holdoff_samples"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
-            <span class="p">)</span>
-            <span class="n">threshold</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="n">detection_kwargs</span> <span class="o">=</span> <span class="n">working_kwargs</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">working_kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"wlen"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="n">detection_kwargs</span><span class="p">,</span> <span class="n">threshold</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_detection_kwargs</span><span class="p">(</span><span class="n">flattened_signal</span><span class="p">,</span> <span class="n">working_kwargs</span><span class="p">)</span>
-            <span class="n">peaks</span><span class="p">,</span> <span class="n">properties</span> <span class="o">=</span> <span class="n">find_peaks_standard</span><span class="p">(</span><span class="n">flattened_signal</span><span class="p">,</span> <span class="o">**</span><span class="n">detection_kwargs</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">DetectionResult</span><span class="p">(</span>
-            <span class="n">peaks</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">peaks</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
-            <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">,</span>
-            <span class="n">peak_count</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">peaks</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
-            <span class="n">detection_kwargs</span><span class="o">=</span><span class="n">detection_kwargs</span><span class="p">,</span>
-            <span class="n">threshold</span><span class="o">=</span><span class="n">threshold</span><span class="p">,</span>
-        <span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Run the classical detector on consecutive processed windows."""</span>
+        <span class="k">return</span> <span class="n">detect_peaks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">trigger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">std_trigger</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="StandardTraceAnalyzer.analyze_processed_signal">
@@ -948,7 +892,9 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">metrics</span><span class="o">.</span><span class="n">TraceRecord</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Run the standard single-trace analysis pipeline and return a record."""</span>
 
-        <span class="n">signal_batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coerce_signal_batch</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">)</span>
+        <span class="n">signal_batch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">signal_batch</span><span class="o">.</span><span class="n">ndim</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Expected one trace or consecutive windows."</span><span class="p">)</span>
         <span class="n">standard</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_standard_peaks</span><span class="p">(</span><span class="n">signal_batch</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_trace_record</span><span class="p">(</span>
             <span class="n">signal_batch</span><span class="o">=</span><span class="n">signal_batch</span><span class="p">,</span>
@@ -1008,11 +954,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_cluster_radius_sigma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_cluster_radius_sigma</span><span class="p">(</span><span class="n">cnn_amplitude_cluster_radius_sigma</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_baseline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_optional_amplitude_baseline</span><span class="p">(</span><span class="n">cnn_amplitude_baseline</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">Trace</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">detector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cnn"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DetectionResult</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">Trace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DetectionResult</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Detect CNN peaks from a canonical :class:`~DeepPeak.core.Trace`."""</span>
 
-        <span class="k">if</span> <span class="n">detector</span> <span class="o">!=</span> <span class="s2">"cnn"</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">InvalidDetectorError</span><span class="p">(</span><span class="s1">'NeuralTraceAnalyzer only supports detector="cnn".'</span><span class="p">)</span>
         <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">analyze_processed_signal</span><span class="p">(</span>
             <span class="n">trace</span><span class="o">.</span><span class="n">signal</span><span class="p">,</span>
             <span class="n">dx</span><span class="o">=</span><span class="n">trace</span><span class="o">.</span><span class="n">dx</span><span class="p">,</span>
@@ -1083,27 +1027,15 @@
 <span class="w">        </span><span class="sd">"""Postprocess a prediction and detect peaks on the resulting 1D signal."""</span>
 
         <span class="n">postprocessed_prediction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">postprocess_prediction</span><span class="p">(</span><span class="n">prediction</span><span class="p">)</span>
-        <span class="n">working_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_kwargs</span><span class="p">)</span>
-        <span class="n">min_prominence</span> <span class="o">=</span> <span class="n">working_kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"prominence"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">min_prominence</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">wlen</span> <span class="o">=</span> <span class="n">working_kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"wlen"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="n">peaks</span><span class="p">,</span> <span class="n">properties</span> <span class="o">=</span> <span class="n">find_peaks_prominence</span><span class="p">(</span>
-                <span class="n">postprocessed_prediction</span><span class="p">,</span>
-                <span class="n">min_prominence</span><span class="o">=</span><span class="n">min_prominence</span><span class="p">,</span>
-                <span class="n">wlen</span><span class="o">=</span><span class="n">wlen</span><span class="p">,</span>
-                <span class="n">pulse_polarity</span><span class="o">=</span><span class="n">working_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pulse_polarity"</span><span class="p">,</span> <span class="s2">"positive"</span><span class="p">),</span>
-                <span class="n">holdoff_samples</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">working_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"holdoff_samples"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
-            <span class="p">)</span>
-            <span class="n">threshold</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">working_kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"wlen"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="n">working_kwargs</span><span class="p">,</span> <span class="n">threshold</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_detection_kwargs</span><span class="p">(</span><span class="n">postprocessed_prediction</span><span class="p">,</span> <span class="n">working_kwargs</span><span class="p">)</span>
-            <span class="n">peaks</span><span class="p">,</span> <span class="n">properties</span> <span class="o">=</span> <span class="n">find_peaks_standard</span><span class="p">(</span><span class="n">postprocessed_prediction</span><span class="p">,</span> <span class="o">**</span><span class="n">working_kwargs</span><span class="p">)</span>
+        <span class="n">detection</span> <span class="o">=</span> <span class="n">detect_peaks</span><span class="p">(</span><span class="n">postprocessed_prediction</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_trigger</span><span class="p">)</span>
+        <span class="n">peaks</span> <span class="o">=</span> <span class="n">detection</span><span class="o">.</span><span class="n">peak_indices</span>
+        <span class="n">properties</span> <span class="o">=</span> <span class="n">detection</span><span class="o">.</span><span class="n">properties</span>
+        <span class="n">properties</span><span class="p">[</span><span class="s2">"peak_scores"</span><span class="p">]</span> <span class="o">=</span> <span class="n">properties</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"peak_values"</span><span class="p">)</span>
         <span class="n">amplitudes</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">amplitude_baseline</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="k">if</span> <span class="n">signal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">flattened_signal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="n">properties</span><span class="p">[</span><span class="s2">"peak_values"</span><span class="p">]</span> <span class="o">=</span> <span class="n">flattened_signal</span><span class="p">[</span><span class="n">peaks</span><span class="p">]</span>
             <span class="n">amplitude_baseline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_amplitude_baseline</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_baseline</span><span class="p">,</span>
                 <span class="n">flattened_signal</span><span class="p">,</span>
@@ -1114,20 +1046,12 @@
                 <span class="n">sigma_samples</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_sigma_samples</span><span class="p">,</span>
                 <span class="n">cluster_radius_sigma</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_cluster_radius_sigma</span><span class="p">,</span>
             <span class="p">)</span>
-        <span class="n">detection_properties</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_sigma_samples</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">detection_properties</span><span class="p">[</span><span class="s2">"recovered_sigma_samples"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_sigma_samples</span><span class="p">)</span>
-            <span class="n">detection_properties</span><span class="p">[</span><span class="s2">"recovered_cluster_radius_sigma"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_cluster_radius_sigma</span><span class="p">)</span>
-            <span class="n">detection_properties</span><span class="p">[</span><span class="s2">"recovered_baseline"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">amplitude_baseline</span><span class="p">)</span>
+            <span class="n">properties</span><span class="p">[</span><span class="s2">"recovered_sigma_samples"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_sigma_samples</span><span class="p">)</span>
+            <span class="n">properties</span><span class="p">[</span><span class="s2">"recovered_cluster_radius_sigma"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_cluster_radius_sigma</span><span class="p">)</span>
+            <span class="n">properties</span><span class="p">[</span><span class="s2">"recovered_baseline"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">amplitude_baseline</span><span class="p">)</span>
 
-        <span class="n">detection</span> <span class="o">=</span> <span class="n">DetectionResult</span><span class="p">(</span>
-            <span class="n">peaks</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">peaks</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
-            <span class="n">properties</span><span class="o">=</span><span class="n">detection_properties</span><span class="p">,</span>
-            <span class="n">peak_count</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">peaks</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
-            <span class="n">detection_kwargs</span><span class="o">=</span><span class="n">working_kwargs</span><span class="p">,</span>
-            <span class="n">threshold</span><span class="o">=</span><span class="n">threshold</span><span class="p">,</span>
-            <span class="n">amplitudes</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="n">detection</span><span class="o">.</span><span class="n">amplitudes</span> <span class="o">=</span> <span class="n">amplitudes</span>
         <span class="k">return</span> <span class="n">postprocessed_prediction</span><span class="p">,</span> <span class="n">detection</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_predict_with_stride</span><span class="p">(</span>
@@ -1205,25 +1129,18 @@
 <span class="sd">            used.</span>
 <span class="sd">        """</span>
 
+        <span class="n">flat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">stride</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">flat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-            <span class="n">merged_pred</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_predict_with_stride</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">stride</span><span class="p">))</span>
-            <span class="c1"># Re-segment into non-overlapping windows so the rest of the</span>
-            <span class="c1"># pipeline (amplitude recovery, record building) is unchanged.</span>
-            <span class="n">signal_batch</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">segment_signal</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">)</span>
-            <span class="n">padded_pred</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">segment_signal</span><span class="p">(</span><span class="n">merged_pred</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">)</span>
-            <span class="n">prediction</span><span class="p">,</span> <span class="n">cnn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_cnn_peaks</span><span class="p">(</span><span class="n">padded_pred</span><span class="p">,</span> <span class="n">signal</span><span class="o">=</span><span class="n">signal_batch</span><span class="p">)</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_predict_with_stride</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">stride</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">flat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-            <span class="n">norm_flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize_flat_signal</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span>
-            <span class="n">signal_batch</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">segment_signal</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">)</span>
-            <span class="n">norm_batch</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">segment_signal</span><span class="p">(</span><span class="n">norm_flat</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">)</span>
-            <span class="n">norm_batch</span> <span class="o">=</span> <span class="n">norm_batch</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-            <span class="n">raw_prediction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">norm_batch</span><span class="p">)</span>
-            <span class="n">prediction</span><span class="p">,</span> <span class="n">cnn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_cnn_peaks</span><span class="p">(</span><span class="n">raw_prediction</span><span class="p">,</span> <span class="n">signal</span><span class="o">=</span><span class="n">signal_batch</span><span class="p">)</span>
+            <span class="n">normalized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize_flat_signal</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span>
+            <span class="n">windows</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">segment_signal</span><span class="p">(</span><span class="n">normalized</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">)</span>
+            <span class="n">model_input</span> <span class="o">=</span> <span class="n">windows</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">model_input</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[:</span> <span class="n">flat</span><span class="o">.</span><span class="n">size</span><span class="p">]</span>
+        <span class="n">prediction</span><span class="p">,</span> <span class="n">cnn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_cnn_peaks</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">signal</span><span class="o">=</span><span class="n">flat</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_trace_record</span><span class="p">(</span>
-            <span class="n">signal_batch</span><span class="o">=</span><span class="n">signal_batch</span><span class="p">,</span>
+            <span class="n">signal_batch</span><span class="o">=</span><span class="n">flat</span><span class="p">,</span>
             <span class="n">dx</span><span class="o">=</span><span class="n">dx</span><span class="p">,</span>
             <span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span>
             <span class="n">dilution</span><span class="o">=</span><span class="n">dilution</span><span class="p">,</span>
@@ -1297,25 +1214,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_sigma_samples</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cnn_analyzer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">cnn_analyzer</span><span class="o">.</span><span class="n">cnn_amplitude_sigma_samples</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_cluster_radius_sigma</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cnn_analyzer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">cnn_analyzer</span><span class="o">.</span><span class="n">cnn_amplitude_cluster_radius_sigma</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cnn_amplitude_baseline</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cnn_analyzer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">cnn_analyzer</span><span class="o">.</span><span class="n">cnn_amplitude_baseline</span>
-
-<div class="viewcode-block" id="TraceAnalyzer.detect">
-<a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.TraceAnalyzer.detect">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">Trace</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">detector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"standard"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DetectionResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Detect peaks from a canonical trace using the selected detector."""</span>
-
-        <span class="k">if</span> <span class="n">detector</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"standard"</span><span class="p">,</span> <span class="s2">"cnn"</span><span class="p">}:</span>
-            <span class="k">raise</span> <span class="n">InvalidDetectorError</span><span class="p">(</span><span class="s1">'detector must be either "standard" or "cnn".'</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">detector</span> <span class="o">==</span> <span class="s2">"standard"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_standard_peaks</span><span class="p">(</span><span class="n">trace</span><span class="o">.</span><span class="n">signal</span><span class="p">)</span>
-        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">analyze_processed_signal</span><span class="p">(</span>
-            <span class="n">trace</span><span class="o">.</span><span class="n">signal</span><span class="p">,</span>
-            <span class="n">dx</span><span class="o">=</span><span class="n">trace</span><span class="o">.</span><span class="n">dx</span><span class="p">,</span>
-            <span class="n">filename</span><span class="o">=</span><span class="n">trace</span><span class="o">.</span><span class="n">filename</span> <span class="ow">or</span> <span class="s2">"&lt;memory&gt;"</span><span class="p">,</span>
-            <span class="n">include_standard</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">include_cnn</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="n">record</span><span class="o">.</span><span class="n">cnn</span></div>
-
 
 <div class="viewcode-block" id="TraceAnalyzer.detect_standard_peaks">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.TraceAnalyzer.detect_standard_peaks">[docs]</a>

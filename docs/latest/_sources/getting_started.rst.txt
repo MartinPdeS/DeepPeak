@@ -1,53 +1,20 @@
 Getting started
 ================
 
-DeepPeak workflows are built from four kinds of objects:
-
-* ``Trace`` stores one signal and its sampling information.
-* detector analyzers produce ``DetectionResult`` or a ``TraceRecord``;
-* metric functions produce ``MetricResult`` and series summaries;
-* plotting functions consume results and return Matplotlib figures.
-
-This separation makes it possible to run numerical pipelines on a server and
-decide later whether, where, and how to render a figure.
-
-The smallest complete workflow
-------------------------------
-
-The following example generates a trace, detects peaks, and plots the result.
-The ``PlotConfig`` explicitly disables display, which is the recommended
-default for scripts, CI, and documentation builds.
+Detect peaks in one trace
+-------------------------
 
 .. code-block:: python
 
-   import numpy as np
+   from DeepPeak import HeightPeakTrigger, Trace, detect_peaks
 
-   from DeepPeak.core import DetectionConfig, PlotConfig, Trace
-   from DeepPeak.detection import HeightPeakTrigger
-   from DeepPeak.analysis import StandardTraceAnalyzer
-   from DeepPeak.plotting import standard_detection
+   trace = Trace(signal=[0.0, 0.2, 1.4, 0.1, 0.0], dx=1e-6)
+   events = detect_peaks(trace, trigger=HeightPeakTrigger(height=1.0))
+   times_seconds = trace.coordinates(events.peak_indices)  # [2e-6]
+   observed_values = events.peak_values                    # [1.4]
 
-   signal = np.zeros(500)
-   signal[[100, 300]] = [1.0, 0.8]
-   trace = Trace(signal=signal, dx=1e-6)
-
-   config = DetectionConfig(
-       trigger=HeightPeakTrigger(height=0.5),
-       sequence_length=500,
-   )
-   analyzer = StandardTraceAnalyzer(config=config)
-   detection = analyzer.detect(trace)
-   record = analyzer.analyze_processed_signal(signal, dx=trace.dx)
-
-   figure = standard_detection(
-       record,
-       config=PlotConfig(show=False, close=False, dpi=150),
-   )
-   figure.savefig("detection.png")
-
-``detect`` is the uniform detector-level API. ``analyze_processed_signal`` is
-useful when you also need the richer ``TraceRecord`` consumed by the plotting
-and metric layers.
+See :doc:`guides/experimental_traces` to load a measured time axis, filter a
+CSV acquisition, or run the same detector in a pipeline.
 
 Configuration objects
 ---------------------
@@ -75,12 +42,12 @@ configuration when a workflow needs different settings.
 Choosing an API layer
 ---------------------
 
-For a single signal, use ``Trace`` and one of the trace analyzers. For repeated
+For a single signal, start with ``detect_peaks``. For repeated
 measurements, use ``StandardDilutionSeries`` or ``FlashDilutionSeries`` with a
 ``SeriesConfig``. For visualization, import functions from
 ``DeepPeak.plotting`` to keep analysis and presentation concerns separate.
 
-See the :doc:`gallery/index` for runnable examples and the :doc:`code` page for
+See the :doc:`examples` for runnable examples and the :doc:`code` page for
 the complete API reference.
 
 Comparing direct and neural-deconvolved detection

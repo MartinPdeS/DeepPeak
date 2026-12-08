@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; DeepPeak 0.5.9 documentation</title>
+    <title>Index &#8212; DeepPeak 0.6.1 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=31c1c469" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=93eceeb8"></script>
+    <script src="_static/documentation_options.js?v=74e82e83"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.9" />
+  <meta name="docsearch:version" content="0.6.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -191,8 +191,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
   </a>
 </li>
 
@@ -360,8 +360,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
   </a>
 </li>
 
@@ -519,6 +519,7 @@
  | <a href="#U"><strong>U</strong></a>
  | <a href="#V"><strong>V</strong></a>
  | <a href="#W"><strong>W</strong></a>
+ | <a href="#X"><strong>X</strong></a>
  
 </div>
 <h2 id="A">A</h2>
@@ -606,7 +607,7 @@
       </ul></li>
       <li><a href="code.html#DeepPeak.analysis.TraceComparisonAnalyzer.compare_many">compare_many() (TraceComparisonAnalyzer method)</a>
 </li>
-      <li><a href="code.html#DeepPeak.core.AnalysisConfig.concentration">concentration (AnalysisConfig attribute)</a>
+      <li><a href="code.html#DeepPeak.core.Trace.coordinates">coordinates() (Trace method)</a>
 </li>
       <li><a href="code.html#DeepPeak.CorrelatedGaussianNoise">CorrelatedGaussianNoise (class in DeepPeak)</a>
 </li>
@@ -633,27 +634,27 @@
       <li><a href="code.html#DeepPeak.analysis.TraceComparisonResult.deconvolved_signal">deconvolved_signal (TraceComparisonResult attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.StandardTraceAnalyzer.detect">detect() (StandardTraceAnalyzer method)</a>
-
-      <ul>
-        <li><a href="code.html#DeepPeak.analysis.TraceAnalyzer.detect">(TraceAnalyzer method)</a>
 </li>
-      </ul></li>
       <li><a href="code.html#DeepPeak.analysis.TraceAnalyzer.detect_cnn_peaks">detect_cnn_peaks() (TraceAnalyzer method)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.detect_noise">detect_noise() (NoiseAnalyzer method)</a>
 </li>
-      <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.detect_peaks">detect_peaks() (PulseShapeAnalyzer method)</a>
+      <li><a href="code.html#DeepPeak.detect_peaks">detect_peaks() (in module DeepPeak)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.detect_peaks">(PulseShapeAnalyzer method)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.analysis.StandardTraceAnalyzer.detect_standard_peaks">detect_standard_peaks() (StandardTraceAnalyzer method)</a>
 
       <ul>
         <li><a href="code.html#DeepPeak.analysis.TraceAnalyzer.detect_standard_peaks">(TraceAnalyzer method)</a>
 </li>
       </ul></li>
-      <li><a href="code.html#DeepPeak.PipelineResult.detection">detection (PipelineResult attribute)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.PipelineResult.detection">detection (PipelineResult attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.analysis.TraceComparisonResult.detection">detection() (TraceComparisonResult method)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.DetectionResult.detection_kwargs">detection_kwargs (DetectionResult attribute)</a>
@@ -661,10 +662,6 @@
       <li><a href="code.html#DeepPeak.core.DetectionConfig">DetectionConfig (class in DeepPeak.core)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.DetectionResult">DetectionResult (class in DeepPeak.core)</a>
-</li>
-      <li><a href="code.html#DeepPeak.core.AnalysisConfig.detector">detector (AnalysisConfig attribute)</a>
-</li>
-      <li><a href="code.html#DeepPeak.core.AnalysisConfig.dilution">dilution (AnalysisConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.SeriesComparisonResult.distribution">distribution() (SeriesComparisonResult method)</a>
 
@@ -928,9 +925,15 @@
 </li>
       <li><a href="code.html#DeepPeak.core.DetectionResult.peak_count">peak_count (DetectionResult attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.peak_indices">peak_indices (PulseShapeAnalyzer property)</a>
+      <li><a href="code.html#DeepPeak.core.DetectionResult.peak_indices">peak_indices (DetectionResult property)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.peak_indices">(PulseShapeAnalyzer property)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.peak_times">peak_times (PulseShapeAnalyzer property)</a>
+</li>
+      <li><a href="code.html#DeepPeak.core.DetectionResult.peak_values">peak_values (DetectionResult property)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.peak_widths">peak_widths (PulseShapeAnalyzer property)</a>
 </li>
@@ -948,10 +951,10 @@
 </li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_autocorrelation">plot_autocorrelation() (NoiseAnalyzer method)</a>
 </li>
-      <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_distribution">plot_distribution() (NoiseAnalyzer method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_distribution">plot_distribution() (NoiseAnalyzer method)</a>
+</li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_power_spectral_density">plot_power_spectral_density() (NoiseAnalyzer method)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.plot_predictions">plot_predictions() (in module DeepPeak.models)</a>
@@ -1170,7 +1173,17 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.Gaussian.width">width (Gaussian attribute)</a>
 </li>
+      <li><a href="code.html#DeepPeak.core.DetectionResult.width_samples">width_samples (DetectionResult property)</a>
+</li>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.window_peak_indices">window_peak_indices (PulseShapeAnalyzer property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="X">X</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.core.Trace.x_values">x_values (Trace attribute)</a>
 </li>
   </ul></td>
 </tr></table>

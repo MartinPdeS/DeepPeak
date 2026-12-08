@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Testing and reproducibility &#8212; DeepPeak 0.5.9 documentation</title>
+    <title>Testing and reproducibility &#8212; DeepPeak 0.6.1 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=31c1c469" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=93eceeb8"></script>
+    <script src="_static/documentation_options.js?v=74e82e83"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Examples" href="gallery/index.html" />
+    <link rel="next" title="Theory" href="theory.html" />
     <link rel="prev" title="Migration guide" href="migration.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.9" />
+  <meta name="docsearch:version" content="0.6.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -194,8 +194,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
   </a>
 </li>
 
@@ -365,8 +365,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
   </a>
 </li>
 
@@ -498,23 +498,6 @@
 <li class="toctree-l1"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="migration.html">Migration guide</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Testing and reproducibility</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/classifier_autoencoder.html">U-Net Deconvolver: Reconstructing Clean Pulse Traces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/classifier_dense.html">DenseNet Deconvolver: Reconstructing Clean Pulse Traces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/data_generation.html">Generating and Visualizing Signal Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/neural_losses.html">Neural losses and configurable training</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/pretrained_weights.html">Train, Save, and Reload Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/pulse_kernel_extraction.html">Extracting Pulse Kernels from Experimental Traces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></li>
-</ul>
-</details></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul></div>

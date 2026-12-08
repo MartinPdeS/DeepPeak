@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; DeepPeak 0.5.9 documentation</title>
+    <title>API reference &#8212; DeepPeak 0.6.1 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=31c1c469" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=93eceeb8"></script>
+    <script src="_static/documentation_options.js?v=74e82e83"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,11 +64,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Resources" href="resources.html" />
-    <link rel="prev" title="Neural model workflow" href="neural_workflow.html" />
+    <link rel="prev" title="Train WaveNet on Realistic Multi-Pulse Traces" href="gallery/neural/wavenet_realistic_training.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.9" />
+  <meta name="docsearch:version" content="0.6.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -194,8 +194,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
   </a>
 </li>
 
@@ -365,8 +365,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
   </a>
 </li>
 
@@ -497,11 +497,46 @@
 <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="guides/index.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="guides/synthetic_traces.html">Generate synthetic traces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/train_wavenet.html">Train and evaluate WaveNet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/experimental_traces.html">Analyze experimental traces</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="neural_workflow.html">Neural</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/detection/index.html">Peak detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/generation/index.html">Synthetic signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/analysis/index.html">Trace measurements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extracting Pulse Kernels from Experimental Traces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/classifier_autoencoder.html">U-Net Deconvolver: Reconstructing Clean Pulse Traces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/classifier_dense.html">DenseNet Deconvolver: Reconstructing Clean Pulse Traces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/neural_losses.html">Neural losses and configurable training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/train_close_pairs.html">Train a detector on weak pulses beside strong ones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">API</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
@@ -510,23 +545,6 @@
 <li class="toctree-l2"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="migration.html">Migration guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/classifier_autoencoder.html">U-Net Deconvolver: Reconstructing Clean Pulse Traces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/classifier_dense.html">DenseNet Deconvolver: Reconstructing Clean Pulse Traces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/data_generation.html">Generating and Visualizing Signal Data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/neural_losses.html">Neural losses and configurable training</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/pretrained_weights.html">Train, Save, and Reload Models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/pulse_kernel_extraction.html">Extracting Pulse Kernels from Experimental Traces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -535,6 +553,8 @@
 </div>
   
   <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.detect_peaks">detect_peaks</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#DeepPeak.analysis.StandardDilutionSeries">StandardDilutionSeries</a></li>
     
@@ -674,6 +694,40 @@
 <p>This document provides the API documentation for the DeepPeak package.</p>
 <section id="analysis-api">
 <h2>Analysis API<a class="headerlink" href="#analysis-api" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="DeepPeak.detect_peaks">
+<span class="sig-name descname"><span class="pre">detect_peaks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detection/classical.html#detect_peaks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detect_peaks" title="Link to this definition">#</a></dt>
+<dd><p>Locate events on one trace using a configured classical trigger.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>signal</strong> (<a class="reference internal" href="#DeepPeak.core.Trace" title="DeepPeak.core.Trace"><em>Trace</em></a><em> or </em><em>array-like</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="#DeepPeak.core.Trace.n_samples" title="DeepPeak.core.Trace.n_samples"><em>n_samples</em></a><em>,</em><em>)</em>)</p></td>
+<td><p>Observed samples in acquisition order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>trigger</strong> (<em>HeightPeakTrigger</em><em>, </em><em>SigmaPeakTrigger</em><em> or </em><em>ProminencePeakTrigger</em>)</p></td>
+<td><p>Event criterion. Absolute levels use signal units. Sigma levels use
+the noise estimated from successive differences in the oriented signal.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sample indices, observed peak values, event widths in samples and
+the settings used for detection.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#DeepPeak.core.DetectionResult" title="DeepPeak.core.DetectionResult">DetectionResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="DeepPeak.analysis.StandardDilutionSeries">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StandardDilutionSeries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">water_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_concentration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nrows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">low_pass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_normalization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zscore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction_sampling_rate_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">125000000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dilution_parser</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/analysis/dilution_series.html#StandardDilutionSeries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.analysis.StandardDilutionSeries" title="Link to this definition">#</a></dt>
@@ -769,23 +823,6 @@
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>TraceRecord</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="DeepPeak.analysis.TraceAnalyzer.detect">
-<span class="sig-name descname"><span class="pre">detect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trace</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'standard'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/analysis/wavenet_trace.html#TraceAnalyzer.detect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.analysis.TraceAnalyzer.detect" title="Link to this definition">#</a></dt>
-<dd><p>Detect peaks from a canonical trace using the selected detector.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>trace</strong> (<a class="reference internal" href="#DeepPeak.core.Trace" title="DeepPeak.core.types.Trace"><em>Trace</em></a>)</p></li>
-<li><p><strong>detector</strong> (<em>str</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#DeepPeak.core.DetectionResult" title="DeepPeak.core.types.DetectionResult"><em>DetectionResult</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -904,14 +941,11 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="DeepPeak.analysis.StandardTraceAnalyzer.detect">
-<span class="sig-name descname"><span class="pre">detect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trace</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'standard'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/analysis/wavenet_trace.html#StandardTraceAnalyzer.detect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.analysis.StandardTraceAnalyzer.detect" title="Link to this definition">#</a></dt>
-<dd><p>Detect standard peaks from a canonical <a class="reference internal" href="#DeepPeak.core.Trace" title="DeepPeak.core.Trace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Trace</span></code></a>.</p>
+<span class="sig-name descname"><span class="pre">detect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/analysis/wavenet_trace.html#StandardTraceAnalyzer.detect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.analysis.StandardTraceAnalyzer.detect" title="Link to this definition">#</a></dt>
+<dd><p>Detect classical events on the supplied trace.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>trace</strong> (<a class="reference internal" href="#DeepPeak.core.Trace" title="DeepPeak.core.types.Trace"><em>Trace</em></a>)</p></li>
-<li><p><strong>detector</strong> (<em>str</em>)</p></li>
-</ul>
+<dd class="field-odd"><p><strong>trace</strong> (<a class="reference internal" href="#DeepPeak.core.Trace" title="DeepPeak.core.types.Trace"><em>Trace</em></a>)</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#DeepPeak.core.DetectionResult" title="DeepPeak.core.types.DetectionResult"><em>DetectionResult</em></a></p>
@@ -922,7 +956,7 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="DeepPeak.analysis.StandardTraceAnalyzer.detect_standard_peaks">
 <span class="sig-name descname"><span class="pre">detect_standard_peaks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/analysis/wavenet_trace.html#StandardTraceAnalyzer.detect_standard_peaks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.analysis.StandardTraceAnalyzer.detect_standard_peaks" title="Link to this definition">#</a></dt>
-<dd><p>Run the standard peak detector on the processed signal.</p>
+<dd><p>Run the classical detector on consecutive processed windows.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>signal</strong> (<em>ndarray</em>)</p>
@@ -1856,7 +1890,7 @@ the quality filters.</p>
 <h2>Core result API<a class="headerlink" href="#core-result-api" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="DeepPeak.core.Trace">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/core/types.html#Trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.core.Trace" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/core/types.html#Trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.core.Trace" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A one-dimensional signal and its sampling metadata.</p>
 <dl class="field-list">
@@ -1880,11 +1914,28 @@ the quality filters.</p>
 <tr class="row-odd"><td><p><strong>metadata</strong> (<em>mapping</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Additional acquisition or preprocessing metadata.</p></td>
 </tr>
+<tr class="row-even"><td><p><strong>x_values</strong> (<em>array-like</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Measured coordinate of each sample in acquisition units.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 </dd>
 </dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.core.Trace.coordinates">
+<span class="sig-name descname"><span class="pre">coordinates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/core/types.html#Trace.coordinates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.core.Trace.coordinates" title="Link to this definition">#</a></dt>
+<dd><p>Return measured coordinates or zero-origin indices scaled by dx.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>indices</strong> (<em>ndarray</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="DeepPeak.core.Trace.duration">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">duration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#DeepPeak.core.Trace.duration" title="Link to this definition">#</a></dt>
@@ -1954,6 +2005,11 @@ the quality filters.</p>
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.core.Trace.x_values">
+<span class="sig-name descname"><span class="pre">x_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.x_values" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -2026,6 +2082,18 @@ the quality filters.</p>
 <span class="sig-name descname"><span class="pre">peak_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peak_count" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.peak_indices">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_indices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peak_indices" title="Link to this definition">#</a></dt>
+<dd><p>Return detected sample indices.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.peak_values">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peak_values" title="Link to this definition">#</a></dt>
+<dd><p>Return observed signal values, when the detector measured them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.peaks">
 <span class="sig-name descname"><span class="pre">peaks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peaks" title="Link to this definition">#</a></dt>
@@ -2053,6 +2121,12 @@ the quality filters.</p>
 <dd class="field-even"><p>dict</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.width_samples">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">width_samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.width_samples" title="Link to this definition">#</a></dt>
+<dd><p>Return event widths in samples, using the detector’s width definition.</p>
 </dd></dl>
 
 </dd></dl>
@@ -2458,7 +2532,7 @@ processing, detection, dilution-series workflows, and plotting.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="DeepPeak.core.AnalysisConfig">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnalysisConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'standard'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'&lt;memory&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dilution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">concentration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/core/config.html#AnalysisConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.core.AnalysisConfig" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnalysisConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'&lt;memory&gt;'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/core/config.html#AnalysisConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.core.AnalysisConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">SerializableConfig</span></code></p>
 <p>Serializable options for one high-level pipeline analysis.</p>
 <dl class="field-list">
@@ -2470,41 +2544,17 @@ processing, detection, dilution-series workflows, and plotting.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>detector</strong> (<em>{&quot;standard&quot;</em><em>, </em><em>&quot;cnn&quot;}</em><em>, </em><em>default=&quot;standard&quot;</em>)</p></td>
-<td><p>Detector record selected by the pipeline.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>dx</strong> (<em>float</em><em>, </em><em>default=1.0</em>)</p></td>
+<tr class="row-even"><td><p><strong>dx</strong> (<em>float</em><em>, </em><em>default=1.0</em>)</p></td>
 <td><p>Sample spacing.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>filename</strong> (<em>str</em><em>, </em><em>default=&quot;&lt;memory&gt;&quot;</em>)</p></td>
+<tr class="row-odd"><td><p><strong>filename</strong> (<em>str</em><em>, </em><em>default=&quot;&lt;memory&gt;&quot;</em>)</p></td>
 <td><p>Input filename metadata.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>dilution</strong> (<em>float</em><em>, </em><em>default=nan</em>)</p></td>
-<td><p>Optional dilution metadata.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>concentration</strong> (<em>float</em><em>, </em><em>default=nan</em>)</p></td>
-<td><p>Optional concentration metadata.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </dd>
 </dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="DeepPeak.core.AnalysisConfig.concentration">
-<span class="sig-name descname"><span class="pre">concentration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">nan</span></span><a class="headerlink" href="#DeepPeak.core.AnalysisConfig.concentration" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="DeepPeak.core.AnalysisConfig.detector">
-<span class="sig-name descname"><span class="pre">detector</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'standard'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'cnn'</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'standard'</span></span><a class="headerlink" href="#DeepPeak.core.AnalysisConfig.detector" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="DeepPeak.core.AnalysisConfig.dilution">
-<span class="sig-name descname"><span class="pre">dilution</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">nan</span></span><a class="headerlink" href="#DeepPeak.core.AnalysisConfig.dilution" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
 <dl class="py attribute">
 <dt class="sig sig-object py" id="DeepPeak.core.AnalysisConfig.dx">
 <span class="sig-name descname"><span class="pre">dx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#DeepPeak.core.AnalysisConfig.dx" title="Link to this definition">#</a></dt>
@@ -2777,13 +2827,11 @@ processing, detection, dilution-series workflows, and plotting.</p>
 <h2>Pipeline API<a class="headerlink" href="#pipeline-api" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="DeepPeak.Pipeline">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Pipeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analyzer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generation_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analysis_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/pipeline.html#Pipeline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Pipeline" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Pipeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analyzer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generation_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analysis_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/pipeline.html#Pipeline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Pipeline" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Compose a generator, detector, and optional trace analyzer.</p>
-<p>The detector may be any object exposing <code class="docutils literal notranslate"><span class="pre">detect(trace)</span></code>. An analyzer may
-expose <code class="docutils literal notranslate"><span class="pre">analyze_processed_signal</span></code> (as the built-in trace analyzers do) or
-be a callable accepting a <code class="xref py py-class docutils literal notranslate"><span class="pre">Trace</span></code>. This keeps the orchestration layer
-independent of TensorFlow and compatible with custom detectors.</p>
+<p>Detection runs once. An optional downstream callable receives the same
+trace and detection and returns the application-specific record.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
@@ -2796,12 +2844,11 @@ independent of TensorFlow and compatible with custom detectors.</p>
 <tr class="row-even"><td><p><strong>generator</strong> (<a class="reference internal" href="#DeepPeak.SignalGenerator" title="DeepPeak.SignalGenerator"><em>SignalGenerator</em></a><em>, </em><em>optional</em>)</p></td>
 <td><p>Generator used by <a class="reference internal" href="#DeepPeak.Pipeline.generate" title="DeepPeak.Pipeline.generate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">generate()</span></code></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>detector</strong> (<em>object</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Detector exposing <code class="docutils literal notranslate"><span class="pre">detect</span></code>.</p></td>
+<tr class="row-odd"><td><p><strong>detector</strong> (<em>Detector</em>)</p></td>
+<td><p>Detector exposing <code class="docutils literal notranslate"><span class="pre">detect(trace)</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>analyzer</strong> (<em>object</em><em> or </em><em>callable</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Analyzer exposing <code class="docutils literal notranslate"><span class="pre">analyze_processed_signal</span></code> or accepting a
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Trace</span></code>.</p></td>
+<tr class="row-even"><td><p><strong>analyzer</strong> (<em>callable</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Downstream callable accepting (trace, detection).</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>generation_config</strong> (<a class="reference internal" href="#DeepPeak.core.GenerationConfig" title="DeepPeak.core.GenerationConfig"><em>GenerationConfig</em></a><em>, </em><em>optional</em>)</p></td>
 <td><p>Default generation settings.</p></td>
@@ -2817,7 +2864,7 @@ independent of TensorFlow and compatible with custom detectors.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeightPeakTrigger</span><span class="p">,</span> <span class="n">StandardTraceAnalyzer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">detector</span> <span class="o">=</span> <span class="n">StandardTraceAnalyzer</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">std_trigger</span><span class="o">=</span><span class="n">HeightPeakTrigger</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">sequence_length</span><span class="o">=</span><span class="mi">3</span>
+<span class="gp">... </span>    <span class="n">std_trigger</span><span class="o">=</span><span class="n">HeightPeakTrigger</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">detector</span><span class="o">=</span><span class="n">detector</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
@@ -3517,11 +3564,11 @@ independent noise; larger values produce slowly varying baseline noise.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis-api">Analysis API</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detect_peaks"><code class="docutils literal notranslate"><span class="pre">detect_peaks()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.StandardDilutionSeries"><code class="docutils literal notranslate"><span class="pre">StandardDilutionSeries</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.FlashDilutionSeries"><code class="docutils literal notranslate"><span class="pre">FlashDilutionSeries</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.TraceAnalyzer"><code class="docutils literal notranslate"><span class="pre">TraceAnalyzer</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.TraceAnalyzer.analyze_processed_signal"><code class="docutils literal notranslate"><span class="pre">TraceAnalyzer.analyze_processed_signal()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.TraceAnalyzer.detect"><code class="docutils literal notranslate"><span class="pre">TraceAnalyzer.detect()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.TraceAnalyzer.detect_cnn_peaks"><code class="docutils literal notranslate"><span class="pre">TraceAnalyzer.detect_cnn_peaks()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.TraceAnalyzer.detect_standard_peaks"><code class="docutils literal notranslate"><span class="pre">TraceAnalyzer.detect_standard_peaks()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.TraceAnalyzer.postprocess_prediction"><code class="docutils literal notranslate"><span class="pre">TraceAnalyzer.postprocess_prediction()</span></code></a></li>
@@ -3623,6 +3670,7 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-result-api">Core result API</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace"><code class="docutils literal notranslate"><span class="pre">Trace</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.coordinates"><code class="docutils literal notranslate"><span class="pre">Trace.coordinates()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.duration"><code class="docutils literal notranslate"><span class="pre">Trace.duration</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.dx"><code class="docutils literal notranslate"><span class="pre">Trace.dx</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.filename"><code class="docutils literal notranslate"><span class="pre">Trace.filename</span></code></a></li>
@@ -3631,6 +3679,7 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.n_samples"><code class="docutils literal notranslate"><span class="pre">Trace.n_samples</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.signal"><code class="docutils literal notranslate"><span class="pre">Trace.signal</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.to_dict"><code class="docutils literal notranslate"><span class="pre">Trace.to_dict()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.x_values"><code class="docutils literal notranslate"><span class="pre">Trace.x_values</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult"><code class="docutils literal notranslate"><span class="pre">DetectionResult</span></code></a><ul class="nav section-nav flex-column">
@@ -3638,10 +3687,13 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.detection_kwargs"><code class="docutils literal notranslate"><span class="pre">DetectionResult.detection_kwargs</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.from_dict"><code class="docutils literal notranslate"><span class="pre">DetectionResult.from_dict()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.peak_count"><code class="docutils literal notranslate"><span class="pre">DetectionResult.peak_count</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.peak_indices"><code class="docutils literal notranslate"><span class="pre">DetectionResult.peak_indices</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.peak_values"><code class="docutils literal notranslate"><span class="pre">DetectionResult.peak_values</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.peaks"><code class="docutils literal notranslate"><span class="pre">DetectionResult.peaks</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.properties"><code class="docutils literal notranslate"><span class="pre">DetectionResult.properties</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.threshold"><code class="docutils literal notranslate"><span class="pre">DetectionResult.threshold</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.to_dict"><code class="docutils literal notranslate"><span class="pre">DetectionResult.to_dict()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.DetectionResult.width_samples"><code class="docutils literal notranslate"><span class="pre">DetectionResult.width_samples</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.MetricResult"><code class="docutils literal notranslate"><span class="pre">MetricResult</span></code></a><ul class="nav section-nav flex-column">
@@ -3702,9 +3754,6 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.AnalysisConfig"><code class="docutils literal notranslate"><span class="pre">AnalysisConfig</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.AnalysisConfig.concentration"><code class="docutils literal notranslate"><span class="pre">AnalysisConfig.concentration</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.AnalysisConfig.detector"><code class="docutils literal notranslate"><span class="pre">AnalysisConfig.detector</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.AnalysisConfig.dilution"><code class="docutils literal notranslate"><span class="pre">AnalysisConfig.dilution</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.AnalysisConfig.dx"><code class="docutils literal notranslate"><span class="pre">AnalysisConfig.dx</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.AnalysisConfig.filename"><code class="docutils literal notranslate"><span class="pre">AnalysisConfig.filename</span></code></a></li>
 </ul>

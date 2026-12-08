@@ -1,0 +1,49 @@
+
+:orphan:
+
+.. _sphx_glr_gallery_detection_sg_execution_times:
+
+
+Computation times
+=================
+**00:00.242** total execution time for 5 files **from gallery/detection**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_gallery_detection_classical_detection_pipeline.py` (``classical_detection_pipeline.py``)
+     - 00:00.164
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_compare_triggers.py` (``compare_triggers.py``)
+     - 00:00.078
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_core_result_objects.py` (``core_result_objects.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_detect_peaks.py` (``detect_peaks.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_non_maximum_suppression.py` (``non_maximum_suppression.py``)
+     - 00:00.000
+     - 0.0

@@ -7,6 +7,8 @@ This document provides the API documentation for the DeepPeak package.
 Analysis API
 ------------
 
+.. autofunction:: DeepPeak.detect_peaks
+
 .. autoclass:: DeepPeak.analysis.StandardDilutionSeries
    :members:
    :undoc-members:

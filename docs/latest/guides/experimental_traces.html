@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Analyze experimental traces &#8212; DeepPeak 0.5.9 documentation</title>
+    <title>Analyze experimental traces &#8212; DeepPeak 0.6.1 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../_static/branding.css?v=31c1c469" />
+    <link rel="stylesheet" type="text/css" href="../_static/branding.css?v=3549c3e0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=93eceeb8"></script>
+    <script src="../_static/documentation_options.js?v=74e82e83"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Neural model workflow" href="../neural_workflow.html" />
+    <link rel="next" title="Coding examples" href="../examples.html" />
     <link rel="prev" title="Train and evaluate WaveNet" href="train_wavenet.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.9" />
+  <meta name="docsearch:version" content="0.6.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -194,8 +194,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="../examples.html">
+    Examples
   </a>
 </li>
 
@@ -361,8 +361,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="../examples.html">
+    Examples
   </a>
 </li>
 
@@ -489,6 +489,7 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="synthetic_traces.html">Generate synthetic traces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../neural_workflow.html">Neural model workflow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="train_wavenet.html">Train and evaluate WaveNet</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Analyze experimental traces</a></li>
 </ul></div>
@@ -560,7 +561,10 @@ inspect detected peaks:</p>
 <span class="n">trace</span> <span class="o">=</span> <span class="n">CsvTrace</span><span class="p">(</span><span class="s2">"measurement.csv"</span><span class="p">)</span>
 <span class="n">trace</span><span class="o">.</span><span class="n">remove_dc</span><span class="p">()</span>
 <span class="n">trace</span><span class="o">.</span><span class="n">low_pass_filter</span><span class="p">(</span><span class="n">bandlimit</span><span class="o">=</span><span class="mi">1_000</span><span class="p">)</span>
-<span class="n">positions</span><span class="p">,</span> <span class="n">amplitudes</span><span class="p">,</span> <span class="n">widths</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">find_peaks</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="s2">"5sigma"</span><span class="p">)</span>
+<span class="n">peaks</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">find_peaks</span><span class="p">(</span><span class="n">prominence</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>  <span class="c1"># in measured signal units</span>
+<span class="n">times_seconds</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">peaks</span><span class="o">.</span><span class="n">peak_indices</span><span class="p">]</span>
+<span class="n">heights</span> <span class="o">=</span> <span class="n">peaks</span><span class="o">.</span><span class="n">peak_values</span>
+<span class="n">widths_in_samples</span> <span class="o">=</span> <span class="n">peaks</span><span class="o">.</span><span class="n">width_samples</span>
 <span class="n">figure</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">plot_overview</span><span class="p">(</span><span class="n">end_idx</span><span class="o">=</span><span class="mi">50_000</span><span class="p">,</span> <span class="n">nbins</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
 <span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"trace-overview.svg"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 </pre></div>
@@ -568,6 +572,27 @@ inspect detected peaks:</p>
 <p>Before batch analysis, verify the time unit, sampling interval, header names,
 and polarity on several files. Fit thresholds on a development subset and
 report performance on held-out traces to avoid optimistic estimates.</p>
+<p>Each processing step consumes the current processed samples.
+<code class="docutils literal notranslate"><span class="pre">trace.reset_processing()</span></code> restores the raw acquisition.
+The CSV units row supplies the time unit. Peak coordinates index that measured
+axis and retain the acquisition start time. The CSV local-maximum detector
+accepts absolute height, local prominence, or both. Its widths are measured
+at a specified fraction of prominence (<code class="docutils literal notranslate"><span class="pre">rel_height</span></code>).</p>
+<p>For threshold-crossing events, use the same trigger with a CSV or an array:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">SigmaPeakTrigger</span><span class="p">,</span> <span class="n">StandardTraceAnalyzer</span><span class="p">,</span> <span class="n">detect_peaks</span>
+
+<span class="n">measured</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">to_trace</span><span class="p">()</span>
+<span class="n">trigger</span> <span class="o">=</span> <span class="n">SigmaPeakTrigger</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">detect_peaks</span><span class="p">(</span><span class="n">measured</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="n">trigger</span><span class="p">)</span>
+<span class="n">times_seconds</span> <span class="o">=</span> <span class="n">measured</span><span class="o">.</span><span class="n">coordinates</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">peak_indices</span><span class="p">)</span>
+
+<span class="n">detector</span> <span class="o">=</span> <span class="n">StandardTraceAnalyzer</span><span class="p">(</span><span class="n">std_trigger</span><span class="o">=</span><span class="n">trigger</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">detector</span><span class="o">=</span><span class="n">detector</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">measured</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For this trigger, width counts the samples from event start through closure.
+The pipeline calls the detector once. An optional <code class="docutils literal notranslate"><span class="pre">analyzer(trace,</span> <span class="pre">detection)</span></code>
+can compute downstream measurements, returned in <code class="docutils literal notranslate"><span class="pre">result.record</span></code>.</p>
 </section>
 
 

@@ -1,0 +1,178 @@
+:orphan:
+
+Model training
+==============
+
+Install the neural dependencies with ``pip install "DeepPeak[ml]"``.
+Start with :ref:`sphx_glr_gallery_neural_train_waveform_denoiser.py` for waveform
+regression or :ref:`sphx_glr_gallery_neural_train_close_pairs.py` for event
+localization. Both train a small model from scratch and evaluate it on
+independently generated traces.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to train DeepPeak&#x27;s U-Net as a deconvolver.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_classifier_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/classifier_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">U-Net Deconvolver: Reconstructing Clean Pulse Traces</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to train DeepPeak&#x27;s DenseNet as a deconvolver.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_classifier_dense_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/classifier_dense`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">DenseNet Deconvolver: Reconstructing Clean Pulse Traces</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to train DeepPeak&#x27;s WaveNet as a deconvolver.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_classifier_wavenet_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/classifier_wavenet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use serializable losses with any DeepPeak deconvolution architecture.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_neural_losses_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/neural_losses`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Neural losses and configurable training</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example trains compact WaveNet and U-Net models on a small synthetic dataset, saves them using DeepPeak&#x27;s model-artifact format, reloads them, and compares both reconstructions with the clean target. The same save directories can later be moved into DeepPeak/weights for reuse.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_pretrained_weights_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/pretrained_weights`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Train, Save, and Reload Models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Build a WaveNet training set that includes close pairs, isolated pulses, and blanks. Choose the score threshold on validation traces, then measure how often the trained detector resolves both centers on a fresh test set. Install DeepPeak[ml] to run the example.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_train_close_pairs_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/train_close_pairs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Train a detector on weak pulses beside strong ones</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Can a small network suppress noise while preserving pulse height? Train a WaveNet from scratch, then compare its reconstruction with both the measured input and the known clean waveform. Install the optional dependencies with pip install &quot;DeepPeak[ml]&quot; to run this example on a CPU.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_train_waveform_denoiser_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/train_waveform_denoiser`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Train WaveNet to recover a clean waveform</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example follows a production-style training workflow: a library of slightly different asymmetric pulse shapes, variable noise and baseline drift, Poisson-distributed pulse counts, explicit blank traces, per-trace normalization, and validation-aware WaveNet training.">
+
+.. only:: html
+
+  .. image:: /gallery/neural/images/thumb/sphx_glr_wavenet_realistic_training_thumb.png
+    :alt:
+
+  :doc:`/gallery/neural/wavenet_realistic_training`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Train WaveNet on Realistic Multi-Pulse Traces</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/neural/classifier_autoencoder
+   /gallery/neural/classifier_dense
+   /gallery/neural/classifier_wavenet
+   /gallery/neural/neural_losses
+   /gallery/neural/pretrained_weights
+   /gallery/neural/train_close_pairs
+   /gallery/neural/train_waveform_denoiser
+   /gallery/neural/wavenet_realistic_training
+

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DeepPeak.analysis.comparison &#8212; DeepPeak 0.5.9 documentation</title>
+    <title>DeepPeak.analysis.comparison &#8212; DeepPeak 0.6.1 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/branding.css?v=31c1c469" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/branding.css?v=3549c3e0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=93eceeb8"></script>
+    <script src="../../../_static/documentation_options.js?v=74e82e83"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.9" />
+  <meta name="docsearch:version" content="0.6.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -191,8 +191,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
   </a>
 </li>
 
@@ -360,8 +360,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../neural_workflow.html">
-    Neural
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
   </a>
 </li>
 
@@ -537,7 +537,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionResult</span><span class="p">,</span> <span class="n">Trace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..detection.triggers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasePeakTrigger</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.wavenet_trace</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeuralTraceAnalyzer</span><span class="p">,</span> <span class="n">StandardTraceAnalyzer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..detection.classical</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_peaks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.wavenet_trace</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeuralTraceAnalyzer</span>
 
 <span class="n">Branch</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"standard"</span><span class="p">,</span> <span class="s2">"deconvolved"</span><span class="p">]</span>
 <span class="n">DistributionName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"arrival"</span><span class="p">,</span> <span class="s2">"amplitude"</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">]</span>
@@ -566,7 +567,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_peak_widths</span><span class="p">(</span><span class="n">detection</span><span class="p">:</span> <span class="n">DetectionResult</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
     <span class="n">properties</span> <span class="o">=</span> <span class="n">detection</span><span class="o">.</span><span class="n">properties</span>
-    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"widths_pixels"</span><span class="p">,</span> <span class="s2">"widths_samples"</span><span class="p">,</span> <span class="s2">"widths"</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"width_samples"</span><span class="p">,</span> <span class="s2">"widths_samples"</span><span class="p">,</span> <span class="s2">"widths"</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">properties</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">_finite</span><span class="p">(</span><span class="n">properties</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
@@ -618,7 +619,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="n">DistributionName</span><span class="p">,</span> <span class="n">branch</span><span class="p">:</span> <span class="n">Branch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
         <span class="n">detection</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detection</span><span class="p">(</span><span class="n">branch</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"arrival"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">_finite</span><span class="p">(</span><span class="n">detection</span><span class="o">.</span><span class="n">peaks</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="o">.</span><span class="n">dx</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">_finite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="o">.</span><span class="n">coordinates</span><span class="p">(</span><span class="n">detection</span><span class="o">.</span><span class="n">peak_indices</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"amplitude"</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">_peak_amplitudes</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">branch</span><span class="p">),</span>
@@ -791,11 +792,7 @@
 <span class="w">        </span><span class="sd">"""Analyze one canonical trace through the configured branches."""</span>
 
         <span class="n">sequence_length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sequence_length</span> <span class="ow">or</span> <span class="n">trace</span><span class="o">.</span><span class="n">n_samples</span>
-        <span class="n">standard_analyzer</span> <span class="o">=</span> <span class="n">StandardTraceAnalyzer</span><span class="p">(</span>
-            <span class="n">std_trigger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">standard_trigger</span><span class="p">,</span>
-            <span class="n">sequence_length</span><span class="o">=</span><span class="n">sequence_length</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">standard</span> <span class="o">=</span> <span class="n">standard_analyzer</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+        <span class="n">standard</span> <span class="o">=</span> <span class="n">detect_peaks</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">standard_trigger</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">deconvolver</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">TraceComparisonResult</span><span class="p">(</span><span class="n">trace</span><span class="o">=</span><span class="n">trace</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="n">standard</span><span class="p">)</span>

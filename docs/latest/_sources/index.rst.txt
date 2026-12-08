@@ -12,54 +12,44 @@
    :width: 520px
    :class: deeppeak-home-logo only-dark
 
-**Date**: |today|, **Version**: |version|
+Detect pulses in one-dimensional signals, measure their timing and amplitude,
+and compare detection methods on traces with known events.
 
+**Version:** |version|
 
-.. include:: ../../README.rst
-    :start-after: |mps-conda-release|
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-Documentation map
-=================
-
-.. grid:: 1 2 3 3
-   :gutter: 2
-
-   .. grid-item-card:: Getting started
+   .. grid-item-card:: Get started
       :link: getting_started
       :link-type: doc
 
-      Learn the core objects and build a first workflow.
+      Detect peaks in a single trace and read their sample indices.
 
-   .. grid-item-card:: Task-oriented guides
+   .. grid-item-card:: Follow a workflow
       :link: guides/index
       :link-type: doc
 
-      Follow practical signal generation and analysis guides.
+      Prepare measured traces, generate training data, or train a neural model.
 
-   .. grid-item-card:: Neural model workflow
-      :link: neural_workflow
+   .. grid-item-card:: Explore examples
+      :link: examples
       :link-type: doc
 
-      Explore datasets, training, and neural models.
+      Run worked examples and interpret the plots and measured values.
 
-   .. grid-item-card:: API reference
+   .. grid-item-card:: Look up the API
       :link: code
       :link-type: doc
 
-      Look up DeepPeak classes and functions.
-
-   .. grid-item-card:: Resources
-      :link: resources
-      :link-type: doc
-
-      Find validation, performance, and background material.
+      Find triggers, analyzers, and result types.
 
 .. toctree::
-    :hidden:
-    :maxdepth: 2
+   :hidden:
+   :maxdepth: 2
 
-    Start <getting_started>
-    Guide <guides/index>
-    Neural <neural_workflow>
-    API <code>
-    Resources <resources>
+   Start <getting_started>
+   Guide <guides/index>
+   Examples <examples>
+   API <code>
+   Resources <resources>
