@@ -11,7 +11,7 @@ from typing import Any, Dict, Optional, Tuple, Union
 import numpy as np
 
 from DeepPeak import processing, utils
-from DeepPeak.detection.peak_locator import find_peaks_prominence, find_peaks_standard
+from DeepPeak.detection.classical import detect_peaks
 from DeepPeak.io.trace_io import CsvTrace
 from DeepPeak.core.types import DetectionResult
 from DeepPeak.core.config import DetectionConfig
@@ -19,7 +19,6 @@ from DeepPeak.core.types import Trace
 from DeepPeak.core.exceptions import (
     AnalysisStateError,
     InvalidConfigurationError,
-    InvalidDetectorError,
     MissingDetectorError,
 )
 
@@ -29,6 +28,8 @@ from DeepPeak.detection.triggers import BasePeakTrigger
 
 class _BaseTraceAnalyzer:
     """Shared processed-trace utilities used by standard and CNN analyzers."""
+
+    _window_optional = False
 
     @staticmethod
     def _infer_sequence_length(
@@ -242,7 +243,7 @@ class _BaseTraceAnalyzer:
         self.wavenet = wavenet
         self.detection_config = config
         self.config = metrics.WaveNetAnalyzerConfig(
-            sequence_length=self._infer_sequence_length(wavenet, sequence_length=sequence_length),
+            sequence_length=(None if self._window_optional and sequence_length is None and wavenet is None else self._infer_sequence_length(wavenet, sequence_length=sequence_length)),
             signal_normalization=str(signal_normalization),
             prediction_sampling_rate_hz=float(prediction_sampling_rate_hz),
         )
@@ -290,7 +291,7 @@ class _BaseTraceAnalyzer:
         if low_pass is not None:
             data.low_pass_filter(low_pass)
 
-        signal = utils.process_signal(data, sequence_length=self.config.sequence_length)
+        signal = utils.process_signal(data, sequence_length=self.config.sequence_length or len(data.y_processed))
         return np.asarray(signal, dtype=float), float(data.dx)
 
     @staticmethod
@@ -306,38 +307,11 @@ class _BaseTraceAnalyzer:
             amplitudes=np.asarray([], dtype=float),
         )
 
-    def _resolve_detection_kwargs(
-        self,
-        values: np.ndarray,
-        kwargs: Dict[str, Any],
-    ) -> Tuple[Dict[str, Any], Optional[float]]:
-        """Resolve threshold-related detection settings into explicit kwargs."""
-
-        resolved_kwargs = dict(kwargs)
-        threshold = None
-        sigma = resolved_kwargs.pop("sigma", None)
-        hysteresis = resolved_kwargs.get("hysteresis", None)
-
-        if sigma is not None:
-            flattened_values = np.asarray(values, dtype=float).ravel()
-            sigma_noise = utils.robust_sigma_from_diff(flattened_values)
-            signal_median = float(np.median(flattened_values))
-            threshold = float(float(sigma) * sigma_noise + signal_median)
-            resolved_kwargs["height"] = threshold
-            if hysteresis is not None:
-                resolved_kwargs["hysteresis"] = float(float(hysteresis) * sigma_noise + signal_median)
-        elif "height" in resolved_kwargs and resolved_kwargs["height"] is not None:
-            threshold = float(resolved_kwargs["height"])
-
-        hysteresis = resolved_kwargs.get("hysteresis", None)
-        if threshold is not None and hysteresis is not None and float(hysteresis) > float(threshold):
-            raise InvalidConfigurationError(f"hysteresis must be <= the resolved detection threshold (or None). Got hysteresis={hysteresis} and threshold={threshold}.")
-
-        return resolved_kwargs, threshold
-
 
 class StandardTraceAnalyzer(_BaseTraceAnalyzer):
     """Analyze one processed trace with the standard peak detector only."""
+
+    _window_optional = True
 
     def __init__(
         self,
@@ -366,43 +340,13 @@ class StandardTraceAnalyzer(_BaseTraceAnalyzer):
         )
         self.std_kwargs = self.std_trigger.to_kwargs()
 
-    def detect(self, trace: Trace, *, detector: str = "standard") -> DetectionResult:
-        """Detect standard peaks from a canonical :class:`~DeepPeak.core.Trace`."""
-
-        if detector != "standard":
-            raise InvalidDetectorError('StandardTraceAnalyzer only supports detector="standard".')
-        return self.detect_standard_peaks(trace.signal)
+    def detect(self, trace: Trace) -> DetectionResult:
+        """Detect classical events on the supplied trace."""
+        return detect_peaks(trace, trigger=self.std_trigger)
 
     def detect_standard_peaks(self, signal: np.ndarray) -> DetectionResult:
-        """Run the standard peak detector on the processed signal."""
-
-        flattened_signal = np.asarray(signal, dtype=float).ravel()
-        working_kwargs = dict(self.std_kwargs)
-        min_prominence = working_kwargs.pop("prominence", None)
-
-        if min_prominence is not None:
-            wlen = working_kwargs.pop("wlen", None)
-            peaks, properties = find_peaks_prominence(
-                flattened_signal,
-                min_prominence=min_prominence,
-                wlen=wlen,
-                pulse_polarity=working_kwargs.get("pulse_polarity", "positive"),
-                holdoff_samples=int(working_kwargs.get("holdoff_samples", 0)),
-            )
-            threshold = None
-            detection_kwargs = working_kwargs
-        else:
-            working_kwargs.pop("wlen", None)
-            detection_kwargs, threshold = self._resolve_detection_kwargs(flattened_signal, working_kwargs)
-            peaks, properties = find_peaks_standard(flattened_signal, **detection_kwargs)
-
-        return DetectionResult(
-            peaks=np.asarray(peaks, dtype=int),
-            properties=properties,
-            peak_count=int(np.asarray(peaks).size),
-            detection_kwargs=detection_kwargs,
-            threshold=threshold,
-        )
+        """Run the classical detector on consecutive processed windows."""
+        return detect_peaks(np.asarray(signal).ravel(), trigger=self.std_trigger)
 
     def analyze_processed_signal(
         self,
@@ -415,7 +359,9 @@ class StandardTraceAnalyzer(_BaseTraceAnalyzer):
     ) -> metrics.TraceRecord:
         """Run the standard single-trace analysis pipeline and return a record."""
 
-        signal_batch = self._coerce_signal_batch(signal, self.config.sequence_length)
+        signal_batch = np.asarray(signal, dtype=float)
+        if signal_batch.ndim not in {1, 2}:
+            raise ValueError("Expected one trace or consecutive windows.")
         standard = self.detect_standard_peaks(signal_batch)
         return self._build_trace_record(
             signal_batch=signal_batch,
@@ -473,11 +419,9 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
         self.cnn_amplitude_cluster_radius_sigma = self._validate_cluster_radius_sigma(cnn_amplitude_cluster_radius_sigma)
         self.cnn_amplitude_baseline = self._validate_optional_amplitude_baseline(cnn_amplitude_baseline)
 
-    def detect(self, trace: Trace, *, detector: str = "cnn") -> DetectionResult:
+    def detect(self, trace: Trace) -> DetectionResult:
         """Detect CNN peaks from a canonical :class:`~DeepPeak.core.Trace`."""
 
-        if detector != "cnn":
-            raise InvalidDetectorError('NeuralTraceAnalyzer only supports detector="cnn".')
         record = self.analyze_processed_signal(
             trace.signal,
             dx=trace.dx,
@@ -548,27 +492,15 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
         """Postprocess a prediction and detect peaks on the resulting 1D signal."""
 
         postprocessed_prediction = self.postprocess_prediction(prediction)
-        working_kwargs = dict(self.cnn_kwargs)
-        min_prominence = working_kwargs.pop("prominence", None)
-
-        if min_prominence is not None:
-            wlen = working_kwargs.pop("wlen", None)
-            peaks, properties = find_peaks_prominence(
-                postprocessed_prediction,
-                min_prominence=min_prominence,
-                wlen=wlen,
-                pulse_polarity=working_kwargs.get("pulse_polarity", "positive"),
-                holdoff_samples=int(working_kwargs.get("holdoff_samples", 0)),
-            )
-            threshold = None
-        else:
-            working_kwargs.pop("wlen", None)
-            working_kwargs, threshold = self._resolve_detection_kwargs(postprocessed_prediction, working_kwargs)
-            peaks, properties = find_peaks_standard(postprocessed_prediction, **working_kwargs)
+        detection = detect_peaks(postprocessed_prediction, trigger=self.cnn_trigger)
+        peaks = detection.peak_indices
+        properties = detection.properties
+        properties["peak_scores"] = properties.pop("peak_values")
         amplitudes = None
         amplitude_baseline = 0.0
         if signal is not None:
             flattened_signal = np.asarray(signal, dtype=float).ravel()
+            properties["peak_values"] = flattened_signal[peaks]
             amplitude_baseline = self._resolve_amplitude_baseline(
                 self.cnn_amplitude_baseline,
                 flattened_signal,
@@ -579,20 +511,12 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
                 sigma_samples=self.cnn_amplitude_sigma_samples,
                 cluster_radius_sigma=self.cnn_amplitude_cluster_radius_sigma,
             )
-        detection_properties = dict(properties)
         if self.cnn_amplitude_sigma_samples is not None:
-            detection_properties["recovered_sigma_samples"] = float(self.cnn_amplitude_sigma_samples)
-            detection_properties["recovered_cluster_radius_sigma"] = float(self.cnn_amplitude_cluster_radius_sigma)
-            detection_properties["recovered_baseline"] = float(amplitude_baseline)
+            properties["recovered_sigma_samples"] = float(self.cnn_amplitude_sigma_samples)
+            properties["recovered_cluster_radius_sigma"] = float(self.cnn_amplitude_cluster_radius_sigma)
+            properties["recovered_baseline"] = float(amplitude_baseline)
 
-        detection = DetectionResult(
-            peaks=np.asarray(peaks, dtype=int),
-            properties=detection_properties,
-            peak_count=int(np.asarray(peaks).size),
-            detection_kwargs=working_kwargs,
-            threshold=threshold,
-            amplitudes=amplitudes,
-        )
+        detection.amplitudes = amplitudes
         return postprocessed_prediction, detection
 
     def _predict_with_stride(
@@ -670,25 +594,18 @@ class NeuralTraceAnalyzer(_BaseTraceAnalyzer):
             used.
         """
 
+        flat = np.asarray(signal, dtype=float).ravel()
         if stride is not None:
-            flat = np.asarray(signal, dtype=float).ravel()
-            merged_pred = self._predict_with_stride(flat, stride=int(stride))
-            # Re-segment into non-overlapping windows so the rest of the
-            # pipeline (amplitude recovery, record building) is unchanged.
-            signal_batch = utils.segment_signal(flat, window_size=self.config.sequence_length)
-            padded_pred = utils.segment_signal(merged_pred, window_size=self.config.sequence_length)
-            prediction, cnn = self.detect_cnn_peaks(padded_pred, signal=signal_batch)
+            scores = self._predict_with_stride(flat, stride=int(stride))
         else:
-            flat = np.asarray(signal, dtype=float).ravel()
-            norm_flat = self.normalize_flat_signal(flat)
-            signal_batch = utils.segment_signal(flat, window_size=self.config.sequence_length)
-            norm_batch = utils.segment_signal(norm_flat, window_size=self.config.sequence_length)
-            norm_batch = norm_batch[..., np.newaxis].astype(np.float32)
-            raw_prediction = self.predict(norm_batch)
-            prediction, cnn = self.detect_cnn_peaks(raw_prediction, signal=signal_batch)
+            normalized = self.normalize_flat_signal(flat)
+            windows = utils.segment_signal(normalized, window_size=self.config.sequence_length)
+            model_input = windows[..., np.newaxis].astype(np.float32)
+            scores = self.predict(model_input).ravel()[: flat.size]
+        prediction, cnn = self.detect_cnn_peaks(scores, signal=flat)
 
         return self._build_trace_record(
-            signal_batch=signal_batch,
+            signal_batch=flat,
             dx=dx,
             filename=filename,
             dilution=dilution,
@@ -760,22 +677,6 @@ class TraceAnalyzer(_BaseTraceAnalyzer):
         self.cnn_amplitude_sigma_samples = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_amplitude_sigma_samples
         self.cnn_amplitude_cluster_radius_sigma = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_amplitude_cluster_radius_sigma
         self.cnn_amplitude_baseline = None if self.cnn_analyzer is None else self.cnn_analyzer.cnn_amplitude_baseline
-
-    def detect(self, trace: Trace, *, detector: str = "standard") -> DetectionResult:
-        """Detect peaks from a canonical trace using the selected detector."""
-
-        if detector not in {"standard", "cnn"}:
-            raise InvalidDetectorError('detector must be either "standard" or "cnn".')
-        if detector == "standard":
-            return self.detect_standard_peaks(trace.signal)
-        record = self.analyze_processed_signal(
-            trace.signal,
-            dx=trace.dx,
-            filename=trace.filename or "<memory>",
-            include_standard=False,
-            include_cnn=True,
-        )
-        return record.cnn
 
     def detect_standard_peaks(self, signal: np.ndarray) -> DetectionResult:
         """Run the standard peak detector on the processed signal."""

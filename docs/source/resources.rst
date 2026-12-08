@@ -13,6 +13,5 @@ scientific background of DeepPeak is grouped below.
     api_stability
     migration
     testing
-    gallery/index
     theory
     references

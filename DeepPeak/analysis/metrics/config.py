@@ -8,7 +8,7 @@ class WaveNetAnalyzerConfig(TraceConfig):
 
     def __init__(
         self,
-        sequence_length: int,
+        sequence_length: int | None,
         signal_normalization: str = "zscore",
         prediction_sampling_rate_hz: float = 125_000_000.0,
     ) -> None:

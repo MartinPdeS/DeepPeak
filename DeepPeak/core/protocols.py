@@ -1,6 +1,6 @@
 """Protocols defining the boundaries between DeepPeak subsystems."""
 
-from typing import Literal, Protocol
+from typing import Protocol
 
 from .types import DetectionResult, MetricResult, Trace
 
@@ -8,12 +8,7 @@ from .types import DetectionResult, MetricResult, Trace
 class Detector(Protocol):
     """Common interface for classical and neural detectors."""
 
-    def detect(
-        self,
-        trace: Trace,
-        *,
-        detector: Literal["standard", "cnn"] = "standard",
-    ) -> DetectionResult:
+    def detect(self, trace: Trace) -> DetectionResult:
         """Detect peaks in a trace."""
 
 

@@ -14,7 +14,8 @@ import scipy.stats as stats
 
 from ..core.types import DetectionResult, Trace
 from ..detection.triggers import BasePeakTrigger
-from .wavenet_trace import NeuralTraceAnalyzer, StandardTraceAnalyzer
+from ..detection.classical import detect_peaks
+from .wavenet_trace import NeuralTraceAnalyzer
 
 Branch = Literal["standard", "deconvolved"]
 DistributionName = Literal["arrival", "amplitude", "width"]
@@ -43,7 +44,7 @@ def _peak_amplitudes(
 
 def _peak_widths(detection: DetectionResult, dx: float) -> np.ndarray:
     properties = detection.properties
-    for key in ("widths_pixels", "widths_samples", "widths"):
+    for key in ("width_samples", "widths_samples", "widths"):
         if key in properties:
             return _finite(properties[key]) * float(dx)
     return np.asarray([], dtype=float)
@@ -85,7 +86,7 @@ class TraceComparisonResult:
     def distribution(self, name: DistributionName, branch: Branch) -> np.ndarray:
         detection = self.detection(branch)
         if name == "arrival":
-            return _finite(detection.peaks * float(self.trace.dx))
+            return _finite(self.trace.coordinates(detection.peak_indices))
         if name == "amplitude":
             return _peak_amplitudes(
                 self.signal(branch),
@@ -219,11 +220,7 @@ class TraceComparisonAnalyzer:
         """Analyze one canonical trace through the configured branches."""
 
         sequence_length = self.sequence_length or trace.n_samples
-        standard_analyzer = StandardTraceAnalyzer(
-            std_trigger=self.standard_trigger,
-            sequence_length=sequence_length,
-        )
-        standard = standard_analyzer.detect(trace)
+        standard = detect_peaks(trace, trigger=self.standard_trigger)
 
         if self.deconvolver is None:
             return TraceComparisonResult(trace=trace, standard=standard)

@@ -3,7 +3,7 @@ from DeepPeak.core import AnalysisConfig, GenerationConfig, ModelConfig, NoiseCo
 
 def test_experiment_configs_round_trip_through_json():
     configs = [
-        AnalysisConfig(detector="standard", dx=0.5, dilution=0.5, concentration=1.0),
+        AnalysisConfig(dx=0.5),
         GenerationConfig(
             sequence_length=64,
             noise_profile="linear",

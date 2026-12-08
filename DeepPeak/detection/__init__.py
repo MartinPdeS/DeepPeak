@@ -1,3 +1,4 @@
+from .classical import detect_peaks
 from .non_maximum_suppression import NonMaximumSuppression
 from .cholesky_solver import CholeskySolver
 from .closed_form_solver import ClosedFormSolver
@@ -18,6 +19,7 @@ __all__ = [
     "ClosedFormSolver",
     "DetectionResult",
     "Detector",
+    "detect_peaks",
     "find_peaks_prominence",
     "find_peaks_standard",
     "HeightPeakTrigger",

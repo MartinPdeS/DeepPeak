@@ -13,3 +13,31 @@ img.deeppeak-home-logo {
         margin-left: 0;
     }
 }
+
+@media (min-width: 768px) {
+    .bd-header .navbar-nav {
+        gap: 0.3rem;
+    }
+
+    .bd-header .navbar-nav .nav-item {
+        position: relative;
+    }
+
+    .bd-header .navbar-nav > .nav-item:not(:last-child)::after {
+        position: absolute;
+        top: 50%;
+        right: -0.15rem;
+        height: 1rem;
+        border-right: 1px solid var(--pst-color-border);
+        content: "";
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .bd-header .navbar-nav .nav-link {
+        padding: 0.65rem 0.8rem;
+        border-radius: 0.4rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+}

@@ -61,15 +61,34 @@ def test_csv_trace_load_process_detect_and_plot(tmp_path):
     assert trace.get_height_based_on_noise(3) >= 0
     trace.remove_dc()
     trace.low_pass_filter(bandlimit=100)
-    positions, heights, widths = trace.find_peaks(height=0.1)
-    assert positions.shape == heights.shape == widths.shape
+    peaks = trace.find_peaks(height=0.1)
+    assert peaks.peak_indices.shape == peaks.peak_values.shape == peaks.width_samples.shape
     assert len(trace.plot_overview(end_idx=6, nbins=3).axes) == 2
     plt.close("all")
 
 
-def test_csv_trace_sigma_height_and_row_limit(tmp_path):
+def test_csv_trace_row_limit(tmp_path):
     path = tmp_path / "trace.csv"
     path.write_text("Time,Channel A\nms,V\n0,0\n1,1\n2,0\n3,1\n", encoding="utf-8")
     trace = CsvTrace(path, n_rows=3)
     assert len(trace.x) == 3
-    assert trace._process_height("2sigma") == pytest.approx(2 * trace.robust_sigma_from_diff())
+    assert trace.to_trace().n_samples == 3
+
+
+def test_csv_measurements_use_one_signal_and_preserve_time_origin(tmp_path):
+    path = tmp_path / "trace.csv"
+    path.write_text("Time,Channel A\n(µs),(V)\n10,10\n11,11\n12,10\n13,11\n14,10\n")
+    trace = CsvTrace(path)
+    assert trace.find_peaks(prominence=5).peak_count == 0
+    trace.remove_dc()
+    trace.low_pass_filter(bandlimit=0)
+    assert np.mean(trace.y_processed) == pytest.approx(0, abs=1e-14)
+    assert trace.find_peaks(height=5).peak_count == 0
+    raw = trace.find_peaks(height=5, use_processed=False, rel_height=0.5)
+    np.testing.assert_array_equal(raw.peak_indices, [1, 3])
+    np.testing.assert_array_equal(raw.peak_values, [11, 11])
+    np.testing.assert_allclose(raw.width_samples, [1, 1])
+    np.testing.assert_allclose(trace.to_trace().coordinates(raw.peak_indices), [11e-6, 13e-6])
+    trace.reset_processing()
+    assert trace.detection is None
+    np.testing.assert_array_equal(trace.y_processed, trace.y_raw)

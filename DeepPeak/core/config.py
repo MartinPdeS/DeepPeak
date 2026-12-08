@@ -413,27 +413,16 @@ class AnalysisConfig(SerializableConfig):
 
     Parameters
     ----------
-    detector : {"standard", "cnn"}, default="standard"
-        Detector record selected by the pipeline.
     dx : float, default=1.0
         Sample spacing.
     filename : str, default="<memory>"
         Input filename metadata.
-    dilution : float, default=nan
-        Optional dilution metadata.
-    concentration : float, default=nan
-        Optional concentration metadata.
     """
 
-    detector: Literal["standard", "cnn"] = "standard"
     dx: float = 1.0
     filename: str = "<memory>"
-    dilution: float = float("nan")
-    concentration: float = float("nan")
 
     def __post_init__(self) -> None:
-        if self.detector not in {"standard", "cnn"}:
-            raise InvalidConfigurationError("detector must be 'standard' or 'cnn'.")
         if float(self.dx) <= 0:
             raise InvalidConfigurationError("dx must be positive.")
 

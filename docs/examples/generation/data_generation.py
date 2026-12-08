@@ -36,6 +36,7 @@ pulse_kernel = Gaussian(
 
 dataset = generator.generate(
     n_samples=sample_count,
+    seed=42,
     kernel=pulse_kernel,
     peak_count=UniformCount(bounds=(3, 3)),
     noise_std=(0.05, 0.1),

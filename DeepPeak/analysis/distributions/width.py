@@ -40,7 +40,7 @@ def _extract_peak_widths(detection: object, dx: float, x_axis: XAxisLabel) -> np
     properties = getattr(detection, "properties", {})
     widths = None
     if isinstance(properties, dict):
-        widths = properties.get("widths_pixels")
+        widths = properties.get("width_samples")
 
     if widths is None:
         start_indices = np.asarray(properties.get("start_indices", np.asarray([])), dtype=float)

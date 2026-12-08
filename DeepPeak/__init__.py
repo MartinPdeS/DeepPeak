@@ -15,6 +15,7 @@ except ImportError:
 
 
 _EXPORTS = {
+    "detect_peaks": ("detection.classical", "detect_peaks"),
     # Analysis
     "BasePeakTrigger": ("detection.triggers", "BasePeakTrigger"),
     "FlashDilutionSeries": ("analysis.dilution_series", "FlashDilutionSeries"),

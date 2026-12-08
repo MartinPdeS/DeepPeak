@@ -26,8 +26,8 @@ DeepPeak
 Peak detection, trace analysis, and dilution-series tooling for 1D signals.
 
 Locate peaks in noisy one-dimensional traces and compare detections with known
-positions in synthetic data. Start with the classical pipeline before comparing it
-with a trained deconvolution model.
+positions in synthetic data. Use classical detection on a single trace, then compare
+its results with a trained deconvolution model.
 
 See the `usage guide <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
 Open the `project notebook in Colab <https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb>`__.
@@ -55,83 +55,24 @@ For an editable source installation:
    $ cd DeepPeak
    $ python -m pip install -e .
 
-Detect peaks in a synthetic trace
----------------------------------
+Detect peaks in one trace
+-------------------------
 
 .. code-block:: python
 
    """
-   Classical Detection Pipeline with Stable Results
-   =================================================
+   Detect events in one measured trace
+   ===================================
 
-   Generate a noisy synthetic signal, run the classical detector, wrap its raw
-   output in a stable ``DetectionResult``, and visualize the result.
+   Locate peaks that cross an absolute signal threshold.
    """
 
-   # %%
-   # Generate a trace
-   # ----------------
-   import matplotlib.pyplot as plt
-   import numpy as np
+   from DeepPeak import HeightPeakTrigger, detect_peaks
 
-   from DeepPeak.core import DetectionResult, Trace
-   from DeepPeak.detection import find_peaks_standard
-   from DeepPeak.generation import Gaussian, SignalGenerator, UniformCount
-
-   sequence_length = 500
-   generator = SignalGenerator(sequence_length=sequence_length)
-   dataset = generator.generate(
-       n_samples=1,
-       kernel=Gaussian(
-           amplitude=(4.0, 8.0),
-           position=(80.0, 420.0),
-           width=8.0,
-       ),
-       peak_count=UniformCount(bounds=(3, 3)),
-       noise_std=0.15,
-       seed=42,
-   )
-   trace = Trace(signal=dataset.signals[0], dx=1.0)
-
-   # %%
-   # Detect peaks and create a stable result object
-   # -----------------------------------------------
-   peak_indices, properties = find_peaks_standard(
-       trace.signal,
-       height=1.0,
-       hysteresis=0.5,
-       holdoff_samples=10,
-   )
-   detection = DetectionResult(
-       peaks=peak_indices,
-       properties=properties,
-       detection_kwargs={
-           "height": 1.0,
-           "hysteresis": 0.5,
-           "holdoff_samples": 10,
-       },
-       threshold=1.0,
-   )
-   print(f"Detected {detection.peak_count} peaks at {detection.peaks.tolist()}")
-
-   # %%
-   # Plot the detector output
-   # ------------------------
-   figure, axis = plt.subplots(figsize=(10, 3.5))
-   axis.plot(trace.signal, color="black", linewidth=0.9, label="signal")
-   axis.axhline(detection.threshold, color="C1", linestyle="--", label="threshold")
-   axis.scatter(
-       detection.peaks,
-       trace.signal[detection.peaks],
-       color="C3",
-       zorder=3,
-       label="detected peaks",
-   )
-   axis.set_xlabel("Sample index")
-   axis.set_ylabel("Amplitude")
-   axis.legend()
-   figure.tight_layout()
-   figure
+   samples = [0.0, 0.2, 1.4, 0.1, 0.0]
+   result = detect_peaks(samples, trigger=HeightPeakTrigger(height=1.0))
+   print(result.peak_indices)  # [2]
+   print(result.peak_values)   # [1.4]
 
 Documentation
 -------------

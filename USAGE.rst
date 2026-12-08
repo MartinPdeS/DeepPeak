@@ -1,8 +1,18 @@
 DeepPeak usage guide
 ====================
 
-Quickstart: generate a signal
------------------------------
+Detect peaks in one trace
+-------------------------
+
+.. code-block:: python
+
+   from DeepPeak import HeightPeakTrigger, detect_peaks
+
+   events = detect_peaks([0, 0.2, 1.4, 0.1, 0], trigger=HeightPeakTrigger(height=1))
+   print(events.peak_indices, events.peak_values)
+
+Generate a signal
+-----------------
 
 The generation API can create reproducible training and evaluation data:
 

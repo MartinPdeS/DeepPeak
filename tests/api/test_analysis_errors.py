@@ -12,7 +12,6 @@ from DeepPeak.core import (
     AnalysisStateError,
     DetectionConfig,
     InvalidConfigurationError,
-    InvalidDetectorError,
     MissingDetectorError,
     Trace,
 )
@@ -43,11 +42,10 @@ def test_configuration_errors_are_specific():
     assert "sequence_length" in str(error.value)
 
 
-def test_detector_selection_errors_are_specific():
-    analyzer = StandardTraceAnalyzer(config=DetectionConfig(trigger=HeightPeakTrigger(height=0.5), sequence_length=1))
-
-    with pytest.raises(InvalidDetectorError):
-        analyzer.detect(Trace(signal=[0.0], dx=1.0), detector="cnn")
+def test_classical_detector_accepts_unwindowed_trace():
+    analyzer = StandardTraceAnalyzer(std_trigger=HeightPeakTrigger(height=0.5))
+    result = analyzer.detect(Trace(signal=[0.0, 1.0, 0.0]))
+    assert result.peak_indices.tolist() == [1]
 
 
 def test_missing_detector_error_preserves_typeerror_contract(tmp_path):

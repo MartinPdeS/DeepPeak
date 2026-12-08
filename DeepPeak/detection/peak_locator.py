@@ -117,7 +117,7 @@ def find_peaks_prominence(
     properties : dict
         Same keys as :func:`find_peaks_standard`:
         ``start_indices``, ``end_indices``, ``peak_values``,
-        ``widths_pixels``.
+        ``width_samples``.
     """
     signal_values = np.asarray(signal_values, dtype=float).ravel()
 
@@ -127,7 +127,7 @@ def find_peaks_prominence(
             "start_indices": np.array([], dtype=np.int64),
             "end_indices": np.array([], dtype=np.int64),
             "peak_values": np.array([], dtype=float),
-            "widths_pixels": np.array([], dtype=float),
+            "width_samples": np.array([], dtype=float),
         },
     )
 
@@ -193,7 +193,7 @@ def find_peaks_prominence(
         "start_indices": start_indices,
         "end_indices": end_indices,
         "peak_values": signal_values[accepted],
-        "widths_pixels": (end_indices - start_indices + 1).astype(float),
+        "width_samples": (end_indices - start_indices + 1).astype(float),
     }
 
 
@@ -222,7 +222,7 @@ def find_peaks_standard(
         start_indices
         end_indices
         peak_values
-        widths_pixels
+        width_samples
     """
     signal_values = np.asarray(signal_values, dtype=float).ravel()
     if signal_values.size == 0:
@@ -230,7 +230,7 @@ def find_peaks_standard(
             "start_indices": np.array([], dtype=np.int64),
             "end_indices": np.array([], dtype=np.int64),
             "peak_values": np.array([], dtype=float),
-            "widths_pixels": np.array([], dtype=float),
+            "width_samples": np.array([], dtype=float),
         }
 
     threshold = float(height)
@@ -261,7 +261,7 @@ def find_peaks_standard(
     end_indices: list[int] = []
     peak_indices: list[int] = []
     peak_values: list[float] = []
-    widths_pixels: list[float] = []
+    width_samples: list[float] = []
 
     in_event = False
     ignore_until_index = 0
@@ -315,7 +315,7 @@ def find_peaks_standard(
             end_indices.append(event_end_index)
             peak_indices.append(event_peak_index)
             peak_values.append(float(signal_values[event_peak_index]))
-            widths_pixels.append(float(event_end_index - event_start_index + 1))
+            width_samples.append(float(event_end_index - event_start_index + 1))
 
             in_event = False
             consecutive_above_threshold = 0
@@ -327,5 +327,5 @@ def find_peaks_standard(
         "start_indices": np.asarray(start_indices, dtype=np.int64),
         "end_indices": np.asarray(end_indices, dtype=np.int64),
         "peak_values": np.asarray(peak_values, dtype=float),
-        "widths_pixels": np.asarray(widths_pixels, dtype=float),
+        "width_samples": np.asarray(width_samples, dtype=float),
     }

@@ -155,12 +155,12 @@ def test_analysis_package_exports_renamed_loader_and_specific_plotters():
 
 
 def test_series_plot_accessors_support_width_comparison_and_local_crowding():
-    def make_detection(peaks, amplitudes, widths_pixels):
+    def make_detection(peaks, amplitudes, width_samples):
         peaks = np.asarray(peaks, dtype=int)
         amplitudes = np.asarray(amplitudes, dtype=float)
         return DetectionResult(
             peaks=peaks,
-            properties={"widths_pixels": np.asarray(widths_pixels, dtype=float)},
+            properties={"width_samples": np.asarray(width_samples, dtype=float)},
             peak_count=int(peaks.size),
             detection_kwargs={},
             amplitudes=amplitudes,
@@ -172,12 +172,12 @@ def test_series_plot_accessors_support_width_comparison_and_local_crowding():
         concentration=1.0,
         dx=0.1,
         signal=np.array([0.0, 0.2, 0.6, 0.1, 0.4, 0.8, 0.2, 0.5, 0.0], dtype=float),
-        standard=make_detection(peaks=[2, 5, 7], amplitudes=[0.6, 0.8, 0.5], widths_pixels=[3.0, 4.0, 3.5]),
+        standard=make_detection(peaks=[2, 5, 7], amplitudes=[0.6, 0.8, 0.5], width_samples=[3.0, 4.0, 3.5]),
         prediction=np.zeros(9, dtype=float),
         cnn=make_detection(
             peaks=[2, 4, 5, 7],
             amplitudes=[0.55, 0.35, 0.65, 0.45],
-            widths_pixels=[2.0, 2.5, 2.0, 2.5],
+            width_samples=[2.0, 2.5, 2.0, 2.5],
         ),
     )
 

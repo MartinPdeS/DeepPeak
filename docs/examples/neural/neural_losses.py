@@ -38,7 +38,9 @@ values = {name: float(loss(y_true, y_pred).numpy()) for name, loss in losses.ite
 print(values)
 
 # %%
-# Pass the same configuration to DenseNet, WaveNet, or UNet1D:
+# Pass the same configuration to DenseNet, WaveNet, or UNet1D.
+#
+# .. code-block:: python
 #
 #     model.fit(signals, clean_signals, config=TrainingConfig(
 #         epochs=50, validation_split=0.2, patience=6,

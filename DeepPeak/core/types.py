@@ -48,6 +48,8 @@ class Trace:
         Source file when the trace originated from disk.
     metadata : mapping, optional
         Additional acquisition or preprocessing metadata.
+    x_values : array-like, optional
+        Measured coordinate of each sample in acquisition units.
     """
 
     signal: np.ndarray
@@ -55,8 +57,23 @@ class Trace:
     filename: Optional[Path] = None
     metadata: dict[str, Any] = field(default_factory=dict)
 
+    x_values: Optional[np.ndarray] = None
+
+    def coordinates(self, indices: np.ndarray) -> np.ndarray:
+        """Return measured coordinates or zero-origin indices scaled by dx."""
+        indices = np.asarray(indices)
+        if not np.issubdtype(indices.dtype, np.integer):
+            raise TypeError("indices must contain integers.")
+        if np.any((indices < 0) | (indices >= self.n_samples)):
+            raise IndexError("sample index outside trace.")
+        return indices * self.dx if self.x_values is None else self.x_values[indices]
+
     def __post_init__(self) -> None:
         self.signal = _as_1d_array(self.signal, dtype=float, name="signal")
+        if self.x_values is not None:
+            self.x_values = _as_1d_array(self.x_values, dtype=float, name="x_values")
+            if self.x_values.shape != self.signal.shape:
+                raise ValueError("x_values and signal must have equal length.")
         self.dx = float(self.dx)
         if not np.isfinite(self.dx) or self.dx <= 0.0:
             raise ValueError("dx must be a finite, strictly positive number.")
@@ -92,6 +109,7 @@ class Trace:
         return {
             "signal": self.signal.tolist(),
             "dx": self.dx,
+            "x_values": _jsonable(self.x_values),
             "filename": None if self.filename is None else str(self.filename),
             "metadata": _jsonable(self.metadata),
         }
@@ -113,6 +131,7 @@ class Trace:
 
         return cls(
             signal=data["signal"],
+            x_values=data.get("x_values"),
             dx=data.get("dx", 1.0),
             filename=data.get("filename"),
             metadata=data.get("metadata", {}),
@@ -165,6 +184,23 @@ class DetectionResult:
             )
             if self.amplitudes.size not in {0, self.peaks.size}:
                 raise ValueError("amplitudes must be empty or match the number of peaks.")
+
+    @property
+    def peak_indices(self) -> np.ndarray:
+        """Return detected sample indices."""
+        return self.peaks
+
+    @property
+    def peak_values(self) -> np.ndarray | None:
+        """Return observed signal values, when the detector measured them."""
+        values = self.properties.get("peak_values")
+        return None if values is None else np.asarray(values, dtype=float)
+
+    @property
+    def width_samples(self) -> np.ndarray | None:
+        """Return event widths in samples, using the detector's width definition."""
+        widths = self.properties.get("width_samples")
+        return None if widths is None else np.asarray(widths, dtype=float)
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible representation of the detection.

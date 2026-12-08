@@ -96,8 +96,10 @@ limitations; do not describe skipped ML checks as a full test-suite pass.
 - Update examples and documentation when public behavior changes. Check imports
   and signatures against the code rather than copying outdated examples.
 - Build documentation with `MPLBACKEND=Agg python -m sphinx -b html docs/source
-  /tmp/deeppeak-docs`. Sphinx-Gallery example execution is disabled by default;
-  set `DEEPPEAK_DOCS_EXECUTE_EXAMPLES=1` only when an executable build is needed.
+  /tmp/deeppeak-docs`. The default build executes selected
+  self-contained examples. Set `DEEPPEAK_DOCS_EXECUTE_EXAMPLES=0`
+  for a prose-only build or `=1` for all examples (requires ML dependencies
+  and the experimental CSV inputs for kernel extraction).
 - Preserve notebook structure and meaningful results. Avoid unrelated output
   churn, checkpoint files, and large experimental inputs in commits.
 - Keep editable figure/logo sources with their intended presentation assets.

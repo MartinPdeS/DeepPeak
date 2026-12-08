@@ -8,6 +8,7 @@ import numpy as np
 
 from .core.config import AnalysisConfig, GenerationConfig
 from .core.types import DetectionResult, Trace
+from .core.protocols import Detector
 from .generation.dataset import DataSet
 from .generation.peak_count import PeakCount
 from .generation.signal_generator import SignalGenerator
@@ -42,20 +43,17 @@ class PipelineResult:
 class Pipeline:
     """Compose a generator, detector, and optional trace analyzer.
 
-    The detector may be any object exposing ``detect(trace)``. An analyzer may
-    expose ``analyze_processed_signal`` (as the built-in trace analyzers do) or
-    be a callable accepting a :class:`Trace`. This keeps the orchestration layer
-    independent of TensorFlow and compatible with custom detectors.
+    Detection runs once. An optional downstream callable receives the same
+    trace and detection and returns the application-specific record.
 
     Parameters
     ----------
     generator : SignalGenerator, optional
         Generator used by :meth:`generate`.
-    detector : object, optional
-        Detector exposing ``detect``.
-    analyzer : object or callable, optional
-        Analyzer exposing ``analyze_processed_signal`` or accepting a
-        :class:`Trace`.
+    detector : Detector
+        Detector exposing ``detect(trace)``.
+    analyzer : callable, optional
+        Downstream callable accepting (trace, detection).
     generation_config : GenerationConfig, optional
         Default generation settings.
     analysis_config : AnalysisConfig, optional
@@ -65,7 +63,7 @@ class Pipeline:
     --------
     >>> from DeepPeak import HeightPeakTrigger, StandardTraceAnalyzer
     >>> detector = StandardTraceAnalyzer(
-    ...     std_trigger=HeightPeakTrigger(height=0.5), sequence_length=3
+    ...     std_trigger=HeightPeakTrigger(height=0.5)
     ... )
     >>> pipeline = Pipeline(detector=detector)
     >>> result = pipeline.run([0.0, 1.0, 0.0])
@@ -75,8 +73,8 @@ class Pipeline:
         self,
         *,
         generator: SignalGenerator | None = None,
-        detector: Any | None = None,
-        analyzer: Any | Callable[[Trace], Any] | None = None,
+        detector: Detector,
+        analyzer: Callable[[Trace, DetectionResult], Any] | None = None,
         generation_config: GenerationConfig | None = None,
         analysis_config: AnalysisConfig | None = None,
     ) -> None:
@@ -86,23 +84,16 @@ class Pipeline:
         ----------
         generator : SignalGenerator, optional
             Generator used by :meth:`generate`.
-        detector : object, optional
-            Detector exposing ``detect``.
-        analyzer : object or callable, optional
-            Analyzer exposing ``analyze_processed_signal`` or accepting a
-            :class:`Trace`.
+        detector : Detector
+            Detector exposing ``detect(trace)``.
+        analyzer : callable, optional
+            Downstream callable accepting (trace, detection).
         generation_config : GenerationConfig, optional
             Default generation settings.
         analysis_config : AnalysisConfig, optional
             Default analysis settings.
 
-        Raises
-        ------
-        ValueError
-            If neither a detector nor an analyzer is provided.
         """
-        if detector is None and analyzer is None:
-            raise ValueError("Pipeline requires a detector or analyzer.")
         self.generator = generator
         self.detector = detector
         self.analyzer = analyzer
@@ -149,28 +140,8 @@ class Pipeline:
                 metadata=metadata or {},
             )
 
-        record = None
-        if self.analyzer is not None:
-            if hasattr(self.analyzer, "analyze_processed_signal"):
-                record = self.analyzer.analyze_processed_signal(
-                    trace.signal,
-                    dx=trace.dx,
-                    filename=trace.filename or config.filename,
-                    dilution=config.dilution,
-                    concentration=config.concentration,
-                )
-            elif callable(self.analyzer):
-                record = self.analyzer(trace)
-
-        if record is not None:
-            detection = self._detection_from_record(record, config.detector)
-        else:
-            if self.detector is None:
-                raise ValueError("A detector is required when analyzer returns no record.")
-            try:
-                detection = self.detector.detect(trace, detector=config.detector)
-            except TypeError:
-                detection = self.detector.detect(trace)
+        detection = self.detector.detect(trace)
+        record = None if self.analyzer is None else self.analyzer(trace, detection)
 
         return PipelineResult(
             trace=trace,
@@ -237,15 +208,13 @@ class Pipeline:
             One result for each observed signal.
         """
 
+        coordinates = np.asarray(dataset.x_values, dtype=float)
+        spacing = float(coordinates[1] - coordinates[0]) if coordinates.size > 1 else 1.0
         results = []
-        for index, signal in enumerate(np.asarray(dataset.signals)):
-            results.append(
-                self.run(
-                    signal,
-                    dx=(float(np.diff(dataset.x_values)[0]) if len(dataset.x_values) > 1 else 1.0),
-                    metadata={"dataset_index": index},
-                )
-            )
+        for index, signal in enumerate(dataset.signals):
+            metadata = {"dataset_index": index}
+            trace = Trace(signal=signal, dx=spacing, x_values=coordinates, metadata=metadata)
+            results.append(self.run(trace, metadata=metadata))
         return results
 
     def generate_and_run(self, **kwargs: Any) -> list[PipelineResult]:
@@ -267,14 +236,6 @@ class Pipeline:
         for result in results:
             result.dataset = dataset
         return results
-
-    @staticmethod
-    def _detection_from_record(record: Any, detector: str) -> DetectionResult:
-        attribute = "cnn" if detector == "cnn" else "standard"
-        detection = getattr(record, attribute, None)
-        if not isinstance(detection, DetectionResult):
-            raise TypeError(f"Analyzer record must expose a DetectionResult as {attribute!r}.")
-        return detection
 
 
 __all__ = ["Pipeline", "PipelineResult"]

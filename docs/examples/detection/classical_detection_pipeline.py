@@ -2,18 +2,16 @@
 Classical Detection Pipeline with Stable Results
 =================================================
 
-Generate a noisy synthetic signal, run the classical detector, wrap its raw
-output in a stable ``DetectionResult``, and visualize the result.
+Generate a noisy synthetic signal, run the classical detector, inspect its
+``DetectionResult``, and visualize the result.
 """
 
 # %%
 # Generate a trace
 # ----------------
 import matplotlib.pyplot as plt
-import numpy as np
 
-from DeepPeak.core import DetectionResult, Trace
-from DeepPeak.detection import find_peaks_standard
+from DeepPeak import HeightPeakTrigger, Trace, detect_peaks
 from DeepPeak.generation import Gaussian, SignalGenerator, UniformCount
 
 sequence_length = 500
@@ -34,21 +32,8 @@ trace = Trace(signal=dataset.signals[0], dx=1.0)
 # %%
 # Detect peaks and create a stable result object
 # -----------------------------------------------
-peak_indices, properties = find_peaks_standard(
-    trace.signal,
-    height=1.0,
-    hysteresis=0.5,
-    holdoff_samples=10,
-)
-detection = DetectionResult(
-    peaks=peak_indices,
-    properties=properties,
-    detection_kwargs={
-        "height": 1.0,
-        "hysteresis": 0.5,
-        "holdoff_samples": 10,
-    },
-    threshold=1.0,
+detection = detect_peaks(
+    trace, trigger=HeightPeakTrigger(height=1.0, hysteresis=0.5, holdoff_samples=10),
 )
 print(f"Detected {detection.peak_count} peaks at {detection.peaks.tolist()}")
 

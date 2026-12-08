@@ -6,11 +6,15 @@ few common signal manipulations, and expose basic peak-finding helpers for
 interactive inspection.
 """
 
+from pathlib import Path
 from MPSPlots import helper
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy.signal import find_peaks, peak_widths
+from scipy.signal import find_peaks
+from ..core.types import DetectionResult, Trace
+from ..processing import low_pass_filter
+from ..utils.signal_processing import robust_sigma_from_diff
 
 
 class CsvTrace:
@@ -34,11 +38,24 @@ class CsvTrace:
     """
 
     def __init__(self, filename, n_rows: int | None = None):
+        self.filename = Path(filename)
         self.x, self.y_raw = self.load_csv_two_line_header(filename=filename, n_rows=n_rows)
-        # Pandas 3 may expose a read-only NumPy view. Avoid in-place mutation
-        # so trace loading works with both writable arrays and read-only views.
-        self.x = self.x * 1e-3
-        self.y_processed = self.y_raw
+        self.reset_processing()
+
+    def reset_processing(self) -> None:
+        """Restart processing from the original CSV samples and clear detections."""
+        self.y_processed = self.y_raw.copy()
+        self.detection: DetectionResult | None = None
+
+    def to_trace(self, *, use_processed: bool = True) -> Trace:
+        """Return the chosen signal with its measured time coordinates in seconds."""
+        return Trace(
+            signal=self.y_processed if use_processed else self.y_raw,
+            dx=self.dx,
+            x_values=self.x,
+            filename=self.filename,
+            metadata={"coordinate_unit": "s"},
+        )
 
     @property
     def dx(self):
@@ -85,10 +102,8 @@ class CsvTrace:
             The processed signal is modified in place.
         """
 
-        if not hasattr(self, "y_processed"):
-            raise RuntimeError("Call low_pass_filter or create y_processed before DC removal")
-        mean_value = float(np.mean(self.y_processed))
-        self.y_processed = self.y_processed - mean_value
+        self.y_processed = self.y_processed - np.mean(self.y_processed)
+        self.detection = None
 
     def load_csv_two_line_header(self, filename: str, n_rows: int | None = None):
         """Load the trace assuming the first line stores column names.
@@ -103,13 +118,18 @@ class CsvTrace:
         Returns
         -------
         x_raw : numpy.ndarray
-            Raw time-axis values from the file.
+            Time coordinates converted to seconds.
         y_raw : numpy.ndarray
             Raw signal values from channel A.
         """
 
-        header_only = pd.read_csv(filename, nrows=1, header=None)
+        header_only = pd.read_csv(filename, nrows=2, header=None)
         col_names = [str(col).strip() for col in header_only.iloc[0]]
+
+        unit = str(header_only.iloc[1, col_names.index("Time")]).strip().strip("()").strip()
+        scales = {"s": 1.0, "ms": 1e-3, "us": 1e-6, "µs": 1e-6, "μs": 1e-6, "ns": 1e-9}
+        if unit not in scales:
+            raise ValueError(f"Unknown CSV time unit {unit!r}. Expected s, ms, us, µs or ns.")
 
         df = pd.read_csv(
             filename,
@@ -123,8 +143,11 @@ class CsvTrace:
         y_raw = df["Channel A"].astype(str).str.replace("∞", "0", regex=False).astype(float).to_numpy()
         x_raw = df["Time"].astype(float).to_numpy()
 
-        assert not np.any(np.isnan(y_raw)), "NaN value found in y array"
-        return x_raw, y_raw
+        if not np.isfinite(y_raw).all():
+            raise ValueError("CSV signal contains non-finite samples.")
+        if x_raw.size < 2 or not np.isfinite(x_raw).all() or np.any(np.diff(x_raw) <= 0):
+            raise ValueError("CSV trace needs at least two finite, strictly increasing time samples.")
+        return x_raw * scales[unit], y_raw
 
     def robust_sigma_from_diff(self):
         """Estimate the noise level from first differences using a robust MAD rule.
@@ -135,12 +158,7 @@ class CsvTrace:
             Robust estimate of the signal noise standard deviation.
         """
 
-        y = self.y_raw
-        dy = np.diff(y)
-        mad = np.median(np.abs(dy - np.median(dy)))
-        sigma_dy = 1.4826 * mad
-        sigma_y = sigma_dy / np.sqrt(2)
-        return sigma_y
+        return robust_sigma_from_diff(self.y_raw)
 
     def get_height_based_on_noise(self, sigma):
         """Convert a sigma multiple into an absolute amplitude threshold.
@@ -162,74 +180,58 @@ class CsvTrace:
         return median + sigma * sigma_noise
 
     def low_pass_filter(self, bandlimit: int = 1000) -> None:
-        """Apply a simple FFT low-pass filter to the raw trace in place.
+        """Filter the current processed signal with a cutoff in hertz."""
+        if not np.allclose(np.diff(self.x), self.dx, rtol=1e-5, atol=0):
+            raise ValueError("FFT filtering requires uniformly spaced samples.")
+        self.y_processed = low_pass_filter(self.y_processed, bandlimit=bandlimit, sampling_rate=self.sampling_rate)
+        self.detection = None
+
+    def find_peaks(
+        self,
+        *,
+        height: float | None = None,
+        prominence: float | None = None,
+        use_processed: bool = True,
+        rel_height: float = 0.15,
+        **criteria,
+    ) -> DetectionResult:
+        """Measure local maxima on the selected CSV signal.
 
         Parameters
         ----------
-        bandlimit : int, default=1000
-            Frequency limit preserved by the FFT filter.
+        height : float, optional
+            Minimum absolute signal value.
+        prominence : float, optional
+            Minimum height above the surrounding baseline, in signal units.
+            When both criteria are given, each peak must satisfy both.
+        use_processed : bool
+            Select the current processed samples or the raw acquisition.
+        rel_height : float
+            Fraction of the prominence below the peak at which to measure width.
+
+        **criteria
+            Additional SciPy peak selection criteria, such as distance in samples.
 
         Returns
         -------
-        None
-            The processed signal is modified in place.
+        DetectionResult
+            Observed values and widths in samples. Convert indices to seconds
+            with the measured axis, e.g. `trace.x[result.peak_indices]`.
         """
+        signal = self.y_processed if use_processed else self.y_raw
+        if criteria.get("width") is None:
+            criteria["width"] = (None, None)
+        indices, properties = find_peaks(signal, height=height, prominence=prominence, rel_height=rel_height, **criteria)
 
-        bandlimit_index = int(bandlimit * self.y_raw.size / self.sampling_rate)
-        fsig = np.fft.fft(self.y_raw)
-        for i in range(bandlimit_index + 1, len(fsig) - bandlimit_index):
-            fsig[i] = 0
-        self.y_processed = np.real(np.fft.ifft(fsig))
-
-    def _process_height(self, height):
-        """Normalize height specifications for the ad hoc ``find_peaks`` helper.
-
-        Parameters
-        ----------
-        height : float or str
-            Height specification as an absolute threshold or ``"<n>sigma"``.
-
-        Returns
-        -------
-        float
-            Absolute height threshold.
-        """
-
-        if isinstance(height, str):
-            height_sigma = height.strip("sigma")
-            return float(height_sigma) * self.robust_sigma_from_diff()
-        return height
-
-    def find_peaks(self, height: float, use_processed: bool = True, **kwargs):
-        """Run SciPy peak finding and cache peak positions, widths, and heights.
-
-        Parameters
-        ----------
-        height : float
-            Absolute threshold or sigma-derived threshold specification.
-        use_processed : bool, default=True
-            If ``True``, run detection on ``y_processed`` instead of ``y_raw``.
-        **kwargs
-            Additional keyword arguments forwarded to :func:`scipy.signal.find_peaks`.
-
-        Returns
-        -------
-        peaks_positions : numpy.ndarray
-            Peak positions on the x-axis.
-        peaks_heights : numpy.ndarray
-            Peak amplitudes at the detected positions.
-        peaks_widths : numpy.ndarray
-            Approximate peak widths returned by :func:`scipy.signal.peak_widths`.
-        """
-
-        height_threshold = self._process_height(height)
-        y = self.y_processed if use_processed else self.y_raw
-        self.peaks_index, _ = find_peaks(y, prominence=height_threshold, **kwargs)
-        self.peaks_widths, _, _, _ = peak_widths(self.y_processed, self.peaks_index, rel_height=0.15)
-        self.peaks_heights = y[self.peaks_index]
-        self.peaks_positions = self.x[self.peaks_index]
-
-        return self.peaks_positions, self.peaks_heights, self.peaks_widths
+        properties["peak_values"] = signal[indices]
+        properties["width_samples"] = properties.pop("widths")
+        self.detection = DetectionResult(
+            peaks=indices,
+            properties=properties,
+            threshold=height,
+            detection_kwargs={"height": height, "prominence": prominence, "rel_height": rel_height, "use_processed": use_processed, **criteria},
+        )
+        return self.detection
 
     @property
     def particle_flow(self):
@@ -241,7 +243,9 @@ class CsvTrace:
             Detected peak count divided by the trace span.
         """
 
-        return len(self.peaks_heights) / self.delta_x
+        if self.detection is None:
+            raise ValueError("Call find_peaks on the current signal first.")
+        return self.detection.peak_count / self.delta_x
 
     @helper.post_mpl_plot
     def plot_overview(self, end_idx=100000, nbins=None):
@@ -271,16 +275,17 @@ class CsvTrace:
                 label="filtered",
             )
 
-        if hasattr(self, "peaks_positions"):
-            mask = self.peaks_index < end_idx
-            px = self.peaks_positions[mask]
-            ph = self.peaks_heights[mask]
-            axes[0].scatter(px, ph, color="black", zorder=20, label="peaks")
-
-        axes[0].set_title(f"Signal and detected peaks [particle flow: {self.particle_flow}]")
+        title = "Signal"
+        if self.detection is not None:
+            indices = self.detection.peak_indices
+            mask = indices < end_idx
+            axes[0].scatter(self.x[indices[mask]], self.detection.peak_values[mask], color="black", zorder=20, label="peaks")
+            title = f"Signal and detected peaks [particle flow: {self.particle_flow}]"
+        axes[0].set_title(title)
+        axes[0].set_xlabel("Time (s)")
         axes[0].legend()
 
-        axes[1].hist(self.y_raw[:end_idx], bins=nbins)
+        axes[1].hist(self.y_raw[:end_idx], bins=nbins or "auto")
         axes[1].set_title("Distribution of signal amplitude")
         axes[1].set_xlabel("Amplitude")
 

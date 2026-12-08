@@ -19,7 +19,7 @@ from MPSPlots.styles import scientific
 from DeepPeak.analysis import PulseShapeAnalyzer
 from DeepPeak.io import CsvTrace
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DATA_ROOT = PROJECT_ROOT / "data" / "run_5_ref"
 KERNEL_ROOT = PROJECT_ROOT / "data" / "kernels"
 KERNEL_ROOT.mkdir(parents=True, exist_ok=True)
