@@ -32,7 +32,6 @@ dependencies = [
     "scipy",
     "pandas",
     "matplotlib",
-    "MPSPlots",
 ]
 
 [project.urls]

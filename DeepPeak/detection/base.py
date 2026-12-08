@@ -1,6 +1,6 @@
 import numpy as np
 from numpy.typing import NDArray
-from MPSPlots import helper
+from .._plotting import figure_options
 import matplotlib.pyplot as plt
 
 
@@ -55,7 +55,7 @@ class BaseAmplitudeSolver:
         return x2, original_1d
 
     # --- Amplitudes-only plot ----------------------------------------------------
-    @helper.post_mpl_plot
+    @figure_options
     def plot(self, true_amplitudes: NDArray[np.float64], sample_index: int = 0) -> plt.Figure:
         """
         Plot recovered amplitudes for one sample (bar plot only).
@@ -149,7 +149,7 @@ class BaseAmplitudeSolver:
         return fig
 
     # --- Separate Gram heatmap ---------------------------------------------------
-    @helper.post_mpl_plot
+    @figure_options
     def plot_gram(self, sample_index: int = 0) -> plt.Figure:
         """
         Plot the Gram matrix heatmap for one sample.

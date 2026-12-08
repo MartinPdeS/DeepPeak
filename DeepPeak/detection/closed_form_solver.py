@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.typing import NDArray
 from dataclasses import dataclass
-from MPSPlots import helper
+from .._plotting import figure_options
 
 from .base import BaseAmplitudeSolver
 import matplotlib.pyplot as plt
@@ -26,7 +26,7 @@ class BatchedResults:
     matrix: NDArray[np.float64]
     amplitudes: NDArray[np.float64]
 
-    @helper.post_mpl_plot
+    @figure_options
     def compare_plot(self, true_amplitudes: NDArray[np.float64], ncols: int = 2, max_plots: int = 6) -> plt.Figure:
         """
         Compare the mesured and true amplitudes in a grid of bar plots.

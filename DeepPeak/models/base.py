@@ -3,7 +3,7 @@ from typing import Any, Iterable, Optional, Union
 import matplotlib.pyplot as plt
 import numpy as np
 import tensorflow as tf
-from MPSPlots import helper
+from .._plotting import figure_options
 
 from .training import TrainingConfig
 from .evaluation import ModelEvaluationResult
@@ -412,7 +412,6 @@ class BaseDeconvolver:
     # --------------------------------------------------------------------- #
     # Plotting
     # --------------------------------------------------------------------- #
-    # @helper.post_mpl_plot
     # def plot_model_history(
     #     self,
     #     show_split: str = "both",  # {"train","val","both"}
@@ -554,7 +553,7 @@ class BaseDeconvolver:
 
     #     return fig
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_model_history(
         self,
         show_split: str = "both",  # {"train","val","both"}

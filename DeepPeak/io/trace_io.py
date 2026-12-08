@@ -7,7 +7,7 @@ interactive inspection.
 """
 
 from pathlib import Path
-from MPSPlots import helper
+from .._plotting import figure_options
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -247,7 +247,7 @@ class CsvTrace:
             raise ValueError("Call find_peaks on the current signal first.")
         return self.detection.peak_count / self.delta_x
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_overview(self, end_idx=100000, nbins=None):
         """Plot the signal, detected peaks, and amplitude distribution for inspection.
 

@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from numpy.typing import NDArray
-from MPSPlots import helper
+from .._plotting import figure_options
 from dataclasses import dataclass
 
 
@@ -85,7 +85,7 @@ class SingleResult:
         }
 
     # -------- plotting --------
-    @helper.post_mpl_plot
+    @figure_options
     def plot(
         self,
         *,
@@ -346,7 +346,7 @@ class BatchResult:
             ylabel="amplitude",
         )
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot(
         self,
         indices: NDArray[np.int_] | None = None,
@@ -384,7 +384,7 @@ class BatchResult:
 
         return fig
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_histogram_counts(self, bins: int = 1) -> plt.Figure:
         """
         Histogram of detected peak counts per sample.

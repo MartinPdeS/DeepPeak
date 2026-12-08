@@ -3,7 +3,7 @@ from typing import Any, Optional, Sequence, Union
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from MPSPlots import helper
+from .._plotting import figure_options
 from scipy.signal import find_peaks, peak_widths
 from scipy.ndimage import gaussian_filter1d
 
@@ -479,7 +479,7 @@ class PulseShapeAnalyzer:
             return pd.DataFrame()
         return statistics.describe(percentiles=list(percentiles)).T
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_pulses(
         self,
         *,
@@ -534,7 +534,7 @@ class PulseShapeAnalyzer:
         ax.legend(loc="best")
         return figure
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_amplitude_vs_width(self) -> plt.Figure:
         """Plot pulse height above baseline against measured peak width."""
 

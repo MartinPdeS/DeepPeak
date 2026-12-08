@@ -3,7 +3,7 @@ from typing import Any, Optional, Sequence, Union
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from MPSPlots import helper
+from .._plotting import figure_options
 from scipy import stats
 from scipy.signal import find_peaks, welch
 
@@ -224,7 +224,7 @@ class NoiseAnalyzer:
         summary["kurtosis"] = statistics["kurtosis"]
         return summary
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_trace(self, *, show_threshold: bool = True) -> plt.Figure:
         """Plot the trace with kept noise regions in green and masked regions in red."""
         self._require_noise_detected()
@@ -270,7 +270,7 @@ class NoiseAnalyzer:
         figure.tight_layout()
         return figure
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_distribution(
         self,
         *,
@@ -304,7 +304,7 @@ class NoiseAnalyzer:
         figure.tight_layout()
         return figure
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_autocorrelation(self, *, max_lag: int = 200) -> plt.Figure:
         """Plot the retained-noise autocorrelation."""
         frame = self.autocorrelation(max_lag=max_lag)
@@ -318,7 +318,7 @@ class NoiseAnalyzer:
         figure.tight_layout()
         return figure
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot_power_spectral_density(
         self,
         *,

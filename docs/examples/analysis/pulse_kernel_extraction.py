@@ -13,9 +13,6 @@ excluded from Git because of their size and must be supplied separately.
 # ----------------------
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-from MPSPlots.styles import scientific
-
 from DeepPeak.analysis import PulseShapeAnalyzer
 from DeepPeak.io import CsvTrace
 
@@ -35,11 +32,10 @@ analyzer = (
     .extract_windows(left_samples=160, right_samples=190)
 )
 
-with plt.style.context(scientific):
-    figure = analyzer.plot_pulses(normalize=True)
-    figure.axes[0].set_ylim(-0.1, 1.0)
-    figure.axes[0].set_ylabel("Normalized amplitude")
-    figure
+figure = analyzer.plot_pulses(normalize=True)
+figure.axes[0].set_ylim(-0.1, 1.0)
+figure.axes[0].set_ylabel("Normalized amplitude")
+figure
 
 # %%
 # Extract and save a kernel library

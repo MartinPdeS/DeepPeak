@@ -1,7 +1,7 @@
 from typing import Any, Literal
 import numpy as np
 import matplotlib.pyplot as plt
-from MPSPlots import helper
+from .._plotting import figure_options
 
 from .. import processing
 
@@ -456,7 +456,7 @@ class DataSet:
         """
         return processing.normalize_signal(self.signals, normalization=normalization, axis=1)
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot(
         self,
         number_of_samples: int | None = 3,

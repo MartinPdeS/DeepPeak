@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from dataclasses import dataclass
 from typing import Optional
 from numpy.typing import NDArray
-from MPSPlots import helper
+from .._plotting import figure_options
 
 
 @dataclass
@@ -59,7 +59,7 @@ class ZCSingleResult:
             "require_negative_curvature": bool(self.detector.require_negative_curvature),
         }
 
-    @helper.post_mpl_plot
+    @figure_options
     def plot(self, *, title: Optional[str] = None) -> plt.Figure:
         """
         Plot the raw signal, smoothed signal, threshold, detected peaks,
@@ -174,7 +174,7 @@ class ZCBatchResult:
         }
 
     # ---------- plotting ----------
-    @helper.post_mpl_plot
+    @figure_options
     def plot(
         self,
         indices: NDArray[np.int_] | None = None,
