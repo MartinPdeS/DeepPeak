@@ -1,7 +1,15 @@
-/* Preserve the logo colors and the contrast of its navy wordmark. */
+/* Keep the selected artwork in its original colors. */
 .bd-header .navbar-brand img.logo__image {
     filter: none;
-    background: #f8fafc;
-    border-radius: 0.5rem;
-    padding: 0.4rem 0.6rem;
+}
+
+img.deeppeak-home-logo {
+    max-width: min(100%, calc(100vw - 3rem));
+    height: auto;
+}
+
+@media (max-width: 767px) {
+    img.deeppeak-home-logo {
+        margin-left: 0;
+    }
 }

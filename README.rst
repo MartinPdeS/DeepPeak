@@ -1,7 +1,7 @@
 DeepPeak
 ========
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/logo.svg
+.. image:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/logo.png
    :alt: DeepPeak logo
    :width: 100%
 

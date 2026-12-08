@@ -25,6 +25,8 @@ globals().update(
         repository=repository,
         logo="../images/logo.png",
         logo_text="",
+        logo_alt_text="DeepPeak — Peak detection and trace analysis",
+        html_theme_options={"logo": {"image_dark": "../images/logo-dark.png"}},
         favicon="_static/favicon.png",
         prefer_installed_package=True,
         gallery_default_thumb=str(docs_source / "_static" / "icon.png"),

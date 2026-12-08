@@ -1,3 +1,4 @@
+logo: docs/images/logo.png
 introduction: |-
   Locate peaks in noisy one-dimensional traces and compare detections with known
   positions in synthetic data. Start with the classical pipeline before comparing it
