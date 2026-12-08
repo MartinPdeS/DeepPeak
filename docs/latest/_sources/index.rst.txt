@@ -1,8 +1,22 @@
+.. title:: DeepPeak
+
+.. image:: ../images/logo.png
+   :alt: DeepPeak — Peak detection and trace analysis
+   :align: center
+   :width: 520px
+   :class: deeppeak-home-logo only-light
+
+.. image:: ../images/logo-dark.png
+   :alt: DeepPeak — Peak detection and trace analysis
+   :align: center
+   :width: 520px
+   :class: deeppeak-home-logo only-dark
+
 **Date**: |today|, **Version**: |version|
 
 
 .. include:: ../../README.rst
-    :start-line: 0
+    :start-after: |mps-conda-release|
 
 Documentation map
 =================
@@ -44,8 +58,8 @@ Documentation map
     :hidden:
     :maxdepth: 2
 
-    getting_started
-    guides/index
-    neural_workflow
-    code
-    resources
+    Start <getting_started>
+    Guide <guides/index>
+    Neural <neural_workflow>
+    API <code>
+    Resources <resources>

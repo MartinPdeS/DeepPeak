@@ -1,0 +1,15 @@
+/* Keep the selected artwork in its original colors. */
+.bd-header .navbar-brand img.logo__image {
+    filter: none;
+}
+
+img.deeppeak-home-logo {
+    max-width: min(100%, calc(100vw - 3rem));
+    height: auto;
+}
+
+@media (max-width: 767px) {
+    img.deeppeak-home-logo {
+        margin-left: 0;
+    }
+}
