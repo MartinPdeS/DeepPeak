@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.11"
           install-command: >-
-            python -m pip install --upgrade pip && python -m pip install "ruff==0.11.2"
+            python -m pip install --upgrade pip && python -m pip install "martinpdes-maintenance[lint]"
       - run: python -m ruff check DeepPeak tests
       - run: python -m ruff format --check DeepPeak tests
 

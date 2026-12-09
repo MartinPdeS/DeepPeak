@@ -59,7 +59,7 @@ documentation = [
     "MartinPdeS-docs",
 ]
 
-dev = ["martinpdes-maintenance[quality]"]
+dev = ["martinpdes-maintenance[dev]"]
 
 [tool.mps-maintenance]
 version-file = "DeepPeak/_version.py"

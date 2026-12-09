@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.11"
           install-command: >-
-            python -m pip install --upgrade pip wheel build && python -m pip install -e ".[ml,testing]"
+            python -m pip install --upgrade pip "martinpdes-maintenance[packaging]" && python -m pip install -e ".[ml,testing]"
           fetch-depth: 0
           submodules: true
       - name: Run tests with coverage
