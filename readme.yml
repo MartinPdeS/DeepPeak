@@ -1,11 +1,15 @@
 logo: docs/images/logo.png
+show_description: false
 introduction: |-
-  Locate peaks in noisy one-dimensional traces and compare detections with known
-  positions in synthetic data. Use classical detection on a single trace, then compare
-  its results with a trained deconvolution model.
-
-  See the `usage guide <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
-  Open the `project notebook in Colab <https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb>`__.
+  Detect peaks in noisy traces, validate their positions against synthetic ground truth,
+  and compare classical and neural detectors.
+links:
+  Usage guide: https://github.com/MartinPdeS/DeepPeak/blob/HEAD/USAGE.rst
+  Documentation: https://martinpdes.github.io/DeepPeak/
+  Training notebook ↗: https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb
 quickstart:
   title: Detect peaks in one trace
   source: docs/examples/detection/detect_peaks.py
+  figure:
+    path: docs/images/quickstart-peak.svg
+    caption: With a threshold of 1.0, DeepPeak finds one peak at sample 2 with amplitude 1.4.
