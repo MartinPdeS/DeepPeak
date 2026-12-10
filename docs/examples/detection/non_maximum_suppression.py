@@ -31,6 +31,7 @@ dataset = generator.generate(
     categorical_peak_count=False,
 )
 
+# %%
 dataset.plot(reference_pulse_trace=dataset.clean_signals)
 
 # %%

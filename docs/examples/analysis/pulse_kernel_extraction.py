@@ -32,6 +32,7 @@ analyzer = (
     .extract_windows(left_samples=160, right_samples=190)
 )
 
+# %%
 figure = analyzer.plot_pulses(normalize=True)
 figure.axes[0].set_ylim(-0.1, 1.0)
 figure.axes[0].set_ylabel("Normalized amplitude")

@@ -55,6 +55,7 @@ input_mae = np.mean(np.abs(result.inputs - result.targets))
 print(f"Noisy input MAE: {input_mae:.3f} V")
 print(f"WaveNet MAE: {result['mae']:.3f} V")
 
+# %%
 figure, (loss_axis, trace_axis) = plt.subplots(1, 2, figsize=(10, 3.6), layout="constrained")
 epochs = np.arange(1, len(history.history["loss"]) + 1)
 loss_axis.plot(epochs, history.history["loss"], label="Training")

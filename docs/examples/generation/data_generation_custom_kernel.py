@@ -52,6 +52,7 @@ dataset = generator.generate(
     drift=(0, 10),
 )
 
+# %%
 dataset.plot(
     number_of_columns=3,
     number_of_samples=9,

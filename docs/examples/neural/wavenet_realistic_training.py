@@ -72,6 +72,7 @@ _ = dataset.plot(
     reference_pulse_trace=dataset.clean_signals,
 )
 
+# %%
 inputs = dataset.to_model_inputs(normalization="zscore").astype(np.float32)
 targets = dataset.targets().astype(np.float32)
 
@@ -108,11 +109,14 @@ history = wavenet.fit_dataset(
 # --------------------------------------------
 _ = wavenet.plot_model_history(yscale="log")
 
+# %%
 plot_dataset = DataSet(
     signals=inputs[..., 0],
     labels=targets[..., 0],
     x_values=dataset.x_values,
 )
+
+# %%
 figure = plot_predictions(
     wavenet,
     plot_dataset,

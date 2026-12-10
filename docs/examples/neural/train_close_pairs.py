@@ -97,6 +97,8 @@ for label, mask in [("Blanks", counts == 0), ("Singles", counts == 1),
     print(f"{label}: {correct[mask].sum()}/{mask.sum()} traces correct")
 
 index = np.flatnonzero((spacing >= 6) & (spacing <= 12))[0]
+
+# %%
 figure, (signal_axis, score_axis) = plt.subplots(2, 1, sharex=True, figsize=(8, 4), layout="constrained")
 signal_axis.plot(samples, test_x[index, :, 0], color="0.3")
 signal_axis.set_ylabel("Signal (V)")
