@@ -11,12 +11,14 @@ excluded from Git because of their size and must be supplied separately.
 # %%
 # Imports and data paths
 # ----------------------
+import sys
 from pathlib import Path
 
 from DeepPeak.analysis import PulseShapeAnalyzer
 from DeepPeak.io import CsvTrace
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+# Sphinx-Gallery runs each cell with the example path in sys.argv[0].
+PROJECT_ROOT = Path(sys.argv[0]).resolve().parents[3]
 DATA_ROOT = PROJECT_ROOT / "data" / "run_5_ref"
 KERNEL_ROOT = PROJECT_ROOT / "data" / "kernels"
 KERNEL_ROOT.mkdir(parents=True, exist_ok=True)
@@ -49,6 +51,7 @@ library_analyzer = (
     .extract_windows(left_samples=200, right_samples=200)
 )
 
+# %%
 library = library_analyzer.extract_kernel_library(
     smooth_sigma=5.0,
     baseline_samples=20,
@@ -60,4 +63,5 @@ library = library_analyzer.extract_kernel_library(
     plot=True,
 )
 
+# %%
 print(f"Extracted kernel library with shape {library.shape}")
