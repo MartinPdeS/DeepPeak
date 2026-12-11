@@ -1,0 +1,120 @@
+:orphan:
+
+Trace measurements
+==================
+
+Measure arrival times, examine pulse shapes, and recover amplitudes from overlapping pulses.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the use of the NonMaximumSuppression class to detect Gaussian pulses in a one-dimensional signal. It generates a synthetic dataset of Gaussian pulses, applies the non-maximum suppression algorithm, and plots the results.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_amplitude_retrieval_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/amplitude_retrieval`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Amplitude Retrieval for Overlapping Pulses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A detector returns sample indices. Convert them to acquisition times after processing a two-header-row CSV, including the instrument&#x27;s time offset.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_csv_arrivals_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/csv_arrivals`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure arrival times in a CSV trace</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use the analysis layer to characterize noise regions and align detected pulses for shape statistics.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_noise_and_pulse_analysis_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/noise_and_pulse_analysis`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Noise and Pulse-Shape Analysis</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How much does a neighbour change the value measured at a pulse center? Use two Gaussian pulses with known centers and widths to check a closed-form amplitude estimate against the simulated ground truth.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_overlapping_pulses_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/overlapping_pulses`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recover amplitudes of overlapping pulses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example extracts representative pulse shapes and a small kernel library from experimental CSV traces. The example data are stored in data/run_5_ref in the local checkout. The raw CSV files are intentionally excluded from Git because of their size and must be supplied separately.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_pulse_kernel_extraction_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/pulse_kernel_extraction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Extracting Pulse Kernels from Experimental Traces</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/analysis/amplitude_retrieval
+   /gallery/analysis/csv_arrivals
+   /gallery/analysis/noise_and_pulse_analysis
+   /gallery/analysis/overlapping_pulses
+   /gallery/analysis/pulse_kernel_extraction
+

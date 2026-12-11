@@ -49,6 +49,7 @@ dataset = generator.generate(
     categorical_peak_count=False,
 )
 
+# %%
 dataset.plot(
     number_of_columns=3,
     number_of_samples=9,

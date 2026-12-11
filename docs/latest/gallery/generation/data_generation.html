@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Generating and Visualizing Signal Data &#8212; DeepPeak 0.6.1 documentation</title>
+    <title>Generating and Visualizing Signal Data &#8212; DeepPeak 0.6.5 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="../../_static/branding.css?v=3549c3e0" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=74e82e83"></script>
+    <script src="../../_static/documentation_options.js?v=bc7af5d8"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.5';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.1" />
+  <meta name="docsearch:version" content="0.6.5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -587,6 +587,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-gallery-generation-data-generation-py"><span class="std std-ref">Go to the end</span></a>
@@ -639,21 +641,14 @@ specified ranges.</p>
 </span>    <span class="n">quantization_step</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span><span class="w">
 </span>    <span class="n">categorical_peak_count</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">dataset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">dataset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
 </span>    <span class="n">number_of_columns</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="w">
 </span>    <span class="n">number_of_samples</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span><span class="w">
 </span>    <span class="n">reference_pulse_trace</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">clean_signals</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_data_generation_001.png" srcset="../../_images/sphx_glr_data_generation_001.png" alt="Sample 0, Sample 1, Sample 2, Sample 3, Sample 4, Sample 5, Sample 6, Sample 7, Sample 8" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
-findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
-findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
-findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
-findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
-</pre></div>
-</div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.952 seconds)</p>
+<img src="../../_images/sphx_glr_data_generation_001.png" srcset="../../_images/sphx_glr_data_generation_001.png" alt="Sample 0, Sample 1, Sample 2, Sample 3, Sample 4, Sample 5, Sample 6, Sample 7, Sample 8" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.620 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-generation-data-generation-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/a96ca2af44b6f954a80934036d5993b8/data_generation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">data_generation.ipynb</span></code></a></p>
@@ -667,6 +662,7 @@ findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
 </div>
 </section>
 </section>
+
 
 
                 </article>

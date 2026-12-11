@@ -31,30 +31,29 @@ excluded from Git because of their size and must be supplied separately.
 Imports and data paths
 ----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-27
+.. GENERATED FROM PYTHON SOURCE LINES 14-26
 
 .. code-block:: Python
 
+    import sys
     from pathlib import Path
-
-    import matplotlib.pyplot as plt
-    from MPSPlots.styles import scientific
 
     from DeepPeak.analysis import PulseShapeAnalyzer
     from DeepPeak.io import CsvTrace
 
-    PROJECT_ROOT = Path(__file__).resolve().parents[3]
+    # Sphinx-Gallery runs each cell with the example path in sys.argv[0].
+    PROJECT_ROOT = Path(sys.argv[0]).resolve().parents[3]
     DATA_ROOT = PROJECT_ROOT / "data" / "run_5_ref"
     KERNEL_ROOT = PROJECT_ROOT / "data" / "kernels"
     KERNEL_ROOT.mkdir(parents=True, exist_ok=True)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-30
+.. GENERATED FROM PYTHON SOURCE LINES 27-29
 
 Inspect normalized pulse windows
 --------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-44
+.. GENERATED FROM PYTHON SOURCE LINES 29-37
 
 .. code-block:: Python
 
@@ -66,19 +65,23 @@ Inspect normalized pulse windows
         .extract_windows(left_samples=160, right_samples=190)
     )
 
-    with plt.style.context(scientific):
-        figure = analyzer.plot_pulses(normalize=True)
-        figure.axes[0].set_ylim(-0.1, 1.0)
-        figure.axes[0].set_ylabel("Normalized amplitude")
-        figure
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-43
+
+.. code-block:: Python
+
+    figure = analyzer.plot_pulses(normalize=True)
+    figure.axes[0].set_ylim(-0.1, 1.0)
+    figure.axes[0].set_ylabel("Normalized amplitude")
+    figure
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-47
+.. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 Extract and save a kernel library
 ---------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-67
+.. GENERATED FROM PYTHON SOURCE LINES 46-54
 
 .. code-block:: Python
 
@@ -90,6 +93,11 @@ Extract and save a kernel library
         .extract_windows(left_samples=200, right_samples=200)
     )
 
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-66
+
+.. code-block:: Python
+
     library = library_analyzer.extract_kernel_library(
         smooth_sigma=5.0,
         baseline_samples=20,
@@ -100,6 +108,11 @@ Extract and save a kernel library
         save_path=KERNEL_ROOT / "samples_0.npy",
         plot=True,
     )
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-68
+
+.. code-block:: Python
 
     print(f"Extracted kernel library with shape {library.shape}")
 

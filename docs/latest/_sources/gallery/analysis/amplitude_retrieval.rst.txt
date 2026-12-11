@@ -26,7 +26,7 @@ Gaussian pulses in a one-dimensional signal. It generates a synthetic dataset
 of Gaussian pulses, applies the non-maximum suppression algorithm, and plots
 the results.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-39
+.. GENERATED FROM PYTHON SOURCE LINES 10-37
 
 .. code-block:: Python
 
@@ -57,14 +57,19 @@ the results.
         categorical_peak_count=False,
     )
 
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-40
+
+.. code-block:: Python
+
     dataset.plot(reference_pulse_trace=dataset.clean_signals)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-41
+.. GENERATED FROM PYTHON SOURCE LINES 41-42
 
 Configure and run the detector
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-55
+.. GENERATED FROM PYTHON SOURCE LINES 42-53
 
 .. code-block:: Python
 
@@ -79,15 +84,20 @@ Configure and run the detector
         time_samples=dataset.x_values, signal=dataset.signals
     )
 
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
+
+.. code-block:: Python
+
     batched_peak_detector.plot()
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-57
+.. GENERATED FROM PYTHON SOURCE LINES 58-59
 
 Solve for amplitudes
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-65
+.. GENERATED FROM PYTHON SOURCE LINES 59-66
 
 .. code-block:: Python
 
@@ -97,6 +107,11 @@ Solve for amplitudes
         centers=batched_peak_detector.peak_times,
         center_samples=batched_peak_detector.peak_amplitude_raw,
     )
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-68
+
+.. code-block:: Python
 
     result.compare_plot(true_amplitudes=dataset.amplitudes)
 

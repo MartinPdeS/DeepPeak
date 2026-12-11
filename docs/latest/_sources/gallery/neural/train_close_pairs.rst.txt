@@ -134,7 +134,7 @@ Keep the threshold fixed. Read the pair counts alongside the isolated-pulse
 and blank results: a detector that routinely splits single pulses can
 otherwise appear to resolve many pairs.
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-111
+.. GENERATED FROM PYTHON SOURCE LINES 90-101
 
 .. code-block:: Python
 
@@ -148,6 +148,12 @@ otherwise appear to resolve many pairs.
         print(f"{label}: {correct[mask].sum()}/{mask.sum()} traces correct")
 
     index = np.flatnonzero((spacing >= 6) & (spacing <= 12))[0]
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 102-113
+
+.. code-block:: Python
+
     figure, (signal_axis, score_axis) = plt.subplots(2, 1, sharex=True, figsize=(8, 4), layout="constrained")
     signal_axis.plot(samples, test_x[index, :, 0], color="0.3")
     signal_axis.set_ylabel("Signal (V)")
@@ -160,7 +166,7 @@ otherwise appear to resolve many pairs.
     plt.show()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-120
+.. GENERATED FROM PYTHON SOURCE LINES 114-122
 
 .. only:: training_previews
 

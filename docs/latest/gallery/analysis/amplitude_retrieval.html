@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Amplitude Retrieval for Overlapping Pulses &#8212; DeepPeak 0.6.1 documentation</title>
+    <title>Amplitude Retrieval for Overlapping Pulses &#8212; DeepPeak 0.6.5 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="../../_static/branding.css?v=3549c3e0" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=74e82e83"></script>
+    <script src="../../_static/documentation_options.js?v=bc7af5d8"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.5';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.1" />
+  <meta name="docsearch:version" content="0.6.5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -583,6 +583,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-gallery-analysis-amplitude-retrieval-py"><span class="std std-ref">Go to the end</span></a>
@@ -619,8 +621,8 @@ the results.</p>
 </span>    <span class="n">noise_std</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>  <span class="c1"># Add some noise</span><span class="w">
 </span>    <span class="n">categorical_peak_count</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">dataset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">reference_pulse_trace</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">clean_signals</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">dataset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">reference_pulse_trace</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">clean_signals</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Configure and run the detector</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">peak_locator</span> <span class="o">=</span> <span class="n">NonMaximumSuppression</span><span class="p">(</span><span class="w">
@@ -633,8 +635,8 @@ the results.</p>
 </span><span class="n">batched_peak_detector</span> <span class="o">=</span> <span class="n">peak_locator</span><span class="o">.</span><span class="n">run_batch</span><span class="p">(</span><span class="w">
 </span>    <span class="n">time_samples</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">x_values</span><span class="p">,</span> <span class="n">signal</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">signals</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">batched_peak_detector</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">batched_peak_detector</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Solve for amplitudes</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">solver</span> <span class="o">=</span> <span class="n">ClosedFormSolver</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">widths</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
@@ -643,8 +645,8 @@ the results.</p>
 </span>    <span class="n">centers</span><span class="o">=</span><span class="n">batched_peak_detector</span><span class="o">.</span><span class="n">peak_times</span><span class="p">,</span><span class="w">
 </span>    <span class="n">center_samples</span><span class="o">=</span><span class="n">batched_peak_detector</span><span class="o">.</span><span class="n">peak_amplitude_raw</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">result</span><span class="o">.</span><span class="n">compare_plot</span><span class="p">(</span><span class="n">true_amplitudes</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">amplitudes</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">result</span><span class="o">.</span><span class="n">compare_plot</span><span class="p">(</span><span class="n">true_amplitudes</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">amplitudes</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-analysis-amplitude-retrieval-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
@@ -658,6 +660,7 @@ the results.</p>
 </div>
 </div>
 </section>
+
 
 
                 </article>

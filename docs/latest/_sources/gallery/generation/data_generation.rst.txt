@@ -54,7 +54,7 @@ We generate a dataset with `NUM_PEAKS` Gaussian pulses per signal.
 The peak amplitudes, positions, and widths are randomly chosen within
 specified ranges.
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-57
+.. GENERATED FROM PYTHON SOURCE LINES 24-52
 
 .. code-block:: Python
 
@@ -86,6 +86,17 @@ specified ranges.
         categorical_peak_count=False,
     )
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 53-58
+
+.. code-block:: Python
+
     dataset.plot(
         number_of_columns=3,
         number_of_samples=9,
@@ -100,23 +111,13 @@ specified ranges.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
-    findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
-    findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
-    findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
-    findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
-
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.952 seconds)
+   **Total running time of the script:** (0 minutes 0.620 seconds)
 
 
 .. _sphx_glr_download_gallery_generation_data_generation.py:

@@ -90,7 +90,7 @@ Compute both errors over the same held-out traces. The voltage error
 summarizes the entire waveform; the overlay lets you inspect whether the
 network attenuates a narrow peak even when the average error is small.
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-71
+.. GENERATED FROM PYTHON SOURCE LINES 53-58
 
 .. code-block:: Python
 
@@ -98,6 +98,11 @@ network attenuates a narrow peak even when the average error is small.
     input_mae = np.mean(np.abs(result.inputs - result.targets))
     print(f"Noisy input MAE: {input_mae:.3f} V")
     print(f"WaveNet MAE: {result['mae']:.3f} V")
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-72
+
+.. code-block:: Python
 
     figure, (loss_axis, trace_axis) = plt.subplots(1, 2, figsize=(10, 3.6), layout="constrained")
     epochs = np.arange(1, len(history.history["loss"]) + 1)
@@ -113,7 +118,7 @@ network attenuates a narrow peak even when the average error is small.
     plt.show()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-79
+.. GENERATED FROM PYTHON SOURCE LINES 73-80
 
 .. only:: training_previews
 

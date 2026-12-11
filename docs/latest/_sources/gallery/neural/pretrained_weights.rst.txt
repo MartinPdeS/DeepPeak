@@ -142,12 +142,17 @@ Predict on one held-out example
 Predict and compare reconstructions
 ------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-114
+.. GENERATED FROM PYTHON SOURCE LINES 97-100
 
 .. code-block:: Python
 
     wavenet_prediction = np.asarray(wavenet.predict(signal, verbose=0))[0, ..., 0]
     unet_prediction = np.asarray(unet.predict(signal, verbose=0))[0, ..., 0]
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 101-115
+
+.. code-block:: Python
 
     figure, axis = plt.subplots(figsize=(12, 4))
     axis.plot(signal[0, :, 0], color="0.65", linewidth=1.0, label="observed")

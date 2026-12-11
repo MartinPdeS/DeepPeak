@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DeepPeak.analysis.noise_analysis &#8212; DeepPeak 0.6.1 documentation</title>
+    <title>DeepPeak.analysis.noise_analysis &#8212; DeepPeak 0.6.5 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/branding.css?v=3549c3e0" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=74e82e83"></script>
+    <script src="../../../_static/documentation_options.js?v=bc7af5d8"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.5';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.1" />
+  <meta name="docsearch:version" content="0.6.5" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -520,13 +520,15 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <h1>Source code for DeepPeak.analysis.noise_analysis</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Union</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">MPSPlots</span><span class="w"> </span><span class="kn">import</span> <span class="n">helper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">figure_options</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_peaks</span><span class="p">,</span> <span class="n">welch</span>
 
@@ -769,7 +771,7 @@
 
 <div class="viewcode-block" id="NoiseAnalyzer.plot_trace">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.NoiseAnalyzer.plot_trace">[docs]</a>
-    <span class="nd">@helper</span><span class="o">.</span><span class="n">post_mpl_plot</span>
+    <span class="nd">@figure_options</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_trace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show_threshold</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Plot the trace with kept noise regions in green and masked regions in red."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_require_noise_detected</span><span class="p">()</span>
@@ -818,7 +820,7 @@
 
 <div class="viewcode-block" id="NoiseAnalyzer.plot_distribution">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.NoiseAnalyzer.plot_distribution">[docs]</a>
-    <span class="nd">@helper</span><span class="o">.</span><span class="n">post_mpl_plot</span>
+    <span class="nd">@figure_options</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_distribution</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
@@ -855,7 +857,7 @@
 
 <div class="viewcode-block" id="NoiseAnalyzer.plot_autocorrelation">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.NoiseAnalyzer.plot_autocorrelation">[docs]</a>
-    <span class="nd">@helper</span><span class="o">.</span><span class="n">post_mpl_plot</span>
+    <span class="nd">@figure_options</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_autocorrelation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_lag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Plot the retained-noise autocorrelation."""</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">autocorrelation</span><span class="p">(</span><span class="n">max_lag</span><span class="o">=</span><span class="n">max_lag</span><span class="p">)</span>
@@ -872,7 +874,7 @@
 
 <div class="viewcode-block" id="NoiseAnalyzer.plot_power_spectral_density">
 <a class="viewcode-back" href="../../../code.html#DeepPeak.analysis.NoiseAnalyzer.plot_power_spectral_density">[docs]</a>
-    <span class="nd">@helper</span><span class="o">.</span><span class="n">post_mpl_plot</span>
+    <span class="nd">@figure_options</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_power_spectral_density</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
@@ -918,6 +920,7 @@
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No retained noise samples remain after masking. Reduce the guard region or threshold."</span><span class="p">)</span></div>
 
 </pre></div>
+
 
                 </article>
               

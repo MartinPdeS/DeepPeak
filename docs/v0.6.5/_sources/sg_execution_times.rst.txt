@@ -1,0 +1,94 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**00:02.349** total execution time for 20 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_gallery_analysis_csv_arrivals.py` (``../examples/analysis/csv_arrivals.py``)
+     - 00:01.036
+     - 0.0
+   * - :ref:`sphx_glr_gallery_generation_data_generation.py` (``../examples/generation/data_generation.py``)
+     - 00:00.620
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_noise_and_pulse_analysis.py` (``../examples/analysis/noise_and_pulse_analysis.py``)
+     - 00:00.288
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_classical_detection_pipeline.py` (``../examples/detection/classical_detection_pipeline.py``)
+     - 00:00.193
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_overlapping_pulses.py` (``../examples/analysis/overlapping_pulses.py``)
+     - 00:00.109
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_compare_triggers.py` (``../examples/detection/compare_triggers.py``)
+     - 00:00.103
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_amplitude_retrieval.py` (``../examples/analysis/amplitude_retrieval.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_pulse_kernel_extraction.py` (``../examples/analysis/pulse_kernel_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_core_result_objects.py` (``../examples/detection/core_result_objects.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_detect_peaks.py` (``../examples/detection/detect_peaks.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_non_maximum_suppression.py` (``../examples/detection/non_maximum_suppression.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_generation_data_generation_custom_kernel.py` (``../examples/generation/data_generation_custom_kernel.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_classifier_autoencoder.py` (``../examples/neural/classifier_autoencoder.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_classifier_dense.py` (``../examples/neural/classifier_dense.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_classifier_wavenet.py` (``../examples/neural/classifier_wavenet.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_neural_losses.py` (``../examples/neural/neural_losses.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_pretrained_weights.py` (``../examples/neural/pretrained_weights.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_train_close_pairs.py` (``../examples/neural/train_close_pairs.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_train_waveform_denoiser.py` (``../examples/neural/train_waveform_denoiser.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_gallery_neural_wavenet_realistic_training.py` (``../examples/neural/wavenet_realistic_training.py``)
+     - 00:00.000
+     - 0.0

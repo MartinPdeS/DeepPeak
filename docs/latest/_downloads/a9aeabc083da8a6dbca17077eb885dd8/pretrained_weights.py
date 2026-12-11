@@ -97,6 +97,7 @@ clean = targets[0, ..., 0]
 wavenet_prediction = np.asarray(wavenet.predict(signal, verbose=0))[0, ..., 0]
 unet_prediction = np.asarray(unet.predict(signal, verbose=0))[0, ..., 0]
 
+# %%
 figure, axis = plt.subplots(figsize=(12, 4))
 axis.plot(signal[0, :, 0], color="0.65", linewidth=1.0, label="observed")
 axis.plot(clean, color="black", linewidth=1.4, label="clean target")

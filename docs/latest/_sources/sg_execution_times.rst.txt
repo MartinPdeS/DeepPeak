@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:02.296** total execution time for 20 files **from all galleries**:
+**00:02.349** total execution time for 20 files **from all galleries**:
 
 .. container::
 
@@ -32,23 +32,23 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_generation_data_generation.py` (``../examples/generation/data_generation.py``)
-     - 00:00.952
-     - 0.0
    * - :ref:`sphx_glr_gallery_analysis_csv_arrivals.py` (``../examples/analysis/csv_arrivals.py``)
-     - 00:00.806
+     - 00:01.036
+     - 0.0
+   * - :ref:`sphx_glr_gallery_generation_data_generation.py` (``../examples/generation/data_generation.py``)
+     - 00:00.620
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_noise_and_pulse_analysis.py` (``../examples/analysis/noise_and_pulse_analysis.py``)
-     - 00:00.218
+     - 00:00.288
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_classical_detection_pipeline.py` (``../examples/detection/classical_detection_pipeline.py``)
-     - 00:00.164
+     - 00:00.193
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_overlapping_pulses.py` (``../examples/analysis/overlapping_pulses.py``)
-     - 00:00.079
+     - 00:00.109
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_compare_triggers.py` (``../examples/detection/compare_triggers.py``)
-     - 00:00.078
+     - 00:00.103
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_amplitude_retrieval.py` (``../examples/analysis/amplitude_retrieval.py``)
      - 00:00.000

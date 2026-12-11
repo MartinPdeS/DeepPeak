@@ -26,7 +26,7 @@ Gaussian pulses in a one-dimensional signal. It generates a synthetic dataset
 of Gaussian pulses, applies the non-maximum suppression algorithm, and plots
 the results.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-36
+.. GENERATED FROM PYTHON SOURCE LINES 10-34
 
 .. code-block:: Python
 
@@ -54,14 +54,19 @@ the results.
         categorical_peak_count=False,
     )
 
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-37
+
+.. code-block:: Python
+
     dataset.plot(reference_pulse_trace=dataset.clean_signals)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-38
+.. GENERATED FROM PYTHON SOURCE LINES 38-39
 
 Configure and run the detector
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-50
+.. GENERATED FROM PYTHON SOURCE LINES 39-51
 
 .. code-block:: Python
 
@@ -78,22 +83,22 @@ Configure and run the detector
     batch = peak_locator.run_batch(time_samples=dataset.x_values, signal=dataset.signals)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-52
+.. GENERATED FROM PYTHON SOURCE LINES 52-53
 
 Plot the results
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-54
+.. GENERATED FROM PYTHON SOURCE LINES 53-55
 
 .. code-block:: Python
 
     batch.plot_histogram_counts()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-56
+.. GENERATED FROM PYTHON SOURCE LINES 56-57
 
 Plot the results
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-57
+.. GENERATED FROM PYTHON SOURCE LINES 57-58
 
 .. code-block:: Python
 

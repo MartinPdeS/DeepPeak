@@ -116,7 +116,7 @@ second crosses 0.8 V. Both clear the 0.4 V local prominence requirement.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.078 seconds)
+   **Total running time of the script:** (0 minutes 0.103 seconds)
 
 
 .. _sphx_glr_download_gallery_detection_compare_triggers.py:

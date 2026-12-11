@@ -49,7 +49,7 @@ We generate a dataset with `NUM_PEAKS` Gaussian pulses per signal.
 The peak amplitudes, positions, and widths are randomly chosen within
 specified ranges.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-60
+.. GENERATED FROM PYTHON SOURCE LINES 25-55
 
 .. code-block:: Python
 
@@ -82,6 +82,11 @@ specified ranges.
         categorical_peak_count=False,
         drift=(0, 10),
     )
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-61
+
+.. code-block:: Python
 
     dataset.plot(
         number_of_columns=3,

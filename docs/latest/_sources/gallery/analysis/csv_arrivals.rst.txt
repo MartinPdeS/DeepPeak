@@ -129,7 +129,7 @@ initial 10 ms.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.806 seconds)
+   **Total running time of the script:** (0 minutes 1.036 seconds)
 
 
 .. _sphx_glr_download_gallery_analysis_csv_arrivals.py:

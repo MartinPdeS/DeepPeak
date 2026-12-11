@@ -106,7 +106,7 @@ Generate signal and blank batches with acquisition variability
 Inspect multi-pulse examples and prepare model arrays
 ------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-78
+.. GENERATED FROM PYTHON SOURCE LINES 68-75
 
 .. code-block:: Python
 
@@ -117,16 +117,21 @@ Inspect multi-pulse examples and prepare model arrays
         reference_pulse_trace=dataset.clean_signals,
     )
 
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-79
+
+.. code-block:: Python
+
     inputs = dataset.to_model_inputs(normalization="zscore").astype(np.float32)
     targets = dataset.targets().astype(np.float32)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-81
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
 
 Train a WaveNet detector with validation callbacks
 ---------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-106
+.. GENERATED FROM PYTHON SOURCE LINES 82-107
 
 .. code-block:: Python
 
@@ -156,22 +161,33 @@ Train a WaveNet detector with validation callbacks
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-109
+.. GENERATED FROM PYTHON SOURCE LINES 108-110
 
 Visualize training history and predictions
 --------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-124
+.. GENERATED FROM PYTHON SOURCE LINES 110-112
 
 .. code-block:: Python
 
     _ = wavenet.plot_model_history(yscale="log")
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 113-119
+
+.. code-block:: Python
 
     plot_dataset = DataSet(
         signals=inputs[..., 0],
         labels=targets[..., 0],
         x_values=dataset.x_values,
     )
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 120-128
+
+.. code-block:: Python
+
     figure = plot_predictions(
         wavenet,
         plot_dataset,

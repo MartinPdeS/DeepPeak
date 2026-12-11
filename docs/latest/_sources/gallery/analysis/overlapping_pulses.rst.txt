@@ -120,7 +120,7 @@ zero baseline and noise-free signal. Errors in these inputs affect the estimate.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.079 seconds)
+   **Total running time of the script:** (0 minutes 0.109 seconds)
 
 
 .. _sphx_glr_download_gallery_analysis_overlapping_pulses.py:

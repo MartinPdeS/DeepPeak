@@ -34,6 +34,7 @@ dataset = generator.generate(
     categorical_peak_count=False,
 )
 
+# %%
 dataset.plot(reference_pulse_trace=dataset.clean_signals)
 
 # %%
@@ -49,6 +50,7 @@ batched_peak_detector = peak_locator.run_batch(
     time_samples=dataset.x_values, signal=dataset.signals
 )
 
+# %%
 batched_peak_detector.plot()
 
 
@@ -61,4 +63,5 @@ result = solver.run_batch(
     center_samples=batched_peak_detector.peak_amplitude_raw,
 )
 
+# %%
 result.compare_plot(true_amplitudes=dataset.amplitudes)
