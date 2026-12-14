@@ -1,0 +1,120 @@
+:orphan:
+
+Peak detection
+==============
+
+Locate events, compare trigger settings, and inspect detections on a single trace.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Generate a noisy synthetic signal, run the classical detector, inspect its DetectionResult, and visualize the result.">
+
+.. only:: html
+
+  .. image:: /gallery/detection/images/thumb/sphx_glr_classical_detection_pipeline_thumb.png
+    :alt:
+
+  :doc:`/gallery/detection/classical_detection_pipeline`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classical Detection Pipeline with Stable Results</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two identical pulses land on different baseline levels. Which pulses does a height trigger detect, and when would a prominence trigger be more useful?">
+
+.. only:: html
+
+  .. image:: /gallery/detection/images/thumb/sphx_glr_compare_triggers_thumb.png
+    :alt:
+
+  :doc:`/gallery/detection/compare_triggers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Choose a trigger on a drifting baseline</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example introduces the lightweight result objects shared by the new DeepPeak architecture. They contain numerical data and metadata, but no TensorFlow or plotting dependencies.">
+
+.. only:: html
+
+  .. image:: /gallery/detection/images/thumb/sphx_glr_core_result_objects_thumb.png
+    :alt:
+
+  :doc:`/gallery/detection/core_result_objects`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Core Result Objects: Trace, DetectionResult, and MetricResult</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Locate peaks that cross an absolute signal threshold.">
+
+.. only:: html
+
+  .. image:: /gallery/detection/images/thumb/sphx_glr_detect_peaks_thumb.png
+    :alt:
+
+  :doc:`/gallery/detection/detect_peaks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Detect events in one measured trace</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the use of the NonMaximumSuppression class to detect Gaussian pulses in a one-dimensional signal. It generates a synthetic dataset of Gaussian pulses, applies the non-maximum suppression algorithm, and plots the results.">
+
+.. only:: html
+
+  .. image:: /gallery/detection/images/thumb/sphx_glr_non_maximum_suppression_thumb.png
+    :alt:
+
+  :doc:`/gallery/detection/non_maximum_suppression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Non-Maximum Suppression for Gaussian Pulse Detection</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/detection/classical_detection_pipeline
+   /gallery/detection/compare_triggers
+   /gallery/detection/core_result_objects
+   /gallery/detection/detect_peaks
+   /gallery/detection/non_maximum_suppression
+
