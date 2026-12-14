@@ -1,4 +1,3 @@
-logo: docs/images/logo.png
 show_description: false
 introduction: |-
   Detect peaks in noisy traces, validate their positions against synthetic ground truth,

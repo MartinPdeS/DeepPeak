@@ -1,12 +1,12 @@
 .. title:: DeepPeak
 
-.. image:: ../images/logo.png
+.. image:: ../images/logo-light.svg
    :alt: DeepPeak — Peak detection and trace analysis
    :align: center
    :width: 520px
    :class: deeppeak-home-logo only-light
 
-.. image:: ../images/logo-dark.png
+.. image:: ../images/logo-dark.svg
    :alt: DeepPeak — Peak detection and trace analysis
    :align: center
    :width: 520px
