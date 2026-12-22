@@ -16,6 +16,14 @@ Scientific workflows
 
 .. autoclass:: DeepPeak.detectors.Sparse
 
+.. autoclass:: DeepPeak.kernels.Gaussian
+   :members: from_isolated
+
+
+.. autoclass:: DeepPeak.detectors.NeuralDeconvolution
+   :members: predict_windows, proposals
+
+
 .. autoclass:: DeepPeak.detectors.Compact
    :members: predict_raw
 
@@ -279,3 +287,11 @@ and quantization.
    :members:
    :undoc-members:
    :show-inheritance:
+
+FPGA streaming API
+------------------
+
+.. autofunction:: DeepPeak.fpga.available_models
+
+.. autoclass:: DeepPeak.fpga.Pipeline
+   :members:

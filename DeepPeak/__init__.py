@@ -14,7 +14,7 @@ except ImportError:
     __version__ = "0.0.0"
 
 
-_NAMESPACES = ("models", "detectors", "refiners", "kernels", "noise", "distributions", "arrivals", "metrics")
+_NAMESPACES = ("fpga", "models", "detectors", "refiners", "kernels", "noise", "distributions", "arrivals", "metrics")
 _EXPORTS = {
     "BenchmarkReport": ("benchmarking", "BenchmarkReport"),
     "TrainingResult": ("multitask", "TrainingResult"),

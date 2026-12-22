@@ -1,0 +1,101 @@
+"""Numerical and hardware checks for the streaming pulse estimator."""
+
+import json
+import shutil
+import subprocess
+import numpy as np
+import pytest
+import DeepPeak as dp
+
+
+@pytest.mark.parametrize("spacing,latency", [(6, 124), (7, 137)])
+def test_stream_latency_and_gaps(spacing, latency):
+    """Invalid samples consume a tick and cannot leak into their neighbors."""
+    pipeline = dp.fpga.Pipeline(spacing=spacing, baseline=-333)
+    assert pipeline.latency == latency
+    assert pipeline.resources["accumulator_bound"] < 2**31
+    adc = np.resize([-32768, 32767, 0, -1, 25], 503)
+    valid = np.arange(len(adc)) % 7 != 2
+    output = pipeline.run(adc=adc, valid=valid)
+    np.testing.assert_array_equal(np.flatnonzero(output["valid"]), np.flatnonzero(valid) + latency)
+    np.testing.assert_array_equal(output["index"][output["valid"]], np.flatnonzero(valid))
+    assert not output["event"][~output["valid"]].any()
+    adc[~valid] = 123
+    changed = pipeline.run(adc=adc, valid=valid)
+    for field in output:
+        np.testing.assert_array_equal(changed[field], output[field])
+
+
+@pytest.mark.parametrize("centers", [[320], [320, 404]])
+def test_stream_measurements(centers):
+    """Check offset-corrected timing, height and Gaussian sigma in ADC units."""
+    pipeline = dp.fpga.Pipeline()
+    heights = np.array([4096, 3277])[: len(centers)]
+    distance = np.arange(768) - np.array(centers)[:, None]
+    adc = np.rint(heights @ np.exp(-0.5 * (distance / 30) ** 2)).astype(int)
+    result = pipeline.run(adc=adc)
+    peaks = result["event"]
+    positions = result["index"][peaks] + result["offset"][peaks] * 6 / 4096
+    np.testing.assert_allclose(positions, centers, atol=2)
+    np.testing.assert_allclose(result["height"][peaks], heights, rtol=0.06)
+    np.testing.assert_allclose(result["width"][peaks] * 24 / 4096, 30, atol=3)
+
+
+def test_stream_input():
+    """Reject ambiguous sample and configuration types."""
+    for adc in ([], [32768], [-32769], [0.1], [[1]]):
+        with pytest.raises(ValueError):
+            dp.fpga.Pipeline().run(adc=adc)
+    with pytest.raises(ValueError):
+        dp.fpga.Pipeline().run(adc=[1], valid=[1])
+    with pytest.raises(TypeError):
+        dp.fpga.Pipeline(spacing=True)
+    with pytest.raises(ValueError):
+        dp.fpga.Pipeline(spacing=9)
+
+
+def test_stream_export(tmp_path):
+    """Verify exported settings agree with the integer model."""
+    pipeline = dp.fpga.Pipeline()
+    directory = pipeline.export(directory=tmp_path)
+    config = json.loads((directory / "config.json").read_text())
+    assert config["latency"] == pipeline.latency
+    assert config["spacing"] == pipeline.spacing
+    assert len((directory / "vectors.txt").read_text().splitlines()) == 301 + 3 * (1025 + pipeline.latency)
+    for name in ("clock.sdc", "deeppeak.sv", "tb.sv", "event_fifo.sv", "tb_fifo.sv"):
+        assert (directory / name).stat().st_size
+
+
+@pytest.mark.skipif(not shutil.which("verilator"), reason="requires Verilator")
+@pytest.mark.parametrize("top,source", [("tb", "deeppeak"), ("tb_fifo", "event_fifo")])
+def test_stream_rtl(tmp_path, top, source):
+    """Check valid words bit for bit or verify queue overflow and ordering."""
+    dp.fpga.Pipeline().export(directory=tmp_path)
+    subprocess.run(["verilator", "--binary", "--timing", "-CFLAGS", "-std=c++20", "--top-module", top, source + ".sv", top + ".sv"], cwd=tmp_path, check=True)
+    subprocess.run([tmp_path / "obj_dir" / ("V" + top)], cwd=tmp_path, check=True)
+
+
+def test_model_selection(tmp_path):
+    """The named default retains its weights when tap spacing changes."""
+    assert dp.fpga.available_models() == ("unrolled",)
+    default = dp.fpga.Pipeline()
+    named = dp.fpga.Pipeline(model="unrolled", spacing=7)
+    assert default.model == named.model == "unrolled"
+    assert default.weights_sha256 == named.weights_sha256
+    assert named.parameter_count == 643
+    for field in ("unrolled", "stream.npz", "643", "INT8", "INT16", "7 samples", "137 clocks", "1 sample/clock"):
+        assert field in repr(named)
+    with pytest.raises(ValueError, match="Available models: unrolled"):
+        dp.fpga.Pipeline(model="unet")
+    custom = tmp_path / "custom.npz"
+    with np.load(default.weights_path) as archive:
+        arrays = dict(archive)
+    arrays["b4"][0] += 1
+    np.savez(custom, **arrays)
+    pipeline = dp.fpga.Pipeline(model="unrolled", weights=custom)
+    assert pipeline.weights_sha256 != default.weights_sha256
+    config = json.loads((pipeline.export(directory=tmp_path) / "config.json").read_text())
+    assert config["model"] == "unrolled"
+    assert config["weights"] == "custom.npz"
+    assert config["weights_sha256"] == pipeline.weights_sha256
+    assert config["parameter_count"] == 643
