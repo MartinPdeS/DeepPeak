@@ -1,43 +1,31 @@
-/* Keep the selected artwork in its original colors. */
+/* Doublet uses the pulse colors for controls as well as the illustration. */
+html[data-theme="light"] {
+    --mpd-highlight: #ab154b;
+    --mpd-accent-light: #a71952;
+    --pst-color-secondary: #563aae;
+}
+html[data-theme="dark"] {
+    --mpd-highlight: #ff88ad;
+    --mpd-accent-dark: #ff92b5;
+    --pst-color-secondary: #bca9ff;
+}
 .bd-header .navbar-brand img.logo__image {
     filter: none;
-}
-
-img.deeppeak-home-logo {
-    max-width: min(100%, calc(100vw - 3rem));
+    width: 168px;
     height: auto;
 }
-
-@media (max-width: 767px) {
-    img.deeppeak-home-logo {
-        margin-left: 0;
-    }
+.mpd-hero .mpd-art {
+    border-radius: 6%;
+    filter: none;
 }
-
-@media (min-width: 768px) {
-    .bd-header .navbar-nav {
-        gap: 0.3rem;
-    }
-
-    .bd-header .navbar-nav .nav-item {
-        position: relative;
-    }
-
-    .bd-header .navbar-nav > .nav-item:not(:last-child)::after {
-        position: absolute;
-        top: 50%;
-        right: -0.15rem;
-        height: 1rem;
-        border-right: 1px solid var(--pst-color-border);
-        content: "";
-        transform: translateY(-50%);
-        pointer-events: none;
-    }
-
-    .bd-header .navbar-nav .nav-link {
-        padding: 0.65rem 0.8rem;
-        border-radius: 0.4rem;
-        font-size: 1.05rem;
-        font-weight: 600;
-    }
+/* Pass the site switcher setting to the embedded SVG on both pages. */
+html[data-theme="light"] img[src$="hero.svg"] { color-scheme: light; }
+html[data-theme="dark"] img[src$="hero.svg"] { color-scheme: dark; }
+html[data-theme="dark"] .bd-article img[src$="hero.svg"] {
+    background: transparent;
+    filter: none;
+}
+.mpd-explorer .mpd-card img {
+    object-fit: contain;
+    background: white;
 }

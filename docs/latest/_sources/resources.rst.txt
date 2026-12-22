@@ -1,17 +1,22 @@
-Resources
-=========
+Validation and scientific background
+====================================
 
-Supporting material for benchmarking, validation, compatibility, and the
-scientific background of DeepPeak is grouped below.
+Use the benchmarks to choose conditions worth testing. Compare methods on
+identical traces and match the reference labels to the quantity you want
+to recover.
 
 .. toctree::
-    :maxdepth: 2
+   :maxdepth: 1
+   :caption: Evaluate detectors
 
-    benchmarks
-    model_card
-    showcase
-    api_stability
-    migration
-    testing
-    theory
-    references
+   benchmarks
+   study_plan
+   testing
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Understand the measurement
+
+   theory
+   references
+   showcase

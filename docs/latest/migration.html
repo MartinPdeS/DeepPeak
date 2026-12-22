@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Migration guide &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>Migration guide &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="_static/documentation_options.js?v=b9678aa1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,21 +59,22 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/migration.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Testing and reproducibility" href="testing.html" />
-    <link rel="prev" title="API stability policy" href="api_stability.html" />
+    <link rel="next" title="API stability policy" href="api_stability.html" />
+    <link rel="prev" title="One trace, interchangeable detectors" href="scientific_api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -187,9 +192,9 @@
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -202,15 +207,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -360,9 +372,9 @@
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -375,15 +387,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -491,18 +510,20 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="resources.html">Resources</a>
+    <a href="guides/index.html">Measurement guides</a>
     
   </p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="model_card.html">Model cards</a></li>
-<li class="toctree-l1"><a class="reference internal" href="showcase.html">Webinar showcase</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Work with signals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="guides/experimental_traces.html">Measure a CSV recording</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/synthetic_traces.html">Simulate labelled pulses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Recover overlapping pulses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scientific_api.html">One trace, interchangeable detectors</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maintain existing analyses</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Migration guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
 </ul></div>
   
 </nav></div>
@@ -544,7 +565,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="resources.html" class="nav-link">Resources</a></li>
+    <li class="breadcrumb-item"><a href="guides/index.html" class="nav-link">Measurement guides</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Migration guide</span></li>
   </ul>
@@ -568,6 +589,50 @@
   
   <section id="migration-guide">
 <h1>Migration guide<a class="headerlink" href="#migration-guide" title="Link to this heading">#</a></h1>
+<section id="moving-to-the-experimental-scientific-api">
+<h2>Moving to the experimental scientific API<a class="headerlink" href="#moving-to-the-experimental-scientific-api" title="Link to this heading">#</a></h2>
+<p>Use <a class="reference internal" href="scientific_api.html"><span class="doc">One trace, interchangeable detectors</span></a> for new event workflows. Existing low-level imports
+and array workflows remain available during migration.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Existing entry point</p></th>
+<th class="head"><p>New entry point</p></th>
+<th class="head"><p>Important distinction</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detect_peaks(signal,</span> <span class="pre">trigger=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">trace.detect(dp.detectors.Prominence(...))</span></code></p></td>
+<td><p>Observed peak values and contour heights have separate fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DetectionResult.peak_indices</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Events.indices</span></code></p></td>
+<td><p>Use positions for sub-sample centers and times for coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Detector.from_pretrained(name,</span> <span class="pre">threshold=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dp.detectors.Neural.from_pretrained(name,</span> <span class="pre">score_threshold=...)</span></code></p></td>
+<td><p>Scores are uncalibrated. Voltage traces activate flow preprocessing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HybridDetector(locator=...,</span> <span class="pre">sigma=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dp.detectors.Hybrid(locator=...,</span> <span class="pre">refiner=...)</span></code></p></td>
+<td><p>A separate refiner can also fit widths and accept physical durations.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SignalGenerator</span></code> and <code class="docutils literal notranslate"><span class="pre">DataSet</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dp.Simulator</span></code> and <code class="docutils literal notranslate"><span class="pre">dp.Dataset</span></code></p></td>
+<td><p>The new collection requires sampling information and acquisition IDs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Trainer.fit(signals=...,</span> <span class="pre">labels=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Trainer.fit(training=...,</span> <span class="pre">validation=...)</span></code></p></td>
+<td><p>Arrays return a model. Dataset fitting returns a TrainingResult.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>TypedUnit is a core dependency. Numeric traces without a sampling rate
+retain their original coordinate convention. TensorFlow stays optional.</p>
+</section>
+<section id="existing-namespaces">
+<h2>Existing namespaces<a class="headerlink" href="#existing-namespaces" title="Link to this heading">#</a></h2>
 <p>DeepPeak’s public API is organized by domain. New code should use the
 namespaces below; they are stable entry points for application code and
 notebooks.</p>
@@ -605,6 +670,7 @@ notebooks.</p>
 </tbody>
 </table>
 </div>
+</section>
 <section id="common-api-changes">
 <h2>Common API changes<a class="headerlink" href="#common-api-changes" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -667,6 +733,8 @@ large loops and tests where retaining every figure would consume memory.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-to-the-experimental-scientific-api">Moving to the experimental scientific API</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#existing-namespaces">Existing namespaces</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-api-changes">Common API changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#headless-plotting">Headless plotting</a></li>
 </ul>

@@ -1,37 +1,28 @@
-Train and evaluate WaveNet
-==========================
+Choose a WaveNet target
+=======================
 
-Install the optional stack with ``pip install "DeepPeak[ml]"``. Then build a
-small model and train directly from a generated ``DataSet``:
+An event locator and a waveform denoiser answer different questions.
+Choose the training target before interpreting the output or selecting
+a detector threshold.
 
-.. code-block:: python
+Locate individual events
+------------------------
 
-   from DeepPeak.models import TrainingConfig, WaveNet
+Use :doc:`the training example </scientific_api>` with
+``model = dp.models.WaveNet()`` to regress smoothed event locations.
+A location score is dimensionless. Use a validation acquisition to choose
+the threshold, then report event matches on independent test recordings.
 
-   model = WaveNet(
-       sequence_length=512,
-       num_filters=32,
-       num_dilation_layers=6,
-       loss="huber",
-       metrics=("mae",),
-       seed=42,
-   )
-   model.build()
-   model.fit_dataset(
-       training_dataset,
-       target="clean_signals",
-       normalization="none",
-       config=TrainingConfig(epochs=30, batch_size=32, validation_split=0.2),
-       verbose=0,
-   )
-   evaluation = model.evaluate_dataset(test_dataset, target="clean_signals", normalization="none")
-   print(evaluation.summary())
-   model.model.save("artifacts/wavenet.keras")
+:doc:`Train a close-pair detector </gallery/neural/train_close_pairs>` to
+see what happens when two arrivals are separated by only a few samples.
 
-Run the saved model through ``tools/run_benchmarks.py`` before reporting it.
-Record the data seed, package version, model configuration, stopping epoch,
-and benchmark CSV with the trained artifact.
+Recover a clean voltage trace
+-----------------------------
 
+For waveform regression use a linear output head and clean voltage
+targets. :doc:`Train a waveform denoiser </gallery/neural/train_waveform_denoiser>`
+compares reconstruction error with the noisy input. Apply an explicit peak
+detector to the reconstructed voltage before scoring event positions.
 
-For complete runnable scripts, see :ref:`sphx_glr_gallery_neural_train_waveform_denoiser.py`
-and :ref:`sphx_glr_gallery_neural_train_close_pairs.py`.
+Keep the sampling interval, normalization and target definition with the
+saved model. See :doc:`/model_card` for the evaluation record.

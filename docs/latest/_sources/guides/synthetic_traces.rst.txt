@@ -1,23 +1,43 @@
-Generate synthetic traces
-=========================
+Simulate labelled pulses
+========================
 
-Create a seeded dataset so experiments can be reproduced exactly:
+Use simulation to check where a detector misses a pulse or splits it into
+several events. Here each pulse has a standard deviation of four samples.
+Its height is 100 mV and the additive noise standard deviation is 5 mV.
 
 .. code-block:: python
 
-   from DeepPeak import Gaussian, GaussianNoise, SignalGenerator, UniformCount
+   import DeepPeak as dp
+   from TypedUnit import ureg
 
-   dataset = SignalGenerator(sequence_length=512).generate(
-       n_samples=256,
-       kernel=Gaussian(amplitude=(0.8, 1.2), position=(0.05, 0.95), width=(0.01, 0.04)),
-       peak_count=UniformCount(bounds=(1, 5)),
-       noise=GaussianNoise(std=0.05),
-       seed=42,
+   simulator = dp.Simulator(sampling_rate=1 * ureg.MHz, duration=1 * ureg.ms, seed=42)
+   beads = dp.Population(
+       name="beads",
+       arrival=dp.arrivals.Poisson(rate=4000 * ureg.Hz),
+       kernel=dp.kernels.Gaussian(amplitude=100 * ureg.mV, sigma=4 * ureg.us),
    )
+   instrument = dp.Instrument(noise=[dp.noise.Gaussian(std=5 * ureg.mV)])
+   data = simulator.generate(n_traces=32, populations=[beads], instrument=instrument)
+   print(data.signals.shape)  # (32, 1000)
+   print(data.labels.sum())
 
-   inputs = dataset.to_model_inputs(normalization="zscore")
-   targets = dataset.targets("clean")
+Compare with known event times
+------------------------------
 
-Keep the seed and generation configuration with every experiment. Use
-``DeepPeak.benchmarking.make_benchmark_dataset`` when comparing detectors;
-that dataset adds controlled overlap, noise, drift, and domain-shift levels.
+.. code-block:: python
+
+   detectors = {
+       "Prominence": dp.detectors.Prominence(prominence=30 * ureg.mV),
+       "Adaptive": dp.detectors.Adaptive(threshold_sigma=5),
+   }
+   report = dp.Benchmark(detectors=detectors, dataset=data, tolerance=2 * ureg.us).run()
+   print(report.summary())
+
+Rows are independent recordings and columns are samples. The event lists
+retain fractional positions and individual pulse heights. Several arrivals
+can land in one sample. The count array retains their multiplicity.
+
+A seed reproduces this experiment. Change it for a fresh test set after
+selecting thresholds. For measured signals split whole acquisitions before
+estimating pulse morphology or noise. See :doc:`/benchmarks` for the
+matching rule and :doc:`/scientific_api` for labelled training data.

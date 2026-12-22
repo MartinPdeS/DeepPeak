@@ -5,8 +5,12 @@
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DeepPeak.pipeline &#8212; DeepPeak 0.6.6 documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="../../_static/icon.png">
+
+    <title>DeepPeak.pipeline &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -35,9 +39,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,7 +49,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="../../_static/documentation_options.js?v=b9678aa1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,19 +58,20 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/_modules/DeepPeak/pipeline.html" />
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -186,7 +191,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -199,15 +204,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../code.html">
-    API
+  <a class="nav-link nav-internal" href="../../models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
   </a>
 </li>
 
@@ -357,7 +369,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -370,15 +382,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../code.html">
-    API
+  <a class="nav-link nav-internal" href="../../models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
   </a>
 </li>
 
@@ -535,6 +554,8 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.events</span><span class="w"> </span><span class="kn">import</span> <span class="n">Events</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisConfig</span><span class="p">,</span> <span class="n">GenerationConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.core.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionResult</span><span class="p">,</span> <span class="n">Trace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.core.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">Detector</span>
@@ -565,7 +586,7 @@
 <span class="sd">    """</span>
 
     <span class="n">trace</span><span class="p">:</span> <span class="n">Trace</span>
-    <span class="n">detection</span><span class="p">:</span> <span class="n">DetectionResult</span>
+    <span class="n">detection</span><span class="p">:</span> <span class="n">DetectionResult</span> <span class="o">|</span> <span class="n">Events</span>
     <span class="n">record</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">dataset</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">DataSet</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span></div>
@@ -736,7 +757,7 @@
 
 <div class="viewcode-block" id="Pipeline.run_dataset">
 <a class="viewcode-back" href="../../code.html#DeepPeak.Pipeline.run_dataset">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">run_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">DataSet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PipelineResult</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">DataSet</span> <span class="o">|</span> <span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PipelineResult</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Analyze every observed signal in a generated dataset.</span>
 
 <span class="sd">        Parameters</span>
@@ -750,6 +771,8 @@
 <span class="sd">            One result for each observed signal.</span>
 <span class="sd">        """</span>
 
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">Dataset</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"dataset_index"</span><span class="p">:</span> <span class="n">index</span><span class="p">})</span> <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">trace</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dataset</span><span class="p">)]</span>
         <span class="n">coordinates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">x_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
         <span class="n">spacing</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">coordinates</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">coordinates</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">1.0</span>
         <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>

@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Getting started &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>Get started &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="_static/documentation_options.js?v=b9678aa1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,21 +59,22 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/getting_started.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Task-oriented guides" href="guides/index.html" />
+    <link rel="next" title="Measurement guides" href="guides/index.html" />
     <link rel="prev" title="DeepPeak" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -189,7 +194,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -202,15 +207,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -362,7 +374,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -375,15 +387,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -498,11 +517,13 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Start</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="guides/index.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="guides/synthetic_traces.html">Generate synthetic traces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guides/train_wavenet.html">Train and evaluate WaveNet</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guides/experimental_traces.html">Analyze experimental traces</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="guides/index.html">Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="guides/experimental_traces.html">Measure a CSV recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/synthetic_traces.html">Simulate labelled pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html">Recover overlapping pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scientific_api.html">One trace, interchangeable detectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html">Migration guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -511,6 +532,7 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a></li>
 </ul>
 </details></li>
@@ -540,18 +562,23 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="code.html">API</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="model_card.html">Model cards</a></li>
-<li class="toctree-l2"><a class="reference internal" href="showcase.html">Webinar showcase</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="migration.html">Migration guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="models.html">Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="model_cards.html">Experimental model cards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model_card.html">Document a custom model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/train_wavenet.html">Choose a WaveNet target</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="study_plan.html">From simulations to acquisition studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html">Why two pulses can look like one</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">Methods and further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="showcase.html">A worked example of pulse recovery</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="code.html">API</a></li>
 </ul>
 </div>
   
@@ -593,7 +620,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Getting started</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Get started</span></li>
   </ul>
 </nav>
 </div>
@@ -613,95 +640,61 @@
   
   
   
-  <section id="getting-started">
-<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
-<section id="detect-peaks-in-one-trace">
-<h2>Detect peaks in one trace<a class="headerlink" href="#detect-peaks-in-one-trace" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeightPeakTrigger</span><span class="p">,</span> <span class="n">Trace</span><span class="p">,</span> <span class="n">detect_peaks</span>
-
-<span class="n">trace</span> <span class="o">=</span> <span class="n">Trace</span><span class="p">(</span><span class="n">signal</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">dx</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
-<span class="n">events</span> <span class="o">=</span> <span class="n">detect_peaks</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="n">HeightPeakTrigger</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
-<span class="n">times_seconds</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">coordinates</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">peak_indices</span><span class="p">)</span>  <span class="c1"># [2e-6]</span>
-<span class="n">observed_values</span> <span class="o">=</span> <span class="n">events</span><span class="o">.</span><span class="n">peak_values</span>                    <span class="c1"># [1.4]</span>
+  <section id="get-started">
+<h1>Get started<a class="headerlink" href="#get-started" title="Link to this heading">#</a></h1>
+<p>DeepPeak works with one-dimensional traces. This first measurement finds
+two peaks, converts their sample indices to time and reads the voltage at
+each index. It runs without a neural model.</p>
+<section id="install-deeppeak">
+<h2>Install DeepPeak<a class="headerlink" href="#install-deeppeak" title="Link to this heading">#</a></h2>
+<p>Use Python 3.10 or later. The experimental API in this example requires
+DeepPeak 0.7.0 or later.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"DeepPeak&gt;=0.7.0"</span>
 </pre></div>
 </div>
-<p>See <a class="reference internal" href="guides/experimental_traces.html"><span class="doc">Analyze experimental traces</span></a> to load a measured time axis, filter a
-CSV acquisition, or run the same detector in a pipeline.</p>
+<p>For pretrained detectors and training, use
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;DeepPeak[ml]&gt;=0.7.0&quot;</span></code>.</p>
 </section>
-<section id="configuration-objects">
-<h2>Configuration objects<a class="headerlink" href="#configuration-objects" title="Link to this heading">#</a></h2>
-<p>Use frozen, validated configuration objects instead of repeating long keyword
-argument lists:</p>
-<dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">TraceConfig</span></code></dt><dd><p>Common sequence length, normalization, and sampling-rate settings.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">DetectionConfig</span></code></dt><dd><p>Trace settings plus detector trigger and CNN amplitude-recovery settings.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">SeriesConfig</span></code></dt><dd><p>Trace settings plus dilution-series concentration, row count, and filter
-settings.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">PlotConfig</span></code></dt><dd><p>Figure size, resolution, title, and non-interactive display behavior.</p>
-</dd>
-</dl>
-<p>Invalid values fail early, for example <code class="docutils literal notranslate"><span class="pre">TraceConfig(sequence_length=0)</span></code>
-raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Configuration objects are immutable, so create a new
-configuration when a workflow needs different settings.</p>
+<section id="measure-two-arrival-times">
+<h2>Measure two arrival times<a class="headerlink" href="#measure-two-arrival-times" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span>
+<span class="n">trace</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">Trace</span><span class="p">(</span><span class="n">signal</span><span class="o">=</span><span class="n">samples</span><span class="p">,</span> <span class="n">sampling_rate</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">MHz</span><span class="p">)</span>
+<span class="n">detector</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">detectors</span><span class="o">.</span><span class="n">Prominence</span><span class="p">(</span><span class="n">prominence</span><span class="o">=</span><span class="mi">50</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">)</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">detector</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">times</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"us"</span><span class="p">))</span>             <span class="c1"># [1.  2.5]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">observed_values</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"mV"</span><span class="p">))</span>  <span class="c1"># [140.  80.]</span>
+</pre></div>
+</div>
+<p>A 2 MHz acquisition takes a sample every 0.5 µs. The peaks at indices
+2 and 5 arrive at <strong>1.0 and 2.5 µs</strong>. Their observed voltages are <strong>140 and
+80 mV</strong>. Prominence measures the rise from a local contour. On a drifting
+baseline, this can differ substantially from the voltage at the maximum.</p>
 </section>
-<section id="choosing-an-api-layer">
-<h2>Choosing an API layer<a class="headerlink" href="#choosing-an-api-layer" title="Link to this heading">#</a></h2>
-<p>For a single signal, start with <code class="docutils literal notranslate"><span class="pre">detect_peaks</span></code>. For repeated
-measurements, use <code class="docutils literal notranslate"><span class="pre">StandardDilutionSeries</span></code> or <code class="docutils literal notranslate"><span class="pre">FlashDilutionSeries</span></code> with a
-<code class="docutils literal notranslate"><span class="pre">SeriesConfig</span></code>. For visualization, import functions from
-<code class="docutils literal notranslate"><span class="pre">DeepPeak.plotting</span></code> to keep analysis and presentation concerns separate.</p>
-<p>See the <a class="reference internal" href="examples.html"><span class="doc">Coding examples</span></a> for runnable examples and the <a class="reference internal" href="code.html"><span class="doc">API reference</span></a> page for
-the complete API reference.</p>
+<section id="inspect-the-result">
+<h2>Inspect the result<a class="headerlink" href="#inspect-the-result" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">())</span>
+<span class="n">selected</span> <span class="o">=</span> <span class="n">events</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">minimum_amplitude</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">indices</span><span class="p">)</span>  <span class="c1"># [2]</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">events.observed_values</span></code> to read samples and <code class="docutils literal notranslate"><span class="pre">events.amplitudes</span></code> to
+inspect detector estimates. The latter are prominences for this detector.
+To display a figure in a script, call <code class="docutils literal notranslate"><span class="pre">matplotlib.pyplot.show()</span></code>.</p>
 </section>
-<section id="comparing-direct-and-neural-deconvolved-detection">
-<h2>Comparing direct and neural-deconvolved detection<a class="headerlink" href="#comparing-direct-and-neural-deconvolved-detection" title="Link to this heading">#</a></h2>
-<p>The neural stage is optional. Direct detection can be used as the baseline,
-while a trained CNN, WaveNet, or U-Net can produce a reconstructed signal for
-the second branch:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">TraceComparisonAnalyzer</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Trace</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeightPeakTrigger</span>
-
-<span class="n">comparison_analyzer</span> <span class="o">=</span> <span class="n">TraceComparisonAnalyzer</span><span class="p">(</span>
-    <span class="n">standard_trigger</span><span class="o">=</span><span class="n">HeightPeakTrigger</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mf">0.05</span><span class="p">),</span>
-    <span class="n">deconvolver</span><span class="o">=</span><span class="n">trained_deconvolution_model</span><span class="p">,</span>  <span class="c1"># or None</span>
-    <span class="n">sequence_length</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">comparison</span> <span class="o">=</span> <span class="n">comparison_analyzer</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
-
-<span class="n">direct_arrivals</span> <span class="o">=</span> <span class="n">comparison</span><span class="o">.</span><span class="n">distribution</span><span class="p">(</span><span class="s2">"arrival"</span><span class="p">,</span> <span class="s2">"standard"</span><span class="p">)</span>
-<span class="n">deconvolved_arrivals</span> <span class="o">=</span> <span class="n">comparison</span><span class="o">.</span><span class="n">distribution</span><span class="p">(</span><span class="s2">"arrival"</span><span class="p">,</span> <span class="s2">"deconvolved"</span><span class="p">)</span>
-<span class="n">amplitude_change</span> <span class="o">=</span> <span class="n">comparison</span><span class="o">.</span><span class="n">compare_distribution</span><span class="p">(</span><span class="s2">"amplitude"</span><span class="p">)</span>
-<span class="n">width_change</span> <span class="o">=</span> <span class="n">comparison</span><span class="o">.</span><span class="n">compare_distribution</span><span class="p">(</span><span class="s2">"width"</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>The comparison object uses the same detector-result contract in both branches.
-It reports means, medians, quantiles, count differences, Wasserstein distance,
-and Kolmogorov-Smirnov statistics for arrival-time, amplitude, and width
-distributions. With <code class="docutils literal notranslate"><span class="pre">deconvolver=None</span></code>, the direct branch remains available
-without requiring a neural model.</p>
-<p>The reconstruction model should be trained against clean pulse traces. For a
-WaveNet-style model, use a linear output head and a regression loss:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">WaveNet</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">WaveNet</span><span class="p">(</span>
-    <span class="n">sequence_length</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
-    <span class="n">output_activation</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">,</span>
-    <span class="n">loss</span><span class="o">=</span><span class="s2">"huber"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">noisy_signals</span><span class="p">,</span> <span class="n">clean_signals</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>For multiple traces, use <code class="docutils literal notranslate"><span class="pre">compare_many</span></code> and aggregate the distributions:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">series_comparison</span> <span class="o">=</span> <span class="n">comparison_analyzer</span><span class="o">.</span><span class="n">compare_many</span><span class="p">(</span><span class="n">traces</span><span class="p">)</span>
-<span class="n">arrival_summary</span> <span class="o">=</span> <span class="n">series_comparison</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="s2">"deconvolved"</span><span class="p">)[</span><span class="s2">"arrival"</span><span class="p">]</span>
-<span class="n">all_improvements</span> <span class="o">=</span> <span class="n">series_comparison</span><span class="o">.</span><span class="n">compare</span><span class="p">()</span>
-</pre></div>
-</div>
+<section id="choose-your-next-step">
+<h2>Choose your next step<a class="headerlink" href="#choose-your-next-step" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="gallery/detection/compare_triggers.html"><span class="doc">Compare height and prominence</span></a> on a rising baseline.</p></li>
+<li><p><a class="reference internal" href="guides/experimental_traces.html"><span class="doc">Load an experimental trace</span></a> with measured coordinates.</p></li>
+<li><p><a class="reference internal" href="scientific_api.html"><span class="doc">Work through the scientific API</span></a> from simulation to fitting.</p></li>
+<li><p><a class="reference internal" href="migration.html"><span class="doc">Find the equivalent of an earlier API call</span></a>.</p></li>
+</ul>
 </section>
 </section>
 
@@ -730,10 +723,10 @@ WaveNet-style model, use a linear output head and a regression loss:</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detect-peaks-in-one-trace">Detect peaks in one trace</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-objects">Configuration objects</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-an-api-layer">Choosing an API layer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-direct-and-neural-deconvolved-detection">Comparing direct and neural-deconvolved detection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-deeppeak">Install DeepPeak</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measure-two-arrival-times">Measure two arrival times</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-result">Inspect the result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-your-next-step">Choose your next step</a></li>
 </ul>
   </nav></div>
 

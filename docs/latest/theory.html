@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Theory &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>Why two pulses can look like one &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,30 +50,32 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="_static/documentation_options.js?v=b9678aa1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'theory';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/theory.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="References" href="references.html" />
+    <link rel="next" title="Methods and further reading" href="references.html" />
     <link rel="prev" title="Testing and reproducibility" href="testing.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -189,7 +195,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -202,15 +208,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -321,6 +334,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -358,7 +375,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -371,15 +388,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -487,18 +511,20 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="resources.html">Resources</a>
+    <a href="resources.html">Validation and scientific background</a>
     
   </p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Evaluate detectors</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="model_card.html">Model cards</a></li>
-<li class="toctree-l1"><a class="reference internal" href="showcase.html">Webinar showcase</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="migration.html">Migration guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="study_plan.html">From simulations to acquisition studies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Theory</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Understand the measurement</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Why two pulses can look like one</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">Methods and further reading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="showcase.html">A worked example of pulse recovery</a></li>
 </ul></div>
   
 </nav></div>
@@ -540,9 +566,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="resources.html" class="nav-link">Resources</a></li>
+    <li class="breadcrumb-item"><a href="resources.html" class="nav-link">Validation and scientific background</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Theory</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Why two pulses can look like one</span></li>
   </ul>
 </nav>
 </div>
@@ -562,8 +588,47 @@
   
   
   
-  <section id="theory">
-<h1>Theory<a class="headerlink" href="#theory" title="Link to this heading">#</a></h1>
+  <section id="why-two-pulses-can-look-like-one">
+<h1>Why two pulses can look like one<a class="headerlink" href="#why-two-pulses-can-look-like-one" title="Link to this heading">#</a></h1>
+<p>Suppose a detector records voltages at uniformly spaced samples. For
+Gaussian pulses of common width, a simple signal model is</p>
+<div class="math notranslate nohighlight">
+\[y_i = b_i + \sum_j A_j \exp\left[-\frac{(i-c_j)^2}{2\sigma^2}\right]
+      + \epsilon_i .\]</div>
+<p>Here the center <span class="math notranslate nohighlight">\(c_j\)</span> and standard deviation <span class="math notranslate nohighlight">\(\sigma\)</span> are in
+samples. The baseline, pulse amplitudes and noise have the same voltage
+unit. Divide sample offsets by the sampling rate to convert them to seconds.</p>
+<a class="reference internal image-reference" href="_images/hero.svg"><img alt="Two Gaussian pulses with heights of 1 V and 0.6 V produce a single maximum." class="align-center" src="_images/hero.svg" style="width: 520px;" />
+</a>
+<section id="reading-the-peak-height">
+<h2>Reading the peak height<a class="headerlink" href="#reading-the-peak-height" title="Link to this heading">#</a></h2>
+<p>The two centers in the illustration are eight samples apart. Each pulse
+has a standard deviation of six samples. At the second center, the first
+pulse contributes <span class="math notranslate nohighlight">\(1.0\,\exp(-8^2/(2\cdot6^2)) \approx 0.411\)</span> V.
+With no baseline or noise the observed voltage is about 1.011 V, even
+though the second pulse alone contributes only 0.6 V.</p>
+<p>Prominence measures a maximum’s rise above its local contour. It helps
+when the baseline drifts. A component that produces no separate local
+maximum has no prominence of its own.</p>
+</section>
+<section id="estimating-two-amplitudes">
+<h2>Estimating two amplitudes<a class="headerlink" href="#estimating-two-amplitudes" title="Link to this heading">#</a></h2>
+<p>With prescribed centers, a shared width and a known baseline, the two
+baseline-corrected center measurements satisfy</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} y_1 \\ y_2 \end{bmatrix}
+=
+\begin{bmatrix}1 &amp; r \\ r &amp; 1\end{bmatrix}
+\begin{bmatrix} A_1 \\ A_2 \end{bmatrix},
+\qquad r = \exp\left[-\frac{(c_1-c_2)^2}{2\sigma^2}\right].\end{split}\]</div>
+<p>As the centers approach each other, <span class="math notranslate nohighlight">\(r\)</span> approaches one. Small
+measurement errors then cause large changes in the individual amplitudes.
+At identical centers only the sum is identifiable.</p>
+<p>Run <a class="reference internal" href="gallery/analysis/overlapping_pulses.html"><span class="doc">the two-pulse example</span></a> to
+check the values. When the centers are unknown, <a class="reference internal" href="workflows.html"><span class="doc">refine candidates</span></a> and inspect the residuals. Several different pulse sequences
+can produce similar residuals. Use <a class="reference internal" href="benchmarks.html"><span class="doc">labelled tests</span></a> to
+assess count and location accuracy separately.</p>
+</section>
 </section>
 
 
@@ -578,6 +643,25 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-peak-height">Reading the peak height</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimating-two-amplitudes">Estimating two amplitudes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

@@ -1,7 +1,40 @@
 API reference
 =============
 
-This document provides the API documentation for the DeepPeak package.
+Start with :doc:`scientific_api` for an end-to-end example and :doc:`migration`
+for the mapping from earlier entry points.
+
+Scientific workflows
+--------------------
+
+.. autoclass:: DeepPeak.Events
+   :members: filter, reconstruct, residuals, to_dataframe, save, load
+
+.. autoclass:: DeepPeak.detectors.Prominence
+
+.. autoclass:: DeepPeak.detectors.Adaptive
+
+.. autoclass:: DeepPeak.detectors.Sparse
+
+.. autoclass:: DeepPeak.detectors.Neural
+   :members: from_pretrained
+
+.. autoclass:: DeepPeak.detectors.Hybrid
+
+.. autoclass:: DeepPeak.refiners.LeastSquares
+   :members: refine
+
+.. autoclass:: DeepPeak.Simulator
+   :members: generate, from_profile
+
+.. autoclass:: DeepPeak.Dataset
+   :members: split, detect
+
+.. autoclass:: DeepPeak.Benchmark
+   :members: run, sweep
+
+.. autoclass:: DeepPeak.Experiment
+   :members: from_folder, analyze, compare
 
 
 Analysis API

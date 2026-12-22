@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>API reference &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>API reference &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="_static/documentation_options.js?v=b9678aa1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,21 +59,21 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/code.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Resources" href="resources.html" />
-    <link rel="prev" title="Train WaveNet on Realistic Multi-Pulse Traces" href="gallery/neural/wavenet_realistic_training.html" />
+    <link rel="prev" title="A worked example of pulse recovery" href="showcase.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -189,7 +193,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -201,16 +205,23 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
-    API
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API
   </a>
 </li>
 
@@ -362,7 +373,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -374,16 +385,23 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
-    API
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API
   </a>
 </li>
 
@@ -498,11 +516,13 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="guides/index.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="guides/synthetic_traces.html">Generate synthetic traces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guides/train_wavenet.html">Train and evaluate WaveNet</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guides/experimental_traces.html">Analyze experimental traces</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="guides/index.html">Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="guides/experimental_traces.html">Measure a CSV recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/synthetic_traces.html">Simulate labelled pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html">Recover overlapping pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scientific_api.html">One trace, interchangeable detectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html">Migration guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -511,6 +531,7 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a></li>
 </ul>
 </details></li>
@@ -540,22 +561,49 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">API</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="model_card.html">Model cards</a></li>
-<li class="toctree-l2"><a class="reference internal" href="showcase.html">Webinar showcase</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="migration.html">Migration guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="models.html">Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="model_cards.html">Experimental model cards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model_card.html">Document a custom model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/train_wavenet.html">Choose a WaveNet target</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="study_plan.html">From simulations to acquisition studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html">Why two pulses can look like one</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">Methods and further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="showcase.html">A worked example of pulse recovery</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">API</a></li>
 </ul>
 </div>
   
   <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.Events">Events</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Prominence">Prominence</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Adaptive">Adaptive</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Sparse">Sparse</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Neural">Neural</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Hybrid">Hybrid</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.refiners.LeastSquares">LeastSquares</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.Simulator">Simulator</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.Dataset">Dataset</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.Benchmark">Benchmark</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.Experiment">Experiment</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#DeepPeak.detect_peaks">detect_peaks</a></li>
     
@@ -697,7 +745,568 @@
   
   <section class="reference-page" id="api-reference">
 <h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h1>
-<p>This document provides the API documentation for the DeepPeak package.</p>
+<p>Start with <a class="reference internal" href="scientific_api.html"><span class="doc">One trace, interchangeable detectors</span></a> for an end-to-end example and <a class="reference internal" href="migration.html"><span class="doc">Migration guide</span></a>
+for the mapping from earlier entry points.</p>
+<section id="scientific-workflows">
+<h2>Scientific workflows<a class="headerlink" href="#scientific-workflows" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.Events">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Events</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uncertainty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ambiguous</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Aligned event arrays, with positions and Gaussian standard deviations in samples.</p>
+<p>Heights and their scale estimates use input units. Scores are uncalibrated.
+A flagged fit has unreliable parameter separation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>positions</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>amplitudes</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>widths</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>confidence</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>uncertainty</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>ambiguous</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>baseline</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>origin</strong> (<em>int</em>)</p></li>
+<li><p><strong>kernel</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>trace</strong> (<a class="reference internal" href="#DeepPeak.core.Trace" title="DeepPeak.core.types.Trace"><em>Trace</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>metadata</strong> (<em>dict</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.ambiguous">
+<span class="sig-name descname"><span class="pre">ambiguous</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.ambiguous" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.amplitude_uncertainties">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amplitude_uncertainties</span></span><a class="headerlink" href="#DeepPeak.Events.amplitude_uncertainties" title="Link to this definition">#</a></dt>
+<dd><p>Return conditional amplitude scale estimates.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.amplitudes">
+<span class="sig-name descname"><span class="pre">amplitudes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.amplitudes" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.areas">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">areas</span></span><a class="headerlink" href="#DeepPeak.Events.areas" title="Link to this definition">#</a></dt>
+<dd><p>Integrate fitted components over full support in amplitude times coordinate units.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.baseline">
+<span class="sig-name descname"><span class="pre">baseline</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.baseline" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.confidence">
+<span class="sig-name descname"><span class="pre">confidence</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.confidence" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.count">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">count</span></span><a class="headerlink" href="#DeepPeak.Events.count" title="Link to this definition">#</a></dt>
+<dd><p>Return the number of detected events.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.count_rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">count_rate</span></span><a class="headerlink" href="#DeepPeak.Events.count_rate" title="Link to this definition">#</a></dt>
+<dd><p>Return the number of events per recording duration.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.detection_kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">detection_kwargs</span></span><a class="headerlink" href="#DeepPeak.Events.detection_kwargs" title="Link to this definition">#</a></dt>
+<dd><p>Detection settings.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_amplitude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_ambiguous</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.filter" title="Link to this definition">#</a></dt>
+<dd><p>Select events without altering the source table.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.heights">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">heights</span></span><a class="headerlink" href="#DeepPeak.Events.heights" title="Link to this definition">#</a></dt>
+<dd><p>Numeric heights in the stored trace unit for numerical kernels.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.indices">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">indices</span></span><a class="headerlink" href="#DeepPeak.Events.indices" title="Link to this definition">#</a></dt>
+<dd><p>Return absolute nearest sample indices.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.interarrival_times">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">interarrival_times</span></span><a class="headerlink" href="#DeepPeak.Events.interarrival_times" title="Link to this definition">#</a></dt>
+<dd><p>Return consecutive time differences.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.is_ambiguous">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_ambiguous</span></span><a class="headerlink" href="#DeepPeak.Events.is_ambiguous" title="Link to this definition">#</a></dt>
+<dd><p>Flag unreliable parameter fits.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.kernel">
+<span class="sig-name descname"><span class="pre">kernel</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.Events.kernel" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.load" title="Link to this definition">#</a></dt>
+<dd><p>Restore the event table and its time and amplitude units.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#DeepPeak.Events.metadata" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.observed_values">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">observed_values</span></span><a class="headerlink" href="#DeepPeak.Events.observed_values" title="Link to this definition">#</a></dt>
+<dd><p>Return actual observations at the nearest samples.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.origin">
+<span class="sig-name descname"><span class="pre">origin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#DeepPeak.Events.origin" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.peak_count">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_count</span></span><a class="headerlink" href="#DeepPeak.Events.peak_count" title="Link to this definition">#</a></dt>
+<dd><p>Return the number of detected events.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.peak_indices">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_indices</span></span><a class="headerlink" href="#DeepPeak.Events.peak_indices" title="Link to this definition">#</a></dt>
+<dd><p>Return nearest sample indices for existing analysis code.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.peak_values">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_values</span></span><a class="headerlink" href="#DeepPeak.Events.peak_values" title="Link to this definition">#</a></dt>
+<dd><p>Return actual observations at the nearest samples.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.peaks">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peaks</span></span><a class="headerlink" href="#DeepPeak.Events.peaks" title="Link to this definition">#</a></dt>
+<dd><p>Return nearest sample indices for existing analysis code.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.plot">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">plot</span></span><a class="headerlink" href="#DeepPeak.Events.plot" title="Link to this definition">#</a></dt>
+<dd><p>Return a callable interface for event plots.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.positions">
+<span class="sig-name descname"><span class="pre">positions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.positions" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.properties">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">properties</span></span><a class="headerlink" href="#DeepPeak.Events.properties" title="Link to this definition">#</a></dt>
+<dd><p>Return measurements used by existing analysis code.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.reconstruct">
+<span class="sig-name descname"><span class="pre">reconstruct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.reconstruct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.reconstruct" title="Link to this definition">#</a></dt>
+<dd><p>Return the pulse reconstruction on the original sample grid.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.residuals">
+<span class="sig-name descname"><span class="pre">residuals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.residuals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.residuals" title="Link to this definition">#</a></dt>
+<dd><p>Return observed minus reconstructed samples.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.save" title="Link to this definition">#</a></dt>
+<dd><p>Store event parameters and the optional source trace without pickle.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.scales">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scales</span></span><a class="headerlink" href="#DeepPeak.Events.scales" title="Link to this definition">#</a></dt>
+<dd><p>Numeric height errors in the stored trace unit.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.scores">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scores</span></span><a class="headerlink" href="#DeepPeak.Events.scores" title="Link to this definition">#</a></dt>
+<dd><p>Return uncalibrated detector scores, NaN where unavailable.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.statistics">
+<span class="sig-name descname"><span class="pre">statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.statistics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.statistics" title="Link to this definition">#</a></dt>
+<dd><p>Summarize count, rate and mean fitted height.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.times">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">times</span></span><a class="headerlink" href="#DeepPeak.Events.times" title="Link to this definition">#</a></dt>
+<dd><p>Interpolate fractional positions on the physical time axis.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.to_csv">
+<span class="sig-name descname"><span class="pre">to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.to_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.to_csv" title="Link to this definition">#</a></dt>
+<dd><p>Write event columns to CSV.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.to_dataframe">
+<span class="sig-name descname"><span class="pre">to_dataframe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.to_dataframe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.to_dataframe" title="Link to this definition">#</a></dt>
+<dd><p>Return aligned event columns. Times are seconds for physical traces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.to_dict" title="Link to this definition">#</a></dt>
+<dd><p>Return event columns as lists.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Events.to_parquet">
+<span class="sig-name descname"><span class="pre">to_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.to_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.to_parquet" title="Link to this definition">#</a></dt>
+<dd><p>Write event columns to Parquet.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.trace">
+<span class="sig-name descname"><span class="pre">trace</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#DeepPeak.core.Trace" title="DeepPeak.core.types.Trace"><span class="pre">Trace</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.Events.trace" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.uncertainty">
+<span class="sig-name descname"><span class="pre">uncertainty</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.uncertainty" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Events.width_samples">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">width_samples</span></span><a class="headerlink" href="#DeepPeak.Events.width_samples" title="Link to this definition">#</a></dt>
+<dd><p>Gaussian sigma in samples.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Events.widths">
+<span class="sig-name descname"><span class="pre">widths</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.widths" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.detectors.Prominence">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Prominence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">prominence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_distance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Prominence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Prominence" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
+<p>Detect positive peaks by absolute prominence and minimum separation.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.detectors.Adaptive">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Adaptive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_distance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Adaptive"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Adaptive" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
+<p>Estimate background noise from first differences and threshold prominence.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.detectors.Sparse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Sparse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.35</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Sparse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Sparse" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
+<p>Localize sparse Gaussian peaks and estimate their heights by local fitting.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.detectors.Neural">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Neural</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Neural"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Neural" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
+<p>Apply a trained location model with an explicit uncalibrated score cutoff.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.detectors.Neural.from_pretrained">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_pretrained</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'deeppeak-general'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Neural.from_pretrained"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Neural.from_pretrained" title="Link to this definition">#</a></dt>
+<dd><p>Load a trusted shipped model by name.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.detectors.Hybrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Hybrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">locator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refiner</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Hybrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Hybrid" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
+<p>Compose any event locator with an independent refinement strategy.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.refiners.LeastSquares">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LeastSquares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimize_position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimize_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positive_amplitudes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/refiners.html#LeastSquares"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.refiners.LeastSquares" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Fit local mixtures against a constant background.</p>
+<p>Positions may move at most radius samples. Free sigma is bounded to
+half through twice the supplied value. Fitted errors are conditional
+on the event count, pulse family and independent noise assumption.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kernel</strong> (<em>object</em>)</p></li>
+<li><p><strong>optimize_position</strong> (<em>bool</em>)</p></li>
+<li><p><strong>optimize_width</strong> (<em>bool</em>)</p></li>
+<li><p><strong>positive_amplitudes</strong> (<em>bool</em>)</p></li>
+<li><p><strong>radius</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.refiners.LeastSquares.kernel">
+<span class="sig-name descname"><span class="pre">kernel</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><a class="headerlink" href="#DeepPeak.refiners.LeastSquares.kernel" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.refiners.LeastSquares.optimize_position">
+<span class="sig-name descname"><span class="pre">optimize_position</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#DeepPeak.refiners.LeastSquares.optimize_position" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.refiners.LeastSquares.optimize_width">
+<span class="sig-name descname"><span class="pre">optimize_width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#DeepPeak.refiners.LeastSquares.optimize_width" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.refiners.LeastSquares.positive_amplitudes">
+<span class="sig-name descname"><span class="pre">positive_amplitudes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#DeepPeak.refiners.LeastSquares.positive_amplitudes" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.refiners.LeastSquares.radius">
+<span class="sig-name descname"><span class="pre">radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.0</span></span><a class="headerlink" href="#DeepPeak.refiners.LeastSquares.radius" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.refiners.LeastSquares.refine">
+<span class="sig-name descname"><span class="pre">refine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/refiners.html#LeastSquares.refine"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.refiners.LeastSquares.refine" title="Link to this definition">#</a></dt>
+<dd><p>Return fitted events with the same candidate count and original trace.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.Simulator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Simulator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/simulation.html#Simulator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Simulator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Simulate positive Gaussian events on a uniform grid in volts and seconds.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Simulator.from_profile">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1024</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/simulation.html#Simulator.from_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Simulator.from_profile" title="Link to this definition">#</a></dt>
+<dd><p>Reuse the empirical profile on its measured sampling grid.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Simulator.generate">
+<span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_traces</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">populations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instrument</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/simulation.html#Simulator.generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Simulator.generate" title="Link to this definition">#</a></dt>
+<dd><p>Generate independent recordings. Pre-electronics truth retains coincident events.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.Dataset">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">acquisition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clean_signals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/simulation.html#Dataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Dataset" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Collection of equal-length traces and optional aligned waveform and event truth.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signals</strong> (<em>ndarray</em>) – Shape (recordings, samples), in the native storage unit.</p></li>
+<li><p><strong>sampling_rate</strong> (<em>float</em><em> or </em><em>quantity</em>) – Samples per second.</p></li>
+<li><p><strong>acquisition</strong> (<em>sequence</em>) – One source identifier per row. Windows from one recording must share an ID.</p></li>
+<li><p><strong>labels</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>clean_signals</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>events</strong> (<em>list</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>metadata</strong> (<em>dict</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.acquisition">
+<span class="sig-name descname"><span class="pre">acquisition</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><a class="headerlink" href="#DeepPeak.Dataset.acquisition" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.clean_signals">
+<span class="sig-name descname"><span class="pre">clean_signals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.Dataset.clean_signals" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.detect">
+<span class="sig-name descname"><span class="pre">detect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/simulation.html#Dataset.detect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Dataset.detect" title="Link to this definition">#</a></dt>
+<dd><p>Return one event table per trace in input order.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.events">
+<span class="sig-name descname"><span class="pre">events</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.Dataset.events" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.labels">
+<span class="sig-name descname"><span class="pre">labels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.Dataset.labels" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#DeepPeak.Dataset.metadata" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.sampling_rate">
+<span class="sig-name descname"><span class="pre">sampling_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><a class="headerlink" href="#DeepPeak.Dataset.sampling_rate" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.signals">
+<span class="sig-name descname"><span class="pre">signals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Dataset.signals" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Dataset.split">
+<span class="sig-name descname"><span class="pre">split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fractions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.7,</span> <span class="pre">0.15,</span> <span class="pre">0.15)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'acquisition'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/simulation.html#Dataset.split"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Dataset.split" title="Link to this definition">#</a></dt>
+<dd><p>Partition whole acquisition IDs into disjoint nonempty sets.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.Benchmark">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Benchmark</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detectors</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/benchmarking.html#Benchmark"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Benchmark" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Compare named detectors on shared benchmark cases or a simulated Dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>detectors</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Callable</em><em>[</em><em>[</em><em>ndarray</em><em>[</em><em>tuple</em><em>[</em><em>Any</em><em>, </em><em>...</em><em>]</em><em>, </em><em>dtype</em><em>[</em><em>float64</em><em>]</em><em>]</em><em>]</em><em>, </em><em>Iterable</em><em>[</em><em>int</em><em>] </em><em>| </em><em>ndarray</em><em>[</em><em>tuple</em><em>[</em><em>Any</em><em>, </em><em>...</em><em>]</em><em>, </em><em>dtype</em><em>[</em><em>integer</em><em>]</em><em>]</em><em>] </em><em>| </em><em>Detector</em><em>]</em>)</p></li>
+<li><p><strong>dataset</strong> (<em>object</em>)</p></li>
+<li><p><strong>tolerance</strong> (<em>object</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Benchmark.dataset">
+<span class="sig-name descname"><span class="pre">dataset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><a class="headerlink" href="#DeepPeak.Benchmark.dataset" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Benchmark.detectors">
+<span class="sig-name descname"><span class="pre">detectors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">integer</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Detector</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#DeepPeak.Benchmark.detectors" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Benchmark.resolution">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectors</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">traces</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">404</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/benchmarking.html#Benchmark.resolution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Benchmark.resolution" title="Link to this definition">#</a></dt>
+<dd><p>Generate equal-height Gaussian doublets at five separations and five SNRs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>traces</strong> (<em>int</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Benchmark.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/benchmarking.html#Benchmark.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Benchmark.run" title="Link to this definition">#</a></dt>
+<dd><p>Return matched-event metrics with acquisition bootstrap intervals.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Benchmark.sweep">
+<span class="sig-name descname"><span class="pre">sweep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">snr_db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_separation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude_ratio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repetitions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">404</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/benchmarking.html#Benchmark.sweep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Benchmark.sweep" title="Link to this definition">#</a></dt>
+<dd><p>Compare synthetic sigma-five doublets with peak SNR in dB and relative heights.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Benchmark.tolerance">
+<span class="sig-name descname"><span class="pre">tolerance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5.0</span></span><a class="headerlink" href="#DeepPeak.Benchmark.tolerance" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.Experiment">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">csv_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/experiments.html#Experiment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Experiment" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Run independent recordings with a shared detector or compare several detectors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>detector</strong> (<em>object</em>)</p></li>
+<li><p><strong>files</strong> (<em>list</em>)</p></li>
+<li><p><strong>csv_options</strong> (<em>dict</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Experiment.analyze">
+<span class="sig-name descname"><span class="pre">analyze</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_concentration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/experiments.html#Experiment.analyze"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Experiment.analyze" title="Link to this definition">#</a></dt>
+<dd><p>Analyze a folder with one detector.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Experiment.compare">
+<span class="sig-name descname"><span class="pre">compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectors</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_concentration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/experiments.html#Experiment.compare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Experiment.compare" title="Link to this definition">#</a></dt>
+<dd><p>Evaluate every detector on the same recordings.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Experiment.csv_options">
+<span class="sig-name descname"><span class="pre">csv_options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#DeepPeak.Experiment.csv_options" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Experiment.detector">
+<span class="sig-name descname"><span class="pre">detector</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.Experiment.detector" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.Experiment.files">
+<span class="sig-name descname"><span class="pre">files</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></span><a class="headerlink" href="#DeepPeak.Experiment.files" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Experiment.from_folder">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename_pattern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dilution_{dilution}x_{replicate}.csv'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">csv_options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/experiments.html#Experiment.from_folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Experiment.from_folder" title="Link to this definition">#</a></dt>
+<dd><p>Match numeric dilution factors and replicate IDs in a directory.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Experiment.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">signals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/experiments.html#Experiment.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Experiment.run" title="Link to this definition">#</a></dt>
+<dd><p>Return one event table per acquisition in input order.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="analysis-api">
 <h2>Analysis API<a class="headerlink" href="#analysis-api" title="Link to this heading">#</a></h2>
 <dl class="py function">
@@ -732,6 +1341,7 @@ the settings used for detection.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#DeepPeak.core.DetectionResult" title="DeepPeak.core.DetectionResult">DetectionResult</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a> · <a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1321,6 +1931,7 @@ trigger.</p></li>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1398,7 +2009,8 @@ trigger.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="DeepPeak.analysis.NoiseAnalyzer.noise_samples">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">noise_samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.analysis.NoiseAnalyzer.noise_samples" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<dd><p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="DeepPeak.analysis.NoiseAnalyzer.noise_statistics">
@@ -1409,6 +2021,7 @@ trigger.</p></li>
 <dd class="field-odd"><p><em>Series</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -1546,6 +2159,7 @@ trigger.</p></li>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1749,12 +2363,14 @@ the quality filters.</p>
 <dd class="field-even"><p><a class="reference internal" href="#DeepPeak.analysis.PulseShapeAnalyzer" title="DeepPeak.analysis.pulse_shape.PulseShapeAnalyzer"><em>PulseShapeAnalyzer</em></a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extracting Pulse Kernels from Experimental Traces</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="DeepPeak.analysis.PulseShapeAnalyzer.local_time">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.analysis.PulseShapeAnalyzer.local_time" title="Link to this definition">#</a></dt>
 <dd><p>Return the local time axis shared by the extracted pulse windows.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1769,6 +2385,7 @@ the quality filters.</p>
 <dd class="field-even"><p><em>ndarray</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1794,6 +2411,7 @@ the quality filters.</p>
 <dd class="field-odd"><p><em>ndarray</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -1969,6 +2587,7 @@ the quality filters.</p>
 <dd class="field-even"><p><em>DataFrame</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -1977,6 +2596,7 @@ the quality filters.</p>
 <dd><p>Return the peak indices corresponding to the extracted windows.</p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
 </dd></dl>
 
 </section>
@@ -1984,8 +2604,8 @@ the quality filters.</p>
 <h2>Core result API<a class="headerlink" href="#core-result-api" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="DeepPeak.core.Trace">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/core/types.html#Trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.core.Trace" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/core/types.html#Trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.core.Trace" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Acquisition</span></code></p>
 <p>A one-dimensional signal and its sampling metadata.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2011,6 +2631,10 @@ the quality filters.</p>
 <tr class="row-even"><td><p><strong>x_values</strong> (<em>array-like</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Measured coordinate of each sample in acquisition units.</p></td>
 </tr>
+<tr class="row-odd"><td><p><strong>sampling_rate</strong> (<em>float</em><em> or </em><em>quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Samples per second. Numeric signal storage uses base units.
+Use values for quantities and signal for numeric processing.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -2028,6 +2652,7 @@ the quality filters.</p>
 <dd class="field-even"><p><em>ndarray</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -2082,6 +2707,11 @@ the quality filters.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.core.Trace.sampling_rate">
+<span class="sig-name descname"><span class="pre">sampling_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.sampling_rate" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="DeepPeak.core.Trace.signal">
 <span class="sig-name descname"><span class="pre">signal</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.core.Trace.signal" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
@@ -2105,6 +2735,7 @@ the quality filters.</p>
 <span class="sig-name descname"><span class="pre">x_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.x_values" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -2180,12 +2811,14 @@ the quality filters.</p>
 <dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.peak_indices">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_indices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peak_indices" title="Link to this definition">#</a></dt>
 <dd><p>Return detected sample indices.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.peak_values">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peak_values" title="Link to this definition">#</a></dt>
 <dd><p>Return observed signal values, when the detector measured them.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2221,8 +2854,10 @@ the quality filters.</p>
 <dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.width_samples">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">width_samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.width_samples" title="Link to this definition">#</a></dt>
 <dd><p>Return event widths in samples, using the detector’s width definition.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -2307,6 +2942,7 @@ the quality filters.</p>
 <span class="sig-name descname"><span class="pre">values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#DeepPeak.core.MetricResult.values" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -3120,7 +3756,7 @@ trace and detection and returns the application-specific record.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="DeepPeak.PipelineResult.detection">
-<span class="sig-name descname"><span class="pre">detection</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#DeepPeak.core.DetectionResult" title="DeepPeak.core.types.DetectionResult"><span class="pre">DetectionResult</span></a></span><a class="headerlink" href="#DeepPeak.PipelineResult.detection" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">detection</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#DeepPeak.core.DetectionResult" title="DeepPeak.core.types.DetectionResult"><span class="pre">DetectionResult</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#DeepPeak.Events" title="DeepPeak.events.Events"><span class="pre">Events</span></a></span><a class="headerlink" href="#DeepPeak.PipelineResult.detection" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -3273,6 +3909,7 @@ dataset stores signals as a two-dimensional array.</p>
 <dd class="field-odd"><p>matplotlib.figure.Figure</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
 </dd></dl>
 
 </section>
@@ -3381,8 +4018,10 @@ uniformly per trace. Cannot be combined with <code class="docutils literal notra
 <dd class="field-even"><p><em>DataSet</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a> · <a class="reference internal" href="gallery/neural/classifier_autoencoder.html">U-Net Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/classifier_dense.html">DenseNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -3464,6 +4103,7 @@ one Gaussian component per sampled peak. Inactive peaks are NaN-masked.</p>
 <span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#DeepPeak.Gaussian.width" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -3659,6 +4299,106 @@ independent noise; larger values produce slowly varying baseline noise.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-workflows">Scientific workflows</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events"><code class="docutils literal notranslate"><span class="pre">Events</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.ambiguous"><code class="docutils literal notranslate"><span class="pre">Events.ambiguous</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.amplitude_uncertainties"><code class="docutils literal notranslate"><span class="pre">Events.amplitude_uncertainties</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.amplitudes"><code class="docutils literal notranslate"><span class="pre">Events.amplitudes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.areas"><code class="docutils literal notranslate"><span class="pre">Events.areas</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.baseline"><code class="docutils literal notranslate"><span class="pre">Events.baseline</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.confidence"><code class="docutils literal notranslate"><span class="pre">Events.confidence</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.count"><code class="docutils literal notranslate"><span class="pre">Events.count</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.count_rate"><code class="docutils literal notranslate"><span class="pre">Events.count_rate</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.detection_kwargs"><code class="docutils literal notranslate"><span class="pre">Events.detection_kwargs</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.filter"><code class="docutils literal notranslate"><span class="pre">Events.filter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.heights"><code class="docutils literal notranslate"><span class="pre">Events.heights</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.indices"><code class="docutils literal notranslate"><span class="pre">Events.indices</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.interarrival_times"><code class="docutils literal notranslate"><span class="pre">Events.interarrival_times</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.is_ambiguous"><code class="docutils literal notranslate"><span class="pre">Events.is_ambiguous</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.kernel"><code class="docutils literal notranslate"><span class="pre">Events.kernel</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.load"><code class="docutils literal notranslate"><span class="pre">Events.load()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.metadata"><code class="docutils literal notranslate"><span class="pre">Events.metadata</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.observed_values"><code class="docutils literal notranslate"><span class="pre">Events.observed_values</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.origin"><code class="docutils literal notranslate"><span class="pre">Events.origin</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.peak_count"><code class="docutils literal notranslate"><span class="pre">Events.peak_count</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.peak_indices"><code class="docutils literal notranslate"><span class="pre">Events.peak_indices</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.peak_values"><code class="docutils literal notranslate"><span class="pre">Events.peak_values</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.peaks"><code class="docutils literal notranslate"><span class="pre">Events.peaks</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.plot"><code class="docutils literal notranslate"><span class="pre">Events.plot</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.positions"><code class="docutils literal notranslate"><span class="pre">Events.positions</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.properties"><code class="docutils literal notranslate"><span class="pre">Events.properties</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.reconstruct"><code class="docutils literal notranslate"><span class="pre">Events.reconstruct()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.residuals"><code class="docutils literal notranslate"><span class="pre">Events.residuals()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.save"><code class="docutils literal notranslate"><span class="pre">Events.save()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.scales"><code class="docutils literal notranslate"><span class="pre">Events.scales</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.scores"><code class="docutils literal notranslate"><span class="pre">Events.scores</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.statistics"><code class="docutils literal notranslate"><span class="pre">Events.statistics()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.times"><code class="docutils literal notranslate"><span class="pre">Events.times</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.to_csv"><code class="docutils literal notranslate"><span class="pre">Events.to_csv()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.to_dataframe"><code class="docutils literal notranslate"><span class="pre">Events.to_dataframe()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.to_dict"><code class="docutils literal notranslate"><span class="pre">Events.to_dict()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.to_parquet"><code class="docutils literal notranslate"><span class="pre">Events.to_parquet()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.trace"><code class="docutils literal notranslate"><span class="pre">Events.trace</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.uncertainty"><code class="docutils literal notranslate"><span class="pre">Events.uncertainty</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.width_samples"><code class="docutils literal notranslate"><span class="pre">Events.width_samples</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Events.widths"><code class="docutils literal notranslate"><span class="pre">Events.widths</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Prominence"><code class="docutils literal notranslate"><span class="pre">Prominence</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Adaptive"><code class="docutils literal notranslate"><span class="pre">Adaptive</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Sparse"><code class="docutils literal notranslate"><span class="pre">Sparse</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Neural"><code class="docutils literal notranslate"><span class="pre">Neural</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Neural.from_pretrained"><code class="docutils literal notranslate"><span class="pre">Neural.from_pretrained()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Hybrid"><code class="docutils literal notranslate"><span class="pre">Hybrid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.refiners.LeastSquares"><code class="docutils literal notranslate"><span class="pre">LeastSquares</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.refiners.LeastSquares.kernel"><code class="docutils literal notranslate"><span class="pre">LeastSquares.kernel</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.refiners.LeastSquares.optimize_position"><code class="docutils literal notranslate"><span class="pre">LeastSquares.optimize_position</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.refiners.LeastSquares.optimize_width"><code class="docutils literal notranslate"><span class="pre">LeastSquares.optimize_width</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.refiners.LeastSquares.positive_amplitudes"><code class="docutils literal notranslate"><span class="pre">LeastSquares.positive_amplitudes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.refiners.LeastSquares.radius"><code class="docutils literal notranslate"><span class="pre">LeastSquares.radius</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.refiners.LeastSquares.refine"><code class="docutils literal notranslate"><span class="pre">LeastSquares.refine()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Simulator"><code class="docutils literal notranslate"><span class="pre">Simulator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Simulator.from_profile"><code class="docutils literal notranslate"><span class="pre">Simulator.from_profile()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Simulator.generate"><code class="docutils literal notranslate"><span class="pre">Simulator.generate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset"><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.acquisition"><code class="docutils literal notranslate"><span class="pre">Dataset.acquisition</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.clean_signals"><code class="docutils literal notranslate"><span class="pre">Dataset.clean_signals</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.detect"><code class="docutils literal notranslate"><span class="pre">Dataset.detect()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.events"><code class="docutils literal notranslate"><span class="pre">Dataset.events</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.labels"><code class="docutils literal notranslate"><span class="pre">Dataset.labels</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.metadata"><code class="docutils literal notranslate"><span class="pre">Dataset.metadata</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.sampling_rate"><code class="docutils literal notranslate"><span class="pre">Dataset.sampling_rate</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.signals"><code class="docutils literal notranslate"><span class="pre">Dataset.signals</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Dataset.split"><code class="docutils literal notranslate"><span class="pre">Dataset.split()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Benchmark"><code class="docutils literal notranslate"><span class="pre">Benchmark</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Benchmark.dataset"><code class="docutils literal notranslate"><span class="pre">Benchmark.dataset</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Benchmark.detectors"><code class="docutils literal notranslate"><span class="pre">Benchmark.detectors</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Benchmark.resolution"><code class="docutils literal notranslate"><span class="pre">Benchmark.resolution()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Benchmark.run"><code class="docutils literal notranslate"><span class="pre">Benchmark.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Benchmark.sweep"><code class="docutils literal notranslate"><span class="pre">Benchmark.sweep()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Benchmark.tolerance"><code class="docutils literal notranslate"><span class="pre">Benchmark.tolerance</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment"><code class="docutils literal notranslate"><span class="pre">Experiment</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment.analyze"><code class="docutils literal notranslate"><span class="pre">Experiment.analyze()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment.compare"><code class="docutils literal notranslate"><span class="pre">Experiment.compare()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment.csv_options"><code class="docutils literal notranslate"><span class="pre">Experiment.csv_options</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment.detector"><code class="docutils literal notranslate"><span class="pre">Experiment.detector</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment.files"><code class="docutils literal notranslate"><span class="pre">Experiment.files</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment.from_folder"><code class="docutils literal notranslate"><span class="pre">Experiment.from_folder()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Experiment.run"><code class="docutils literal notranslate"><span class="pre">Experiment.run()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis-api">Analysis API</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detect_peaks"><code class="docutils literal notranslate"><span class="pre">detect_peaks()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.analysis.StandardDilutionSeries"><code class="docutils literal notranslate"><span class="pre">StandardDilutionSeries</span></code></a></li>
@@ -3773,6 +4513,7 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.from_dict"><code class="docutils literal notranslate"><span class="pre">Trace.from_dict()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.metadata"><code class="docutils literal notranslate"><span class="pre">Trace.metadata</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.n_samples"><code class="docutils literal notranslate"><span class="pre">Trace.n_samples</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.sampling_rate"><code class="docutils literal notranslate"><span class="pre">Trace.sampling_rate</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.signal"><code class="docutils literal notranslate"><span class="pre">Trace.signal</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.to_dict"><code class="docutils literal notranslate"><span class="pre">Trace.to_dict()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.core.Trace.x_values"><code class="docutils literal notranslate"><span class="pre">Trace.x_values</span></code></a></li>

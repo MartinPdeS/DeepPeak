@@ -87,6 +87,23 @@ Locate events, compare trigger settings, and inspect detections on a single trac
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="How do sample indices become times? Simulate two Gaussian pulses on a 20 MHz grid and locate them with a 40 mV prominence threshold.">
+
+.. only:: html
+
+  .. image:: /gallery/detection/images/thumb/sphx_glr_measure_arrivals_thumb.png
+    :alt:
+
+  :doc:`/gallery/detection/measure_arrivals`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure pulse arrival times</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the use of the NonMaximumSuppression class to detect Gaussian pulses in a one-dimensional signal. It generates a synthetic dataset of Gaussian pulses, applies the non-maximum suppression algorithm, and plots the results.">
 
 .. only:: html
@@ -116,5 +133,6 @@ Locate events, compare trigger settings, and inspect detections on a single trac
    /gallery/detection/compare_triggers
    /gallery/detection/core_result_objects
    /gallery/detection/detect_peaks
+   /gallery/detection/measure_arrivals
    /gallery/detection/non_maximum_suppression
 

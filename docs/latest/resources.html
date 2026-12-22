@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Resources &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>Validation and scientific background &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="_static/documentation_options.js?v=b9678aa1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,21 +59,22 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/resources.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Scientific benchmarks" href="benchmarks.html" />
-    <link rel="prev" title="API reference" href="code.html" />
+    <link rel="prev" title="Choose a WaveNet target" href="guides/train_wavenet.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -189,7 +194,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -202,15 +207,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -358,7 +370,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -371,15 +383,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -487,18 +506,20 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="#">Resources</a>
+    <a href="#">Validation and scientific background</a>
     
   </p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Evaluate detectors</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="model_card.html">Model cards</a></li>
-<li class="toctree-l1"><a class="reference internal" href="showcase.html">Webinar showcase</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="migration.html">Migration guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="study_plan.html">From simulations to acquisition studies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Understand the measurement</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Why two pulses can look like one</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">Methods and further reading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="showcase.html">A worked example of pulse recovery</a></li>
 </ul></div>
   
 </nav></div>
@@ -539,7 +560,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Resources</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Validation and scientific background</span></li>
   </ul>
 </nav>
 </div>
@@ -559,31 +580,25 @@
   
   
   
-  <section id="resources">
-<h1>Resources<a class="headerlink" href="#resources" title="Link to this heading">#</a></h1>
-<p>Supporting material for benchmarking, validation, compatibility, and the
-scientific background of DeepPeak is grouped below.</p>
+  <section id="validation-and-scientific-background">
+<h1>Validation and scientific background<a class="headerlink" href="#validation-and-scientific-background" title="Link to this heading">#</a></h1>
+<p>Use the benchmarks to choose conditions worth testing. Compare methods on
+identical traces and match the reference labels to the quantity you want
+to recover.</p>
 <div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Evaluate detectors</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#reproduce-the-benchmark">Reproduce the benchmark</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#calibration-and-uncertainty">Calibration and uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="study_plan.html">From simulations to acquisition studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="model_card.html">Model cards</a></li>
-<li class="toctree-l1"><a class="reference internal" href="showcase.html">Webinar showcase</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="migration.html">Migration guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="migration.html#common-api-changes">Common API changes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="migration.html#headless-plotting">Headless plotting</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and reproducibility</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="testing.html#docstring-style">Docstring style</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</div>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Understand the measurement</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Why two pulses can look like one</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">Methods and further reading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="showcase.html">A worked example of pulse recovery</a></li>
 </ul>
 </div>
 </section>

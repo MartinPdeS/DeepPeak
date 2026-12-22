@@ -1,49 +1,53 @@
-Analyze experimental traces
-===========================
+Measure a CSV recording
+=======================
 
-Load an exported trace, remove its DC component, optionally filter it, and
-inspect detected peaks:
+Check the first few rows of the instrument export. DeepPeak accepts a header,
+an optional row of parenthesized units and uniformly spaced samples. This
+example uses microseconds and millivolts. Save the following as ``trace.csv``.
 
-.. code-block:: python
+.. code-block:: text
 
-   from DeepPeak.io import CsvTrace
+   Time,Channel A
+   (us),(mV)
+   10.0,12
+   10.5,102
+   11.0,12
+   11.5,72
+   12.0,12
 
-   trace = CsvTrace("measurement.csv")
-   trace.remove_dc()
-   trace.low_pass_filter(bandlimit=1_000)
-   peaks = trace.find_peaks(prominence=0.05)  # in measured signal units
-   times_seconds = trace.x[peaks.peak_indices]
-   heights = peaks.peak_values
-   widths_in_samples = peaks.width_samples
-   figure = trace.plot_overview(end_idx=50_000, nbins=80)
-   figure.savefig("trace-overview.svg", bbox_inches="tight")
-
-Before batch analysis, verify the time unit, sampling interval, header names,
-and polarity on several files. Fit thresholds on a development subset and
-report performance on held-out traces to avoid optimistic estimates.
-
-
-Each processing step consumes the current processed samples.
-``trace.reset_processing()`` restores the raw acquisition.
-The CSV units row supplies the time unit. Peak coordinates index that measured
-axis and retain the acquisition start time. The CSV local-maximum detector
-accepts absolute height, local prominence, or both. Its widths are measured
-at a specified fraction of prominence (``rel_height``).
-
-For threshold-crossing events, use the same trigger with a CSV or an array:
+Read the measured coordinates
+-----------------------------
 
 .. code-block:: python
 
-   from DeepPeak import Pipeline, SigmaPeakTrigger, StandardTraceAnalyzer, detect_peaks
+   import DeepPeak as dp
+   from TypedUnit import ureg
 
-   measured = trace.to_trace()
-   trigger = SigmaPeakTrigger(sigma=5.0)
-   events = detect_peaks(measured, trigger=trigger)
-   times_seconds = measured.coordinates(events.peak_indices)
+   trace = dp.Trace.from_csv("trace.csv", time_column="Time", signal_column="Channel A")
+   detector = dp.detectors.Prominence(prominence=50 * ureg.mV)
+   events = trace.detect(detector)
+   print(events.times.m_as("us"))             # [10.5 11.5]
+   print(events.observed_values.m_as("mV"))  # [102.  72.]
+   print(events.amplitudes.m_as("mV"))        # [90. 60.]
 
-   detector = StandardTraceAnalyzer(std_trigger=trigger)
-   result = Pipeline(detector=detector).run(measured)
+The time axis retains its 10 µs origin. The 12 mV baseline contributes to
+both observed heights. Subtracting the local contour gives the two
+prominences. With no units row, pass ``time_unit="us"`` and
+``signal_unit="mV"`` explicitly. Bare times default to seconds.
 
-For this trigger, width counts the samples from event start through closure.
-The pipeline calls the detector once. An optional ``analyzer(trace, detection)``
-can compute downstream measurements, returned in ``result.record``.
+Check the acquisition
+---------------------
+
+Use ``trace.plot()`` to inspect polarity and clipping. Compare
+``trace.sampling_rate`` with the acquisition settings. The CSV reader rejects
+non-increasing timestamps and step variations above 0.2%. Investigate gaps
+before resampling. A filter cannot recover samples lost during acquisition.
+
+The example above is too short to estimate a reliable noise spectrum.
+On a long recording inspect ``trace.plot.spectrum()`` and retain the original
+trace when processing a copy. :doc:`Compare two triggers
+</gallery/detection/compare_triggers>` before fixing a decision rule.
+
+For dilution series, see :doc:`the folder workflow </scientific_api>`.
+Agreement between two detectors on unlabelled recordings measures
+consistency. Event-level accuracy requires independent reference times.

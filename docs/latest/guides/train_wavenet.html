@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="../_static/icon.png">
 
-    <title>Train and evaluate WaveNet &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>Choose a WaveNet target &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="../_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="../_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +50,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="../_static/documentation_options.js?v=b9678aa1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,21 +59,22 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/guides/train_wavenet.html" />
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Analyze experimental traces" href="experimental_traces.html" />
+    <link rel="next" title="Validation and scientific background" href="../resources.html" />
     <link rel="prev" title="Neural model workflow" href="../neural_workflow.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -187,9 +192,9 @@
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -201,16 +206,23 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code.html">
-    API
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code.html">
+    API
   </a>
 </li>
 
@@ -321,6 +333,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -356,9 +372,9 @@
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -370,16 +386,23 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code.html">
-    API
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code.html">
+    API
   </a>
 </li>
 
@@ -487,14 +510,18 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="index.html">Task-oriented guides</a>
+    <a href="../models.html">Neural models</a>
     
   </p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="synthetic_traces.html">Generate synthetic traces</a></li>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Use a model</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../model_cards.html">Experimental model cards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model_card.html">Document a custom model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Train and evaluate</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../neural_workflow.html">Neural model workflow</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Train and evaluate WaveNet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="experimental_traces.html">Analyze experimental traces</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Choose a WaveNet target</a></li>
 </ul></div>
   
 </nav></div>
@@ -536,9 +563,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Task-oriented guides</a></li>
+    <li class="breadcrumb-item"><a href="../models.html" class="nav-link">Neural models</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Train and evaluate WaveNet</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Choose a WaveNet target</span></li>
   </ul>
 </nav>
 </div>
@@ -558,38 +585,29 @@
   
   
   
-  <section id="train-and-evaluate-wavenet">
-<h1>Train and evaluate WaveNet<a class="headerlink" href="#train-and-evaluate-wavenet" title="Link to this heading">#</a></h1>
-<p>Install the optional stack with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;DeepPeak[ml]&quot;</span></code>. Then build a
-small model and train directly from a generated <code class="docutils literal notranslate"><span class="pre">DataSet</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainingConfig</span><span class="p">,</span> <span class="n">WaveNet</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">WaveNet</span><span class="p">(</span>
-    <span class="n">sequence_length</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
-    <span class="n">num_filters</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
-    <span class="n">num_dilation_layers</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
-    <span class="n">loss</span><span class="o">=</span><span class="s2">"huber"</span><span class="p">,</span>
-    <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s2">"mae"</span><span class="p">,),</span>
-    <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-<span class="n">model</span><span class="o">.</span><span class="n">fit_dataset</span><span class="p">(</span>
-    <span class="n">training_dataset</span><span class="p">,</span>
-    <span class="n">target</span><span class="o">=</span><span class="s2">"clean_signals"</span><span class="p">,</span>
-    <span class="n">normalization</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
-    <span class="n">config</span><span class="o">=</span><span class="n">TrainingConfig</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">validation_split</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>
-    <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">evaluation</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate_dataset</span><span class="p">(</span><span class="n">test_dataset</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">"clean_signals"</span><span class="p">,</span> <span class="n">normalization</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">evaluation</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
-<span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"artifacts/wavenet.keras"</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Run the saved model through <code class="docutils literal notranslate"><span class="pre">tools/run_benchmarks.py</span></code> before reporting it.
-Record the data seed, package version, model configuration, stopping epoch,
-and benchmark CSV with the trained artifact.</p>
-<p>For complete runnable scripts, see <a class="reference internal" href="../gallery/neural/train_waveform_denoiser.html#sphx-glr-gallery-neural-train-waveform-denoiser-py"><span class="std std-ref">Train WaveNet to recover a clean waveform</span></a>
-and <a class="reference internal" href="../gallery/neural/train_close_pairs.html#sphx-glr-gallery-neural-train-close-pairs-py"><span class="std std-ref">Train a detector on weak pulses beside strong ones</span></a>.</p>
+  <section id="choose-a-wavenet-target">
+<h1>Choose a WaveNet target<a class="headerlink" href="#choose-a-wavenet-target" title="Link to this heading">#</a></h1>
+<p>An event locator and a waveform denoiser answer different questions.
+Choose the training target before interpreting the output or selecting
+a detector threshold.</p>
+<section id="locate-individual-events">
+<h2>Locate individual events<a class="headerlink" href="#locate-individual-events" title="Link to this heading">#</a></h2>
+<p>Use <a class="reference internal" href="../scientific_api.html"><span class="doc">the training example</span></a> with
+<code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">dp.models.WaveNet()</span></code> to regress smoothed event locations.
+A location score is dimensionless. Use a validation acquisition to choose
+the threshold, then report event matches on independent test recordings.</p>
+<p><a class="reference internal" href="../gallery/neural/train_close_pairs.html"><span class="doc">Train a close-pair detector</span></a> to
+see what happens when two arrivals are separated by only a few samples.</p>
+</section>
+<section id="recover-a-clean-voltage-trace">
+<h2>Recover a clean voltage trace<a class="headerlink" href="#recover-a-clean-voltage-trace" title="Link to this heading">#</a></h2>
+<p>For waveform regression use a linear output head and clean voltage
+targets. <a class="reference internal" href="../gallery/neural/train_waveform_denoiser.html"><span class="doc">Train a waveform denoiser</span></a>
+compares reconstruction error with the noisy input. Apply an explicit peak
+detector to the reconstructed voltage before scoring event positions.</p>
+<p>Keep the sampling interval, normalization and target definition with the
+saved model. See <a class="reference internal" href="../model_card.html"><span class="doc">Document a custom model</span></a> for the evaluation record.</p>
+</section>
 </section>
 
 
@@ -604,6 +622,25 @@ and <a class="reference internal" href="../gallery/neural/train_close_pairs.html
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#locate-individual-events">Locate individual events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recover-a-clean-voltage-trace">Recover a clean voltage trace</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

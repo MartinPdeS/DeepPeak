@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="../_static/icon.png">
 
-    <title>Generate synthetic traces &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>Simulate labelled pulses &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="../_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="../_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +50,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="../_static/documentation_options.js?v=b9678aa1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,21 +59,22 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/guides/synthetic_traces.html" />
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Neural model workflow" href="../neural_workflow.html" />
-    <link rel="prev" title="Task-oriented guides" href="index.html" />
+    <link rel="next" title="Recover overlapping pulses" href="../workflows.html" />
+    <link rel="prev" title="Measure a CSV recording" href="experimental_traces.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -189,7 +194,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -202,15 +207,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code.html">
-    API
+  <a class="nav-link nav-internal" href="../models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code.html">
+    API
   </a>
 </li>
 
@@ -321,6 +333,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -358,7 +374,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -371,15 +387,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code.html">
-    API
+  <a class="nav-link nav-internal" href="../models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code.html">
+    API
   </a>
 </li>
 
@@ -487,14 +510,20 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="index.html">Task-oriented guides</a>
+    <a href="index.html">Measurement guides</a>
     
   </p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Generate synthetic traces</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../neural_workflow.html">Neural model workflow</a></li>
-<li class="toctree-l1"><a class="reference internal" href="train_wavenet.html">Train and evaluate WaveNet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="experimental_traces.html">Analyze experimental traces</a></li>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Work with signals</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="experimental_traces.html">Measure a CSV recording</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Simulate labelled pulses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workflows.html">Recover overlapping pulses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scientific_api.html">One trace, interchangeable detectors</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maintain existing analyses</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../migration.html">Migration guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_stability.html">API stability policy</a></li>
 </ul></div>
   
 </nav></div>
@@ -536,9 +565,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Task-oriented guides</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Measurement guides</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Generate synthetic traces</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Simulate labelled pulses</span></li>
   </ul>
 </nav>
 </div>
@@ -558,26 +587,44 @@
   
   
   
-  <section id="generate-synthetic-traces">
-<h1>Generate synthetic traces<a class="headerlink" href="#generate-synthetic-traces" title="Link to this heading">#</a></h1>
-<p>Create a seeded dataset so experiments can be reproduced exactly:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gaussian</span><span class="p">,</span> <span class="n">GaussianNoise</span><span class="p">,</span> <span class="n">SignalGenerator</span><span class="p">,</span> <span class="n">UniformCount</span>
+  <section id="simulate-labelled-pulses">
+<h1>Simulate labelled pulses<a class="headerlink" href="#simulate-labelled-pulses" title="Link to this heading">#</a></h1>
+<p>Use simulation to check where a detector misses a pulse or splits it into
+several events. Here each pulse has a standard deviation of four samples.
+Its height is 100 mV and the additive noise standard deviation is 5 mV.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">SignalGenerator</span><span class="p">(</span><span class="n">sequence_length</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span>
-    <span class="n">n_samples</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
-    <span class="n">kernel</span><span class="o">=</span><span class="n">Gaussian</span><span class="p">(</span><span class="n">amplitude</span><span class="o">=</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">),</span> <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">)),</span>
-    <span class="n">peak_count</span><span class="o">=</span><span class="n">UniformCount</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)),</span>
-    <span class="n">noise</span><span class="o">=</span><span class="n">GaussianNoise</span><span class="p">(</span><span class="n">std</span><span class="o">=</span><span class="mf">0.05</span><span class="p">),</span>
-    <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+<span class="n">simulator</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">Simulator</span><span class="p">(</span><span class="n">sampling_rate</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">MHz</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">ms</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">beads</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">Population</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"beads"</span><span class="p">,</span>
+    <span class="n">arrival</span><span class="o">=</span><span class="n">dp</span><span class="o">.</span><span class="n">arrivals</span><span class="o">.</span><span class="n">Poisson</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mi">4000</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">Hz</span><span class="p">),</span>
+    <span class="n">kernel</span><span class="o">=</span><span class="n">dp</span><span class="o">.</span><span class="n">kernels</span><span class="o">.</span><span class="n">Gaussian</span><span class="p">(</span><span class="n">amplitude</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">us</span><span class="p">),</span>
 <span class="p">)</span>
-
-<span class="n">inputs</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">to_model_inputs</span><span class="p">(</span><span class="n">normalization</span><span class="o">=</span><span class="s2">"zscore"</span><span class="p">)</span>
-<span class="n">targets</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">targets</span><span class="p">(</span><span class="s2">"clean"</span><span class="p">)</span>
+<span class="n">instrument</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">Instrument</span><span class="p">(</span><span class="n">noise</span><span class="o">=</span><span class="p">[</span><span class="n">dp</span><span class="o">.</span><span class="n">noise</span><span class="o">.</span><span class="n">Gaussian</span><span class="p">(</span><span class="n">std</span><span class="o">=</span><span class="mi">5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">)])</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">n_traces</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">populations</span><span class="o">=</span><span class="p">[</span><span class="n">beads</span><span class="p">],</span> <span class="n">instrument</span><span class="o">=</span><span class="n">instrument</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (32, 1000)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </pre></div>
 </div>
-<p>Keep the seed and generation configuration with every experiment. Use
-<code class="docutils literal notranslate"><span class="pre">DeepPeak.benchmarking.make_benchmark_dataset</span></code> when comparing detectors;
-that dataset adds controlled overlap, noise, drift, and domain-shift levels.</p>
+<section id="compare-with-known-event-times">
+<h2>Compare with known event times<a class="headerlink" href="#compare-with-known-event-times" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">detectors</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Prominence"</span><span class="p">:</span> <span class="n">dp</span><span class="o">.</span><span class="n">detectors</span><span class="o">.</span><span class="n">Prominence</span><span class="p">(</span><span class="n">prominence</span><span class="o">=</span><span class="mi">30</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">),</span>
+    <span class="s2">"Adaptive"</span><span class="p">:</span> <span class="n">dp</span><span class="o">.</span><span class="n">detectors</span><span class="o">.</span><span class="n">Adaptive</span><span class="p">(</span><span class="n">threshold_sigma</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">Benchmark</span><span class="p">(</span><span class="n">detectors</span><span class="o">=</span><span class="n">detectors</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">us</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Rows are independent recordings and columns are samples. The event lists
+retain fractional positions and individual pulse heights. Several arrivals
+can land in one sample. The count array retains their multiplicity.</p>
+<p>A seed reproduces this experiment. Change it for a fresh test set after
+selecting thresholds. For measured signals split whole acquisitions before
+estimating pulse morphology or noise. See <a class="reference internal" href="../benchmarks.html"><span class="doc">Scientific benchmarks</span></a> for the
+matching rule and <a class="reference internal" href="../scientific_api.html"><span class="doc">One trace, interchangeable detectors</span></a> for labelled training data.</p>
+</section>
 </section>
 
 
@@ -592,6 +639,24 @@ that dataset adds controlled overlap, noise, drift, and domain-shift levels.</p>
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-with-known-event-times">Compare with known event times</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

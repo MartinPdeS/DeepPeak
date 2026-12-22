@@ -6,8 +6,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>References &#8212; DeepPeak 0.6.6 documentation</title>
+    <title>Methods and further reading &#8212; DeepPeak 0.7.0 documentation</title>
   
   
   
@@ -36,9 +40,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=3549c3e0" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=36794196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=9ccb6f33"></script>
+    <script src="_static/documentation_options.js?v=b9678aa1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,20 +59,22 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/references.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Theory" href="theory.html" />
+    <link rel="next" title="A worked example of pulse recovery" href="showcase.html" />
+    <link rel="prev" title="Why two pulses can look like one" href="theory.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.6" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -188,7 +194,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -201,15 +207,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -320,6 +333,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -357,7 +374,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guides/index.html">
-    Guide
+    Guides
   </a>
 </li>
 
@@ -370,15 +387,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    API
+  <a class="nav-link nav-internal" href="models.html">
+    Models
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="resources.html">
-    Resources
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
   </a>
 </li>
 
@@ -486,18 +510,20 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="resources.html">Resources</a>
+    <a href="resources.html">Validation and scientific background</a>
     
   </p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Evaluate detectors</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Scientific benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="model_card.html">Model cards</a></li>
-<li class="toctree-l1"><a class="reference internal" href="showcase.html">Webinar showcase</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_stability.html">API stability policy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="migration.html">Migration guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="study_plan.html">From simulations to acquisition studies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and reproducibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Understand the measurement</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Why two pulses can look like one</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Methods and further reading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="showcase.html">A worked example of pulse recovery</a></li>
 </ul></div>
   
 </nav></div>
@@ -539,9 +565,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="resources.html" class="nav-link">Resources</a></li>
+    <li class="breadcrumb-item"><a href="resources.html" class="nav-link">Validation and scientific background</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">References</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Methods and further reading</span></li>
   </ul>
 </nav>
 </div>
@@ -561,8 +587,33 @@
   
   
   
-  <section id="references">
-<h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
+  <section id="methods-and-further-reading">
+<h1>Methods and further reading<a class="headerlink" href="#methods-and-further-reading" title="Link to this heading">#</a></h1>
+<section id="signal-processing">
+<h2>Signal processing<a class="headerlink" href="#signal-processing" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>SciPy’s <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.peak_prominences.html">peak prominence</a>
+reference explains contour lines and the influence of a restricted search window.</p></li>
+<li><p>The <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.peak_widths.html">peak width</a>
+reference defines the relative height used for width measurements.</p></li>
+<li><p>The <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html">bounded least-squares solver</a>
+reference covers parameter bounds, residual vectors and termination criteria.</p></li>
+</ul>
+</section>
+<section id="network-architectures">
+<h2>Network architectures<a class="headerlink" href="#network-architectures" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>van den Oord and colleagues, <a class="reference external" href="https://arxiv.org/abs/1609.03499">WaveNet</a>
+(2016). Read this for dilated convolutions in one-dimensional signals.</p></li>
+<li><p>Ronneberger, Fischer and Brox, <a class="reference external" href="https://arxiv.org/abs/1505.04597">U-Net</a>
+(2015). The original image segmentation architecture motivates the encoder,
+decoder and skip connections in one-dimensional variants.</p></li>
+</ul>
+<p>These papers describe the original architectures. For DeepPeak’s targets,
+weights and measured performance, use <a class="reference internal" href="model_cards.html"><span class="doc">Experimental model cards</span></a> and <a class="reference internal" href="benchmarks.html"><span class="doc">Scientific benchmarks</span></a>.
+When citing a result, record the software revision, detector settings, test
+acquisitions, matching tolerance and any preprocessing.</p>
+</section>
 </section>
 
 
@@ -577,6 +628,25 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signal-processing">Signal processing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#network-architectures">Network architectures</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
