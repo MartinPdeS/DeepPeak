@@ -10,6 +10,7 @@ scale seen during training.
    :maxdepth: 1
    :caption: Use a model
 
+   compact
    model_cards
    model_card
 

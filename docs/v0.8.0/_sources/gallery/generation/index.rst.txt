@@ -1,0 +1,66 @@
+:orphan:
+
+Synthetic signals
+=================
+
+Generate noisy traces with known pulse parameters and choose a pulse kernel.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to:   1. Generate synthetic signals with up to 3 Gaussian pulses.   2. Retain clean pulse traces as reconstruction targets.   3. Visualize observed and clean pulse signals.">
+
+.. only:: html
+
+  .. image:: /gallery/generation/images/thumb/sphx_glr_data_generation_thumb.png
+    :alt:
+
+  :doc:`/gallery/generation/data_generation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generating and Visualizing Signal Data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to:   1. Generate synthetic signals with up to 3 Gaussian pulses.   2. Retain clean pulse traces as reconstruction targets.   3. Visualize observed and clean pulse signals.">
+
+.. only:: html
+
+  .. image:: /gallery/generation/images/thumb/sphx_glr_data_generation_custom_kernel_thumb.png
+    :alt:
+
+  :doc:`/gallery/generation/data_generation_custom_kernel`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generating data With a Custom Kernel</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/generation/data_generation
+   /gallery/generation/data_generation_custom_kernel
+

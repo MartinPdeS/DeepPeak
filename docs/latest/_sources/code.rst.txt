@@ -16,6 +16,9 @@ Scientific workflows
 
 .. autoclass:: DeepPeak.detectors.Sparse
 
+.. autoclass:: DeepPeak.detectors.Compact
+   :members: predict_raw
+
 .. autoclass:: DeepPeak.detectors.Neural
    :members: from_pretrained
 
