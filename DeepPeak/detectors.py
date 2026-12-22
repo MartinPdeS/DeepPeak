@@ -8,6 +8,7 @@ from scipy.ndimage import minimum_filter1d
 from .core.acquisition import magnitude
 from .events import Detector, Events
 from .detection.deconvolution import deconvolve_peaks
+from .detection.compact import Compact  # noqa: F401
 
 
 class Prominence(Detector):

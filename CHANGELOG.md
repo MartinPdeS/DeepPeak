@@ -2,6 +2,12 @@
 
 All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
+## 0.8.0
+
+- Add the experimental `DeepPeak.detectors.Compact` detector with quantized weights, calibrated confidence scores and CPU inference without TensorFlow.
+- Support optional sparse deconvolution for overlapping pulses and amplitude scaling for physical traces.
+- Add training, model selection, calibration and transfer scripts with held-out simulation results and a model card.
+
 ## 0.7.0
 
 - Measure event times, observed voltages and detector estimates with the experimental trace and event APIs.

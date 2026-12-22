@@ -58,9 +58,9 @@ Use Python 3.10 or later. The example above requires DeepPeak 0.7.0 or later.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.7.0"
+   python -m pip install "DeepPeak>=0.8.0"
 
-For pretrained detectors and training, use ``python -m pip install "DeepPeak[ml]>=0.7.0"``.
+For Keras detectors and training, use ``python -m pip install "DeepPeak[ml]>=0.8.0"``.
 Classical detection and fitting work without TensorFlow.
 
 Choose a workflow
@@ -68,6 +68,7 @@ Choose a workflow
 
 * **Measured data** — `Load a CSV and check its units <https://martinpdes.github.io/DeepPeak/docs/latest/guides/experimental_traces.html>`__.
 * **Overlapping pulses** — `Fit individual amplitudes and inspect residuals <https://martinpdes.github.io/DeepPeak/docs/latest/workflows.html>`__.
+* **CPU inference** — Try the experimental ``dp.detectors.Compact()`` in DeepPeak 0.8.0 or later without TensorFlow. See the `model card <https://martinpdes.github.io/DeepPeak/docs/latest/compact.html>`__.
 * **Neural detection** — `Check the six model cards <https://martinpdes.github.io/DeepPeak/docs/latest/model_cards.html>`__ or `train WaveNet in Colab <https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb>`__.
 * **Validation** — `Compare detection limits <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__ across noise levels, pulse spacings and shapes.
 

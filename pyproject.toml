@@ -74,4 +74,4 @@ citation = "CITATION.cff"
 readme = ["martinpdes-maintenance"]
 
 [tool.setuptools.package-data]
-DeepPeak = ["weights/deeppeak-*.keras"]
+DeepPeak = ["weights/deeppeak-*.keras", "weights/compact.npz"]
