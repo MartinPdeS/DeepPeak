@@ -1,0 +1,31 @@
+/* Doublet uses the pulse colors for controls as well as the illustration. */
+html[data-theme="light"] {
+    --mpd-highlight: #ab154b;
+    --mpd-accent-light: #a71952;
+    --pst-color-secondary: #563aae;
+}
+html[data-theme="dark"] {
+    --mpd-highlight: #ff88ad;
+    --mpd-accent-dark: #ff92b5;
+    --pst-color-secondary: #bca9ff;
+}
+.bd-header .navbar-brand img.logo__image {
+    filter: none;
+    width: 168px;
+    height: auto;
+}
+.mpd-hero .mpd-art {
+    background: transparent;
+    filter: none;
+}
+/* Pass the site switcher setting to the embedded SVG in both themes. */
+html[data-theme="light"] img[src$="hero.svg"] { color-scheme: light; }
+html[data-theme="dark"] img[src$="hero.svg"] { color-scheme: dark; }
+html[data-theme="dark"] .bd-article img[src$="hero.svg"] {
+    background: transparent;
+    filter: none;
+}
+.mpd-explorer .mpd-card img {
+    object-fit: contain;
+    background: white;
+}

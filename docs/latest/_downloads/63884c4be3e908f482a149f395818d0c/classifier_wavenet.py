@@ -14,16 +14,17 @@ We will:
 
 """
 
+# sphinx_gallery_thumbnail_path = '_static/training/classifier_wavenet.png'
+
 # %%
 # Imports and reproducibility
 # -----------------------------
-import numpy as np
-
+import tensorflow as tf
 from DeepPeak.models import TrainingConfig, WaveNet
 from DeepPeak.generation import SignalGenerator
 from DeepPeak import Gaussian, UniformCount
 
-np.random.seed(42)
+tf.keras.utils.set_random_seed(42)
 
 # %%
 # Generate synthetic dataset
@@ -45,6 +46,7 @@ dataset = generator.generate(
     peak_count=UniformCount(bounds=(NUM_PEAKS, NUM_PEAKS)),
     noise_std=0.03,
     categorical_peak_count=False,
+    seed=42,
 )
 
 # %%
@@ -55,6 +57,14 @@ _ = dataset.plot(
     number_of_columns=3,
     reference_pulse_trace=dataset.clean_signals,
 )
+
+# %%
+# .. only:: training_previews
+#
+#    .. figure:: /_static/training/classifier_wavenet_inputs.png
+#       :alt: Observed synthetic signals and the clean targets.
+#
+#       Observed synthetic signals and the clean targets.
 
 # %%
 # Build and summarize the WaveNet deconvolver
@@ -78,10 +88,20 @@ wavenet.build()
 history = wavenet.fit(
     dataset.signals,
     dataset.clean_signals[..., None],
-    config=TrainingConfig(epochs=40, batch_size=64, validation_split=0.2),
+    config=TrainingConfig(
+        epochs=40, batch_size=64, validation_split=0.2, seed=42, verbose=0
+    ),
 )
 
 # %%
 # Plot training history
 # ---------------------
 _ = wavenet.plot_model_history()
+
+# %%
+# .. only:: training_previews
+#
+#    .. figure:: /_static/training/classifier_wavenet.png
+#       :alt: WaveNet training and validation curves by epoch.
+#
+#       WaveNet training and validation curves by epoch.

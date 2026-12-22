@@ -3,7 +3,7 @@ Generating data With a Custom Kernel
 ====================================
 
 This example demonstrates how to:
-  1. Generate synthetic signals with up to 3 Gaussian pulses.
+  1. Generate synthetic signals with three bipolar pulses.
   2. Retain clean pulse traces as reconstruction targets.
   3. Visualize observed and clean pulse signals.
 """
@@ -19,7 +19,7 @@ import numpy as np
 # Generate Synthetic Signal Dataset
 # ---------------------------------
 #
-# We generate a dataset with `NUM_PEAKS` Gaussian pulses per signal.
+# We generate a dataset with ``NUM_PEAKS`` bipolar pulses per signal.
 # The peak amplitudes, positions, and widths are randomly chosen within
 # specified ranges.
 
@@ -45,6 +45,7 @@ generator = SignalGenerator(
 
 dataset = generator.generate(
     n_samples=sample_count,
+    seed=42,
     kernel=_kernel,
     peak_count=UniformCount(bounds=(NUM_PEAKS, NUM_PEAKS)),
     noise_std=(0, 1),  # Add some noise

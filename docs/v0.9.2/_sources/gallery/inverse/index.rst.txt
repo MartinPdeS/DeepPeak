@@ -1,0 +1,87 @@
+:orphan:
+
+Neural deconvolution
+====================
+
+Start with a doublet whose centers are unknown to the detector. Then
+estimate the width from separate reference pulses or allow it to vary
+between groups. These examples use bundled CPU weights. See :doc:`/inverse`
+for the limits of event recovery and :doc:`/pulse_width` for calibration.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Estimate the common Gaussian width from 25 independent reference traces. The pulse positions and heights vary between acquisitions.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_calibrate_width_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/calibrate_width`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibrate width with isolated pulses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Estimate both centers and heights from a noisy trace. Only the pulse width and amplitude scale are supplied to the neural detector.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_recover_doublet_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/recover_doublet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recover two arrivals under one maximum</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A narrow and a broad pulse occur far apart in the same acquisition. Compare a shared width with a separate width estimate for each group.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_variable_width_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/variable_width`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fit pulses with different widths</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/inverse/calibrate_width
+   /gallery/inverse/recover_doublet
+   /gallery/inverse/variable_width
+

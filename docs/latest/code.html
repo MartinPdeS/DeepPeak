@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>API reference &#8212; DeepPeak 0.9.1 documentation</title>
+    <title>API reference &#8212; DeepPeak 0.9.2 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
-    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=36794196" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=5baebbf7" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=016a97bc"></script>
+    <script src="_static/documentation_options.js?v=21db0d57"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.1" />
+  <meta name="docsearch:version" content="0.9.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -538,6 +538,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/generation/index.html">Synthetic signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/analysis/index.html">Trace measurements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -545,7 +546,13 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extracting Pulse Kernels from Experimental Traces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/inverse/index.html">Neural deconvolution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -557,6 +564,12 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/neural/train_close_pairs.html">Train a detector on weak pulses beside strong ones</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fpga/index.html">FPGA streaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fpga/stream_gaps.html">Trace a gap in the ADC stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fpga/stream_timing.html">Measure the delay from input to output</a></li>
 </ul>
 </details></li>
 </ul>
@@ -888,7 +901,7 @@ A flagged fit has unreliable parameter separation.</p>
 <dt class="sig sig-object py" id="DeepPeak.Events.observed_values">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">observed_values</span></span><a class="headerlink" href="#DeepPeak.Events.observed_values" title="Link to this definition">#</a></dt>
 <dd><p>Return actual observations at the nearest samples.</p>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a></p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -941,6 +954,7 @@ A flagged fit has unreliable parameter separation.</p>
 <dt class="sig sig-object py" id="DeepPeak.Events.reconstruct">
 <span class="sig-name descname"><span class="pre">reconstruct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.reconstruct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.reconstruct" title="Link to this definition">#</a></dt>
 <dd><p>Return the pulse reconstruction on the original sample grid.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -977,7 +991,7 @@ A flagged fit has unreliable parameter separation.</p>
 <dt class="sig sig-object py" id="DeepPeak.Events.times">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">times</span></span><a class="headerlink" href="#DeepPeak.Events.times" title="Link to this definition">#</a></dt>
 <dd><p>Interpolate fractional positions on the physical time axis.</p>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1025,7 +1039,7 @@ A flagged fit has unreliable parameter separation.</p>
 <span class="sig-name descname"><span class="pre">widths</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.widths" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1033,7 +1047,7 @@ A flagged fit has unreliable parameter separation.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Prominence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">prominence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_distance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Prominence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Prominence" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
 <p>Detect positive peaks by absolute prominence and minimum separation.</p>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1103,6 +1117,7 @@ selected, since an unresolved blend can resemble a single pulse.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian">DeepPeak.kernels.Gaussian</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a></p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1110,7 +1125,7 @@ selected, since an unresolved blend can resemble a single pulse.</p>
 <span class="sig-name descname"><span class="pre">sigma</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><a class="headerlink" href="#DeepPeak.kernels.Gaussian.sigma" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1191,6 +1206,7 @@ Channels are logit, location, height and width before decoding.</p>
 <dd><p>Return ordered candidate rows with position, score, height and sigma in native units.</p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -2145,7 +2161,7 @@ trigger.</p></li>
 </dl>
 </dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a> · <a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -2416,6 +2432,7 @@ the form <code class="docutils literal notranslate"><span class="pre">&quot;&lt;
 <dd class="field-even"><p><a class="reference internal" href="#DeepPeak.analysis.PulseShapeAnalyzer" title="DeepPeak.analysis.pulse_shape.PulseShapeAnalyzer"><em>PulseShapeAnalyzer</em></a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -2539,6 +2556,7 @@ naturally at its edges.</p></td>
 the quality filters.</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -2577,7 +2595,7 @@ the quality filters.</p>
 <dd class="field-even"><p><a class="reference internal" href="#DeepPeak.analysis.PulseShapeAnalyzer" title="DeepPeak.analysis.pulse_shape.PulseShapeAnalyzer"><em>PulseShapeAnalyzer</em></a></p>
 </dd>
 </dl>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extracting Pulse Kernels from Experimental Traces</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -2740,6 +2758,7 @@ the quality filters.</p>
 <dd class="field-even"><p><em>Figure</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -2810,7 +2829,7 @@ the quality filters.</p>
 <dd><p>Return the peak indices corresponding to the extracted windows.</p>
 </dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a> · <a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></p>
 </dd></dl>
 
 </section>
@@ -2942,6 +2961,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 <dd class="field-even"><p>dict</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2949,7 +2969,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 <span class="sig-name descname"><span class="pre">x_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.x_values" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -3025,14 +3045,14 @@ Use values for quantities and signal for numeric processing.</p></td>
 <dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.peak_indices">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_indices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peak_indices" title="Link to this definition">#</a></dt>
 <dd><p>Return detected sample indices.</p>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a> · <a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="DeepPeak.core.DetectionResult.peak_values">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">peak_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.DetectionResult.peak_values" title="Link to this definition">#</a></dt>
 <dd><p>Return observed signal values, when the detector measured them.</p>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a> · <a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -3062,6 +3082,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 <dd class="field-even"><p>dict</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -3071,7 +3092,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 <p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></p>
 </dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/detect_peaks.html">Detect events in one measured trace</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -3144,6 +3165,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 <dd class="field-even"><p>dict</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a></p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -3908,6 +3930,7 @@ trace and detection and returns the application-specific record.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#DeepPeak.PipelineResult" title="DeepPeak.PipelineResult">PipelineResult</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a> · <a class="reference internal" href="gallery/fpga/stream_gaps.html">Trace a gap in the ADC stream</a> · <a class="reference internal" href="gallery/fpga/stream_timing.html">Measure the delay from input to output</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -3927,6 +3950,7 @@ trace and detection and returns the application-specific record.</p>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a> · <a class="reference internal" href="gallery/fpga/stream_gaps.html">Trace a gap in the ADC stream</a> · <a class="reference internal" href="gallery/fpga/stream_timing.html">Measure the delay from input to output</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -4232,7 +4256,7 @@ uniformly per trace. Cannot be combined with <code class="docutils literal notra
 <dd class="field-even"><p><em>DataSet</em></p>
 </dd>
 </dl>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></p>
 </dd></dl>
 
 <p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a> · <a class="reference internal" href="gallery/neural/classifier_autoencoder.html">U-Net Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/classifier_dense.html">DenseNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
@@ -4317,7 +4341,7 @@ one Gaussian component per sampled peak. Inactive peaks are NaN-masked.</p>
 <span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#DeepPeak.Gaussian.width" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -4544,6 +4568,7 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 <dt class="sig sig-object py" id="DeepPeak.fpga.Pipeline.latency">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">latency</span></span><a class="headerlink" href="#DeepPeak.fpga.Pipeline.latency" title="Link to this definition">#</a></dt>
 <dd><p>Rising edges from input capture to aligned output including peak lookahead.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a> · <a class="reference internal" href="gallery/fpga/stream_gaps.html">Trace a gap in the ADC stream</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -4586,8 +4611,10 @@ bits. Score is a sigmoid lookup scaled by 65535.</p>
 <dd class="field-odd"><p>dict</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a> · <a class="reference internal" href="gallery/fpga/stream_gaps.html">Trace a gap in the ADC stream</a> · <a class="reference internal" href="gallery/fpga/stream_timing.html">Measure the delay from input to output</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a> · <a class="reference internal" href="gallery/fpga/stream_gaps.html">Trace a gap in the ADC stream</a> · <a class="reference internal" href="gallery/fpga/stream_timing.html">Measure the delay from input to output</a></p>
 </dd></dl>
 
 </section>

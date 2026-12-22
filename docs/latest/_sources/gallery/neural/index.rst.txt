@@ -142,7 +142,7 @@ independently generated traces.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example follows a production-style training workflow: a library of slightly different asymmetric pulse shapes, variable noise and baseline drift, Poisson-distributed pulse counts, explicit blank traces, per-trace normalization, and validation-aware WaveNet training.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example follows a production-style training workflow: Gaussian pulses with different widths, variable noise and baseline drift, Poisson-distributed pulse counts, explicit blank traces, per-trace normalization, and validation-aware WaveNet training.">
 
 .. only:: html
 

@@ -1,67 +1,61 @@
 """
-Extracting Pulse Kernels from Experimental Traces
-==================================================
+Extract a library of pulse shapes
+=================================
 
-This example extracts representative pulse shapes and a small kernel library
-from experimental CSV traces. The example data are stored in
-``data/run_5_ref`` in the local checkout. The raw CSV files are intentionally
-excluded from Git because of their size and must be supplied separately.
+Compare normalized windows before smoothing and aligning them. The default
+input is a synthetic trace with different rise and fall times. To analyze
+a recording, set the CSV path below to a local measurement.
 """
 
 # %%
-# Imports and data paths
-# ----------------------
-import sys
-from pathlib import Path
-
+# Select the input
+# ----------------
+# Simulated amplitudes are in arbitrary units and widths are in samples.
+# Each event has a slightly different trailing edge.
+import numpy as np
 from DeepPeak.analysis import PulseShapeAnalyzer
 from DeepPeak.io import CsvTrace
 
-# Sphinx-Gallery runs each cell with the example path in sys.argv[0].
-PROJECT_ROOT = Path(sys.argv[0]).resolve().parents[3]
-DATA_ROOT = PROJECT_ROOT / "data" / "run_5_ref"
-KERNEL_ROOT = PROJECT_ROOT / "data" / "kernels"
-KERNEL_ROOT.mkdir(parents=True, exist_ok=True)
+csv_path = None
+if csv_path is None:
+    rng = np.random.default_rng(42)
+    samples = np.arange(12000)
+    signal = rng.normal(0, 0.008, samples.size)
+    for center in range(300, samples.size, 600):
+        sigma = np.where(samples < center, 18, rng.uniform(24, 42))
+        signal += rng.uniform(0.7, 1.2) * np.exp(
+            -0.5 * ((samples - center) / sigma) ** 2
+        )
+    analyzer = PulseShapeAnalyzer(signal)
+else:
+    trace = CsvTrace(csv_path, n_rows=300_000)
+    analyzer = PulseShapeAnalyzer.from_trace(trace, use_processed=True)
 
 # %%
 # Inspect normalized pulse windows
 # --------------------------------
-trace = CsvTrace(DATA_ROOT / "dilution_300x_1.csv", n_rows=300_000)
-analyzer = (
-    PulseShapeAnalyzer.from_trace(trace, use_processed=True)
-    .detect_peaks("35sigma", distance=10)
-    .select_peaks(min_width_samples=10)
-    .extract_windows(left_samples=160, right_samples=190)
-)
-
-# %%
+# Select prominent pulses at least ten samples wide. Adjust the prominence
+# and window lengths to your instrument when using a CSV file.
+analyzer.detect_peaks("15sigma", distance=10).select_peaks(
+    min_width_samples=10
+).extract_windows(left_samples=200, right_samples=200)
 figure = analyzer.plot_pulses(normalize=True)
-figure.axes[0].set_ylim(-0.1, 1.0)
 figure.axes[0].set_ylabel("Normalized amplitude")
-figure
 
 # %%
-# Extract and save a kernel library
-# ---------------------------------
-library_trace = CsvTrace(DATA_ROOT / "dilution_1000x_1.csv", n_rows=300_000)
-library_analyzer = (
-    PulseShapeAnalyzer.from_trace(library_trace, use_processed=True)
-    .detect_peaks("15sigma", distance=10)
-    .select_peaks(min_width_samples=10)
-    .extract_windows(left_samples=200, right_samples=200)
-)
-
-# %%
-library = library_analyzer.extract_kernel_library(
+# Compare the aligned kernels
+# ---------------------------
+# Each accepted window is smoothed and centered on its maximum.
+# To keep the library for later use, supply a local .npy filename
+# as the save_path argument.
+library = analyzer.extract_kernel_library(
     smooth_sigma=5.0,
     baseline_samples=20,
     max_kernels=40,
+    random_selection=False,
     taper_fraction=0.1,
     reject_saturated=True,
     recenter="max",
-    save_path=KERNEL_ROOT / "samples_0.npy",
     plot=True,
 )
-
-# %%
-print(f"Extracted kernel library with shape {library.shape}")
+print("Kernel library shape", library.shape)

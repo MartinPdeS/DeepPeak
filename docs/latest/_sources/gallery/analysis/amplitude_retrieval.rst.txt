@@ -26,22 +26,24 @@ Gaussian pulses in a one-dimensional signal. It generates a synthetic dataset
 of Gaussian pulses, applies the non-maximum suppression algorithm, and plots
 the results.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-37
+.. GENERATED FROM PYTHON SOURCE LINES 10-40
 
 .. code-block:: Python
 
 
+    import matplotlib.pyplot as plt
+    import numpy as np
     from DeepPeak.detection import NonMaximumSuppression
     from DeepPeak.detection import ClosedFormSolver
     from DeepPeak.generation import SignalGenerator
-    from DeepPeak import Lorentzian, UniformCount
+    from DeepPeak import Gaussian, UniformCount
 
     NUM_PEAKS = 4
     SEQUENCE_LENGTH = 400
     NSAMPLES = 4
-    gaussian_width = 0.03
+    gaussian_width = 6.0
 
-    pulse_kernel = Lorentzian(
+    pulse_kernel = Gaussian(
         amplitude=(50, 100),  # Amplitude range
         position=(0.1 * SEQUENCE_LENGTH, 0.9 * SEQUENCE_LENGTH),  # Peak position range
         width=gaussian_width,  # Width range
@@ -51,6 +53,7 @@ the results.
 
     dataset = generator.generate(
         n_samples=NSAMPLES,
+        seed=42,
         kernel=pulse_kernel,
         peak_count=UniformCount(bounds=(NUM_PEAKS, NUM_PEAKS)),
         noise_std=0.3,  # Add some noise
@@ -58,23 +61,40 @@ the results.
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-40
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 41-43
 
 .. code-block:: Python
 
     dataset.plot(reference_pulse_trace=dataset.clean_signals)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-42
+
+
+.. image-sg:: /gallery/analysis/images/sphx_glr_amplitude_retrieval_001.png
+   :alt: Sample 0, Sample 1, Sample 2
+   :srcset: /gallery/analysis/images/sphx_glr_amplitude_retrieval_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-45
 
 Configure and run the detector
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-53
+.. GENERATED FROM PYTHON SOURCE LINES 45-56
 
 .. code-block:: Python
 
     peak_locator = NonMaximumSuppression(
-        gaussian_sigma=0.003,
+        gaussian_sigma=gaussian_width,
         threshold="auto",
         maximum_number_of_pulses=NUM_PEAKS,
         kernel_truncation_radius_in_sigmas=3,
@@ -85,7 +105,13 @@ Configure and run the detector
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-57
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-60
 
 .. code-block:: Python
 
@@ -93,11 +119,22 @@ Configure and run the detector
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-59
+
+
+.. image-sg:: /gallery/analysis/images/sphx_glr_amplitude_retrieval_002.png
+   :alt: Sample #0 (K=4, detected=4), Sample #1 (K=4, detected=4), Sample #2 (K=4, detected=4), Sample #3 (K=4, detected=3)
+   :srcset: /gallery/analysis/images/sphx_glr_amplitude_retrieval_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 61-62
 
 Solve for amplitudes
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-66
+.. GENERATED FROM PYTHON SOURCE LINES 62-69
 
 .. code-block:: Python
 
@@ -109,11 +146,66 @@ Solve for amplitudes
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-68
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 70-74
+
+Compare events by time
+----------------------
+The generator draws events in random order. Plot each height at its own
+center so that a missed peak does not shift the remaining comparisons.
+
+.. GENERATED FROM PYTHON SOURCE LINES 74-101
 
 .. code-block:: Python
 
-    result.compare_plot(true_amplitudes=dataset.amplitudes)
+    figure, axes = plt.subplots(
+        2, 2, figsize=(9, 5), sharex=True, sharey=True, layout="constrained"
+    )
+    for row, axis in enumerate(axes.flat):
+        detected = np.isfinite(batched_peak_detector.peak_times[row])
+        axis.plot(dataset.x_values, dataset.signals[row], color="0.75", label="Signal")
+        axis.scatter(
+            dataset.positions[row],
+            dataset.amplitudes[row],
+            facecolors="none",
+            edgecolors="#563aae",
+            s=85,
+            label="True",
+        )
+        axis.scatter(
+            batched_peak_detector.peak_times[row, detected],
+            result.amplitudes[row, detected],
+            color="#c11e54",
+            marker="x",
+            label="Recovered",
+        )
+        axis.set_title(f"Trace {row + 1}")
+    axes[0, 0].legend(loc="upper left", ncols=3, fontsize=8)
+    axes[0, 0].set_ylim(-5, 135)
+    figure.supxlabel("Sample index")
+    figure.supylabel("Amplitude (arbitrary units)")
+    plt.show()
+
+
+
+.. image-sg:: /gallery/analysis/images/sphx_glr_amplitude_retrieval_003.png
+   :alt: Trace 1, Trace 2, Trace 3, Trace 4
+   :srcset: /gallery/analysis/images/sphx_glr_amplitude_retrieval_003.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.480 seconds)
 
 
 .. _sphx_glr_download_gallery_analysis_amplitude_retrieval.py:

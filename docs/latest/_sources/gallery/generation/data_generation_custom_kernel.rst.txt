@@ -22,7 +22,7 @@ Generating data With a Custom Kernel
 ====================================
 
 This example demonstrates how to:
-  1. Generate synthetic signals with up to 3 Gaussian pulses.
+  1. Generate synthetic signals with three bipolar pulses.
   2. Retain clean pulse traces as reconstruction targets.
   3. Visualize observed and clean pulse signals.
 
@@ -40,16 +40,22 @@ Imports
     import numpy as np
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 19-25
 
 Generate Synthetic Signal Dataset
 ---------------------------------
 
-We generate a dataset with `NUM_PEAKS` Gaussian pulses per signal.
+We generate a dataset with ``NUM_PEAKS`` bipolar pulses per signal.
 The peak amplitudes, positions, and widths are randomly chosen within
 specified ranges.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-55
+.. GENERATED FROM PYTHON SOURCE LINES 25-56
 
 .. code-block:: Python
 
@@ -76,6 +82,7 @@ specified ranges.
 
     dataset = generator.generate(
         n_samples=sample_count,
+        seed=42,
         kernel=_kernel,
         peak_count=UniformCount(bounds=(NUM_PEAKS, NUM_PEAKS)),
         noise_std=(0, 1),  # Add some noise
@@ -84,7 +91,13 @@ specified ranges.
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-61
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-62
 
 .. code-block:: Python
 
@@ -93,6 +106,22 @@ specified ranges.
         number_of_samples=9,
         reference_pulse_trace=dataset.clean_signals,
     )
+
+
+
+.. image-sg:: /gallery/generation/images/sphx_glr_data_generation_custom_kernel_001.png
+   :alt: Sample 0, Sample 1, Sample 2, Sample 3, Sample 4, Sample 5, Sample 6, Sample 7, Sample 8
+   :srcset: /gallery/generation/images/sphx_glr_data_generation_custom_kernel_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.360 seconds)
 
 
 .. _sphx_glr_download_gallery_generation_data_generation_custom_kernel.py:

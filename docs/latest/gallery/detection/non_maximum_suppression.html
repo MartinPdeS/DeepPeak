@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>Non-Maximum Suppression for Gaussian Pulse Detection &#8212; DeepPeak 0.9.1 documentation</title>
+    <title>Non-Maximum Suppression for Gaussian Pulse Detection &#8212; DeepPeak 0.9.2 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=e1b40498" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=050412cf" />
-    <link rel="stylesheet" type="text/css" href="../../_static/branding.css?v=36794196" />
+    <link rel="stylesheet" type="text/css" href="../../_static/branding.css?v=5baebbf7" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=016a97bc"></script>
+    <script src="../../_static/documentation_options.js?v=21db0d57"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -74,7 +74,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.1" />
+  <meta name="docsearch:version" content="0.9.2" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -506,7 +506,7 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../../examples.html">Example gallery</a>
+    <a href="../../examples.html">Coding examples</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
@@ -522,6 +522,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../generation/index.html">Synthetic signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../generation/data_generation.html">Generating and Visualizing Signal Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generation/sampling_rate.html">Sample the same pulse at three rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../analysis/index.html">Trace measurements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -529,7 +530,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../analysis/pulse_kernel_extraction.html">Extracting Pulse Kernels from Experimental Traces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../inverse/index.html">Neural deconvolution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/calibrate_width.html">Calibrate width with isolated pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/recover_doublet.html">Recover two arrivals under one maximum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/variable_width.html">Fit pulses with different widths</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -541,6 +548,12 @@
 <li class="toctree-l2"><a class="reference internal" href="../neural/train_close_pairs.html">Train a detector on weak pulses beside strong ones</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fpga/index.html">FPGA streaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/stream_gaps.html">Trace a gap in the ADC stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/stream_timing.html">Measure the delay from input to output</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -584,7 +597,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Example gallery</a></li>
+    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Coding examples</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Peak detection</a></li>
@@ -621,33 +634,34 @@ Gaussian pulses in a one-dimensional signal. It generates a synthetic dataset
 of Gaussian pulses, applies the non-maximum suppression algorithm, and plots
 the results.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="nn">.</span><span class="nn">detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">NonMaximumSuppression</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="nn">.</span><span class="nn">generation</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.SignalGenerator" title="DeepPeak.SignalGenerator"><span class="n">SignalGenerator</span></a><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Gaussian" title="DeepPeak.Gaussian"><span class="n">Gaussian</span></a><span class="p">,</span> <span class="n">UniformCount</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="nn">.</span><span class="nn">generation</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class reference internal" href="../../code.html#DeepPeak.SignalGenerator" title="DeepPeak.SignalGenerator"><span class="n">SignalGenerator</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class reference internal" href="../../code.html#DeepPeak.Gaussian" title="DeepPeak.Gaussian"><span class="n">Gaussian</span></a><span class="p">,</span> <span class="n">UniformCount</span><span class="w">
 </span><span class="w">
 </span><span class="n">NUM_PEAKS</span> <span class="o">=</span> <span class="mi">3</span><span class="w">
 </span><span class="n">SEQUENCE_LENGTH</span> <span class="o">=</span> <span class="mi">400</span><span class="w">
 </span><span class="w">
-</span><span class="n">generator</span> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.SignalGenerator" title="DeepPeak.SignalGenerator"><span class="n">SignalGenerator</span></a><span class="p">(</span><span class="n">sequence_length</span><span class="o">=</span><span class="n">SEQUENCE_LENGTH</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.SignalGenerator" title="DeepPeak.SignalGenerator"><span class="n">generator</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class reference internal" href="../../code.html#DeepPeak.SignalGenerator" title="DeepPeak.SignalGenerator"><span class="n">SignalGenerator</span></a><span class="p">(</span><span class="n">sequence_length</span><span class="o">=</span><span class="n">SEQUENCE_LENGTH</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">kernel</span> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Gaussian" title="DeepPeak.Gaussian"><span class="n">Gaussian</span></a><span class="p">(</span><span class="w">
+</span><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Gaussian" title="DeepPeak.Gaussian"><span class="n">kernel</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class reference internal" href="../../code.html#DeepPeak.Gaussian" title="DeepPeak.Gaussian"><span class="n">Gaussian</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">amplitude</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span><span class="p">,</span>  <span class="c1"># Amplitude range</span><span class="w">
 </span>    <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">SEQUENCE_LENGTH</span><span class="p">)</span><span class="p">,</span>  <span class="c1"># Peak position range</span><span class="w">
-</span>    <span class="n">width</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span><span class="w">
+</span>    <span class="n">width</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">dataset</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="w">
+</span><span class="n">dataset</span> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-method reference internal" href="../../code.html#DeepPeak.SignalGenerator.generate" title="DeepPeak.SignalGenerator.generate"><span class="n">generator</span><span class="o">.</span><span class="n">generate</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">n_samples</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span><span class="w">
-</span>    <span class="n">kernel</span><span class="o">=</span><span class="n">kernel</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Gaussian" title="DeepPeak.Gaussian"><span class="n">kernel</span></a><span class="o">=</span><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Gaussian" title="DeepPeak.Gaussian"><span class="n">kernel</span></a><span class="p">,</span><span class="w">
 </span>    <span class="n">peak_count</span><span class="o">=</span><span class="n">UniformCount</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
-</span>    <span class="n">noise_std</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>  <span class="c1"># Add some noise</span><span class="w">
+</span>    <span class="n">noise_std</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span><span class="w">
+</span>    <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span><span class="w">
 </span>    <span class="n">categorical_peak_count</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">dataset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">reference_pulse_trace</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">clean_signals</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p>Configure and run the detector</p>
+<img src="../../_images/sphx_glr_non_maximum_suppression_001.png" srcset="../../_images/sphx_glr_non_maximum_suppression_001.png" alt="Sample 0, Sample 1, Sample 2" class = "sphx-glr-single-img"/><p>Configure and run the detector</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">peak_locator</span> <span class="o">=</span> <span class="n">NonMaximumSuppression</span><span class="p">(</span><span class="w">
-</span>    <span class="n">gaussian_sigma</span><span class="o">=</span><span class="n">kernel</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="w">
+</span>    <span class="n">gaussian_sigma</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span><span class="w">
 </span>    <span class="n">threshold</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">auto</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span>    <span class="n">maximum_number_of_pulses</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="w">
 </span>    <span class="n">kernel_truncation_radius_in_sigmas</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="w">
@@ -661,9 +675,10 @@ the results.</p>
 <p>Plot the results</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">batch</span><span class="o">.</span><span class="n">plot_histogram_counts</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p>Plot the results</p>
+<img src="../../_images/sphx_glr_non_maximum_suppression_002.png" srcset="../../_images/sphx_glr_non_maximum_suppression_002.png" alt="Detected peaks per sample" class = "sphx-glr-single-img"/><p>Plot the results</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">batch</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_plots</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">true_position</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">show_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<img src="../../_images/sphx_glr_non_maximum_suppression_003.png" srcset="../../_images/sphx_glr_non_maximum_suppression_003.png" alt="Sample #0 (K=5, detected=3), Sample #1 (K=5, detected=3), Sample #2 (K=5, detected=3), Sample #3 (K=5, detected=3), Sample #4 (K=5, detected=3), Sample #5 (K=5, detected=3)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.423 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-detection-non-maximum-suppression-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/b2f579587e434186b0122256a638d5ec/non_maximum_suppression.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">non_maximum_suppression.ipynb</span></code></a></p>

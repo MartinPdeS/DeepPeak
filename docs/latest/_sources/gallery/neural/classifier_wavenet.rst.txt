@@ -31,30 +31,37 @@ We will:
 .. note::
     This example is fully reproducible and suitable for Sphinx-Gallery documentation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-20
+.. GENERATED FROM PYTHON SOURCE LINES 16-18
+
+.. code-block:: Python
+   :dedent: 1
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-22
 
 Imports and reproducibility
 -----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-28
+.. GENERATED FROM PYTHON SOURCE LINES 22-29
 
 .. code-block:: Python
 
-    import numpy as np
-
+    import tensorflow as tf
     from DeepPeak.models import TrainingConfig, WaveNet
     from DeepPeak.generation import SignalGenerator
     from DeepPeak import Gaussian, UniformCount
 
-    np.random.seed(42)
+    tf.keras.utils.set_random_seed(42)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-31
+.. GENERATED FROM PYTHON SOURCE LINES 30-32
 
 Generate synthetic dataset
 ---------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-50
+.. GENERATED FROM PYTHON SOURCE LINES 32-52
 
 .. code-block:: Python
 
@@ -75,15 +82,16 @@ Generate synthetic dataset
         peak_count=UniformCount(bounds=(NUM_PEAKS, NUM_PEAKS)),
         noise_std=0.03,
         categorical_peak_count=False,
+        seed=42,
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-53
+.. GENERATED FROM PYTHON SOURCE LINES 53-55
 
 Visualize observed and clean example signals
 -------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-59
+.. GENERATED FROM PYTHON SOURCE LINES 55-61
 
 .. code-block:: Python
 
@@ -94,12 +102,21 @@ Visualize observed and clean example signals
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-62
+.. GENERATED FROM PYTHON SOURCE LINES 62-68
+
+.. only:: training_previews
+
+   .. figure:: /_static/training/classifier_wavenet_inputs.png
+      :alt: Observed synthetic signals and the clean targets.
+
+      Observed synthetic signals and the clean targets.
+
+.. GENERATED FROM PYTHON SOURCE LINES 70-72
 
 Build and summarize the WaveNet deconvolver
 -------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-75
+.. GENERATED FROM PYTHON SOURCE LINES 72-85
 
 .. code-block:: Python
 
@@ -117,32 +134,44 @@ Build and summarize the WaveNet deconvolver
     wavenet.build()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-78
+.. GENERATED FROM PYTHON SOURCE LINES 86-88
 
 Train against clean pulse traces
 --------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-84
+.. GENERATED FROM PYTHON SOURCE LINES 88-96
 
 .. code-block:: Python
 
     history = wavenet.fit(
         dataset.signals,
         dataset.clean_signals[..., None],
-        config=TrainingConfig(epochs=40, batch_size=64, validation_split=0.2),
+        config=TrainingConfig(
+            epochs=40, batch_size=64, validation_split=0.2, seed=42, verbose=0
+        ),
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-87
+.. GENERATED FROM PYTHON SOURCE LINES 97-99
 
 Plot training history
 ---------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-88
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
 .. code-block:: Python
 
     _ = wavenet.plot_model_history()
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 102-108
+
+.. only:: training_previews
+
+   .. figure:: /_static/training/classifier_wavenet.png
+      :alt: WaveNet training and validation curves by epoch.
+
+      WaveNet training and validation curves by epoch.
 
 
 .. _sphx_glr_download_gallery_neural_classifier_wavenet.py:

@@ -87,7 +87,7 @@ Measure arrival times, examine pulse shapes, and recover amplitudes from overlap
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example extracts representative pulse shapes and a small kernel library from experimental CSV traces. The example data are stored in data/run_5_ref in the local checkout. The raw CSV files are intentionally excluded from Git because of their size and must be supplied separately.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare normalized windows before smoothing and aligning them. The default input is a synthetic trace with different rise and fall times. To analyze a recording, set the CSV path below to a local measurement.">
 
 .. only:: html
 
@@ -98,7 +98,7 @@ Measure arrival times, examine pulse shapes, and recover amplitudes from overlap
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Extracting Pulse Kernels from Experimental Traces</div>
+      <div class="sphx-glr-thumbnail-title">Extract a library of pulse shapes</div>
     </div>
 
 

@@ -61,6 +61,12 @@ Create a trace and a detection result
     )
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 40-42
 
 Serialize results for a report or experiment record
@@ -76,6 +82,37 @@ Serialize results for a report or experiment record
         "metric": mean_amplitude.to_dict(),
     }
     print(json.dumps(serialized, indent=2)[:500] + "...")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    {
+      "trace": {
+        "signal": [
+          0.015235853987721568,
+          -0.05199920531202478,
+          0.03752255979032287,
+          0.0470282358195607,
+          -0.09755175943269183,
+          -0.06510897534311591,
+          0.006392020158364269,
+          -0.01581212961717911,
+          -0.0008400578752144398,
+          -0.04265219637867901,
+          0.04396989874314143,
+          0.03888959677144742,
+          0.0033015348780608025,
+          0.056362060348401646,
+          0.023375467112602282,
+          -0.04296462314416191,
+          0.018437539204124...
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 50-52
@@ -101,6 +138,22 @@ Plot the result without coupling plotting to the result objects
     axis.legend()
     figure.tight_layout()
     figure
+
+
+
+.. image-sg:: /gallery/detection/images/sphx_glr_core_result_objects_001.png
+   :alt: core result objects
+   :srcset: /gallery/detection/images/sphx_glr_core_result_objects_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.056 seconds)
 
 
 .. _sphx_glr_download_gallery_detection_core_result_objects.py:
