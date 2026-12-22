@@ -1,6 +1,43 @@
 Migration guide
 ===============
 
+Moving to the experimental scientific API
+-------------------------------------------
+
+Use :doc:`scientific_api` for new event workflows. Existing low-level imports
+and array workflows remain available during migration.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Existing entry point
+     - New entry point
+     - Important distinction
+   * - ``detect_peaks(signal, trigger=...)``
+     - ``trace.detect(dp.detectors.Prominence(...))``
+     - Observed peak values and contour heights have separate fields.
+   * - ``DetectionResult.peak_indices``
+     - ``Events.indices``
+     - Use positions for sub-sample centers and times for coordinates.
+   * - ``Detector.from_pretrained(name, threshold=...)``
+     - ``dp.detectors.Neural.from_pretrained(name, score_threshold=...)``
+     - Scores are uncalibrated. Voltage traces activate flow preprocessing.
+   * - ``HybridDetector(locator=..., sigma=...)``
+     - ``dp.detectors.Hybrid(locator=..., refiner=...)``
+     - A separate refiner can also fit widths and accept physical durations.
+   * - ``SignalGenerator`` and ``DataSet``
+     - ``dp.Simulator`` and ``dp.Dataset``
+     - The new collection requires sampling information and acquisition IDs.
+   * - ``Trainer.fit(signals=..., labels=...)``
+     - ``Trainer.fit(training=..., validation=...)``
+     - Arrays return a model. Dataset fitting returns a TrainingResult.
+
+TypedUnit is a core dependency. Numeric traces without a sampling rate
+retain their original coordinate convention. TensorFlow stays optional.
+
+Existing namespaces
+-------------------
+
 DeepPeak's public API is organized by domain. New code should use the
 namespaces below; they are stable entry points for application code and
 notebooks.

@@ -39,12 +39,10 @@ class DenseNet(BaseDeconvolver):
       (default: 1, 2, 4), padding='same'
     - Final 1x1 Conv with a linear head for per-step signal reconstruction
 
-    Output
-    ------
-    - Reconstruction: shape (batch, sequence_length, 1)
+    - Reconstruction shape (batch, sequence_length, 1)
     """
 
-    sequence_length: int
+    sequence_length: int | None = None
     filters: Tuple[int, int, int] = (32, 64, 128)
     dilation_rates: Tuple[int, int, int] = (1, 2, 4)
     kernel_size: int = 3

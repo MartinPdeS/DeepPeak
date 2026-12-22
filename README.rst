@@ -3,72 +3,83 @@ DeepPeak
 
 .. image:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/logo-light.svg#gh-light-mode-only
    :alt: DeepPeak logo
-   :width: 100%
+   :width: 540px
 
 .. image:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/logo-dark.svg#gh-dark-mode-only
    :alt: DeepPeak logo
-   :width: 100%
+   :width: 540px
 
 |mps-pypi| |mps-downloads| |mps-pypi-release|
 
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-Detect peaks in noisy traces, validate their positions against synthetic ground truth,
-and compare classical and neural detectors.
+DeepPeak finds pulses in noisy one-dimensional signals and estimates when
+they arrived and how large they were. Start with a prominence threshold,
+fit overlapping pulses, or compare detectors on simulated traces with
+known event times and amplitudes.
 
-`Usage guide <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/USAGE.rst>`__ · `Documentation <https://martinpdes.github.io/DeepPeak/>`__ · `Training notebook ↗ <https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb>`__
+`Documentation <https://martinpdes.github.io/DeepPeak/>`__ · `Examples <https://martinpdes.github.io/DeepPeak/docs/latest/examples.html>`__ · `Benchmarks <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__
 
 |mps-docs| |mps-python|
+
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/overlap-comparison.svg
+
+   Six Gaussian pulses are 11 samples apart. On this simulated trace the
+   classical detector finds one peak. The neural locator proposes six centers,
+   and a joint fit uses the known width to estimate their heights.
+
+
+Measure arrival times in microseconds
+-------------------------------------
+
+The example uses the experimental API introduced in 0.7.0. At 2 MHz, each
+sample spans 0.5 µs. Both peaks exceed 50 mV of local prominence.
+
+.. code-block:: python
+
+   import numpy as np
+   import DeepPeak as dp
+   from TypedUnit import ureg
+
+   samples = np.array([0, 20, 140, 10, 0, 80, 0]) * ureg.mV
+   trace = dp.Trace(signal=samples, sampling_rate=2 * ureg.MHz)
+   detector = dp.detectors.Prominence(prominence=50 * ureg.mV)
+   events = trace.detect(detector)
+
+   print(events.times.m_as("us"))             # [1.  2.5]
+   print(events.observed_values.m_as("mV"))  # [140.  80.]
+
+`View the example source <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/docs/snippets/detect.py>`__.
 
 Installation
 ------------
 
-Requires Python ``>=3.10``.
-
-**PyPI**
+Use Python 3.10 or later. The example above requires DeepPeak 0.7.0 or later.
 
 .. code-block:: bash
 
-   python -m pip install DeepPeak
+   python -m pip install "DeepPeak>=0.7.0"
 
-**Conda · martinpdes channel**
+For pretrained detectors and training, use ``python -m pip install "DeepPeak[ml]>=0.7.0"``.
+Classical detection and fitting work without TensorFlow.
 
-.. code-block:: bash
+Choose a workflow
+-----------------
 
-   conda install -c martinpdes deeppeak
+* **Measured data** — `Load a CSV and check its units <https://martinpdes.github.io/DeepPeak/docs/latest/guides/experimental_traces.html>`__.
+* **Overlapping pulses** — `Fit individual amplitudes and inspect residuals <https://martinpdes.github.io/DeepPeak/docs/latest/workflows.html>`__.
+* **Neural detection** — `Check the six model cards <https://martinpdes.github.io/DeepPeak/docs/latest/model_cards.html>`__ or `train WaveNet in Colab <https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb>`__.
+* **Validation** — `Compare detection limits <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__ across noise levels, pulse spacings and shapes.
 
-Detect peaks in one trace
--------------------------
-
-Locate peaks that cross an absolute signal threshold.
-
-.. code-block:: python
-
-   from DeepPeak import HeightPeakTrigger, detect_peaks
-
-   samples = [0.0, 0.2, 1.4, 0.1, 0.0]
-   result = detect_peaks(samples, trigger=HeightPeakTrigger(height=1.0))
-   print(result.peak_indices)  # [2]
-   print(result.peak_values)   # [1.4]
-
-.. figure:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/quickstart-peak.svg
-
-   With a threshold of 1.0, DeepPeak finds one peak at sample 2 with amplitude 1.4.
-
-`View the example source <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/docs/examples/detection/detect_peaks.py>`__.
+On 24 synthetic traces with the spacing shown above, the general neural
+model recovered 96 of 102 events. The classical baseline recovered 27.
+Sparse deconvolution had the highest mean F1 in a separate sweep of
+25 noise and spacing conditions with the true Gaussian width supplied.
 
 Contributing
 ------------
 
 |mps-ci| |mps-coverage|
-
-For an editable source installation:
-
-.. code-block:: bash
-
-   git clone https://github.com/MartinPdeS/DeepPeak.git
-   cd DeepPeak
-   python -m pip install -e .
 
 For development setup, tests, and pull requests, see the `contributing guide <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/CONTRIBUTING.md>`__.
 

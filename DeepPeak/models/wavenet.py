@@ -166,16 +166,11 @@ class WaveNet(BaseDeconvolver):
     - Input projection (1x1) to `num_filters` channels
     - Stack of dilated causal Conv1D blocks with exponentially increasing dilation
       (1, 2, 4, ..., 2^(L-1)), residual connections, and skip connections
-    - Aggregated skip path -> ReLU -> 1x1 sigmoid for per-step probability
-
-    Notes
-    -----
-    - Output shape: (batch, sequence_length, 1), sigmoid probabilities
-    - Loss: binary_crossentropy (per time-step)
-    - This class encapsulates build/fit/evaluate/predict and plotting utilities
+    - Aggregated skip path followed by ReLU and a configurable output head
+    - Output shape (batch, sequence_length, 1) with a linear default and Huber loss
     """
 
-    sequence_length: int
+    sequence_length: int | None = None
     num_filters: int = 64
     num_dilation_layers: int = 6
     kernel_size: int = 3
@@ -309,10 +304,10 @@ class WaveNet(BaseDeconvolver):
         Parameters
         ----------
         path : str
-            Directory or file path where the model was previously saved.
-            - If `.keras` or `.h5`, loads a full Keras model directly.
-            - Otherwise, expects a directory with:
-                config.json, weights.h5, and (optionally) history.json.
+            A complete Keras model file or a directory containing
+            ``config.json``, ``.weights.h5`` and optional ``history.json``.
+        custom_objects : mapping, optional
+            Additional named Keras objects needed for deserialization.
 
         Returns
         -------

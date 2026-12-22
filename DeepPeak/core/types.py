@@ -9,6 +9,8 @@ from pathlib import Path
 from typing import Any, Mapping, Optional
 
 import numpy as np
+from TypedUnit import ureg
+from .acquisition import Acquisition, magnitude
 
 
 def _as_1d_array(value: Any, *, dtype: Any, name: str) -> np.ndarray:
@@ -35,7 +37,7 @@ def _jsonable(value: Any) -> Any:
 
 
 @dataclass
-class Trace:
+class Trace(Acquisition):
     """A one-dimensional signal and its sampling metadata.
 
     Parameters
@@ -50,6 +52,9 @@ class Trace:
         Additional acquisition or preprocessing metadata.
     x_values : array-like, optional
         Measured coordinate of each sample in acquisition units.
+    sampling_rate : float or quantity, optional
+        Samples per second. Numeric signal storage uses base units.
+        Use values for quantities and signal for numeric processing.
     """
 
     signal: np.ndarray
@@ -58,6 +63,7 @@ class Trace:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     x_values: Optional[np.ndarray] = None
+    sampling_rate: Any = field(default=None, kw_only=True)
 
     def coordinates(self, indices: np.ndarray) -> np.ndarray:
         """Return measured coordinates or zero-origin indices scaled by dx."""
@@ -69,6 +75,19 @@ class Trace:
         return indices * self.dx if self.x_values is None else self.x_values[indices]
 
     def __post_init__(self) -> None:
+        self.metadata = dict(self.metadata)
+        if hasattr(self.signal, "to_base_units"):
+            quantity = self.signal.to("volt") if self.signal.check("[electric_potential]") else self.signal.to_base_units()
+            self.metadata["signal_unit"] = str(quantity.units)
+            self.signal = quantity.magnitude
+        if self.sampling_rate is not None:
+            rate = magnitude(self.sampling_rate, unit="Hz")
+            if rate <= 0 or (self.dx != 1 and not np.isclose(self.dx * rate, 1)):
+                raise ValueError("Supply a positive sampling rate consistent with dx.")
+            self.dx = 1 / rate
+            self.metadata["time_unit"] = "s"
+        if not np.isrealobj(self.signal):
+            raise ValueError("Expected a real signal.")
         self.signal = _as_1d_array(self.signal, dtype=float, name="signal")
         if self.x_values is not None:
             self.x_values = _as_1d_array(self.x_values, dtype=float, name="x_values")
@@ -79,7 +98,12 @@ class Trace:
             raise ValueError("dx must be a finite, strictly positive number.")
         if self.filename is not None:
             self.filename = Path(self.filename)
-        self.metadata = dict(self.metadata)
+        if self.metadata.get("time_unit") == "s":
+            self.sampling_rate = (1 / self.dx) * ureg.hertz
+            if self.x_values is not None and not np.allclose(np.diff(self.x_values), self.dx, rtol=0.002, atol=0):
+                raise ValueError("Coordinates disagree with sampling rate.")
+        else:
+            self.sampling_rate = None
 
     @property
     def n_samples(self) -> int:
@@ -95,7 +119,7 @@ class Trace:
             Trace duration in ``dx`` units.
         """
 
-        return float(self.n_samples * self.dx)
+        return self.n_samples * self.sampling_interval
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible representation of the trace metadata.

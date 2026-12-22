@@ -16,6 +16,7 @@ requirements:
     - setuptools >=40.8.0
     - wheel
   run:
+    - typedunit >=0.6
     - numpy
     - pandas
     - matplotlib

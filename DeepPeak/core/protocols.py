@@ -1,14 +1,19 @@
 """Protocols defining the boundaries between DeepPeak subsystems."""
 
-from typing import Protocol
+from __future__ import annotations
+from typing import Protocol, TYPE_CHECKING
 
 from .types import DetectionResult, MetricResult, Trace
+
+
+if TYPE_CHECKING:
+    from ..events import Events
 
 
 class Detector(Protocol):
     """Common interface for classical and neural detectors."""
 
-    def detect(self, trace: Trace) -> DetectionResult:
+    def detect(self, trace: Trace) -> DetectionResult | Events:
         """Detect peaks in a trace."""
 
 

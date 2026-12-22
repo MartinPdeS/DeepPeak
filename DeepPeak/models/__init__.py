@@ -9,6 +9,7 @@ from typing import Any
 
 
 __all__ = [
+    "DeepPeakNet",
     "BinaryIoU",
     "DenseNet",
     "ShapeAwarePulseLoss",
@@ -28,6 +29,7 @@ __all__ = [
 
 
 _EXPORTS = {
+    "DeepPeakNet": ("..multitask", "DeepPeakNet"),
     "BinaryIoU": ("metrics", "BinaryIoU"),
     "DenseNet": ("dense", "DenseNet"),
     "ShapeAwarePulseLoss": ("losses", "ShapeAwarePulseLoss"),
@@ -55,7 +57,10 @@ def __getattr__(name: str) -> Any:
         raise AttributeError(f"module 'DeepPeak.models' has no attribute {name!r}") from error
 
     try:
-        value = getattr(import_module(f"{__name__}.{module_name}"), attribute_name)
+        value = getattr(
+            import_module(module_name if module_name.startswith(".") else "." + module_name, __name__),
+            attribute_name,
+        )
     except ModuleNotFoundError as error:
         if error.name in {"tensorflow", "sklearn"}:
             raise ModuleNotFoundError(f"{name} requires the optional DeepPeak machine-learning dependencies.") from error

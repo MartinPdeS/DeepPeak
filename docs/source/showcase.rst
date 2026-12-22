@@ -1,14 +1,19 @@
-Webinar showcase
-================
+A worked example of pulse recovery
+==================================
 
-The repository includes the maintained webinar deck, its editable Keynote
-source, and the scripts and image assets used by the live demonstrations.
+.. figure:: ../images/overlap-comparison.svg
+   :alt: One detected maximum and six reconstructed Gaussian pulses with a residual trace.
 
-* ``showcase/webinar/presentation.key`` — presentation source
-* ``showcase/webinar/build_presentation.py`` — reproducible supporting assets
-* ``showcase/webinar/README.md`` — build and download instructions
+   Six simulated centers lie 11 samples apart. The Gaussian standard
+   deviation is five samples. The classical baseline reports a single
+   maximum in this trace. The hybrid method fits six proposed components.
 
-The deck uses a section-specific palette based on DeepPeak teal (``#006D77``),
-problem coral (``#EF8354``), method dark teal (``#004854``), evidence amber
-(``#B56B12``), and ink (``#102A33``). The documentation uses the same colors
-for headings, admonitions, and code callouts.
+Read the figure from top to bottom. Crosses mark the simulated component
+heights. The fitted curve is a sum of contributions and a local baseline.
+The residual below shows what the model leaves unexplained.
+
+Recreate the figure in a checkout with the ML extra using
+``python tools/show_overlap.py``. The :doc:`benchmark table <benchmarks>`
+reports the full set of traces, including missed events. The
+:doc:`scientific background <theory>` explains why a small residual alone
+cannot establish that the event count is correct.

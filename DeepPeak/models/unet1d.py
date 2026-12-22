@@ -22,6 +22,12 @@ def _match_time_length(
 ) -> tf.Tensor:
     """Crop or right-pad an upsampled tensor to match a skip connection length."""
 
+    if x.shape[1] is not None and reference.shape[1] is not None:
+        difference = x.shape[1] - reference.shape[1]
+        if difference >= 0:
+            return layers.Cropping1D((0, difference), name=name)(x)
+        return layers.ZeroPadding1D((0, -difference), name=name)(x)
+
     def _align(tensors):
         source, target = tensors
         target_length = tf.shape(target)[1]
@@ -37,7 +43,7 @@ def _match_time_length(
 class UNet1D(BaseDeconvolver):
     """1D U-Net for pulse-trace deconvolution."""
 
-    sequence_length: int
+    sequence_length: int | None = None
     num_filters: int = 32
     num_levels: int = 4
     kernel_size: int = 3

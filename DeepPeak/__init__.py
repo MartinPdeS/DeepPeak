@@ -14,7 +14,24 @@ except ImportError:
     __version__ = "0.0.0"
 
 
+_NAMESPACES = ("models", "detectors", "refiners", "kernels", "noise", "distributions", "arrivals", "metrics")
 _EXPORTS = {
+    "BenchmarkReport": ("benchmarking", "BenchmarkReport"),
+    "TrainingResult": ("multitask", "TrainingResult"),
+    "Dataset": ("simulation", "Dataset"),
+    "Instrument": ("simulation", "Instrument"),
+    "Population": ("simulation", "Population"),
+    "Simulator": ("simulation", "Simulator"),
+    "deconvolve_peaks": ("detection.deconvolution", "deconvolve_peaks"),
+    "Detector": ("events", "Detector"),
+    "HybridDetector": ("events", "HybridDetector"),
+    "Events": ("events", "Events"),
+    "Experiment": ("experiments", "Experiment"),
+    "Trainer": ("multitask", "Trainer"),
+    "DeepPeakNet": ("multitask", "DeepPeakNet"),
+    "Benchmark": ("benchmarking", "Benchmark"),
+    "SignalCharacterizer": ("profiling", "SignalCharacterizer"),
+    "SignalProfile": ("profiling", "SignalProfile"),
     "detect_peaks": ("detection.classical", "detect_peaks"),
     # Analysis
     "BasePeakTrigger": ("detection.triggers", "BasePeakTrigger"),
@@ -95,6 +112,8 @@ __all__ = ["__version__", *_EXPORTS]
 def __getattr__(name: str) -> Any:
     """Import and cache a public object on first access."""
 
+    if name in _NAMESPACES:
+        return import_module(f"{__name__}.{name}")
     try:
         module_name, attribute_name = _EXPORTS[name]
     except KeyError as error:
@@ -114,4 +133,4 @@ def __getattr__(name: str) -> Any:
 def __dir__() -> list[str]:
     """Return eagerly defined and lazily exported public names."""
 
-    return sorted(set(globals()) | set(__all__))
+    return sorted(set(globals()) | set(__all__) | set(_NAMESPACES))

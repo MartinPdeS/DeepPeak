@@ -1,55 +1,30 @@
-.. title:: DeepPeak
+DeepPeak
+========
 
-.. image:: ../images/logo-light.svg
-   :alt: DeepPeak — Peak detection and trace analysis
-   :align: center
-   :width: 520px
-   :class: deeppeak-home-logo only-light
+The two Gaussian pulses in the illustration are eight samples apart. Each
+has a standard deviation of six samples. Their sum has one maximum.
+:doc:`Recover both amplitudes <gallery/analysis/overlapping_pulses>` using
+the known pulse centers and width.
 
-.. image:: ../images/logo-dark.svg
-   :alt: DeepPeak — Peak detection and trace analysis
-   :align: center
-   :width: 520px
-   :class: deeppeak-home-logo only-dark
+What are you working with?
+--------------------------
 
-Detect pulses in one-dimensional signals, measure their timing and amplitude,
-and compare detection methods on traces with known events.
-
-**Version:** |version|
-
-.. grid:: 1 2 2 2
-   :gutter: 3
-
-   .. grid-item-card:: Get started
-      :link: getting_started
-      :link-type: doc
-
-      Detect peaks in a single trace and read their sample indices.
-
-   .. grid-item-card:: Follow a workflow
-      :link: guides/index
-      :link-type: doc
-
-      Prepare measured traces, generate training data, or train a neural model.
-
-   .. grid-item-card:: Explore examples
-      :link: examples
-      :link-type: doc
-
-      Run worked examples and interpret the plots and measured values.
-
-   .. grid-item-card:: Look up the API
-      :link: code
-      :link-type: doc
-
-      Find triggers, analyzers, and result types.
+* **A recording.** :doc:`Import a CSV <guides/experimental_traces>`, verify
+  the time axis and choose a threshold in the instrument's units.
+* **A crowded trace.** :doc:`Refine candidate peaks <workflows>` and check
+  which heights are sensitive to overlap.
+* **A new detector.** :doc:`Simulate labelled events <guides/synthetic_traces>`
+  and :doc:`compare methods on the same signals <benchmarks>`.
+* **A trained model.** Check :doc:`sampling, normalization and limitations
+  <model_cards>` before interpreting its scores.
 
 .. toctree::
    :hidden:
    :maxdepth: 2
 
    Start <getting_started>
-   Guide <guides/index>
+   Guides <guides/index>
    Examples <examples>
+   Models <models>
+   Validation <resources>
    API <code>
-   Resources <resources>

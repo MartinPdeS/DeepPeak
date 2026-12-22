@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
+import pandas as pd
+from .core.types import Trace, DetectionResult
 from time import perf_counter
 from typing import Callable, Iterable, Mapping
 
@@ -10,6 +12,8 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.optimize import linear_sum_assignment
 from scipy.signal import find_peaks
+from scipy.ndimage import gaussian_filter1d
+from DeepPeak.events import Detector as PulseDetector
 
 Array = NDArray[np.float64]
 Detector = Callable[[Array], Iterable[int] | NDArray[np.integer]]
@@ -24,6 +28,9 @@ class BenchmarkCase:
     signal: Array
     peak_indices: NDArray[np.int64]
     peak_amplitudes: Array
+    sigma: float | None = None
+    trace: Trace | None = None
+    acquisition: object = None
 
 
 @dataclass(frozen=True)
@@ -41,6 +48,14 @@ class DetectionMetrics:
     throughput: float
     calibration_error: float = float("nan")
     uncertainty_coverage: float = float("nan")
+
+    amplitude_ratio: float = 1.0
+    f1: float = 0.0
+    count_bias: float = 0.0
+    recall_low: float = float("nan")
+    recall_high: float = float("nan")
+    false_positives_per_trace: float = 0.0
+    width_error: float = float("nan")
 
     def to_dict(self) -> dict[str, str | float]:
         """Return a serialization-friendly representation."""
@@ -82,11 +97,11 @@ def make_benchmark_dataset(
             if not 0.0 <= level <= 1.0:
                 raise ValueError("scenario levels must lie in [0, 1]")
             for _ in range(traces_per_level):
-                count = int(rng.integers(3, 7))
+                count = min(int(rng.integers(3, 7)), sequence_length - 60)
                 if scenario == "overlap":
                     spacing = int(round(36 - 25 * level))
                     count = min(count, max(1, (sequence_length - 50) // spacing))
-                    maximum_start = sequence_length - spacing * count - 10
+                    maximum_start = max(31, sequence_length - spacing * count - 10)
                     start = int(rng.integers(30, maximum_start))
                     centers = start + spacing * np.arange(count)
                 else:
@@ -114,6 +129,7 @@ def make_benchmark_dataset(
                         signal.astype(float),
                         np.asarray(centers, dtype=np.int64),
                         np.asarray(amplitudes, dtype=float),
+                        5.0 if scenario != "domain_shift" or level == 0 else None,
                     )
                 )
     return cases
@@ -136,7 +152,9 @@ def _match_peaks(truth: NDArray[np.int64], predicted: NDArray[np.int64], toleran
     if truth.size == 0 or predicted.size == 0:
         return np.array([], dtype=int), np.array([], dtype=int)
     distances = np.abs(truth[:, None] - predicted[None, :])
-    truth_rows, predicted_columns = linear_sum_assignment(distances)
+    # Losing one valid match costs more than every valid distance combined.
+    penalty = (min(distances.shape) + 1) * (tolerance + 1)
+    truth_rows, predicted_columns = linear_sum_assignment(np.where(distances <= tolerance, distances, penalty))
     accepted = distances[truth_rows, predicted_columns] <= tolerance
     return truth_rows[accepted], predicted_columns[accepted]
 
@@ -162,13 +180,15 @@ def expected_calibration_error(probabilities: Array, outcomes: Array, *, bins: i
 
 def evaluate_detector(
     method: str,
-    detector: Detector,
+    detector: Detector | PulseDetector,
     cases: Iterable[BenchmarkCase],
     *,
     tolerance: int = 5,
 ) -> list[DetectionMetrics]:
     """Evaluate a detector and aggregate scores by scenario severity."""
 
+    if not np.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("Nonnegative finite tolerance required.")
     grouped: dict[tuple[str, float], list[BenchmarkCase]] = {}
     for case in cases:
         grouped.setdefault((case.scenario, case.level), []).append(case)
@@ -178,19 +198,48 @@ def evaluate_detector(
         timing_errors: list[float] = []
         amplitude_errors: list[float] = []
         count_errors: list[float] = []
+        counts, widths, covered = [], [], []
         start = perf_counter()
         for case in group:
-            predicted = np.asarray(list(detector(case.signal)), dtype=np.int64)
+            events = detector.detect(case.trace if case.trace is not None else case.signal) if hasattr(detector, "detect") else None
+            if isinstance(events, DetectionResult):
+                predicted = events.peak_indices
+                events = None
+            else:
+                predicted = events.positions if events is not None else np.asarray(list(detector(case.signal)))
+            if predicted.ndim != 1 or not np.isfinite(predicted).all() or np.any((predicted < 0) | (predicted > len(case.signal) - 1)):
+                raise ValueError("Expected finite in-range event locations.")
+            if events is None and np.any(predicted != np.floor(predicted)):
+                raise ValueError("Index detectors must return integer locations.")
             truth_rows, predicted_columns = _match_peaks(case.peak_indices, predicted, tolerance)
             matches = truth_rows.size
+            counts.append((matches, len(case.peak_indices)))
             true_positives += matches
             false_positives += predicted.size - matches
             false_negatives += case.peak_indices.size - matches
             count_errors.append(abs(predicted.size - case.peak_indices.size))
             if matches:
                 timing_errors.extend(abs(case.peak_indices[truth_rows] - predicted[predicted_columns]))
-                amplitude_errors.extend(abs(case.signal[predicted[predicted_columns]] - case.peak_amplitudes[truth_rows]))
+                if events is None:
+                    measured = case.signal[predicted[predicted_columns].astype(int)]
+                else:
+                    measured = events.heights[predicted_columns]
+                    if case.sigma is not None:
+                        widths.extend(abs(events.widths[predicted_columns] - (case.sigma if np.ndim(case.sigma) == 0 else case.sigma[truth_rows])))
+                    scales = events.scales[predicted_columns]
+                    valid = np.isfinite(scales)
+                    covered.extend(abs(measured - case.peak_amplitudes[truth_rows])[valid] <= 1.96 * scales[valid])
+                amplitude_errors.extend(abs(measured - case.peak_amplitudes[truth_rows]))
         elapsed = max(perf_counter() - start, np.finfo(float).eps)
+        # Resample whole traces so events within a trace remain dependent.
+        clusters = {}
+        for index, case in enumerate(group):
+            key = ("trace", index) if case.acquisition is None else ("acquisition", case.acquisition)
+            clusters[key] = np.add(clusters.get(key, (0, 0)), counts[index])
+        counts = list(clusters.values())
+        draws = np.random.default_rng(1729).integers(len(counts), size=(1000, len(counts)))
+        totals = np.asarray(counts)[draws].sum(axis=1)
+        low, high = np.quantile(totals[:, 0] / np.maximum(totals[:, 1], 1), [0.025, 0.975])
         output.append(
             DetectionMetrics(
                 method,
@@ -202,6 +251,13 @@ def evaluate_detector(
                 float(np.mean(count_errors)),
                 float(np.mean(amplitude_errors)) if amplitude_errors else float("nan"),
                 len(group) / elapsed,
+                f1=2 * true_positives / max(1, 2 * true_positives + false_negatives + false_positives),
+                count_bias=(false_positives - false_negatives) / len(group),
+                recall_low=float(low),
+                recall_high=float(high),
+                false_positives_per_trace=false_positives / len(group),
+                width_error=float(np.mean(widths)) if widths else float("nan"),
+                uncertainty_coverage=float(np.mean(covered)) if covered else float("nan"),
             )
         )
     return output
@@ -224,3 +280,105 @@ def bootstrap_interval(
     alpha = (1.0 - confidence) / 2.0
     low, high = np.quantile(means, [alpha, 1.0 - alpha])
     return float(low), float(high)
+
+
+def matched_filter(signal):
+    """Locate sigma-five Gaussian pulses with a Gaussian matched filter."""
+    return find_peaks(gaussian_filter1d(signal, 5.0), prominence=0.2, distance=7)[0]
+
+
+class BenchmarkReport(list):
+    """Iterable condition metrics with tabular export and comparison plots."""
+
+    def to_dataframe(self):
+        """Return a row per detector, scenario and level."""
+        return pd.DataFrame([row.to_dict() for row in self])
+
+    def summary(self):
+        """Return equally weighted condition means by detector."""
+        return self.to_dataframe().groupby("method")[["precision", "recall", "f1", "timing_error", "amplitude_error", "count_bias"]].mean()
+
+    @property
+    def plot(self):
+        """Access comparative figures."""
+        from .views import ReportPlots
+
+        return ReportPlots(self)
+
+    def to_csv(self, path):
+        """Write the full report without a row index."""
+        self.to_dataframe().to_csv(path, index=False)
+
+
+@dataclass
+class Benchmark:
+    """Compare named detectors on shared benchmark cases or a simulated Dataset."""
+
+    detectors: Mapping[str, Detector | PulseDetector]
+    dataset: object
+    tolerance: object = 5.0
+
+    def run(self):
+        """Return matched-event metrics with acquisition bootstrap intervals."""
+        from .simulation import Dataset
+
+        cases = self.dataset
+        tolerance = self.tolerance
+        if isinstance(cases, Dataset):
+            if cases.events is None:
+                raise ValueError("Benchmark requires individual event ground truth.")
+            tolerance = cases[0].samples(tolerance)
+            cases = [BenchmarkCase("dataset", 0.0, trace.signal, truth.positions, truth.heights, truth.widths, trace, group) for trace, truth, group in zip(cases, cases.events, cases.acquisition)]
+        if hasattr(tolerance, "units"):
+            raise ValueError("Physical tolerance requires a sampled Dataset.")
+        return BenchmarkReport(row for name, detector in self.detectors.items() for row in evaluate_detector(name, detector, cases, tolerance=tolerance))
+
+    def sweep(self, *, snr_db, relative_separation, amplitude_ratio, repetitions=24, seed=404):
+        """Compare synthetic sigma-five doublets with peak SNR in dB and relative heights."""
+        from .simulation import Dataset
+
+        rng = np.random.default_rng(seed)
+        report = BenchmarkReport()
+        if repetitions < 1:
+            raise ValueError("Positive repetition count required.")
+        for ratio in amplitude_ratio:
+            cases = []
+            for snr in snr_db:
+                for separation in relative_separation:
+                    if not np.isfinite([ratio, snr, separation]).all() or ratio <= 0 or not 0 < separation <= 12:
+                        raise ValueError("Positive ratio and separation up to 12 sigma required.")
+                    for _ in range(repetitions):
+                        centers = rng.integers(25, 40) + np.array([0.0, 5 * separation])
+                        heights = np.array([1.0, ratio])
+                        clean = np.exp(-0.5 * ((np.arange(128) - centers[:, None]) / 5) ** 2).T @ heights
+                        values = clean + rng.normal(0, 10 ** (-snr / 20), 128)
+                        trace = (
+                            Trace(
+                                signal=values,
+                                sampling_rate=self.dataset.sampling_rate,
+                                metadata=self.dataset.metadata,
+                            )
+                            if isinstance(self.dataset, Dataset)
+                            else None
+                        )
+                        cases.append(BenchmarkCase(str(snr), separation, values, centers, heights, 5.0, trace))
+            tolerance = self.dataset[0].samples(self.tolerance) if isinstance(self.dataset, Dataset) else self.tolerance
+            rows = Benchmark(self.detectors, cases, tolerance).run()
+            report.extend(replace(row, amplitude_ratio=ratio) for row in rows)
+        return report
+
+    @classmethod
+    def resolution(cls, *, detectors, traces: int = 24, seed: int = 404):
+        """Generate equal-height Gaussian doublets at five separations and five SNRs."""
+        rng = np.random.default_rng(seed)
+        cases = []
+        if traces < 1:
+            raise ValueError("At least one trace required.")
+        for snr in (0, 5, 10, 20, 30):
+            for spacing in (2, 5, 10, 15, 20):
+                for _ in range(traces):
+                    centers = rng.integers(40, 70) + np.array([0, spacing])
+                    clean = np.exp(-0.5 * ((np.arange(128) - centers[:, None]) / 5) ** 2).sum(axis=0)
+                    signal = clean + rng.normal(0, 10 ** (-snr / 20), 128)
+                    cases.append(BenchmarkCase(str(snr), spacing / 5, signal, centers, np.ones(2), 5.0))
+        return cls(detectors=detectors, dataset=cases, tolerance=2)

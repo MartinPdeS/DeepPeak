@@ -1,14 +1,45 @@
 show_description: false
+logo_width: 540
 introduction: |-
-  Detect peaks in noisy traces, validate their positions against synthetic ground truth,
-  and compare classical and neural detectors.
+  DeepPeak finds pulses in noisy one-dimensional signals and estimates when
+  they arrived and how large they were. Start with a prominence threshold,
+  fit overlapping pulses, or compare detectors on simulated traces with
+  known event times and amplitudes.
 links:
-  Usage guide: https://github.com/MartinPdeS/DeepPeak/blob/HEAD/USAGE.rst
   Documentation: https://martinpdes.github.io/DeepPeak/
-  Training notebook ↗: https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb
+  Examples: https://martinpdes.github.io/DeepPeak/docs/latest/examples.html
+  Benchmarks: https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html
+figure:
+  path: docs/images/overlap-comparison.svg
+  caption: |-
+    Six Gaussian pulses are 11 samples apart. On this simulated trace the
+    classical detector finds one peak. The neural locator proposes six centers,
+    and a joint fit uses the known width to estimate their heights.
 quickstart:
-  title: Detect peaks in one trace
-  source: docs/examples/detection/detect_peaks.py
-  figure:
-    path: docs/images/quickstart-peak.svg
-    caption: With a threshold of 1.0, DeepPeak finds one peak at sample 2 with amplitude 1.4.
+  title: Measure arrival times in microseconds
+  description: |-
+    The example uses the experimental API introduced in 0.7.0. At 2 MHz, each
+    sample spans 0.5 µs. Both peaks exceed 50 mV of local prominence.
+  source: docs/snippets/detect.py
+sections:
+  - title: Installation
+    content: |-
+      Use Python 3.10 or later. The example above requires DeepPeak 0.7.0 or later.
+
+      .. code-block:: bash
+
+         python -m pip install "DeepPeak>=0.7.0"
+
+      For pretrained detectors and training, use ``python -m pip install "DeepPeak[ml]>=0.7.0"``.
+      Classical detection and fitting work without TensorFlow.
+  - title: Choose a workflow
+    content: |-
+      * **Measured data** — `Load a CSV and check its units <https://martinpdes.github.io/DeepPeak/docs/latest/guides/experimental_traces.html>`__.
+      * **Overlapping pulses** — `Fit individual amplitudes and inspect residuals <https://martinpdes.github.io/DeepPeak/docs/latest/workflows.html>`__.
+      * **Neural detection** — `Check the six model cards <https://martinpdes.github.io/DeepPeak/docs/latest/model_cards.html>`__ or `train WaveNet in Colab <https://colab.research.google.com/github/MartinPdeS/DeepPeak/blob/master/notebooks/wavenet_training.ipynb>`__.
+      * **Validation** — `Compare detection limits <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__ across noise levels, pulse spacings and shapes.
+
+      On 24 synthetic traces with the spacing shown above, the general neural
+      model recovered 96 of 102 events. The classical baseline recovered 27.
+      Sparse deconvolution had the highest mean F1 in a separate sweep of
+      25 noise and spacing conditions with the true Gaussian width supplied.

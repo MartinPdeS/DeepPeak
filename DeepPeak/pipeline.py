@@ -6,6 +6,8 @@ from typing import Any, Callable, Optional
 
 import numpy as np
 
+from .simulation import Dataset
+from .events import Events
 from .core.config import AnalysisConfig, GenerationConfig
 from .core.types import DetectionResult, Trace
 from .core.protocols import Detector
@@ -34,7 +36,7 @@ class PipelineResult:
     """
 
     trace: Trace
-    detection: DetectionResult
+    detection: DetectionResult | Events
     record: Any = None
     dataset: Optional[DataSet] = None
     metadata: dict[str, Any] = field(default_factory=dict)
@@ -194,7 +196,7 @@ class Pipeline:
             **kwargs,
         )
 
-    def run_dataset(self, dataset: DataSet) -> list[PipelineResult]:
+    def run_dataset(self, dataset: DataSet | Dataset) -> list[PipelineResult]:
         """Analyze every observed signal in a generated dataset.
 
         Parameters
@@ -208,6 +210,8 @@ class Pipeline:
             One result for each observed signal.
         """
 
+        if isinstance(dataset, Dataset):
+            return [self.run(trace, metadata={"dataset_index": index}) for index, trace in enumerate(dataset)]
         coordinates = np.asarray(dataset.x_values, dtype=float)
         spacing = float(coordinates[1] - coordinates[0]) if coordinates.size > 1 else 1.0
         results = []

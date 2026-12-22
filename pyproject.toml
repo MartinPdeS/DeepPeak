@@ -28,6 +28,7 @@ classifiers = [
 keywords = ["peak detection", "signal processing", "dilution series", "deep learning"]
 
 dependencies = [
+    "TypedUnit>=0.6",
     "numpy",
     "scipy",
     "pandas",
@@ -47,6 +48,8 @@ include = ["DeepPeak", "DeepPeak.*"]
 "*" = ["*.h5", "**/*.h5"]
 
 [project.optional-dependencies]
+export = ["tf2onnx>=1.17", "onnxruntime", "onnx"]
+parquet = ["pyarrow"]
 release = ["martinpdes-maintenance"]
 ml = [
     "tensorflow>=2.16",
@@ -56,7 +59,7 @@ ml = [
 testing = ["martinpdes-maintenance[testing]"]
 
 documentation = [
-    "MartinPdeS-docs",
+    "martinpdes-docs",
 ]
 
 dev = ["martinpdes-maintenance[dev]"]
@@ -69,3 +72,6 @@ citation = "CITATION.cff"
 
 [dependency-groups]
 readme = ["martinpdes-maintenance"]
+
+[tool.setuptools.package-data]
+DeepPeak = ["weights/deeppeak-*.keras"]

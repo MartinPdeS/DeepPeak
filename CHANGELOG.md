@@ -2,7 +2,12 @@
 
 All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
-## Unreleased
+## 0.7.0
+
+- Measure event times, observed voltages and detector estimates with the experimental trace and event APIs.
+- Simulate labelled pulse trains with physical units and compare detectors against known arrivals.
+- Ship six pretrained detectors with model cards and add benchmarks for overlapping pulses.
+- Organize the documentation by workflow and add a searchable example gallery and light and dark Doublet illustrations.
 
 ### Added
 
