@@ -18,13 +18,14 @@
 .. _sphx_glr_gallery_inverse_recover_doublet.py:
 
 
-Recover two arrivals under one maximum
-=======================================
+Refine neural predictions with a Gaussian fit
+=============================================
 
-Estimate both centers and heights from a noisy trace. Only the pulse
-width and amplitude scale are supplied to the neural detector.
+The unrolled neural network proposes events. A joint Gaussian fit then
+adjusts their centers and heights. Compare the estimates on the same
+noisy trace before and after the fit.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-28
+.. GENERATED FROM PYTHON SOURCE LINES 9-30
 
 .. code-block:: Python
 
@@ -43,7 +44,40 @@ width and amplitude scale are supplied to the neural detector.
     )
     trace = dp.Trace(signal=voltage_mv * ureg.mV, sampling_rate=2 * ureg.MHz)
     kernel = dp.kernels.Gaussian(sigma=2.5 * ureg.us, amplitude=150 * ureg.mV)
-    events = trace.detect(dp.detectors.NeuralDeconvolution(model="unrolled", kernel=kernel))
+    proposals = trace.detect(
+        dp.detectors.NeuralDeconvolution(model="unrolled", kernel=kernel, refine=False)
+    )
+    print("NN arrival times (µs)", proposals.times.m_as("us").round(2))
+    print("NN heights (mV)", proposals.amplitudes.m_as("mV").round(1))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    NN arrival times (µs) [29.94 34.38]
+    NN heights (mV) [153.   76.1]
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 31-35
+
+Refine the proposals
+--------------------
+Fixed-width refinement keeps the proposed count. A missing event cannot
+be added by this step.
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-42
+
+.. code-block:: Python
+
+    events = trace.detect(
+        dp.detectors.NeuralDeconvolution(model="unrolled", kernel=kernel, refine=True)
+    )
     print("Arrival times (µs)", events.times.m_as("us").round(2))
     print("Heights (mV)", events.amplitudes.m_as("mV").round(1))
     print("Ambiguous events", events.ambiguous)
@@ -63,19 +97,28 @@ width and amplitude scale are supplied to the neural detector.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-33
+.. GENERATED FROM PYTHON SOURCE LINES 43-47
 
 Check the component heights
 ---------------------------
 Each cross marks a simulated component peak. Compare these with the
 fitted heights, which can be much smaller than the measured sum.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-53
+.. GENERATED FROM PYTHON SOURCE LINES 47-76
 
 .. code-block:: Python
 
     figure, axis = plt.subplots(figsize=(7, 3.6), layout="constrained")
     axis.plot(samples / 2, voltage_mv, color="0.6", label="Measured sum")
+    axis.scatter(
+        proposals.times.m_as("us"),
+        proposals.amplitudes.m_as("mV"),
+        facecolors="none",
+        edgecolors="#563aae",
+        s=95,
+        label="NN alone",
+        zorder=4,
+    )
     for index, (position, height, width) in enumerate(
         zip(events.positions, events.amplitudes.m_as("mV"), events.widths)
     ):
@@ -106,7 +149,7 @@ fitted heights, which can be much smaller than the measured sum.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 77-79
 
 The targets are 30 and 34 µs. An ambiguity flag means a simpler
 explanation or a poorly constrained fit deserves a closer look.
@@ -114,7 +157,7 @@ explanation or a poorly constrained fit deserves a closer look.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.068 seconds)
+   **Total running time of the script:** (0 minutes 0.092 seconds)
 
 
 .. _sphx_glr_download_gallery_inverse_recover_doublet.py:

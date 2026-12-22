@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
+
+    <title>Fixed-latency FPGA pulse detection &#8212; DeepPeak 0.9.3 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=5baebbf7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=889b7931"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'fpga';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/fpga.html" />
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Experimental model cards" href="model_cards.html" />
+    <link rel="prev" title="When the pulse width is uncertain" href="pulse_width.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.9.3" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="DeepPeak — Peak detection and trace analysis"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DeepPeak — Peak detection and trace analysis"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="models.html">
+    Models
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/DeepPeak" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DeepPeak/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/DeepPeak" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="models.html">
+    Models
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/DeepPeak" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DeepPeak/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/DeepPeak" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="models.html">Neural models</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Use a model</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="inverse.html">Neural deconvolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compact.html">Compact pulse detector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pulse_width.html">When the pulse width is uncertain</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Fixed-latency FPGA pulse detection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_cards.html">Experimental model cards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_card.html">Document a custom model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Train and evaluate</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/train_wavenet.html">Choose a WaveNet target</a></li>
+</ul></div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="models.html" class="nav-link">Neural models</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Fixed-latency FPGA pulse detection</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <section id="fixed-latency-fpga-pulse-detection">
+<h1>Fixed-latency FPGA pulse detection<a class="headerlink" href="#fixed-latency-fpga-pulse-detection" title="Link to this heading">#</a></h1>
+<p>Use this core for positive Gaussian pulses on a continuous signed 16-bit ADC
+stream. Two learned convolution steps use the residual from a fixed Gaussian
+response, followed by two 12-channel convolutions and five output channels.
+Every input takes the same path, even when peaks overlap. There is no
+iterative fitting, frame normalization or runtime width search.</p>
+<section id="choose-the-tap-spacing">
+<h2>Choose the tap spacing<a class="headerlink" href="#choose-the-tap-spacing" title="Link to this heading">#</a></h2>
+<p>Measure the typical Gaussian standard deviation in ADC ticks on isolated
+pulses. Divide FWHM by 2.355 to obtain this width. Select one spacing before
+export. It sets the distance between convolution taps while retaining one
+input per clock. The training range was approximately 3.5 to 5.7 times
+that spacing. Very small spacings have limited validation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Spacing</p></th>
+<th class="head"><p>Suggested sigma</p></th>
+<th class="head"><p>Lookahead</p></th>
+<th class="head"><p>Core delay</p></th>
+<th class="head"><p>At 125 MHz</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>6 (default)</p></td>
+<td><p>21 to 30 ticks</p></td>
+<td><p>82 ticks</p></td>
+<td><p>124 clocks</p></td>
+<td><p>992 ns</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>around 34 ticks</p></td>
+<td><p>95 ticks</p></td>
+<td><p>137 clocks</p></td>
+<td><p>1.096 µs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The 125 MHz clock is a design target. Device utilization and timing require
+synthesis, placement and routing for the selected part. The delay starts at
+capture of the indexed sample and ends at the registered core output.
+Subsample correction shifts the estimated event time. ADC conversion and
+downstream buffering add their own delays.</p>
+</section>
+<section id="simulate-and-export">
+<h2>Simulate and export<a class="headerlink" href="#simulate-and-export" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dp</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">fpga</span><span class="o">.</span><span class="n">available_models</span><span class="p">())</span>  <span class="c1"># ("unrolled",)</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">fpga</span><span class="o">.</span><span class="n">Pipeline</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"unrolled"</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pipeline</span><span class="o">.</span><span class="n">weights_path</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">weights_sha256</span><span class="p">)</span>
+<span class="n">ticks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">768</span><span class="p">)</span>
+<span class="n">pulse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">ticks</span> <span class="o">-</span> <span class="mi">320</span><span class="p">)</span> <span class="o">/</span> <span class="mi">30</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">adc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="mi">200</span> <span class="o">+</span> <span class="mi">4096</span> <span class="o">*</span> <span class="n">pulse</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">)</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">adc</span><span class="o">=</span><span class="n">adc</span><span class="p">)</span>
+<span class="n">peaks</span> <span class="o">=</span> <span class="n">words</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span>
+<span class="n">times</span> <span class="o">=</span> <span class="n">words</span><span class="p">[</span><span class="s2">"index"</span><span class="p">][</span><span class="n">peaks</span><span class="p">]</span> <span class="o">+</span> <span class="n">words</span><span class="p">[</span><span class="s2">"offset"</span><span class="p">][</span><span class="n">peaks</span><span class="p">]</span> <span class="o">*</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">spacing</span> <span class="o">/</span> <span class="mi">4096</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">words</span><span class="p">[</span><span class="s2">"height"</span><span class="p">][</span><span class="n">peaks</span><span class="p">],</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">resources</span><span class="p">)</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">directory</span><span class="o">=</span><span class="s2">"rtl"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The default unrolled CNN loads stream.npz with 643 learned parameters
+including biases. Spacing changes tap positions and leaves weights unchanged.
+Supply a compatible archive with the weights argument to override the bundled
+parameters. The exported config.json records the model, archive filename,
+SHA-256 digest and parameter count so you can identify the exact file used.</p>
+<p>Set the pedestal in counts from quiet samples before export. A unit pulse
+rises 4096 counts above it. Adjust gain upstream for your instrument.
+The default smoother spans nine clocks, with half weight at its ends.
+Spacing one disables smoothing. Signed weights have 6 fractional bits,
+activations have 12 and 32-bit sums have 18. Each layer adds 32 before
+shifting right six bits, rounding ties upward, then saturates.</p>
+</section>
+<section id="connect-the-core">
+<h2>Connect the core<a class="headerlink" href="#connect-the-core" title="Link to this heading">#</a></h2>
+<p>Assert synchronous active-high <code class="docutils literal notranslate"><span class="pre">rst</span></code> for at least one rising edge.
+It clears history and discards pending outputs. The first subsequent tick
+has index zero. <code class="docutils literal notranslate"><span class="pre">in_valid</span></code> low inserts a missing sample and advances time.
+Missing inputs use the pedestal and missing intermediate values use zero.
+Keep clocking with <code class="docutils literal notranslate"><span class="pre">in_valid</span></code> low for the full latency to drain a capture.
+Edge padding and gaps can bias measurements near missing data.</p>
+<p>Read the following fields on <code class="docutils literal notranslate"><span class="pre">out_valid</span></code>. Use <code class="docutils literal notranslate"><span class="pre">peak</span></code> to select events.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sample_index</span></code> is an unsigned 32-bit tick counter wrapping modulo 2³².</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offset</span> <span class="pre">*</span> <span class="pre">spacing</span> <span class="pre">/</span> <span class="pre">4096</span></code> corrects the index in ticks, within one tap interval.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">width</span> <span class="pre">*</span> <span class="pre">4</span> <span class="pre">*</span> <span class="pre">spacing</span> <span class="pre">/</span> <span class="pre">4096</span></code> estimates Gaussian sigma in ticks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">error</span></code> are counts above baseline and a learned estimate
+of absolute height error. The latter has no guaranteed coverage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">logit</span></code> is signed with 12 fractional bits. <code class="docutils literal notranslate"><span class="pre">score</span> <span class="pre">/</span> <span class="pre">65535</span></code> approximates
+its sigmoid through an eight-bit lookup. It is uncalibrated.</p></li>
+</ul>
+<p>Events require a logit at least equal to the threshold (default code -4096)
+and a local maximum within one tap interval on either side. Earlier ties
+win. Adjacent event indices are at least <code class="docutils literal notranslate"><span class="pre">spacing</span> <span class="pre">+</span> <span class="pre">1</span></code> ticks apart.</p>
+<p>For an optional 16-entry synchronous FIFO, connect <code class="docutils literal notranslate"><span class="pre">peak</span></code> to <code class="docutils literal notranslate"><span class="pre">push</span></code> and
+<code class="docutils literal notranslate"><span class="pre">{sample_index,logit,score,height,offset,width,error}</span></code> to <code class="docutils literal notranslate"><span class="pre">payload</span></code>.
+Share the core clock and reset. Consume <code class="docutils literal notranslate"><span class="pre">data</span></code> when <code class="docutils literal notranslate"><span class="pre">valid</span> <span class="pre">&amp;&amp;</span> <span class="pre">ready</span></code>.
+A full queue accepts a simultaneous pop and push. Otherwise it drops the
+newest event and latches <code class="docutils literal notranslate"><span class="pre">overflow</span></code> until reset. The queue never stalls
+the ADC. Its readout delay depends on the consumer.</p>
+</section>
+<section id="verify-hardware">
+<h2>Verify hardware<a class="headerlink" href="#verify-hardware" title="Link to this heading">#</a></h2>
+<p>Run these commands in the export directory with Verilator and Yosys.
+Use either clock constraint file with your implementation tools. Supply
+the board pin assignments and I/O timing separately.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>verilator<span class="w"> </span>--binary<span class="w"> </span>--timing<span class="w"> </span>-CFLAGS<span class="w"> </span>-std<span class="o">=</span>c++20<span class="w"> </span>--top-module<span class="w"> </span>tb<span class="w"> </span>deeppeak.sv<span class="w"> </span>tb.sv
+./obj_dir/Vtb
+verilator<span class="w"> </span>--binary<span class="w"> </span>--timing<span class="w"> </span>-CFLAGS<span class="w"> </span>-std<span class="o">=</span>c++20<span class="w"> </span>--top-module<span class="w"> </span>tb_fifo<span class="w"> </span>event_fifo.sv<span class="w"> </span>tb_fifo.sv
+./obj_dir/Vtb_fifo
+yosys<span class="w"> </span>-p<span class="w"> </span><span class="s1">'read_verilog -sv deeppeak.sv; hierarchy -check -top deeppeak; proc; opt; wreduce; opt; check -assert; stat'</span>
+</pre></div>
+</div>
+<p>The testbench compares every valid field, index and flag with integer
+vectors including midstream reset, missing samples and full-scale inputs.
+Yosys 0.72 retained 423 multiplier and 628 adder cells for the default
+zero-pedestal core after the above passes. These are generic operations.
+Check DSP, LUT, register and routing budgets before committing to a device.</p>
+</section>
+<section id="training-and-held-out-checks">
+<h2>Training and held-out checks<a class="headerlink" href="#training-and-held-out-checks" title="Link to this heading">#</a></h2>
+<p>From a checkout with TensorFlow installed, reproduce training and run
+the benchmarks against the bundled weights with the following commands.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/train_stream.py<span class="w"> </span>--output<span class="w"> </span>trained.npz
+python<span class="w"> </span>tools/benchmark_stream.py
+python<span class="w"> </span>tools/benchmark_stream.py<span class="w"> </span>--spacing<span class="w"> </span><span class="m">7</span>
+</pre></div>
+</div>
+<p>Training used seed 1819, 12,000 batches of 128 synthetic 64-point windows
+at the tap interval and quantization-aware gradients. Load a retrained
+archive with <code class="docutils literal notranslate"><span class="pre">Pipeline(weights=&quot;trained.npz&quot;)</span></code>. No labelled experimental
+recordings have been evaluated.</p>
+<p>The tables use the same held-out synthetic streams (seed 1820). Each row
+contains 128 consecutive 384-tick windows with Gaussian noise of standard
+deviation 0.01 to 0.07 units, pulse heights 0.4 to 1.35 units and a zero
+pedestal. Numeric inputs denote the separation of two equal-width pulses
+in ticks. Exact recovery requires a one-to-one match within 12 ticks
+for every event and no extras. Mean absolute errors cover matched peaks
+only. Close pairs remain ambiguous. At a 24-tick gap the matching
+tolerance is half the separation, so inspect height errors as well.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Default spacing of six ticks</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Sigma (ticks)</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Windows</p></th>
+<th class="head"><p>Events</p></th>
+<th class="head"><p>Matches</p></th>
+<th class="head"><p>Exact (%)</p></th>
+<th class="head"><p>Time MAE (ticks)</p></th>
+<th class="head"><p>Height MAE (counts)</p></th>
+<th class="head"><p>Sigma MAE (ticks)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>blank</p></td>
+<td><p>128</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>100.0</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>single</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>100.0</p></td>
+<td><p>0.6</p></td>
+<td><p>91.17</p></td>
+<td><p>2.26</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>24</p></td>
+<td><p>128</p></td>
+<td><p>139</p></td>
+<td><p>139</p></td>
+<td><p>8.6</p></td>
+<td><p>7.79</p></td>
+<td><p>872.45</p></td>
+<td><p>4.29</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>36</p></td>
+<td><p>128</p></td>
+<td><p>191</p></td>
+<td><p>163</p></td>
+<td><p>32.0</p></td>
+<td><p>5.96</p></td>
+<td><p>424.89</p></td>
+<td><p>6.87</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>48</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.49</p></td>
+<td><p>121.92</p></td>
+<td><p>4.52</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>60</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.03</p></td>
+<td><p>110.54</p></td>
+<td><p>2.56</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>72</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>0.88</p></td>
+<td><p>90.85</p></td>
+<td><p>2.43</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>84</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>0.72</p></td>
+<td><p>85.0</p></td>
+<td><p>2.29</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>96</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>0.62</p></td>
+<td><p>90.83</p></td>
+<td><p>2.24</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>blank</p></td>
+<td><p>128</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>100.0</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>single</p></td>
+<td><p>128</p></td>
+<td><p>129</p></td>
+<td><p>128</p></td>
+<td><p>99.2</p></td>
+<td><p>0.89</p></td>
+<td><p>173.14</p></td>
+<td><p>1.14</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>24</p></td>
+<td><p>128</p></td>
+<td><p>203</p></td>
+<td><p>199</p></td>
+<td><p>55.5</p></td>
+<td><p>5.23</p></td>
+<td><p>1131.96</p></td>
+<td><p>1.79</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>36</p></td>
+<td><p>128</p></td>
+<td><p>235</p></td>
+<td><p>172</p></td>
+<td><p>33.6</p></td>
+<td><p>4.78</p></td>
+<td><p>484.48</p></td>
+<td><p>2.81</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>48</p></td>
+<td><p>128</p></td>
+<td><p>255</p></td>
+<td><p>233</p></td>
+<td><p>71.9</p></td>
+<td><p>3.78</p></td>
+<td><p>243.88</p></td>
+<td><p>2.77</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>60</p></td>
+<td><p>128</p></td>
+<td><p>261</p></td>
+<td><p>256</p></td>
+<td><p>96.1</p></td>
+<td><p>1.9</p></td>
+<td><p>161.82</p></td>
+<td><p>2.55</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>72</p></td>
+<td><p>128</p></td>
+<td><p>257</p></td>
+<td><p>256</p></td>
+<td><p>99.2</p></td>
+<td><p>1.35</p></td>
+<td><p>95.61</p></td>
+<td><p>2.34</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>84</p></td>
+<td><p>128</p></td>
+<td><p>257</p></td>
+<td><p>256</p></td>
+<td><p>99.2</p></td>
+<td><p>0.85</p></td>
+<td><p>124.5</p></td>
+<td><p>1.69</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>96</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>0.84</p></td>
+<td><p>164.83</p></td>
+<td><p>1.22</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>blank</p></td>
+<td><p>128</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>100.0</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>single</p></td>
+<td><p>128</p></td>
+<td><p>155</p></td>
+<td><p>128</p></td>
+<td><p>80.5</p></td>
+<td><p>1.54</p></td>
+<td><p>106.81</p></td>
+<td><p>2.78</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>24</p></td>
+<td><p>128</p></td>
+<td><p>270</p></td>
+<td><p>245</p></td>
+<td><p>76.6</p></td>
+<td><p>3.89</p></td>
+<td><p>1001.83</p></td>
+<td><p>3.12</p></td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>36</p></td>
+<td><p>128</p></td>
+<td><p>271</p></td>
+<td><p>223</p></td>
+<td><p>64.1</p></td>
+<td><p>4.26</p></td>
+<td><p>673.88</p></td>
+<td><p>2.94</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>48</p></td>
+<td><p>128</p></td>
+<td><p>267</p></td>
+<td><p>221</p></td>
+<td><p>61.7</p></td>
+<td><p>3.92</p></td>
+<td><p>439.25</p></td>
+<td><p>3.02</p></td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>60</p></td>
+<td><p>128</p></td>
+<td><p>281</p></td>
+<td><p>235</p></td>
+<td><p>61.7</p></td>
+<td><p>4.15</p></td>
+<td><p>405.04</p></td>
+<td><p>3.11</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>72</p></td>
+<td><p>128</p></td>
+<td><p>281</p></td>
+<td><p>246</p></td>
+<td><p>71.1</p></td>
+<td><p>4.32</p></td>
+<td><p>394.76</p></td>
+<td><p>3.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>84</p></td>
+<td><p>128</p></td>
+<td><p>300</p></td>
+<td><p>249</p></td>
+<td><p>57.0</p></td>
+<td><p>3.52</p></td>
+<td><p>251.16</p></td>
+<td><p>2.51</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>96</p></td>
+<td><p>128</p></td>
+<td><p>306</p></td>
+<td><p>254</p></td>
+<td><p>63.3</p></td>
+<td><p>2.79</p></td>
+<td><p>131.45</p></td>
+<td><p>2.22</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Wider spacing of seven ticks</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Sigma (ticks)</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Windows</p></th>
+<th class="head"><p>Events</p></th>
+<th class="head"><p>Matches</p></th>
+<th class="head"><p>Exact (%)</p></th>
+<th class="head"><p>Time MAE (ticks)</p></th>
+<th class="head"><p>Height MAE (counts)</p></th>
+<th class="head"><p>Sigma MAE (ticks)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>blank</p></td>
+<td><p>128</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>100.0</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>single</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>100.0</p></td>
+<td><p>0.82</p></td>
+<td><p>96.5</p></td>
+<td><p>5.9</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>24</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>0.0</p></td>
+<td><p>8.33</p></td>
+<td><p>1096.22</p></td>
+<td><p>5.86</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>36</p></td>
+<td><p>128</p></td>
+<td><p>161</p></td>
+<td><p>130</p></td>
+<td><p>19.5</p></td>
+<td><p>7.65</p></td>
+<td><p>449.67</p></td>
+<td><p>8.94</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>48</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>2.05</p></td>
+<td><p>143.11</p></td>
+<td><p>7.18</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>60</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.1</p></td>
+<td><p>158.87</p></td>
+<td><p>5.77</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>72</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.05</p></td>
+<td><p>125.12</p></td>
+<td><p>5.89</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>84</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.03</p></td>
+<td><p>96.62</p></td>
+<td><p>5.92</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>96</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>0.87</p></td>
+<td><p>91.22</p></td>
+<td><p>5.91</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>blank</p></td>
+<td><p>128</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>100.0</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>single</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>100.0</p></td>
+<td><p>0.76</p></td>
+<td><p>105.94</p></td>
+<td><p>0.87</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>24</p></td>
+<td><p>128</p></td>
+<td><p>158</p></td>
+<td><p>157</p></td>
+<td><p>22.7</p></td>
+<td><p>7.16</p></td>
+<td><p>1044.4</p></td>
+<td><p>3.08</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>36</p></td>
+<td><p>128</p></td>
+<td><p>186</p></td>
+<td><p>139</p></td>
+<td><p>22.7</p></td>
+<td><p>7.06</p></td>
+<td><p>506.83</p></td>
+<td><p>5.52</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>48</p></td>
+<td><p>128</p></td>
+<td><p>233</p></td>
+<td><p>201</p></td>
+<td><p>47.7</p></td>
+<td><p>4.95</p></td>
+<td><p>303.16</p></td>
+<td><p>6.21</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>60</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>2.1</p></td>
+<td><p>121.77</p></td>
+<td><p>4.75</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>72</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.24</p></td>
+<td><p>93.74</p></td>
+<td><p>2.9</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>84</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.03</p></td>
+<td><p>108.94</p></td>
+<td><p>1.67</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>96</p></td>
+<td><p>128</p></td>
+<td><p>256</p></td>
+<td><p>256</p></td>
+<td><p>100.0</p></td>
+<td><p>1.04</p></td>
+<td><p>109.23</p></td>
+<td><p>1.13</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>blank</p></td>
+<td><p>128</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>100.0</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>single</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>128</p></td>
+<td><p>100.0</p></td>
+<td><p>0.84</p></td>
+<td><p>155.8</p></td>
+<td><p>1.13</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>24</p></td>
+<td><p>128</p></td>
+<td><p>226</p></td>
+<td><p>221</p></td>
+<td><p>71.1</p></td>
+<td><p>4.14</p></td>
+<td><p>1148.9</p></td>
+<td><p>1.25</p></td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>36</p></td>
+<td><p>128</p></td>
+<td><p>226</p></td>
+<td><p>166</p></td>
+<td><p>39.1</p></td>
+<td><p>4.13</p></td>
+<td><p>608.71</p></td>
+<td><p>1.26</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>48</p></td>
+<td><p>128</p></td>
+<td><p>273</p></td>
+<td><p>202</p></td>
+<td><p>44.5</p></td>
+<td><p>4.62</p></td>
+<td><p>404.32</p></td>
+<td><p>1.91</p></td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>60</p></td>
+<td><p>128</p></td>
+<td><p>274</p></td>
+<td><p>244</p></td>
+<td><p>74.2</p></td>
+<td><p>3.62</p></td>
+<td><p>270.45</p></td>
+<td><p>1.75</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>72</p></td>
+<td><p>128</p></td>
+<td><p>267</p></td>
+<td><p>254</p></td>
+<td><p>91.4</p></td>
+<td><p>2.76</p></td>
+<td><p>233.54</p></td>
+<td><p>1.58</p></td>
+</tr>
+<tr class="row-odd"><td><p>34</p></td>
+<td><p>84</p></td>
+<td><p>128</p></td>
+<td><p>267</p></td>
+<td><p>256</p></td>
+<td><p>91.4</p></td>
+<td><p>2.2</p></td>
+<td><p>136.24</p></td>
+<td><p>1.79</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>96</p></td>
+<td><p>128</p></td>
+<td><p>260</p></td>
+<td><p>256</p></td>
+<td><p>96.9</p></td>
+<td><p>1.54</p></td>
+<td><p>95.81</p></td>
+<td><p>1.76</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-tap-spacing">Choose the tap spacing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulate-and-export">Simulate and export</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-the-core">Connect the core</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-hardware">Verify hardware</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-and-held-out-checks">Training and held-out checks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

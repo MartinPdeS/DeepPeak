@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>API reference &#8212; DeepPeak 0.9.2 documentation</title>
+    <title>API reference &#8212; DeepPeak 0.9.3 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=21db0d57"></script>
+    <script src="_static/documentation_options.js?v=889b7931"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.2" />
+  <meta name="docsearch:version" content="0.9.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -526,6 +526,14 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/inverse/index.html">Neural deconvolution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/detection/index.html">Peak detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></li>
@@ -549,12 +557,6 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/inverse/index.html">Neural deconvolution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/neural/classifier_autoencoder.html">U-Net Deconvolver: Reconstructing Clean Pulse Traces</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/neural/classifier_dense.html">DenseNet Deconvolver: Reconstructing Clean Pulse Traces</a></li>
@@ -575,8 +577,8 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="models.html">Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="compact.html">Compact pulse detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inverse.html">Neural deconvolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compact.html">Compact pulse detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pulse_width.html">When the pulse width is uncertain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fpga.html">Fixed-latency FPGA pulse detection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="model_cards.html">Experimental model cards</a></li>
@@ -954,7 +956,7 @@ A flagged fit has unreliable parameter separation.</p>
 <dt class="sig sig-object py" id="DeepPeak.Events.reconstruct">
 <span class="sig-name descname"><span class="pre">reconstruct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/events.html#Events.reconstruct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Events.reconstruct" title="Link to this definition">#</a></dt>
 <dd><p>Return the pulse reconstruction on the original sample grid.</p>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -991,7 +993,7 @@ A flagged fit has unreliable parameter separation.</p>
 <dt class="sig sig-object py" id="DeepPeak.Events.times">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">times</span></span><a class="headerlink" href="#DeepPeak.Events.times" title="Link to this definition">#</a></dt>
 <dd><p>Interpolate fractional positions on the physical time axis.</p>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1039,7 +1041,7 @@ A flagged fit has unreliable parameter separation.</p>
 <span class="sig-name descname"><span class="pre">widths</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#DeepPeak.Events.widths" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1125,7 +1127,7 @@ selected, since an unresolved blend can resemble a single pulse.</p>
 <span class="sig-name descname"><span class="pre">sigma</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><a class="headerlink" href="#DeepPeak.kernels.Gaussian.sigma" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a> · <a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1206,7 +1208,7 @@ Channels are logit, location, height and width before decoding.</p>
 <dd><p>Return ordered candidate rows with position, score, height and sigma in native units.</p>
 </dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -2969,7 +2971,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 <span class="sig-name descname"><span class="pre">x_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.x_values" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -4341,7 +4343,7 @@ one Gaussian component per sampled peak. Inactive peaks are NaN-masked.</p>
 <span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#DeepPeak.Gaussian.width" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Recover two arrivals under one maximum</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a> · <a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
 </dd></dl>
 
 <dl class="py class">

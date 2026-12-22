@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>Recover two arrivals under one maximum &#8212; DeepPeak 0.9.2 documentation</title>
+    <title>Refine neural predictions with a Gaussian fit &#8212; DeepPeak 0.9.3 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=21db0d57"></script>
+    <script src="../../_static/documentation_options.js?v=889b7931"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -70,11 +70,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Fit pulses with different widths" href="variable_width.html" />
-    <link rel="prev" title="Calibrate width with isolated pulses" href="calibrate_width.html" />
+    <link rel="prev" title="Compare three neural deconvolution models" href="compare_networks.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.2" />
+  <meta name="docsearch:version" content="0.9.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -514,6 +514,14 @@
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Neural deconvolution</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibrate_width.html">Calibrate width with isolated pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare_networks.html">Compare three neural deconvolution models</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Refine neural predictions with a Gaussian fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="variable_width.html">Fit pulses with different widths</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../detection/index.html">Peak detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../detection/compare_triggers.html">Choose a trigger on a drifting baseline</a></li>
@@ -535,12 +543,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Neural deconvolution</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="calibrate_width.html">Calibrate width with isolated pulses</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Recover two arrivals under one maximum</a></li>
-<li class="toctree-l2"><a class="reference internal" href="variable_width.html">Fit pulses with different widths</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -606,7 +608,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Neural deconvolution</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Recover two arrivals under one maximum</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Refine neural predictions with a Gaussian fit</span></li>
   </ul>
 </nav>
 </div>
@@ -631,10 +633,11 @@
 <p><a class="reference internal" href="#sphx-glr-download-gallery-inverse-recover-doublet-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="recover-two-arrivals-under-one-maximum">
-<span id="sphx-glr-gallery-inverse-recover-doublet-py"></span><h1>Recover two arrivals under one maximum<a class="headerlink" href="#recover-two-arrivals-under-one-maximum" title="Link to this heading">#</a></h1>
-<p>Estimate both centers and heights from a noisy trace. Only the pulse
-width and amplitude scale are supplied to the neural detector.</p>
+<section class="sphx-glr-example-title" id="refine-neural-predictions-with-a-gaussian-fit">
+<span id="sphx-glr-gallery-inverse-recover-doublet-py"></span><h1>Refine neural predictions with a Gaussian fit<a class="headerlink" href="#refine-neural-predictions-with-a-gaussian-fit" title="Link to this heading">#</a></h1>
+<p>The unrolled neural network proposes events. A joint Gaussian fit then
+adjusts their centers and heights. Compare the estimates on the same
+noisy trace before and after the fit.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dp</span><span class="w">
@@ -649,7 +652,23 @@ width and amplitude scale are supplied to the neural detector.</p>
 </span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.core.Trace" title="DeepPeak.Trace"><span class="n">trace</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class reference internal" href="../../code.html#DeepPeak.core.Trace" title="DeepPeak.Trace"><span class="n">dp</span><span class="o">.</span><span class="n">Trace</span></a><span class="p">(</span><span class="n">signal</span><span class="o">=</span><span class="n">voltage_mv</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">,</span> <span class="n">sampling_rate</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">MHz</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">kernel</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">dp</span><span class="o">.</span><span class="n">kernels</span><span class="o">.</span><span class="n">Gaussian</span></a><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">us</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">events</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.core.Trace" title="DeepPeak.Trace"><span class="n">trace</span></a><span class="o">.</span><span class="n">detect</span><span class="p">(</span><a class="sphx-glr-backref-module-DeepPeak-detectors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.detectors.NeuralDeconvolution" title="DeepPeak.detectors.NeuralDeconvolution"><span class="n">dp</span><span class="o">.</span><span class="n">detectors</span><span class="o">.</span><span class="n">NeuralDeconvolution</span></a><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">unrolled</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">kernel</span></a><span class="o">=</span><a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">kernel</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">proposals</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.core.Trace" title="DeepPeak.Trace"><span class="n">trace</span></a><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-DeepPeak-detectors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.detectors.NeuralDeconvolution" title="DeepPeak.detectors.NeuralDeconvolution"><span class="n">dp</span><span class="o">.</span><span class="n">detectors</span><span class="o">.</span><span class="n">NeuralDeconvolution</span></a><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">unrolled</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">kernel</span></a><span class="o">=</span><a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">kernel</span></a><span class="p">,</span> <span class="n">refine</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">NN arrival times (µs)</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-property reference internal" href="../../code.html#DeepPeak.Events.times" title="DeepPeak.Events.times"><span class="n">proposals</span><span class="o">.</span><span class="n">times</span><span class="o">.</span><span class="n">m_as</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">us</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">NN heights (mV)</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">proposals</span></a><span class="o">.</span><span class="n">amplitudes</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">mV</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>NN arrival times (µs) [29.94 34.38]
+NN heights (mV) [153.   76.1]
+</pre></div>
+</div>
+<section id="refine-the-proposals">
+<h2>Refine the proposals<a class="headerlink" href="#refine-the-proposals" title="Link to this heading">#</a></h2>
+<p>Fixed-width refinement keeps the proposed count. A missing event cannot
+be added by this step.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">events</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.core.Trace" title="DeepPeak.Trace"><span class="n">trace</span></a><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-DeepPeak-detectors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.detectors.NeuralDeconvolution" title="DeepPeak.detectors.NeuralDeconvolution"><span class="n">dp</span><span class="o">.</span><span class="n">detectors</span><span class="o">.</span><span class="n">NeuralDeconvolution</span></a><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">unrolled</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">kernel</span></a><span class="o">=</span><a class="sphx-glr-backref-module-DeepPeak-kernels sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><span class="n">kernel</span></a><span class="p">,</span> <span class="n">refine</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Arrival times (µs)</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-property reference internal" href="../../code.html#DeepPeak.Events.times" title="DeepPeak.Events.times"><span class="n">events</span><span class="o">.</span><span class="n">times</span><span class="o">.</span><span class="n">m_as</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">us</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Heights (mV)</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">events</span></a><span class="o">.</span><span class="n">amplitudes</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">mV</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Ambiguous events</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">events</span></a><span class="o">.</span><span class="n">ambiguous</span><span class="p">)</span><span class="w">
@@ -659,12 +678,22 @@ Heights (mV) [150.  101.8]
 Ambiguous events [False False]
 </pre></div>
 </div>
+</section>
 <section id="check-the-component-heights">
 <h2>Check the component heights<a class="headerlink" href="#check-the-component-heights" title="Link to this heading">#</a></h2>
 <p>Each cross marks a simulated component peak. Compare these with the
 fitted heights, which can be much smaller than the measured sum.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">samples</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">voltage_mv</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">0.6</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Measured sum</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axis</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-property reference internal" href="../../code.html#DeepPeak.Events.times" title="DeepPeak.Events.times"><span class="n">proposals</span><span class="o">.</span><span class="n">times</span><span class="o">.</span><span class="n">m_as</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">us</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">proposals</span></a><span class="o">.</span><span class="n">amplitudes</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">mV</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">facecolors</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">edgecolors</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#563aae</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">s</span><span class="o">=</span><span class="mi">95</span><span class="p">,</span><span class="w">
+</span>    <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">NN alone</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
 </span><span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="w">
 </span>    <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">events</span></a><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">events</span></a><span class="o">.</span><span class="n">amplitudes</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">mV</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-DeepPeak sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#DeepPeak.Events" title="DeepPeak.Events"><span class="n">events</span></a><span class="o">.</span><span class="n">widths</span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="p">:</span><span class="w">
@@ -685,7 +714,7 @@ fitted heights, which can be much smaller than the measured sum.</p>
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_recover_doublet_001.png" srcset="../../_images/sphx_glr_recover_doublet_001.png" alt="recover doublet" class = "sphx-glr-single-img"/><p>The targets are 30 and 34 µs. An ambiguity flag means a simpler
 explanation or a poorly constrained fit deserves a closer look.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.068 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.092 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-inverse-recover-doublet-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/5ecaa48d3f06a3fc80957caa806a635d/recover_doublet.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">recover_doublet.ipynb</span></code></a></p>
@@ -725,6 +754,7 @@ explanation or a poorly constrained fit deserves a closer look.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#refine-the-proposals">Refine the proposals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-component-heights">Check the component heights</a></li>
 </ul>
   </nav></div>

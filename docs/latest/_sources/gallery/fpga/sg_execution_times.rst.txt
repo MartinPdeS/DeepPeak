@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.426** total execution time for 3 files **from gallery/fpga**:
+**00:00.544** total execution time for 3 files **from gallery/fpga**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_fpga_choose_spacing.py` (``choose_spacing.py``)
-     - 00:00.317
+     - 00:00.405
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_stream_timing.py` (``stream_timing.py``)
-     - 00:00.058
+     - 00:00.074
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_stream_gaps.py` (``stream_gaps.py``)
-     - 00:00.051
+     - 00:00.066
      - 0.0

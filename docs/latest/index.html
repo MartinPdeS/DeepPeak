@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>DeepPeak &#8212; DeepPeak 0.9.2 documentation</title>
+    <title>DeepPeak &#8212; DeepPeak 0.9.3 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=21db0d57"></script>
+    <script src="_static/documentation_options.js?v=889b7931"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.2" />
+  <meta name="docsearch:version" content="0.9.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -524,12 +524,12 @@
 
 <section class="mpd-hero">
   <div class="mpd-intro">
-    <div class="mpd-kicker">Signal analysis in Python<span>0.9.2</span></div>
+    <div class="mpd-kicker">Neural deconvolution in Python<span>0.9.3</span></div>
     <h1>DeepPeak</h1>
-    <p>Locate pulses in noisy recordings, estimate their individual amplitudes and test how close two events can be before they merge.</p>
+    <p>Recover individual pulses from a single measured peak. Use a pretrained neural network to estimate when each pulse arrived and how large it was.</p>
     <div class="mpd-actions">
       
-      <a href="getting_started.html">Get started <span aria-hidden="true">→</span></a>
+      <a href="gallery/inverse/apply_neural_deconvolution.html">Try neural deconvolution <span aria-hidden="true">→</span></a>
       
       <a href="examples.html">Explore examples</a>
       
@@ -553,24 +553,24 @@
   
   <div class="mpd-cards">
     
-    <a class="mpd-card" href="gallery/detection/measure_arrivals.html" data-section="Peak detection" data-difficulty="Beginner" data-tags="gallery/detection/measure_arrivals ">
-      <img src="_images/sphx_glr_measure_arrivals_thumb.png" loading="lazy" alt="">
-      <div class="mpd-caption"><small>Peak detection</small><strong>Read arrival times in microseconds</strong><span>Beginner</span></div>
+    <a class="mpd-card" href="gallery/inverse/apply_neural_deconvolution.html" data-section="Neural deconvolution" data-difficulty="Beginner" data-tags="gallery/inverse/apply_neural_deconvolution NN neural network deconvolution unrolled doublet">
+      <img src="_images/sphx_glr_apply_neural_deconvolution_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Deconvolve two pulses with a pretrained NN</strong><span>Beginner</span></div>
     </a>
     
-    <a class="mpd-card" href="gallery/detection/compare_triggers.html" data-section="Peak detection" data-difficulty="Beginner" data-tags="gallery/detection/compare_triggers ">
-      <img src="_images/sphx_glr_compare_triggers_thumb.png" loading="lazy" alt="">
-      <div class="mpd-caption"><small>Peak detection</small><strong>Handle a drifting baseline</strong><span>Beginner</span></div>
+    <a class="mpd-card" href="gallery/inverse/recover_doublet.html" data-section="Neural deconvolution" data-difficulty="Intermediate" data-tags="gallery/inverse/recover_doublet NN neural network deconvolution refinement">
+      <img src="_images/sphx_glr_recover_doublet_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Refine neural predictions with a Gaussian fit</strong><span>Intermediate</span></div>
     </a>
     
-    <a class="mpd-card" href="gallery/analysis/overlapping_pulses.html" data-section="Trace measurements" data-difficulty="Intermediate" data-tags="gallery/analysis/overlapping_pulses ">
-      <img src="_images/sphx_glr_overlapping_pulses_thumb.png" loading="lazy" alt="">
-      <div class="mpd-caption"><small>Trace measurements</small><strong>Separate overlapping pulses</strong><span>Intermediate</span></div>
+    <a class="mpd-card" href="gallery/inverse/compare_networks.html" data-section="Neural deconvolution" data-difficulty="Intermediate" data-tags="gallery/inverse/compare_networks NN neural network U-Net unrolled set">
+      <img src="_images/sphx_glr_compare_networks_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Compare three neural deconvolution models</strong><span>Intermediate</span></div>
     </a>
     
-    <a class="mpd-card" href="gallery/generation/data_generation.html" data-section="Synthetic signals" data-difficulty="Beginner" data-tags="gallery/generation/data_generation ">
-      <img src="_images/sphx_glr_data_generation_thumb.png" loading="lazy" alt="">
-      <div class="mpd-caption"><small>Synthetic signals</small><strong>Generate labelled traces</strong><span>Beginner</span></div>
+    <a class="mpd-card" href="gallery/fpga/stream_timing.html" data-section="FPGA streaming" data-difficulty="Advanced" data-tags="gallery/fpga/stream_timing NN FPGA unrolled">
+      <img src="_images/sphx_glr_stream_timing_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>FPGA streaming</small><strong>Measure latency for a streaming neural network</strong><span>Advanced</span></div>
     </a>
     
   </div>
@@ -582,10 +582,10 @@
   
   <section id="deeppeak">
 <h1>DeepPeak<a class="headerlink" href="#deeppeak" title="Link to this heading">#</a></h1>
-<p>The two Gaussian pulses in the illustration are eight samples apart. Each
-has a standard deviation of six samples. Their sum has one maximum.
-<a class="reference internal" href="gallery/analysis/overlapping_pulses.html"><span class="doc">Recover both amplitudes</span></a> using
-the known pulse centers and width.</p>
+<p>The two pulses above are eight samples apart. Their sum has one maximum.
+<a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html"><span class="doc">Run the pretrained network</span></a>
+to recover both events without supplying their centers. If you already
+know the centers, <a class="reference internal" href="gallery/analysis/overlapping_pulses.html"><span class="doc">solve for their heights directly</span></a>.</p>
 <section id="what-are-you-working-with">
 <h2>What are you working with?<a class="headerlink" href="#what-are-you-working-with" title="Link to this heading">#</a></h2>
 <ul class="simple">

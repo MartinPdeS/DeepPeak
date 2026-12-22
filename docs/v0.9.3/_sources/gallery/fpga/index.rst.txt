@@ -1,0 +1,86 @@
+:orphan:
+
+FPGA streaming
+==============
+
+Simulate signed 16-bit ADC input with the integer model before exporting
+hardware. Each script runs on a CPU without an FPGA or TensorFlow.
+See :doc:`/fpga` for the register interface and SystemVerilog testbench.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare two hardware configurations on identical single-pulse controls. The objective is to return exactly one event near each known arrival.">
+
+.. only:: html
+
+  .. image:: /gallery/fpga/images/thumb/sphx_glr_choose_spacing_thumb.png
+    :alt:
+
+  :doc:`/gallery/fpga/choose_spacing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Choose a tap spacing for broad pulses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mark 24 samples as missing in a 512-clock capture. Check whether the gap pauses the sample counter or shifts the output for later samples.">
+
+.. only:: html
+
+  .. image:: /gallery/fpga/images/thumb/sphx_glr_stream_gaps_thumb.png
+    :alt:
+
+  :doc:`/gallery/fpga/stream_gaps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Trace a gap in the ADC stream</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Feed two Gaussian pulses to the integer model at a nominal 125 MHz. Separate the estimated arrival time from the clock when it becomes available.">
+
+.. only:: html
+
+  .. image:: /gallery/fpga/images/thumb/sphx_glr_stream_timing_thumb.png
+    :alt:
+
+  :doc:`/gallery/fpga/stream_timing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure the delay from input to output</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/fpga/choose_spacing
+   /gallery/fpga/stream_gaps
+   /gallery/fpga/stream_timing
+

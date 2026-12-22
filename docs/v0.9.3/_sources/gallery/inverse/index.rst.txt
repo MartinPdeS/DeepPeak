@@ -1,0 +1,125 @@
+:orphan:
+
+Neural deconvolution
+====================
+
+#. :doc:`Deconvolve the homepage doublet <apply_neural_deconvolution>` using only the pretrained network.
+#. :doc:`Refine neural estimates <recover_doublet>` with a Gaussian fit on noisy data.
+#. :doc:`Compare three neural networks <compare_networks>` as pulse separation changes.
+
+The base package includes all three models. See :doc:`/inverse` for the
+limits of event recovery and :doc:`/pulse_width` for calibration.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The homepage shows one maximum made from two pulses. Can a neural network recover their arrival times and heights without knowing either center? Run the bundled unrolled network on a CPU with the base DeepPeak install. This example disables fitting so you can inspect the network&#x27;s own estimates.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_apply_neural_deconvolution_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/apply_neural_deconvolution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deconvolve two pulses with a pretrained neural network</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Estimate the common Gaussian width from 25 independent reference traces. The pulse positions and heights vary between acquisitions.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_calibrate_width_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/calibrate_width`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibrate width with isolated pulses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How close can two pulses get before the network misses one? Compare the unrolled CNN, U-Net and set predictor on the same simulated measurements. All three use bundled weights with Gaussian refinement disabled.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_compare_networks_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/compare_networks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare three neural deconvolution models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The unrolled neural network proposes events. A joint Gaussian fit then adjusts their centers and heights. Compare the estimates on the same noisy trace before and after the fit.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_recover_doublet_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/recover_doublet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Refine neural predictions with a Gaussian fit</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A narrow and a broad pulse occur far apart in the same acquisition. Compare a shared width with a separate width estimate for each group.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_variable_width_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/variable_width`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fit pulses with different widths</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/inverse/apply_neural_deconvolution
+   /gallery/inverse/calibrate_width
+   /gallery/inverse/compare_networks
+   /gallery/inverse/recover_doublet
+   /gallery/inverse/variable_width
+
