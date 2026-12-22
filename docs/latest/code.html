@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>API reference &#8212; DeepPeak 0.8.0 documentation</title>
+    <title>API reference &#8212; DeepPeak 0.9.1 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=cce5339e"></script>
+    <script src="_static/documentation_options.js?v=016a97bc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -563,6 +563,9 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="models.html">Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="compact.html">Compact pulse detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse.html">Neural deconvolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pulse_width.html">When the pulse width is uncertain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fpga.html">Fixed-latency FPGA pulse detection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="model_cards.html">Experimental model cards</a></li>
 <li class="toctree-l2"><a class="reference internal" href="model_card.html">Document a custom model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
@@ -591,6 +594,10 @@
     <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Adaptive">Adaptive</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Sparse">Sparse</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.kernels.Gaussian">Gaussian</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.NeuralDeconvolution">NeuralDeconvolution</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#DeepPeak.detectors.Compact">Compact</a></li>
     
@@ -685,6 +692,10 @@
     <li class="nav-item"><a class="nav-link" href="#DeepPeak.NonstationaryGaussianNoise">NonstationaryGaussianNoise</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#DeepPeak.CorrelatedGaussianNoise">CorrelatedGaussianNoise</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.fpga.available_models">available_models</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#DeepPeak.fpga.Pipeline">Pipeline</a></li>
     
   </ul>
   
@@ -1037,6 +1048,149 @@ A flagged fit has unreliable parameter separation.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Sparse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.35</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detectors.html#Sparse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.Sparse" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
 <p>Localize sparse Gaussian peaks and estimate their heights by local fitting.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.kernels.Gaussian">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Gaussian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/kernels.html#Gaussian"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.kernels.Gaussian" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Gaussian standard deviation in samples or time and peak height in signal units.</p>
+<p>Simulation accepts distributions for either parameter. Fitting uses a numeric reference sigma.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>object</em>)</p></li>
+<li><p><strong>amplitude</strong> (<em>object</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.kernels.Gaussian.amplitude">
+<span class="sig-name descname"><span class="pre">amplitude</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#DeepPeak.kernels.Gaussian.amplitude" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.kernels.Gaussian.from_isolated">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_isolated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">signals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/kernels.html#Gaussian.from_isolated"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.kernels.Gaussian.from_isolated" title="Link to this definition">#</a></dt>
+<dd><p>Estimate a reference width from independent isolated positive pulses.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>signals</strong> (<em>array_like</em>)</p></td>
+<td><p>Finite real array (pulses, samples) with one complete pulse and
+baseline on each side per row. Use the same sampling rate for
+calibration and analysis. Each row is normalized independently.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>amplitude</strong> (<em>float</em><em> or </em><em>quantity</em>)</p></td>
+<td><p>Reference height in the target trace units, retained unchanged.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Median fitted standard deviation in samples. Calibration requires
+at least three acceptable fits. The input must be independently
+selected, since an unresolved blend can resemble a single pulse.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian">DeepPeak.kernels.Gaussian</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="DeepPeak.kernels.Gaussian.sigma">
+<span class="sig-name descname"><span class="pre">sigma</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></span><a class="headerlink" href="#DeepPeak.kernels.Gaussian.sigma" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/non_maximum_suppression.html">Non-Maximum Suppression for Gaussian Pulse Detection</a> · <a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a> · <a class="reference internal" href="gallery/neural/classifier_wavenet.html">WaveNet Deconvolver: Reconstructing Clean Pulse Traces</a> · <a class="reference internal" href="gallery/neural/pretrained_weights.html">Train, Save, and Reload Models</a> · <a class="reference internal" href="gallery/neural/train_waveform_denoiser.html">Train WaveNet to recover a clean waveform</a> · <a class="reference internal" href="gallery/neural/wavenet_realistic_training.html">Train WaveNet on Realistic Multi-Pulse Traces</a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.detectors.NeuralDeconvolution">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NeuralDeconvolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unrolled'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Gaussian(sigma=5.0,</span> <span class="pre">amplitude=1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fixed'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detection/inverse.html#NeuralDeconvolution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.NeuralDeconvolution" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Detector</span></code></p>
+<p>Recover a sparse set of positive pulses with a pretrained neural network.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>model</strong> (<em>{&quot;unrolled&quot;</em><em>, </em><em>&quot;unet&quot;</em><em>, </em><em>&quot;set&quot;}</em>)</p></td>
+<td><p>Learned residual iterations, multiscale convolutions or ordered event slots.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>kernel</strong> (<a class="reference internal" href="#DeepPeak.kernels.Gaussian" title="DeepPeak.kernels.Gaussian"><em>DeepPeak.kernels.Gaussian</em></a><em>, </em><em>optional</em>)</p></td>
+<td><p>Nominal pulse sigma in samples or time and reference height in trace
+units. Inputs are scaled to five samples per sigma and unit height.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>threshold</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Minimum proposal score. Defaults to a validation-selected cutoff for
+each network. Scores are not calibrated probabilities.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>refine</strong> (<em>bool</em>)</p></td>
+<td><p>Jointly refit proposed centers and heights with fixed Gaussian width.
+Isolated close pairs are marked ambiguous if one variable-width
+Gaussian has an equal or lower Bayesian information criterion.
+False returns neural estimates directly, without ambiguity checks.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>width_mode</strong> (<em>{&quot;fixed&quot;</em><em>, </em><em>&quot;adaptive&quot;}</em>)</p></td>
+<td><p>Adaptive refinement compares event counts while estimating a shared
+width per isolated group, bounded to 0.5–1.5 times the nominal sigma.
+Requires refinement. Changed counts have undefined neural scores.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>path</strong> (<em>path-like</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Custom numeric archive produced by the training workflow.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Input traces should have a near-zero baseline. The network sees windows
+of 64 normalized samples and blends predictions in overlapping regions.
+Near boundaries and under shape mismatch, validate on reference signals.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.detectors.NeuralDeconvolution.config">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#DeepPeak.detectors.NeuralDeconvolution.config" title="Link to this definition">#</a></dt>
+<dd><p>Return the settings required to reload this detector.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.detectors.NeuralDeconvolution.predict_windows">
+<span class="sig-name descname"><span class="pre">predict_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">signals</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detection/inverse.html#NeuralDeconvolution.predict_windows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.NeuralDeconvolution.predict_windows" title="Link to this definition">#</a></dt>
+<dd><p>Return raw location and parameter channels on normalized input windows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signals</strong> (<em>array_like</em>) – Finite real values of shape (batch, 64) at five samples per sigma.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shape (batch, 64, 4) or (batch, 20, 4) for ordered slots.
+Channels are logit, location, height and width before decoding.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.detectors.NeuralDeconvolution.proposals">
+<span class="sig-name descname"><span class="pre">proposals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/detection/inverse.html#NeuralDeconvolution.proposals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.detectors.NeuralDeconvolution.proposals" title="Link to this definition">#</a></dt>
+<dd><p>Return ordered candidate rows with position, score, height and sigma in native units.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -4332,6 +4486,111 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 </dd></dl>
 
 </section>
+<section id="fpga-streaming-api">
+<h2>FPGA streaming API<a class="headerlink" href="#fpga-streaming-api" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="DeepPeak.fpga.available_models">
+<span class="sig-name descname"><span class="pre">available_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/fpga.html#available_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.fpga.available_models" title="Link to this definition">#</a></dt>
+<dd><p>Return names of bundled FPGA models accepted by Pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[str, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DeepPeak.fpga.Pipeline">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Pipeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unrolled'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-4096</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/fpga.html#Pipeline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.fpga.Pipeline" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Continuous signed 16-bit ADC stream with one result per input clock.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>model</strong> (<em>str</em>)</p></td>
+<td><p>FPGA architecture from available_models(). Defaults to “unrolled”.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>baseline</strong> (<em>int</em>)</p></td>
+<td><p>Frozen ADC pedestal in counts. A unit pulse is 4096 counts.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>spacing</strong> (<em>int</em>)</p></td>
+<td><p>Dilation in ADC ticks, from one to eight. Trained sigma is roughly
+3.5 to 5.7 times this interval. Export a separate core per setting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>threshold</strong> (<em>int</em>)</p></td>
+<td><p>Minimum signed Q12 event logit. Scores are uncalibrated.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>weights</strong> (<em>path-like</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Numeric archive from the quantization-aware training script.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.fpga.Pipeline.export">
+<span class="sig-name descname"><span class="pre">export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/fpga.html#Pipeline.export"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.fpga.Pipeline.export" title="Link to this definition">#</a></dt>
+<dd><p>Write a synthesizable RTL core, constraints, test vectors and testbench.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.fpga.Pipeline.latency">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">latency</span></span><a class="headerlink" href="#DeepPeak.fpga.Pipeline.latency" title="Link to this definition">#</a></dt>
+<dd><p>Rising edges from input capture to aligned output including peak lookahead.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.fpga.Pipeline.resources">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resources</span></span><a class="headerlink" href="#DeepPeak.fpga.Pipeline.resources" title="Link to this definition">#</a></dt>
+<dd><p>Return structural counts before FPGA mapping and constant folding.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.fpga.Pipeline.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">adc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/fpga.html#Pipeline.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.fpga.Pipeline.run" title="Link to this definition">#</a></dt>
+<dd><p>Simulate a reset stream and return clock-aligned integer results.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>adc</strong> (<em>array_like</em>)</p></td>
+<td><p>One signed 16-bit code per tick. No clipping is performed on input.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>valid</strong> (<em>array_like</em><em> of </em><em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>False ticks insert zeros at every aligned stage. Time never pauses.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Integer arrays of length len(adc) + latency including pipeline fill
+and drain. Read outputs only on valid ticks. Offset is in spacing
+intervals, sigma in units of four intervals, height and error in
+units of 4096 counts. These four fields and logit use 12 fractional
+bits. Score is a sigmoid lookup scaled by 65535.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 </section>
 
 
@@ -4407,6 +4666,18 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Prominence"><code class="docutils literal notranslate"><span class="pre">Prominence</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Adaptive"><code class="docutils literal notranslate"><span class="pre">Adaptive</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Sparse"><code class="docutils literal notranslate"><span class="pre">Sparse</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.kernels.Gaussian"><code class="docutils literal notranslate"><span class="pre">Gaussian</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.kernels.Gaussian.amplitude"><code class="docutils literal notranslate"><span class="pre">Gaussian.amplitude</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.kernels.Gaussian.from_isolated"><code class="docutils literal notranslate"><span class="pre">Gaussian.from_isolated()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.kernels.Gaussian.sigma"><code class="docutils literal notranslate"><span class="pre">Gaussian.sigma</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.NeuralDeconvolution"><code class="docutils literal notranslate"><span class="pre">NeuralDeconvolution</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.NeuralDeconvolution.config"><code class="docutils literal notranslate"><span class="pre">NeuralDeconvolution.config</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.NeuralDeconvolution.predict_windows"><code class="docutils literal notranslate"><span class="pre">NeuralDeconvolution.predict_windows()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.NeuralDeconvolution.proposals"><code class="docutils literal notranslate"><span class="pre">NeuralDeconvolution.proposals()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Compact"><code class="docutils literal notranslate"><span class="pre">Compact</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Compact.config"><code class="docutils literal notranslate"><span class="pre">Compact.config</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.detectors.Compact.predict_raw"><code class="docutils literal notranslate"><span class="pre">Compact.predict_raw()</span></code></a></li>
@@ -4758,6 +5029,17 @@ independent noise; larger values produce slowly varying baseline noise.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.CorrelatedGaussianNoise.mean"><code class="docutils literal notranslate"><span class="pre">CorrelatedGaussianNoise.mean</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.CorrelatedGaussianNoise.sample"><code class="docutils literal notranslate"><span class="pre">CorrelatedGaussianNoise.sample()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.CorrelatedGaussianNoise.std"><code class="docutils literal notranslate"><span class="pre">CorrelatedGaussianNoise.std</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fpga-streaming-api">FPGA streaming API</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.fpga.available_models"><code class="docutils literal notranslate"><span class="pre">available_models()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.fpga.Pipeline"><code class="docutils literal notranslate"><span class="pre">Pipeline</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.fpga.Pipeline.export"><code class="docutils literal notranslate"><span class="pre">Pipeline.export()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.fpga.Pipeline.latency"><code class="docutils literal notranslate"><span class="pre">Pipeline.latency</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.fpga.Pipeline.resources"><code class="docutils literal notranslate"><span class="pre">Pipeline.resources</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.fpga.Pipeline.run"><code class="docutils literal notranslate"><span class="pre">Pipeline.run()</span></code></a></li>
 </ul>
 </li>
 </ul>

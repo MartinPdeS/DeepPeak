@@ -11,6 +11,9 @@ scale seen during training.
    :caption: Use a model
 
    compact
+   inverse
+   pulse_width
+   fpga
    model_cards
    model_card
 
