@@ -8,6 +8,8 @@ compares both reconstructions with the clean target. The same save directories
 can later be moved into ``DeepPeak/weights`` for reuse.
 """
 
+# sphinx_gallery_thumbnail_path = '_static/training/pretrained_weights.png'
+
 # %%
 # Imports and reproducibility
 # ---------------------------
@@ -16,11 +18,12 @@ from tempfile import TemporaryDirectory
 
 import matplotlib.pyplot as plt
 import numpy as np
+import tensorflow as tf
 
 from DeepPeak import Gaussian, SignalGenerator, UniformCount
 from DeepPeak.models import TrainingConfig, UNet1D, WaveNet
 
-rng = np.random.default_rng(42)
+tf.keras.utils.set_random_seed(42)
 sequence_length = 256
 
 # %%
@@ -77,8 +80,8 @@ with TemporaryDirectory(prefix="deeppeak-example-weights-") as directory:
     wavenet_path = directory / "wavenet-small"
     unet_path = directory / "unet-small"
 
-    wavenet.fit(inputs, targets, config=training_config)
-    unet.fit(inputs, targets, config=training_config)
+    wavenet.fit(inputs[1:], targets[1:], config=training_config)
+    unet.fit(inputs[1:], targets[1:], config=training_config)
     wavenet.save(wavenet_path)
     unet.save(unet_path)
 
@@ -112,3 +115,11 @@ axis.legend()
 axis.grid(alpha=0.2)
 figure.tight_layout()
 plt.show()
+
+# %%
+# .. only:: training_previews
+#
+#    .. figure:: /_static/training/pretrained_weights.png
+#       :alt: Reloaded WaveNet and U-Net reconstructions on a trace excluded from fitting.
+#
+#       Reloaded WaveNet and U-Net reconstructions on a trace excluded from fitting.

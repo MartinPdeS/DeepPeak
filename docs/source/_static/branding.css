@@ -15,10 +15,10 @@ html[data-theme="dark"] {
     height: auto;
 }
 .mpd-hero .mpd-art {
-    border-radius: 6%;
+    background: transparent;
     filter: none;
 }
-/* Pass the site switcher setting to the embedded SVG on both pages. */
+/* Pass the site switcher setting to the embedded SVG in both themes. */
 html[data-theme="light"] img[src$="hero.svg"] { color-scheme: light; }
 html[data-theme="dark"] img[src$="hero.svg"] { color-scheme: dark; }
 html[data-theme="dark"] .bd-article img[src$="hero.svg"] {

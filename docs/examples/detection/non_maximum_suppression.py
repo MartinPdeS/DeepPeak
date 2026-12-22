@@ -20,14 +20,15 @@ generator = SignalGenerator(sequence_length=SEQUENCE_LENGTH)
 kernel = Gaussian(
     amplitude=(10, 300),  # Amplitude range
     position=(0, SEQUENCE_LENGTH),  # Peak position range
-    width=0.02,
+    width=6.0,
 )
 
 dataset = generator.generate(
     n_samples=6,
     kernel=kernel,
     peak_count=UniformCount(bounds=(3, 3)),
-    noise_std=0,  # Add some noise
+    noise_std=0.3,
+    seed=42,
     categorical_peak_count=False,
 )
 
@@ -37,7 +38,7 @@ dataset.plot(reference_pulse_trace=dataset.clean_signals)
 # %%
 # Configure and run the detector
 peak_locator = NonMaximumSuppression(
-    gaussian_sigma=kernel.width,
+    gaussian_sigma=6.0,
     threshold="auto",
     maximum_number_of_pulses=5,
     kernel_truncation_radius_in_sigmas=5,

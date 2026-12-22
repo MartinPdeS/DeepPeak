@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg", force=True)
 
 from martinpdes_docs import configure
+from sphinx.errors import SphinxError
 
 project = "DeepPeak"
 package = "DeepPeak"
@@ -21,18 +22,36 @@ execution_mode = os.getenv("DEEPPEAK_DOCS_EXECUTE_EXAMPLES", "featured")
 if execution_mode != "1":
     tags.add("training_previews")
 
-featured_examples = r"/(measure_arrivals|compare_triggers|csv_arrivals|overlapping_pulses|data_generation|classical_detection_pipeline|noise_and_pulse_analysis)\.py$"
 
+gallery_sections = ["detection", "generation", "analysis", "inverse", "neural", "fpga"]
 featured = {
-    "gallery/detection/measure_arrivals": {"title": "Read arrival times in microseconds", "difficulty": "Beginner"},
-    "gallery/detection/compare_triggers": {"title": "Handle a drifting baseline", "difficulty": "Beginner"},
-    "gallery/analysis/overlapping_pulses": {"title": "Separate overlapping pulses", "difficulty": "Intermediate"},
-    "gallery/generation/data_generation": {"title": "Generate labelled traces", "difficulty": "Beginner"},
+    "gallery/detection/measure_arrivals": {
+        "title": "Read arrival times in microseconds",
+        "difficulty": "Beginner",
+    },
+    "gallery/detection/compare_triggers": {
+        "title": "Handle a drifting baseline",
+        "difficulty": "Beginner",
+    },
+    "gallery/analysis/overlapping_pulses": {
+        "title": "Separate overlapping pulses",
+        "difficulty": "Intermediate",
+    },
+    "gallery/generation/data_generation": {
+        "title": "Generate labelled traces",
+        "difficulty": "Beginner",
+    },
 }
 examples = {
     **featured,
-    "gallery/neural/train_close_pairs": {"image": "_static/training/train_close_pairs.png", "difficulty": "Advanced"},
-    "gallery/neural/train_waveform_denoiser": {"image": "_static/training/train_waveform_denoiser.png", "difficulty": "Advanced"},
+    "gallery/neural/train_close_pairs": {
+        "image": "_static/training/train_close_pairs.png",
+        "difficulty": "Advanced",
+    },
+    "gallery/neural/train_waveform_denoiser": {
+        "image": "_static/training/train_waveform_denoiser.png",
+        "difficulty": "Advanced",
+    },
 }
 
 globals().update(
@@ -54,17 +73,27 @@ globals().update(
             "image_alt": "Two Gaussian pulses of 1.0 and 0.6 V overlap to form a single maximum.",
             "featured": list(featured),
         },
-        gallery={"index": "examples", "card_width": 234, "examples": examples, "search": True, "filters": True},
+        gallery={
+            "index": "examples",
+            "card_width": 234,
+            "examples": examples,
+            "search": True,
+            "filters": True,
+        },
         logo_text="",
         logo_alt_text="DeepPeak — Peak detection and trace analysis",
         html_theme_options={"logo": {"image_dark": "../images/logo-dark.svg"}},
         favicon="_static/favicon.png",
         prefer_installed_package=True,
         gallery_default_thumb=str(docs_source / "_static" / "icon.png"),
-        gallery_sections=["detection", "generation", "analysis", "neural"],
+        gallery_sections=gallery_sections,
         gallery_options={
             "plot_gallery": execution_mode != "0",
-            "filename_pattern": r".*\.py$" if execution_mode == "1" else featured_examples,
+            "filename_pattern": (
+                r".*\.py$"
+                if execution_mode == "1"
+                else r"[/\\](?!neural[/\\])[^/\\]+[/\\][^/\\]+\.py$"
+            ),
             "capture_repr": (),
         },
         html_css_files=["branding.css"],
@@ -89,6 +118,20 @@ def add_social_preview(app, pagename, templatename, context, doctree):
     )
 
 
+def check_example_plot(app, pagename, templatename, context, doctree):
+    """Fail HTML builds when a gallery script has no rendered plot."""
+    if execution_mode == "0" or not pagename.startswith("gallery/"):
+        return
+    script = (
+        docs_source.parent / "examples" / (pagename.removeprefix("gallery/") + ".py")
+    )
+    if script.is_file() and "<img " not in context["body"]:
+        raise SphinxError(
+            f"{script.name} needs a rendered plot or a saved training preview."
+        )
+
+
 def setup(app):
     """Register metadata for HTML builds."""
     app.connect("html-page-context", add_social_preview)
+    app.connect("html-page-context", check_example_plot)
