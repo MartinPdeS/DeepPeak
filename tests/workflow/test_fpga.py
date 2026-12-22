@@ -61,6 +61,8 @@ def test_stream_export(tmp_path):
     config = json.loads((directory / "config.json").read_text())
     assert config["latency"] == pipeline.latency
     assert config["spacing"] == pipeline.spacing
+    assert isinstance(pipeline.resources["nonzero_products"], int)
+    assert config["nonzero_products"] == sum(int(np.count_nonzero(layer.weights)) for layer in pipeline.layers)
     assert len((directory / "vectors.txt").read_text().splitlines()) == 301 + 3 * (1025 + pipeline.latency)
     for name in ("clock.sdc", "deeppeak.sv", "tb.sv", "event_fifo.sv", "tb_fifo.sv"):
         assert (directory / name).stat().st_size

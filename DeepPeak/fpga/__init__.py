@@ -115,7 +115,7 @@ class Pipeline:
         return dict(
             latency=self.latency,
             lookahead=sum(layer.spacing * (len(layer.weights) // 2) for layer in self.layers) + self.spacing,
-            nonzero_products=sum(np.count_nonzero(layer.weights) for layer in self.layers),
+            nonzero_products=int(sum(np.count_nonzero(layer.weights) for layer in self.layers)),
             delay_bits=16 * (sum(layer.spacing * (len(layer.weights) - 1) * layer.weights.shape[1] for layer in self.layers) + 6 * self.spacing) + 2 * self.spacing,
             accumulator_bound=max(int((np.abs(layer.weights.astype(np.int64)).sum(axis=(0, 1)) * 32768 + abs(layer.bias.astype(np.int64)) + 32).max()) for layer in self.layers),
         )
