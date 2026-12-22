@@ -1,12 +1,19 @@
 Coding examples
 ===============
 
-Choose a topic or search the gallery below. Each example includes a
-downloadable Python script and notebook. For a first measurement, try
-:doc:`reading pulse arrival times <gallery/detection/measure_arrivals>`.
+Start by :doc:`deconvolving the homepage doublet with a pretrained neural
+network <gallery/inverse/apply_neural_deconvolution>`. Then
+:doc:`compare three networks <gallery/inverse/compare_networks>` on the same
+noisy traces. Each example includes a Python script and notebook.
 
 .. grid:: 1 2 3 3
    :gutter: 2
+
+   .. grid-item-card:: Neural deconvolution
+      :link: /gallery/inverse/index
+      :link-type: doc
+
+      Separate overlapping pulses with a pretrained NN and inspect the effect of fitting.
 
    .. grid-item-card:: Peak detection
       :link: /gallery/detection/index
@@ -26,12 +33,6 @@ downloadable Python script and notebook. For a first measurement, try
 
       Read recordings, measure noise and recover heights at known centers.
 
-   .. grid-item-card:: Neural deconvolution
-      :link: /gallery/inverse/index
-      :link-type: doc
-
-      Estimate unknown arrival times, calibrate pulse width and inspect fits.
-
    .. grid-item-card:: Model training
       :link: /gallery/neural/index
       :link-type: doc
@@ -48,9 +49,9 @@ downloadable Python script and notebook. For a first measurement, try
    :hidden:
    :maxdepth: 2
 
+   /gallery/inverse/index
    /gallery/detection/index
    /gallery/generation/index
    /gallery/analysis/index
-   /gallery/inverse/index
    /gallery/neural/index
    /gallery/fpga/index

@@ -1,10 +1,10 @@
 DeepPeak
 ========
 
-The two Gaussian pulses in the illustration are eight samples apart. Each
-has a standard deviation of six samples. Their sum has one maximum.
-:doc:`Recover both amplitudes <gallery/analysis/overlapping_pulses>` using
-the known pulse centers and width.
+The two pulses above are eight samples apart. Their sum has one maximum.
+:doc:`Run the pretrained network <gallery/inverse/apply_neural_deconvolution>`
+to recover both events without supplying their centers. If you already
+know the centers, :doc:`solve for their heights directly <gallery/analysis/overlapping_pulses>`.
 
 What are you working with?
 --------------------------

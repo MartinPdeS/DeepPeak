@@ -1,7 +1,9 @@
 Neural models
 =============
 
-Start with a classical detector on the same traces. A neural locator can
+Start with :doc:`pretrained neural deconvolution <gallery/inverse/apply_neural_deconvolution>`
+or :doc:`compare three networks <gallery/inverse/compare_networks>`.
+A neural locator can
 propose several events where the measured signal has a single maximum.
 Its performance depends on pulse width in samples, noise and the amplitude
 scale seen during training.
@@ -10,8 +12,8 @@ scale seen during training.
    :maxdepth: 1
    :caption: Use a model
 
-   compact
    inverse
+   compact
    pulse_width
    fpga
    model_cards

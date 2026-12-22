@@ -23,8 +23,31 @@ if execution_mode != "1":
     tags.add("training_previews")
 
 
-gallery_sections = ["detection", "generation", "analysis", "inverse", "neural", "fpga"]
+gallery_sections = ["inverse", "detection", "generation", "analysis", "neural", "fpga"]
 featured = {
+    "gallery/inverse/apply_neural_deconvolution": {
+        "title": "Deconvolve two pulses with a pretrained NN",
+        "difficulty": "Beginner",
+        "tags": ["NN", "neural network", "deconvolution", "unrolled", "doublet"],
+    },
+    "gallery/inverse/recover_doublet": {
+        "title": "Refine neural predictions with a Gaussian fit",
+        "difficulty": "Intermediate",
+        "tags": ["NN", "neural network", "deconvolution", "refinement"],
+    },
+    "gallery/inverse/compare_networks": {
+        "title": "Compare three neural deconvolution models",
+        "difficulty": "Intermediate",
+        "tags": ["NN", "neural network", "U-Net", "unrolled", "set"],
+    },
+    "gallery/fpga/stream_timing": {
+        "title": "Measure latency for a streaming neural network",
+        "difficulty": "Advanced",
+        "tags": ["NN", "FPGA", "unrolled"],
+    },
+}
+examples = {
+    **featured,
     "gallery/detection/measure_arrivals": {
         "title": "Read arrival times in microseconds",
         "difficulty": "Beginner",
@@ -34,16 +57,13 @@ featured = {
         "difficulty": "Beginner",
     },
     "gallery/analysis/overlapping_pulses": {
-        "title": "Separate overlapping pulses",
+        "title": "Recover heights at known centers",
         "difficulty": "Intermediate",
     },
     "gallery/generation/data_generation": {
         "title": "Generate labelled traces",
         "difficulty": "Beginner",
     },
-}
-examples = {
-    **featured,
     "gallery/neural/train_close_pairs": {
         "image": "_static/training/train_close_pairs.png",
         "difficulty": "Advanced",
@@ -65,9 +85,12 @@ globals().update(
         docs_root=docs_source,
         profile="scientific-gallery",
         homepage={
-            "eyebrow": "Signal analysis in Python",
-            "description": "Locate pulses in noisy recordings, estimate their individual amplitudes and test how close two events can be before they merge.",
-            "links": {"Get started": "getting_started", "Explore examples": "examples"},
+            "eyebrow": "Neural deconvolution in Python",
+            "description": "Recover individual pulses from a single measured peak. Use a pretrained neural network to estimate when each pulse arrived and how large it was.",
+            "links": {
+                "Try neural deconvolution": "gallery/inverse/apply_neural_deconvolution",
+                "Explore examples": "examples",
+            },
             "install": "pip install DeepPeak",
             "image": "_static/hero.svg",
             "image_alt": "Two Gaussian pulses of 1.0 and 0.6 V overlap to form a single maximum.",

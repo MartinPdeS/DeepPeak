@@ -1,6 +1,11 @@
 Neural deconvolution
 ====================
 
+Try :doc:`direct neural inference <gallery/inverse/apply_neural_deconvolution>`,
+:doc:`neural inference with fitting <gallery/inverse/recover_doublet>` or
+:doc:`a comparison of the three networks <gallery/inverse/compare_networks>`.
+All three examples use the pretrained weights included in DeepPeak.
+
 When one measured maximum may contain several events, start with an
 isolated reference pulse. Estimate its Gaussian standard deviation in
 samples or time and its typical height. The experimental unrolled model

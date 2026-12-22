@@ -1,22 +1,37 @@
 Get started
 ===========
 
-DeepPeak works with one-dimensional traces. This first measurement finds
-two peaks, converts their sample indices to time and reads the voltage at
-each index. It runs without a neural model.
+Start with two overlapping pulses. A pretrained neural network estimates
+their arrival times and heights. For separated peaks, the second example
+uses a prominence threshold.
 
 Install DeepPeak
 ----------------
 
-Use Python 3.10 or later. The experimental API in this example requires
-DeepPeak 0.7.0 or later.
+Use Python 3.10 or later. Both examples run on a CPU with the base package.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.7.0"
+   python -m pip install "DeepPeak>=0.9.1"
 
-For pretrained detectors and training, use
-``python -m pip install "DeepPeak[ml]>=0.7.0"``.
+To train your own networks, install ``DeepPeak[ml]``.
+
+Deconvolve a peak with a neural network
+---------------------------------------
+
+The simulated trace contains a 1 V pulse at 20 µs and a 0.6 V pulse at
+24 µs. Their sum has one maximum. The detector receives a nominal width
+and reference voltage. It estimates the number of pulses from the signal.
+
+.. literalinclude:: ../examples/inverse/apply_neural_deconvolution.py
+   :language: python
+   :start-at: import numpy
+   :end-at: print("NN amplitudes
+
+With ``refine=False`` the network estimates arrivals near 19.88 and
+24.03 µs and heights of about 0.90 and 0.54 V. :doc:`Plot the recovered
+components <gallery/inverse/apply_neural_deconvolution>` or
+:doc:`try the optional fit <gallery/inverse/recover_doublet>`.
 
 Measure two arrival times
 -------------------------

@@ -1,9 +1,10 @@
 """
-Recover two arrivals under one maximum
-=======================================
+Refine neural predictions with a Gaussian fit
+=============================================
 
-Estimate both centers and heights from a noisy trace. Only the pulse
-width and amplitude scale are supplied to the neural detector.
+The unrolled neural network proposes events. A joint Gaussian fit then
+adjusts their centers and heights. Compare the estimates on the same
+noisy trace before and after the fit.
 """
 
 import matplotlib.pyplot as plt
@@ -20,7 +21,20 @@ voltage_mv = shapes @ heights_mv + np.random.default_rng(42).normal(
 )
 trace = dp.Trace(signal=voltage_mv * ureg.mV, sampling_rate=2 * ureg.MHz)
 kernel = dp.kernels.Gaussian(sigma=2.5 * ureg.us, amplitude=150 * ureg.mV)
-events = trace.detect(dp.detectors.NeuralDeconvolution(model="unrolled", kernel=kernel))
+proposals = trace.detect(
+    dp.detectors.NeuralDeconvolution(model="unrolled", kernel=kernel, refine=False)
+)
+print("NN arrival times (µs)", proposals.times.m_as("us").round(2))
+print("NN heights (mV)", proposals.amplitudes.m_as("mV").round(1))
+
+# %%
+# Refine the proposals
+# --------------------
+# Fixed-width refinement keeps the proposed count. A missing event cannot
+# be added by this step.
+events = trace.detect(
+    dp.detectors.NeuralDeconvolution(model="unrolled", kernel=kernel, refine=True)
+)
 print("Arrival times (µs)", events.times.m_as("us").round(2))
 print("Heights (mV)", events.amplitudes.m_as("mV").round(1))
 print("Ambiguous events", events.ambiguous)
@@ -32,6 +46,15 @@ print("Ambiguous events", events.ambiguous)
 # fitted heights, which can be much smaller than the measured sum.
 figure, axis = plt.subplots(figsize=(7, 3.6), layout="constrained")
 axis.plot(samples / 2, voltage_mv, color="0.6", label="Measured sum")
+axis.scatter(
+    proposals.times.m_as("us"),
+    proposals.amplitudes.m_as("mV"),
+    facecolors="none",
+    edgecolors="#563aae",
+    s=95,
+    label="NN alone",
+    zorder=4,
+)
 for index, (position, height, width) in enumerate(
     zip(events.positions, events.amplitudes.m_as("mV"), events.widths)
 ):
