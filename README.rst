@@ -13,55 +13,72 @@ DeepPeak
 
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-DeepPeak finds pulses in noisy one-dimensional signals and estimates when
-they arrived and how large they were. Start with a prominence threshold,
-fit overlapping pulses, or compare detectors on simulated traces with
-known event times and amplitudes.
+DeepPeak sharpens overlapping pulses in one-dimensional signals. Three
+pretrained neural networks return one amplitude per sample. Inspect their
+output, measure individual events, or export the same integer computation
+as fixed-latency SystemVerilog. The base install works without TensorFlow.
 
 `Documentation <https://martinpdes.github.io/DeepPeak/>`__ · `Examples <https://martinpdes.github.io/DeepPeak/docs/latest/examples.html>`__ · `Benchmarks <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__
 
 |mps-docs| |mps-python|
 
-.. figure:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/overlap-comparison.svg
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/DeepPeak/HEAD/docs/images/conditioned.svg
 
-   Six Gaussian pulses are 11 samples apart. On this simulated trace the
-   classical detector finds one peak. The neural locator proposes six centers,
-   and a joint fit uses the known width to estimate their heights.
+   Fifteen simulated pulses in 200 µs. Purple shows the direct CNN output
+   and dashed orange the desired waveform. The highlighted pair merges in
+   all three networks despite a small reconvolution residual.
 
 
-Measure arrival times in microseconds
--------------------------------------
+Sharpen a noisy doublet
+-----------------------
 
-The example uses the experimental API introduced in 0.7.0. At 2 MHz, each
-sample spans 0.5 µs. Both peaks exceed 50 mV of local prominence.
+The experimental waveform API is available from DeepPeak 0.10.0.
+At 2 MHz, a 2.5 µs Gaussian standard deviation spans five samples.
+The target preserves isolated pulse heights and reduces width to 30%.
 
 .. code-block:: python
 
+   import matplotlib.pyplot as plt
    import numpy as np
    import DeepPeak as dp
    from TypedUnit import ureg
 
-   samples = np.array([0, 20, 140, 10, 0, 80, 0]) * ureg.mV
-   trace = dp.Trace(signal=samples, sampling_rate=2 * ureg.MHz)
-   detector = dp.detectors.Prominence(prominence=50 * ureg.mV)
-   events = trace.detect(detector)
+   samples = np.arange(128)
+   pulses = np.exp(-0.5 * ((samples[:, None] - [54, 62]) / 5)**2)
+   signal = pulses @ [150, 100] + np.random.default_rng(42).normal(0, 3, 128)
+   trace = dp.Trace(signal=signal * ureg.mV, sampling_rate=2 * ureg.MHz)
 
-   print(events.times.m_as("us"))             # [1.  2.5]
-   print(events.observed_values.m_as("mV"))  # [140.  80.]
+   model = dp.models.Waveform(sigma=2.5 * ureg.us, amplitude=150 * ureg.mV)
+   result = model.deconvolve(trace)
+   print(result.deconvolved.m_as("mV"))
+   result.plot(show_uncertainty=True)
+   plt.show()
 
-`View the example source <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/docs/snippets/detect.py>`__.
+`View the example source <https://github.com/MartinPdeS/DeepPeak/blob/HEAD/docs/snippets/waveform.py>`__.
 
 Installation
 ------------
 
-Use Python 3.10 or later. The example above requires DeepPeak 0.7.0 or later.
+Use Python 3.10 or later.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.8.0"
+   python -m pip install "DeepPeak>=0.10.0"
 
-For Keras detectors and training, use ``python -m pip install "DeepPeak[ml]>=0.8.0"``.
-Classical detection and fitting work without TensorFlow.
+For training, use ``python -m pip install "DeepPeak[ml]>=0.10.0"``.
+
+Choose a waveform model
+-----------------------
+
+* **Waveform** — Start here for a calibrated Gaussian width of four to six samples.
+* **WaveformTiny** — Use fewer products and a 61-clock streaming delay.
+* **WaveformXL** — Compare a larger network on the same measurement.
+* **Sparse** — Compare against an offline sparse locator with local fitting.
+
+``result.deconvolved`` gives the waveform. Use ``result.events`` to extract
+maxima, or ``result.residual`` to check the Gaussian forward model.
+See the `resolution study <https://martinpdes.github.io/DeepPeak/docs/latest/conditioned.html>`__
+before interpreting close pairs. Accuracy figures come from simulation.
 
 Choose a workflow
 -----------------

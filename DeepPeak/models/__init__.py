@@ -9,6 +9,10 @@ from typing import Any
 
 
 __all__ = [
+    "Sparse",
+    "WaveformXL",
+    "WaveformTiny",
+    "Waveform",
     "DeepPeakNet",
     "BinaryIoU",
     "DenseNet",
@@ -29,6 +33,10 @@ __all__ = [
 
 
 _EXPORTS = {
+    "Sparse": ("..waveforms", "Sparse"),
+    "WaveformXL": ("..waveforms", "WaveformXL"),
+    "WaveformTiny": ("..waveforms", "WaveformTiny"),
+    "Waveform": ("..waveforms", "Waveform"),
     "DeepPeakNet": ("..multitask", "DeepPeakNet"),
     "BinaryIoU": ("metrics", "BinaryIoU"),
     "DenseNet": ("dense", "DenseNet"),

@@ -1,6 +1,9 @@
 Scientific benchmarks
 =====================
 
+For the three CNNs, see the :doc:`waveform resolution study <conditioned>`
+and :doc:`original network comparison <waveform>`.
+
 DeepPeak includes a deterministic benchmark covering increasing pulse overlap,
 noise, baseline drift, and pulse-shape domain shift. Each trace retains exact
 peak locations and amplitudes. Evaluation uses one-to-one Hungarian matching

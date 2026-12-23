@@ -5,10 +5,66 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 import numpy as np
+from scipy.interpolate import CubicSpline
+from scipy.ndimage import gaussian_filter1d
 from scipy.special import expit
+from TypedUnit import ureg
+from ..core.acquisition import magnitude
 
 
-_MODELS = {"unrolled": "stream.npz"}
+_CHANNELS = {"tiny": 5, "standard": 10, "xl": 16}
+_MODELS = {"unrolled": "stream.npz", "waveform": "waveform.npz", **{name: f"{name}.npz" for name in _CHANNELS}}
+
+
+def deconvolve_waveform(*, trace, amplitude, sigma=5):
+    """Sharpen a voltage trace using a pretrained fixed-point CNN.
+
+    Parameters
+    ----------
+    trace : DeepPeak.Trace
+        Baseline-corrected positive Gaussian pulses with a common width.
+    amplitude : scalar or quantity
+        Positive reference pulse height in trace storage units or a compatible
+        quantity. One reference height maps to 4096 signed ADC counts.
+
+    sigma : float or quantity, optional
+        Measured input standard deviation in samples or time. Defaults to
+        five samples, the native FPGA scale. Other widths (3 to 40 samples)
+        use offline interpolation to and from the native grid.
+
+    Returns
+    -------
+    ndarray or quantity
+        One nonnegative amplitude per sample in the input storage unit, with
+        core delay removed. The target sigma is
+        0.3 times the input sigma. Training targets preserve isolated peak
+        height. Integrated area changes. Edge estimates within roughly five
+        input sigmas can be biased.
+    """
+
+    unit = trace.metadata.get("signal_unit")
+    scale = magnitude(amplitude, unit=unit)
+    if scale <= 0:
+        raise ValueError("Reference amplitude must be positive.")
+    width = trace.samples(sigma)
+    if not 3 <= width <= 40:
+        raise ValueError("Expected Gaussian sigma from 3 to 40 samples.")
+    step = width / 5
+    values = trace.signal
+    if step != 1 and len(values) > 1:
+        samples = np.arange(len(values))
+        grid = np.arange(int(np.ceil((len(values) - 1) / step)) + 1) * step
+        if step > 1:
+            values = gaussian_filter1d(values, 0.45 * np.sqrt(step**2 - 1), mode="constant")
+        values = CubicSpline(samples, values)(np.minimum(grid, samples[-1]))
+    adc = np.floor(values / scale * 4096 + 0.5)
+    if not np.all(np.isfinite(adc)) or np.any((adc < -32768) | (adc > 32767)):
+        raise ValueError("Signal exceeds the signed ADC range at this reference amplitude.")
+    core = Pipeline(model="waveform")
+    result = core.run(adc=adc.astype(np.int16))["waveform"][core.latency :] * (scale / 4096)
+    if step != 1 and len(values) > 1:
+        result = np.maximum(0, CubicSpline(grid, result)(samples))
+    return result * ureg.Unit(unit) if unit else result
 
 
 def available_models() -> tuple[str, ...]:
@@ -36,15 +92,33 @@ class Layer:
         return self.spacing * (len(self.weights) // 2) + 2 + self.fan_in.bit_length()
 
 
+class DisconnectedLayer(ValueError):
+    """Pruning removed all input weights from a convolution."""
+
+
 class Pipeline:
     """Continuous signed 16-bit ADC stream with one result per input clock.
 
     Parameters
     ----------
     model : str
-        FPGA architecture from available_models(). Defaults to "unrolled".
+        Use "unrolled" for events or "waveform", "tiny", "standard" or "xl" for a sharpened
+        sample stream. Only the event model accepts spacing and threshold.
     baseline : int
         Frozen ADC pedestal in counts. A unit pulse is 4096 counts.
+    sigma : float, optional
+        Width in samples for tiny, standard and xl, quantized to 1/256.
+    weight_bits : int
+        Effective signed precision in the Q6 datapath, 4 to 8.
+    noise_ratio : float, optional
+        White noise RMS divided by reference height (0.002 to 0.07).
+        Fold bias corrections into the exported network for bundled weights.
+    drop_channels : int
+        Remove low-norm hidden channels per layer. Requires revalidation.
+    prune : int
+        Suppress coefficients with absolute Q6 code at or below this cutoff.
+    clock_frequency : float or quantity
+        Requested clock frequency in Hz, subject to static timing analysis.
     spacing : int
         Dilation in ADC ticks, from one to eight. Trained sigma is roughly
         3.5 to 5.7 times this interval. Export a separate core per setting.
@@ -54,32 +128,100 @@ class Pipeline:
         Numeric archive from the quantization-aware training script.
     """
 
-    def __init__(self, *, model="unrolled", baseline=0, spacing=6, threshold=-4096, weights=None):
+    def __init__(self, *, model="unrolled", baseline=0, spacing=None, threshold=None, weights=None, sigma=None, clock_frequency=125e6, weight_bits=8, prune=0, drop_channels=0, noise_ratio=None):
         if not isinstance(model, str) or model not in _MODELS:
             raise ValueError(f"Unknown FPGA model {model!r}. Available models: {', '.join(available_models())}")
+        self.clock_frequency = magnitude(clock_frequency, unit="Hz")
+        if self.clock_frequency <= 0:
+            raise ValueError("Clock frequency must be positive.")
+        if model not in _CHANNELS and (sigma is not None or weight_bits != 8 or prune or drop_channels):
+            raise ValueError("Width and precision options require tiny, standard or xl.")
+        self.noise_ratio = None
+        self.noise_sha256 = None
+        if noise_ratio is not None:
+            self.noise_ratio = magnitude(noise_ratio, unit=None)
+            if weights is not None or model not in _CHANNELS or not 0.002 <= self.noise_ratio <= 0.07:
+                raise ValueError("Noise ratio requires bundled conditioned weights and RMS/reference in [0.002, 0.07].")
+        self.sigma = None
+        if model in _CHANNELS:
+            width = 5 if sigma is None else magnitude(sigma, unit=None)
+            if not 4 <= width <= 6:
+                raise ValueError("Conditioned models support sigma 4 to 6 samples.")
+            self.sigma = int(np.floor(width * 256 + 0.5)) / 256
+        if not isinstance(weight_bits, int) or not 4 <= weight_bits <= 8 or not isinstance(prune, int) or not 0 <= prune < 128:
+            raise ValueError("Choose 4–8 coefficient bits and a pruning cutoff in [0,127].")
+        if not isinstance(drop_channels, int) or not 0 <= drop_channels < _CHANNELS.get(model, 1):
+            raise ValueError("Keep at least one hidden channel per layer.")
+        self.drop_channels = drop_channels
+        self.weight_bits = weight_bits
+        self.prune = prune
         self.model = model
+        waveform = model != "unrolled"
+        if waveform and (spacing is not None or threshold is not None):
+            raise ValueError("The waveform model has fixed taps and no event threshold.")
+        spacing = 6 if spacing is None else spacing
+        threshold = -4096 if threshold is None else threshold
         for value in (baseline, spacing, threshold):
             if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
                 raise TypeError("Integer pedestal, spacing and threshold required.")
         if not -32768 <= baseline <= 32767 or not -32768 <= threshold <= 32767 or not 1 <= spacing <= 8:
             raise ValueError("Expected signed 16-bit codes and spacing from one to eight.")
         self.baseline = int(baseline)
-        self.spacing = int(spacing)
-        self.threshold = int(threshold)
+        self.spacing = None if waveform else int(spacing)
+        self._radius = 0 if waveform else int(spacing)
+        self.threshold = None if waveform else int(threshold)
         path = Path(weights) if weights is not None else Path(__file__).parents[1] / "weights" / _MODELS[model]
         self.weights_path = path
         contents = path.read_bytes()
         self.weights_sha256 = sha256(contents).hexdigest()
+        count = 6 if waveform else 5
         with np.load(BytesIO(contents), allow_pickle=False) as archive:
-            weights = [archive[f"w{i}"] for i in range(5)]
-            biases = [archive[f"b{i}"] for i in range(5)]
-        self.parameter_count = sum(array.size for array in weights + biases)
-        channels = len(biases[2])
-        if channels not in (6, 12):
-            raise ValueError("Unsupported channel count.")
-        for weight, bias, shape in zip(weights, biases, [(7, 1, 1), (5, 1, 1), (3, 3, channels), (3, channels, channels), (1, channels, 5)]):
+            weights = [archive[f"w{i}"] for i in range(count)]
+            biases = [archive[f"b{i}"] for i in range(count)]
+            self.slopes = [archive[f"s{i}"] for i in range(count)] if model in _CHANNELS else []
+        self.parameter_count = sum(array.size for array in weights + biases + self.slopes)
+        if waveform:
+            channels = _CHANNELS.get(model, 10)
+            shapes = [(13, 1, channels), (5, channels, channels), *[(3, channels, channels)] * 3, (5, channels, 1)]
+        else:
+            channels = len(biases[2])
+            if channels not in (6, 12):
+                raise ValueError("Unsupported channel count.")
+            shapes = [(7, 1, 1), (5, 1, 1), (3, 3, channels), (3, channels, channels), (1, channels, 5)]
+        for weight, bias, shape in zip(weights, biases, shapes):
             if weight.dtype != np.int8 or weight.shape != shape or bias.dtype != np.int32 or bias.shape != (shape[-1],) or np.any(abs(bias.astype(np.int64)) > 2097152):
                 raise ValueError("Invalid weight archive.")
+        if waveform:
+            for i, slope in enumerate(self.slopes):
+                if slope.shape != biases[i].shape or slope.dtype != np.int32 or np.any(abs(slope.astype(np.int64)) > 2097152):
+                    raise ValueError("Invalid width coefficients.")
+                biases[i] = biases[i] + np.floor(slope * (self.sigma - 5) + 0.5).astype(np.int64)
+                step = 1 << (8 - weight_bits)
+                reduced = np.clip(np.floor(weights[i] / step + 0.5) * step, -128, 128 - step)
+                weights[i] = np.where(abs(reduced) <= prune, 0, reduced).astype(np.int8)
+            if self.noise_ratio is not None:
+                correction = (path.parent / "noise.npz").read_bytes()
+                self.noise_sha256 = sha256(correction).hexdigest()
+                with np.load(BytesIO(correction), allow_pickle=False) as noise:
+                    for i, bias in enumerate(biases):
+                        bias += np.floor((self.noise_ratio / 0.035 - 1) * noise[f"{model}{i}"] + 0.5).astype(np.int64)
+            if drop_channels:
+                # Remove entire filter maps and their downstream tap columns.
+                for i in range(len(weights) - 1):
+                    norm = np.linalg.norm(weights[i].astype(float), axis=(0, 1))
+                    outgoing = np.linalg.norm(weights[i + 1].astype(float), axis=(0, 2))
+                    keep = np.sort(np.argsort(norm * outgoing)[drop_channels:])
+                    weights[i] = weights[i][:, :, keep]
+                    biases[i] = biases[i][keep]
+                    self.slopes[i] = self.slopes[i][keep]
+                    weights[i + 1] = weights[i + 1][:, keep, :]
+                self.parameter_count = sum(array.size for array in weights + biases + self.slopes)
+            if self.slopes and any(not weight.any() for weight in weights):
+                raise DisconnectedLayer("Pruning disconnected a layer.")
+            # Fold pedestal subtraction into each first-layer dot product.
+            biases[0] = biases[0] - self.baseline * weights[0].sum(axis=(0, 1), dtype=np.int64)
+            self.layers = [Layer(weight, bias, dilation, (True,) * len(bias)) for weight, bias, dilation in zip(weights, biases, (1, 2, 4, 5, 2, 1))]
+            return
         # The nine-tap low-pass FIR preserves the full sample rate.
         smoothing = np.array([4, 8, 8, 8, 8, 8, 8, 8, 4] if spacing > 1 else [64], np.int8)
         first = np.zeros((7, 1, 2), np.int8)
@@ -102,23 +244,70 @@ class Pipeline:
 
     def __repr__(self):
         """Summarize the selected model, arithmetic and clock contract."""
-        return f"FPGA Pipeline(model={self.model!r}, weights={self.weights_path.name!r}, parameters={self.parameter_count}, weights_dtype=INT8, activations=INT16, spacing={self.spacing} samples, latency={self.latency} clocks, throughput=1 sample/clock)"
+        spacing = "" if self.spacing is None else f"spacing={self.spacing} samples, "
+        return f"FPGA Pipeline(model={self.model!r}, weights={self.weights_path.name!r}, parameters={self.parameter_count}, weights_dtype=INT8, activations=INT16, {spacing}latency={self.latency} clocks, throughput=1 sample/clock)"
 
     @property
     def latency(self):
         """Rising edges from input capture to aligned output including peak lookahead."""
-        return sum(layer.cycles for layer in self.layers) + self.spacing
+        return sum(layer.cycles for layer in self.layers) + self._radius
 
     @property
     def resources(self):
         """Return structural counts before FPGA mapping and constant folding."""
         return dict(
             latency=self.latency,
-            lookahead=sum(layer.spacing * (len(layer.weights) // 2) for layer in self.layers) + self.spacing,
+            lookahead=sum(layer.spacing * (len(layer.weights) // 2) for layer in self.layers) + self._radius,
             nonzero_products=int(sum(np.count_nonzero(layer.weights) for layer in self.layers)),
-            delay_bits=16 * (sum(layer.spacing * (len(layer.weights) - 1) * layer.weights.shape[1] for layer in self.layers) + 6 * self.spacing) + 2 * self.spacing,
+            delay_bits=16 * (sum(layer.spacing * (len(layer.weights) - 1) * layer.weights.shape[1] for layer in self.layers) + 6 * self._radius) + 2 * self._radius,
             accumulator_bound=max(int((np.abs(layer.weights.astype(np.int64)).sum(axis=(0, 1)) * 32768 + abs(layer.bias.astype(np.int64)) + 32).max()) for layer in self.layers),
         )
+
+    def report(self):
+        """Return structural counts and nominal timing before placement and routing."""
+        return dict(
+            model=self.model,
+            sigma=self.sigma,
+            parameters=self.parameter_count,
+            weight_bits=self.weight_bits,
+            prune=self.prune,
+            drop_channels=self.drop_channels,
+            noise_ratio=self.noise_ratio,
+            noise_sha256=self.noise_sha256,
+            clock_hz=self.clock_frequency,
+            latency_ns=self.latency * 1e9 / self.clock_frequency,
+            samples_per_clock=1,
+            **self.resources,
+        )
+
+    def compare_arithmetic(self, *, adc):
+        """Compare integer rounding and saturation against floating activations.
+
+        Parameters
+        ----------
+        adc : array_like
+            Signed 16-bit samples with the configured pedestal.
+
+        Returns
+        -------
+        dict
+            Aligned floating and integer predictions plus RMS and maximum
+            absolute discrepancy in counts. Both use the same stored weights.
+        """
+        if self.model == "unrolled":
+            raise ValueError("Arithmetic comparison requires a waveform model.")
+        reference = self.run(adc=adc)["waveform"][self.latency :]
+        signal = np.asarray(adc, float)[:, None]
+        for i, layer in enumerate(self.layers):
+            radius = layer.spacing * (len(layer.weights) // 2)
+            padded = np.pad(signal, ((radius, radius), (0, 0)), constant_values=self.baseline if i == 0 else 0)
+            accum = np.broadcast_to(layer.bias, (len(signal), len(layer.bias))).astype(float)
+            for tap, matrix in enumerate(layer.weights):
+                start = tap * layer.spacing
+                accum += padded[start : start + len(signal)] @ matrix
+            signal = np.maximum(0, accum / 64)
+        error = signal[:, 0] - reference
+        return dict(floating=signal[:, 0], integer=reference, rmse=float(np.sqrt(np.mean(error**2))), max_error=float(abs(error).max()))
 
     def run(self, *, adc, valid=None):
         """Simulate a reset stream and return clock-aligned integer results.
@@ -134,7 +323,9 @@ class Pipeline:
         -------
         dict
             Integer arrays of length len(adc) + latency including pipeline fill
-            and drain. Read outputs only on valid ticks. Offset is in spacing
+            and drain. Read outputs only on valid ticks. The waveform model
+            returns valid, index and waveform (counts above the pedestal).
+            For the event model, offset is in spacing
             intervals, sigma in units of four intervals, height and error in
             units of 4096 counts. These four fields and logit use 12 fractional
             bits. Score is a sigmoid lookup scaled by 65535.
@@ -155,6 +346,9 @@ class Pipeline:
                 accum += padded[start : start + len(adc)] @ matrix.astype(np.int64)
             signal = np.clip((accum + layer.bias + 32) >> 6, np.where(layer.rectified, 0, -32768), 32767)
             signal[~valid] = 0
+        if self.model != "unrolled":
+            output = dict(valid=valid, index=np.arange(len(adc), dtype=np.uint32), waveform=signal[:, 0])
+            return {key: np.pad(values, (self.latency, 0)) for key, values in output.items()}
         logit, height, offset, sigma, error = signal.T
         padded = np.pad(np.where(valid, logit, -32769), self.spacing, constant_values=-32769)
         window = np.lib.stride_tricks.sliding_window_view(padded, 2 * self.spacing + 1)

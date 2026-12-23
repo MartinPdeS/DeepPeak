@@ -130,7 +130,7 @@ class Dataset:
 
 
 class Simulator:
-    """Simulate positive Gaussian events on a uniform grid in volts and seconds."""
+    """Simulate positive pulse events on a uniform grid in volts and seconds."""
 
     def __init__(self, *, sampling_rate, duration, seed=42):
         self.rate = magnitude(sampling_rate, unit="Hz")
@@ -180,9 +180,17 @@ class Simulator:
                         raise ValueError("Positive finite heights and widths required.")
                     parameters.append(draws)
                 for center, height, width in zip(times * self.rate, parameters[0], parameters[1] * self.rate):
-                    left = max(0, int(center - 7 * width))
-                    right = min(self.length, int(center + 7 * width) + 1)
-                    clean[row, left:right] += height * np.exp(-0.5 * ((np.arange(left, right) - center) / width) ** 2)
+                    kernel = population.kernel
+                    extent = 7
+                    if hasattr(kernel, "evaluate"):
+                        extent = 64
+                        if hasattr(kernel, "response"):
+                            extent = len(kernel.response) / kernel.samples_per_sigma
+                    left = max(0, int(center - extent * width))
+                    right = min(self.length, int(center + extent * width) + 1)
+                    offset = (np.arange(left, right) - center) / width
+                    response = kernel.evaluate(offset=offset) if hasattr(kernel, "evaluate") else np.exp(-0.5 * offset**2)
+                    clean[row, left:right] += height * response
                     labels[row, round(center)] += 1
                     components.append((center, height, width, population.name))
             components.sort()
@@ -211,3 +219,45 @@ class Simulator:
             events=events,
             metadata={"seed": seed, "signal_unit": "volt"},
         )
+
+
+@dataclass(frozen=True, kw_only=True)
+class ADC:
+    """Uniform quantizer with bit depth and clipping bounds in volts."""
+
+    bits: int
+    voltage_range: tuple = (-1.0, 1.0)
+
+
+@dataclass(frozen=True, kw_only=True)
+class Simulation:
+    """Single-population acquisition recipe in physical units.
+
+    Parameters
+    ----------
+    sampling_rate, duration : scalar or quantity
+        Samples per second and record length in seconds.
+    pulse, events : object
+        Pulse kernel and arrival process. Heights in volts and widths in seconds.
+    noise : sequence
+        Noise and electronics applied in order before quantization.
+    adc : ADC, optional
+        ADC bit depth and voltage limits.
+    seed : int
+        Seed used for independent acquisition IDs and reproducible draws.
+    """
+
+    sampling_rate: object
+    duration: object
+    pulse: object
+    events: object
+    noise: tuple = ()
+    adc: ADC | None = None
+    seed: int = 42
+
+    def generate(self, *, size):
+        """Return a Dataset of size independent recordings with individual event truth."""
+        instrument = Instrument(noise=self.noise, bit_depth=self.adc.bits if self.adc else None, voltage_range=self.adc.voltage_range if self.adc else None)
+        simulator = Simulator(sampling_rate=self.sampling_rate, duration=self.duration, seed=self.seed)
+        population = Population(name="signal", arrival=self.events, kernel=self.pulse)
+        return simulator.generate(n_traces=size, populations=[population], instrument=instrument)

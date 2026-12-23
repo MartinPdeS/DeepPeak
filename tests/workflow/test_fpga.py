@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import numpy as np
 import pytest
+from TypedUnit import ureg
 import DeepPeak as dp
 
 
@@ -69,17 +70,17 @@ def test_stream_export(tmp_path):
 
 
 @pytest.mark.skipif(not shutil.which("verilator"), reason="requires Verilator")
-@pytest.mark.parametrize("top,source", [("tb", "deeppeak"), ("tb_fifo", "event_fifo")])
-def test_stream_rtl(tmp_path, top, source):
+@pytest.mark.parametrize("top,source,model", [("tb", "deeppeak", "unrolled"), ("tb_fifo", "event_fifo", "unrolled"), ("tb", "deeppeak", "waveform"), ("tb_axis", "deeppeak_axis", "tiny"), ("tb_axis", "deeppeak_axis", "standard")])
+def test_stream_rtl(tmp_path, top, source, model):
     """Check valid words bit for bit or verify queue overflow and ordering."""
-    dp.fpga.Pipeline().export(directory=tmp_path)
+    dp.fpga.Pipeline(model=model, sigma={"tiny": 5.75, "standard": 4.25}.get(model), noise_ratio=0.06 if model == "standard" else None).export(directory=tmp_path)
     subprocess.run(["verilator", "--binary", "--timing", "-CFLAGS", "-std=c++20", "--top-module", top, source + ".sv", top + ".sv"], cwd=tmp_path, check=True)
     subprocess.run([tmp_path / "obj_dir" / ("V" + top)], cwd=tmp_path, check=True)
 
 
 def test_model_selection(tmp_path):
     """The named default retains its weights when tap spacing changes."""
-    assert dp.fpga.available_models() == ("unrolled",)
+    assert dp.fpga.available_models() == ("unrolled", "waveform", "tiny", "standard", "xl")
     default = dp.fpga.Pipeline()
     named = dp.fpga.Pipeline(model="unrolled", spacing=7)
     assert default.model == named.model == "unrolled"
@@ -101,3 +102,58 @@ def test_model_selection(tmp_path):
     assert config["weights"] == "custom.npz"
     assert config["weights_sha256"] == pipeline.weights_sha256
     assert config["parameter_count"] == 643
+
+
+@pytest.mark.parametrize("sigma", [4, 5, 6, 30])
+def test_sharpen_doublet(sigma):
+    """Recover a pair with a single maximum and preserve physical units."""
+    samples = np.arange(24 * sigma)
+    centers = np.array([11, 12.6]) * sigma
+    distance = samples[:, None] - centers
+    measured = np.exp(-0.5 * (distance / sigma) ** 2) @ [150, 105]
+    target = np.exp(-0.5 * (distance / (0.3 * sigma)) ** 2) @ [150, 105]
+    trace = dp.Trace(signal=measured * ureg.mV, sampling_rate=2 * ureg.MHz)
+    output = dp.deconvolve_waveform(trace=trace, amplitude=0.15 * ureg.V, sigma=(sigma / 2) * ureg.us).m_as("mV")
+    assert output.shape == measured.shape
+    assert np.min(output) >= 0
+    assert np.sqrt(np.mean((output - target) ** 2)) < 5
+    for center, height in zip(centers, [150, 105]):
+        window = abs(samples - center) < 0.6 * sigma
+        assert np.max(output[window]) == pytest.approx(height, rel=0.11)
+
+
+def test_waveform_clock_and_padding(tmp_path):
+    """Check sample alignment, pedestal cancellation and bounded lookahead."""
+    pipeline = dp.fpga.Pipeline(model="waveform", baseline=-400)
+    assert pipeline.latency == 66
+    assert pipeline.resources["lookahead"] == 23
+    assert pipeline.resources["accumulator_bound"] < 2**31
+    samples = np.arange(300)
+    signal = np.exp(-0.5 * ((samples - 120) / 5) ** 2)
+    adc = np.rint(4096 * signal).astype(int)
+    valid = np.ones(len(adc), bool)
+    valid[50:60] = False
+    words = pipeline.run(adc=adc - 400, valid=valid)
+    np.testing.assert_array_equal(np.flatnonzero(words["valid"]), samples[valid] + 66)
+    np.testing.assert_array_equal(words["index"][words["valid"]], samples[valid])
+    predicted = words["waveform"][66:]
+    assert np.argmax(predicted) == 120
+    assert predicted.max() == pytest.approx(4096, rel=0.05)
+    trace = dp.Trace(signal=adc / 4096)
+    np.testing.assert_array_equal(predicted, dp.deconvolve_waveform(trace=trace, amplitude=1) * 4096)
+    changed = adc.copy()
+    changed[144:] = 10000
+    np.testing.assert_array_equal(predicted[:121], pipeline.run(adc=changed - 400, valid=valid)["waveform"][66:187])
+    pipeline.export(directory=tmp_path)
+    assert "signed [15:0] waveform" in (tmp_path / "deeppeak.sv").read_text()
+    assert json.loads((tmp_path / "config.json").read_text())["model"] == "waveform"
+
+
+def test_waveform_invalid_input():
+    """Reject ambiguous detector options and out-of-range conversion."""
+    for settings in (dict(spacing=6), dict(threshold=0)):
+        with pytest.raises(ValueError):
+            dp.fpga.Pipeline(model="waveform", **settings)
+    for amplitude, sigma in [(0, 5), (0.01, 5), (1, 0), (1, 41)]:
+        with pytest.raises(ValueError):
+            dp.deconvolve_waveform(trace=dp.Trace(signal=np.ones(128)), amplitude=amplitude, sigma=sigma)

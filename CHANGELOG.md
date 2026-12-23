@@ -2,6 +2,13 @@
 
 All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
+## 0.10.0
+
+- Deconvolve voltage traces directly with pretrained Tiny, Standard and XL networks. Compare waveforms, forward residuals and optional event estimates without TensorFlow.
+- Calibrate width, gain and pedestal from isolated pulses. Inspect simulation-trained error bands and ambiguity scores.
+- Simulate additional pulse shapes, noise, ringing and ADC clipping. Compare recovery on paired synthetic doublets with reproducible benchmarks and illustrated examples.
+- Export fixed-latency SystemVerilog with configurable pulse width, streaming testbenches and precision controls. Hardware timing and independent experimental accuracy remain unverified.
+
 ## 0.8.0
 
 - Add the experimental `DeepPeak.detectors.Compact` detector with quantized weights, calibrated confidence scores and CPU inference without TensorFlow.

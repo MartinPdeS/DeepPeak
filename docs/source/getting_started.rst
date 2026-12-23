@@ -12,9 +12,17 @@ Use Python 3.10 or later. Both examples run on a CPU with the base package.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.9.1"
+   python -m pip install "DeepPeak>=0.10.0"
 
 To train your own networks, install ``DeepPeak[ml]``.
+
+Inspect a deconvolved waveform
+--------------------------------
+
+The network returns one voltage value per input sample. See :doc:`conditioned` for calibration and hardware support.
+
+.. literalinclude:: ../snippets/waveform.py
+   :language: python
 
 Deconvolve a peak with a neural network
 ---------------------------------------

@@ -1,7 +1,8 @@
 Neural deconvolution
 ====================
 
-Try :doc:`direct neural inference <gallery/inverse/apply_neural_deconvolution>`,
+For one amplitude per sample, see :doc:`waveform`. For event estimates,
+try :doc:`direct neural inference <gallery/inverse/apply_neural_deconvolution>`,
 :doc:`neural inference with fitting <gallery/inverse/recover_doublet>` or
 :doc:`a comparison of the three networks <gallery/inverse/compare_networks>`.
 All three examples use the pretrained weights included in DeepPeak.

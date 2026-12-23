@@ -1,6 +1,9 @@
 DeepPeak
 ========
 
+:doc:`Start with waveform deconvolution <conditioned>` to compare three CNNs,
+inspect residuals and choose a hardware configuration.
+
 The two pulses above are eight samples apart. Their sum has one maximum.
 :doc:`Run the pretrained network <gallery/inverse/apply_neural_deconvolution>`
 to recover both events without supplying their centers. If you already

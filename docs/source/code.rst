@@ -4,6 +4,34 @@ API reference
 Start with :doc:`scientific_api` for an end-to-end example and :doc:`migration`
 for the mapping from earlier entry points.
 
+Waveform recovery
+------------------
+
+.. autoclass:: DeepPeak.models.Waveform
+   :members: from_calibration, deconvolve, to_fpga, select_precision
+
+.. autoclass:: DeepPeak.models.WaveformTiny
+
+.. autoclass:: DeepPeak.models.WaveformXL
+
+.. autoclass:: DeepPeak.models.Sparse
+
+.. autoclass:: DeepPeak.WaveformResult
+   :members:
+
+.. autofunction:: DeepPeak.compare
+
+.. autoclass:: DeepPeak.Calibration
+   :members: from_pulses, plot
+
+.. autoclass:: DeepPeak.Simulation
+   :members: generate
+
+.. autoclass:: DeepPeak.ADC
+
+.. autoclass:: DeepPeak.resolution.ResolutionReport
+   :members:
+
 Scientific workflows
 --------------------
 
@@ -290,6 +318,8 @@ and quantization.
 
 FPGA streaming API
 ------------------
+
+.. autofunction:: DeepPeak.deconvolve_waveform
 
 .. autofunction:: DeepPeak.fpga.available_models
 

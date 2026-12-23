@@ -14,14 +14,20 @@ except ImportError:
     __version__ = "0.0.0"
 
 
-_NAMESPACES = ("fpga", "models", "detectors", "refiners", "kernels", "noise", "distributions", "arrivals", "metrics")
+_NAMESPACES = ("fpga", "models", "events", "detectors", "refiners", "kernels", "noise", "distributions", "arrivals", "metrics")
 _EXPORTS = {
+    "Simulation": ("simulation", "Simulation"),
+    "ADC": ("simulation", "ADC"),
+    "compare": ("waveforms", "compare"),
+    "WaveformResult": ("waveforms", "WaveformResult"),
+    "Calibration": ("waveforms", "Calibration"),
     "BenchmarkReport": ("benchmarking", "BenchmarkReport"),
     "TrainingResult": ("multitask", "TrainingResult"),
     "Dataset": ("simulation", "Dataset"),
     "Instrument": ("simulation", "Instrument"),
     "Population": ("simulation", "Population"),
     "Simulator": ("simulation", "Simulator"),
+    "deconvolve_waveform": ("fpga", "deconvolve_waveform"),
     "deconvolve_peaks": ("detection.deconvolution", "deconvolve_peaks"),
     "Detector": ("events", "Detector"),
     "HybridDetector": ("events", "HybridDetector"),
@@ -112,6 +118,8 @@ __all__ = ["__version__", *_EXPORTS]
 def __getattr__(name: str) -> Any:
     """Import and cache a public object on first access."""
 
+    if name == "pulses":
+        return import_module(f"{__name__}.kernels")
     if name in _NAMESPACES:
         return import_module(f"{__name__}.{name}")
     try:
@@ -133,4 +141,4 @@ def __getattr__(name: str) -> Any:
 def __dir__() -> list[str]:
     """Return eagerly defined and lazily exported public names."""
 
-    return sorted(set(globals()) | set(__all__) | set(_NAMESPACES))
+    return sorted(set(globals()) | set(__all__) | set(_NAMESPACES) | {"pulses"})

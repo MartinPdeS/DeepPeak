@@ -25,6 +25,16 @@ if execution_mode != "1":
 
 gallery_sections = ["inverse", "detection", "generation", "analysis", "neural", "fpga"]
 featured = {
+    "gallery/inverse/conditioned": {
+        "title": "Compare three waveform CNNs",
+        "difficulty": "Beginner",
+        "tags": ["waveform", "neural deconvolution", "FPGA"],
+    },
+    "gallery/inverse/waveform": {
+        "title": "Sharpen a waveform with a pretrained CNN",
+        "difficulty": "Beginner",
+        "tags": ["NN", "neural network", "deconvolution", "waveform", "FPGA"],
+    },
     "gallery/inverse/apply_neural_deconvolution": {
         "title": "Deconvolve two pulses with a pretrained NN",
         "difficulty": "Beginner",
@@ -40,14 +50,14 @@ featured = {
         "difficulty": "Intermediate",
         "tags": ["NN", "neural network", "U-Net", "unrolled", "set"],
     },
+}
+examples = {
+    **featured,
     "gallery/fpga/stream_timing": {
         "title": "Measure latency for a streaming neural network",
         "difficulty": "Advanced",
         "tags": ["NN", "FPGA", "unrolled"],
     },
-}
-examples = {
-    **featured,
     "gallery/detection/measure_arrivals": {
         "title": "Read arrival times in microseconds",
         "difficulty": "Beginner",
@@ -86,9 +96,9 @@ globals().update(
         profile="scientific-gallery",
         homepage={
             "eyebrow": "Neural deconvolution in Python",
-            "description": "Recover individual pulses from a single measured peak. Use a pretrained neural network to estimate when each pulse arrived and how large it was.",
+            "description": "Sharpen overlapping pulses with a pretrained CNN. Inspect every output sample and deploy the same integer network in a fixed-latency FPGA pipeline.",
             "links": {
-                "Try neural deconvolution": "gallery/inverse/apply_neural_deconvolution",
+                "Try neural deconvolution": "gallery/inverse/conditioned",
                 "Explore examples": "examples",
             },
             "install": "pip install DeepPeak",

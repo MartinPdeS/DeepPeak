@@ -74,4 +74,4 @@ citation = "CITATION.cff"
 readme = ["martinpdes-maintenance"]
 
 [tool.setuptools.package-data]
-DeepPeak = ["weights/deeppeak-*.keras", "weights/compact.npz", "weights/inverse-*.npz", "weights/stream.npz", "fpga/*.sv"]
+DeepPeak = ["weights/deeppeak-*.keras", "weights/compact.npz", "weights/inverse-*.npz", "weights/stream.npz", "weights/waveform.npz", "weights/tiny.npz", "weights/standard.npz", "weights/xl.npz", "weights/diagnostics.npz", "weights/noise.npz", "fpga/*.sv"]

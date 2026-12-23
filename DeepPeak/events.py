@@ -3,6 +3,7 @@
 from dataclasses import dataclass, replace, field
 from TypedUnit import ureg
 from .core.types import Trace
+from .arrivals import Poisson
 from .core.acquisition import magnitude
 from pathlib import Path
 import json
@@ -11,6 +12,8 @@ import pandas as pd
 from scipy.optimize import least_squares, nnls
 from scipy.signal import find_peaks
 from scipy.ndimage import minimum_filter1d
+
+__all__ = ["Events", "Detector", "HybridDetector", "Poisson"]
 
 
 def _pulse(*, distance, sigma, kernel):

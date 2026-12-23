@@ -16,15 +16,23 @@ def export(*, pipeline, directory):
     directory = Path(directory)
     directory.mkdir(exist_ok=True, parents=True)
     latency = pipeline.latency
+    waveform = pipeline.model != "unrolled"
+    ports = (
+        """    output reg out_valid,
+    output reg [31:0] sample_index,
+    output reg signed [15:0] waveform"""
+        if waveform
+        else """    output reg out_valid, peak,
+    output reg [31:0] sample_index,
+    output reg signed [15:0] logit, height, offset, width, error,
+    output reg [15:0] score"""
+    )
     lines = [
         f"""// DeepPeak generated core. All delays count rising edges, including invalid ticks.
 module deeppeak(
     input wire clk, rst, in_valid,
     input wire signed [15:0] adc,
-    output reg out_valid, peak,
-    output reg [31:0] sample_index,
-    output reg signed [15:0] logit, height, offset, width, error,
-    output reg [15:0] score
+{ports}
 );
 localparam integer LATENCY = {latency};
 reg [LATENCY-1:0] v;
@@ -50,6 +58,7 @@ function automatic signed [15:0] saturate;
 endfunction
 """
     ]
+    configurable = {}
     inputs = ["adc"]
     delay = 0
     for stage, layer in enumerate(pipeline.layers):
@@ -82,6 +91,13 @@ endfunction
                     name = f"{label}_a{level}_{i // 2}"
                     expression = " + ".join(terms[i : i + 2])
                     lines.append(f"reg signed [31:0] {name};")
+                    if pipeline.slopes and level == 0 and i == 0:
+                        slope = int(pipeline.slopes[stage][channel])
+                        base = int(bias) + 32 - int(np.floor(slope * (pipeline.sigma - 5) + 0.5))
+                        offset = _literal(value=base, bits=32)
+                        gradient = _literal(value=slope, bits=32)
+                        dynamic = f"{offset} + (($signed(cfg) * {gradient} + 32'sd128) >>> 8)"
+                        configurable[len(lines)] = f"always @(posedge clk) {name} <= {dynamic}{expression[len(terms[0]) :]};"
                     lines.append(f"always @(posedge clk) {name} <= {expression};")
                     reduced.append(name)
                 terms = reduced
@@ -89,6 +105,127 @@ endfunction
             lines.append(f"always @(posedge clk) {label} <= saturate({terms[0]}, 1'b{int(layer.rectified[channel])});")
             inputs.append(label)
         delay += layer.cycles
+    if waveform:
+        lines.append(f"""always @(posedge clk) begin
+    out_valid <= !rst && v[LATENCY-1];
+    sample_index <= tick - LATENCY;
+    waveform <= {inputs[0]};
+end
+endmodule
+""")
+    else:
+        _event_output(pipeline=pipeline, lines=lines, inputs=inputs, delay=delay)
+    if waveform:
+        # Continuous AXI4-Stream subset with no backpressure. Configuration
+        # is captured on reset, before accepting any ADC words.
+        config = "input wire signed [9:0] width_delta_q8," if pipeline.slopes else ""
+        register = "reg signed [9:0] cfg; always @(posedge aclk) if (!aresetn) cfg <= width_delta_q8;" if pipeline.slopes else ""
+        ports_axis = f"""module deeppeak_axis(
+    {config}
+    input wire aclk, aresetn, s_axis_tvalid,
+    input wire signed [15:0] s_axis_tdata,
+    output wire m_axis_tvalid,
+    output wire signed [15:0] m_axis_tdata,
+    output reg [31:0] sample_index
+);
+wire clk=aclk, rst=!aresetn, in_valid=s_axis_tvalid;
+wire signed [15:0] adc=s_axis_tdata;
+reg out_valid;
+reg signed [15:0] waveform;
+assign m_axis_tvalid=out_valid;
+assign m_axis_tdata=waveform;
+{register}
+"""
+        axis_lines = lines.copy()
+        axis_lines[0] = ports_axis + lines[0][lines[0].index("localparam integer LATENCY") :]
+        for index, replacement in configurable.items():
+            axis_lines[index] = replacement
+        (directory / "deeppeak_axis.sv").write_text("\n".join(axis_lines))
+        (directory / "axis.xdc").write_text(f"create_clock -name adc_clock -period {1e9 / pipeline.clock_frequency:.3f} [get_ports aclk]\n")
+    (directory / "deeppeak.sv").write_text("\n".join(lines))
+    (directory / "clock.xdc").write_text(f"create_clock -name adc_clock -period {1e9 / pipeline.clock_frequency:.3f} [get_ports clk]\n")
+    (directory / "config.json").write_text(json.dumps(dict(weights=pipeline.weights_path.name, weights_sha256=pipeline.weights_sha256, parameter_count=pipeline.parameter_count, baseline=pipeline.baseline, spacing=pipeline.spacing, threshold=pipeline.threshold, **pipeline.report()), indent=2) + "\n")
+    radius = pipeline.spacing or 1
+    fields = ("waveform",) if waveform else ("logit", "score", "height", "offset", "width", "error")
+    rng = np.random.default_rng(451)
+    with (directory / "vectors.txt").open("w") as stream:
+        for case in (-1, 0, 1, 2):
+            adc = rng.integers(-32768, 32768, 1024)
+            valid = np.ones(len(adc), bool)
+            if case == 0:
+                x = np.arange(len(adc))
+                signal = np.exp(-0.5 * ((x - 320) / (5 * radius)) ** 2) + 0.7 * np.exp(-0.5 * ((x - 333 - 10 * radius) / (5 * radius)) ** 2)
+                adc = np.clip(np.rint(pipeline.baseline + 4096 * signal), -32768, 32767).astype(int)
+            elif case in (-1, 1):
+                valid = rng.random(len(adc)) > 0.2
+            else:
+                adc[::2] = 32767
+                adc[1::2] = -32768
+            expected = pipeline.run(adc=adc, valid=valid)
+            stream.write("1 0 0 0 0 0\n")
+            for cycle, (sample, present) in enumerate(zip(np.pad(adc, (0, latency)), np.pad(valid, (0, latency)))):
+                if case == -1 and cycle == 300:
+                    break
+                word = int(expected["index"][cycle])
+                for field in fields:
+                    word = (word << 16) | (int(expected[field][cycle]) & 65535)
+                peak = 0 if waveform else int(expected["event"][cycle])
+                stream.write(f"0 {int(present)} {int(sample) & 65535:04x} {int(expected['valid'][cycle])} {peak} {word:032x}\n")
+    signals = (
+        """    wire out_valid;
+    wire peak = 0;
+    wire signed [15:0] waveform;
+    wire [127:0] actual = {80'b0,sample_index,waveform};"""
+        if waveform
+        else """    wire out_valid, peak;
+    wire signed [15:0] logit, height, offset, width, error;
+    wire [15:0] score;
+    wire [127:0] actual = {sample_index,logit,score,height,offset,width,error};"""
+    )
+    (directory / "tb.sv").write_text(f"""module tb;
+    logic clk=0, rst, in_valid;
+    logic signed [15:0] adc;
+    wire [31:0] sample_index;
+{signals}
+    logic expected_valid, expected_peak;
+    logic [127:0] expected;
+    integer file, count=0;
+    deeppeak dut(.*);
+    initial begin
+        file=$fopen("vectors.txt","r");
+        if (file == 0) $fatal(1,"Missing vector file");
+        while ($fscanf(file,"%h %h %h %h %h %h",rst,in_valid,adc,expected_valid,expected_peak,expected)==6) begin
+            #1; clk=1; #1;
+            if (out_valid !== expected_valid || peak !== expected_peak ||
+                (expected_valid && actual !== expected))
+                $fatal(1,"Mismatch at clock %0d, expected %h, got %h",count,expected,actual);
+            clk=0;
+            count=count+1;
+        end
+        if (count != 301+3*(1025+dut.LATENCY)) $fatal(1,"Incomplete vectors");
+        $display("PASS %0d clocks",count);
+        $finish;
+    end
+endmodule
+""")
+    if waveform:
+        cfg_port = ""
+        if pipeline.slopes:
+            word = _literal(value=round((pipeline.sigma - 5) * 256), bits=10)
+            cfg_port = f".width_delta_q8({word}),"
+        instance = f"""deeppeak_axis dut({cfg_port}.aclk(clk),.aresetn(!rst),.s_axis_tvalid(in_valid),
+        .s_axis_tdata(adc),.m_axis_tvalid(out_valid),.m_axis_tdata(waveform),.sample_index(sample_index));"""
+        test = (directory / "tb.sv").read_text().replace("module tb;", "module tb_axis;").replace("deeppeak dut(.*);", instance)
+        (directory / "tb_axis.sv").write_text(test)
+    else:
+        for name in ("event_fifo.sv", "tb_fifo.sv"):
+            copyfile(Path(__file__).with_name(name), directory / name)
+    copyfile(directory / "clock.xdc", directory / "clock.sdc")
+    return directory
+
+
+def _event_output(*, pipeline, lines, inputs, delay):
+    """Emit the registered local maximum detector and event fields."""
     radius = pipeline.spacing
     # Invalid neighbors rank below even the minimum valid signed score.
     lines.append(f"wire signed [16:0] rank_0 = v[{delay - 1}] ? {{ {inputs[0]}[15], {inputs[0]} }} : 17'sh10000;")
@@ -116,63 +253,3 @@ endfunction
     for index, value in enumerate(pipeline.score_lut):
         lines.append(f"        8'h{index ^ 128:02x}: score <= 16'd{value};")
     lines.extend(["    endcase", "end", "endmodule", ""])
-    (directory / "deeppeak.sv").write_text("\n".join(lines))
-    (directory / "clock.xdc").write_text("create_clock -name adc_clock -period 8.000 [get_ports clk]\n")
-    (directory / "config.json").write_text(
-        json.dumps(dict(model=pipeline.model, weights=pipeline.weights_path.name, weights_sha256=pipeline.weights_sha256, parameter_count=pipeline.parameter_count, baseline=pipeline.baseline, spacing=radius, threshold=pipeline.threshold, **pipeline.resources), indent=2) + "\n"
-    )
-    rng = np.random.default_rng(451)
-    with (directory / "vectors.txt").open("w") as stream:
-        for case in (-1, 0, 1, 2):
-            adc = rng.integers(-32768, 32768, 1024)
-            valid = np.ones(len(adc), bool)
-            if case == 0:
-                x = np.arange(len(adc))
-                signal = np.exp(-0.5 * ((x - 320) / (5 * radius)) ** 2) + 0.7 * np.exp(-0.5 * ((x - 333 - 10 * radius) / (5 * radius)) ** 2)
-                adc = np.clip(np.rint(pipeline.baseline + 4096 * signal), -32768, 32767).astype(int)
-            elif case in (-1, 1):
-                valid = rng.random(len(adc)) > 0.2
-            else:
-                adc[::2] = 32767
-                adc[1::2] = -32768
-            expected = pipeline.run(adc=adc, valid=valid)
-            stream.write("1 0 0 0 0 0\n")
-            for cycle, (sample, present) in enumerate(zip(np.pad(adc, (0, latency)), np.pad(valid, (0, latency)))):
-                if case == -1 and cycle == 300:
-                    break
-                word = int(expected["index"][cycle])
-                for field in ("logit", "score", "height", "offset", "width", "error"):
-                    word = (word << 16) | (int(expected[field][cycle]) & 65535)
-                stream.write(f"0 {int(present)} {int(sample) & 65535:04x} {int(expected['valid'][cycle])} {int(expected['event'][cycle])} {word:032x}\n")
-    (directory / "tb.sv").write_text("""module tb;
-    logic clk=0, rst, in_valid;
-    logic signed [15:0] adc;
-    wire out_valid, peak;
-    wire [31:0] sample_index;
-    wire signed [15:0] logit, height, offset, width, error;
-    wire [15:0] score;
-    logic expected_valid, expected_peak;
-    logic [127:0] expected;
-    integer file, count=0;
-    deeppeak dut(.*);
-    initial begin
-        file=$fopen("vectors.txt","r");
-        if (file == 0) $fatal(1,"Missing vector file");
-        while ($fscanf(file,"%h %h %h %h %h %h",rst,in_valid,adc,expected_valid,expected_peak,expected)==6) begin
-            #1; clk=1; #1;
-            if (out_valid !== expected_valid || peak !== expected_peak ||
-                (expected_valid && {sample_index,logit,score,height,offset,width,error} !== expected))
-                $fatal(1,"Mismatch at clock %0d, expected %h, got %h",count,expected,{sample_index,logit,score,height,offset,width,error});
-            clk=0;
-            count=count+1;
-        end
-        if (count != 301+3*(1025+dut.LATENCY)) $fatal(1,"Incomplete vectors");
-        $display("PASS %0d clocks",count);
-        $finish;
-    end
-endmodule
-""")
-    for name in ("event_fifo.sv", "tb_fifo.sv"):
-        copyfile(Path(__file__).with_name(name), directory / name)
-    copyfile(directory / "clock.xdc", directory / "clock.sdc")
-    return directory

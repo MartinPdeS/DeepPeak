@@ -312,16 +312,56 @@ class BenchmarkReport(list):
 
 @dataclass
 class Benchmark:
-    """Compare named detectors on shared benchmark cases or a simulated Dataset."""
+    """Compare event detectors or run a paired waveform resolution study.
 
-    detectors: Mapping[str, Detector | PulseDetector]
-    dataset: object
-    tolerance: object = 5.0
+    Parameters
+    ----------
+    detectors, dataset : mapping, Dataset
+        Named event detectors and acquisition-grouped labelled traces.
+    models : sequence, optional
+        Alternative waveform experiment with distinct model types. Uses
+        unit reference amplitude, zero pedestal and normalized doublets.
+    separation, pulse_width : sequence
+        Gaps and true Gaussian standard deviations in samples.
+    snr, amplitude_ratio : sequence
+        Reference-to-noise ratios in dB and smaller/larger height ratios.
+    calibrated : bool
+        Supply true widths, otherwise use the models' configured sample widths.
+    trials, seed : int
+        Independent doublets per condition and random seed.
+    tolerance : float
+        Matching tolerance in samples, default 2 for waveforms, 5 for events.
+        Dataset evaluation also accepts time quantities.
+    """
+
+    detectors: Mapping[str, Detector | PulseDetector] | None = None
+    dataset: object = None
+    tolerance: object = None
+    models: object = None
+    separation: tuple = (4, 6, 8, 10, 14)
+    snr: tuple = (29.11863911299449,)
+    amplitude_ratio: tuple = (0.7,)
+    pulse_width: tuple = (4, 5, 6)
+    trials: int = 100
+    seed: int = 583215
+    calibrated: bool = True
+
+    def __post_init__(self):
+        if self.tolerance is None:
+            self.tolerance = 2 if self.models is not None else 5.0
 
     def run(self):
-        """Return matched-event metrics with acquisition bootstrap intervals."""
+        """Return matched-event metrics or a waveform resolution report."""
         from .simulation import Dataset
 
+        if self.models is not None:
+            from .resolution import sweep
+
+            if self.detectors is not None or self.dataset is not None:
+                raise ValueError("Choose either models or detectors and dataset.")
+            return sweep(benchmark=self)
+        if self.detectors is None or self.dataset is None:
+            raise ValueError("Provide models or detectors with a dataset.")
         cases = self.dataset
         tolerance = self.tolerance
         if isinstance(cases, Dataset):

@@ -1,0 +1,431 @@
+"""Waveform inference, offline diagnostics and calibration for positive pulses."""
+
+from dataclasses import dataclass
+from functools import cached_property, lru_cache
+from pathlib import Path
+import numpy as np
+from scipy.ndimage import gaussian_filter1d
+from scipy.signal import find_peaks
+from scipy.special import expit
+from TypedUnit import ureg
+from .core.acquisition import magnitude
+from .events import Events
+from .fpga import DisconnectedLayer, Pipeline
+from .kernels import Gaussian
+
+
+def _features(*, signal, output, sigma, model):
+    """Build identical local feature windows in offline training and inference."""
+    columns = []
+    for values in (signal, output):
+        columns.extend(np.lib.stride_tricks.sliding_window_view(np.pad(values, 6), 13).T)
+    return np.column_stack([*columns, np.full(len(signal), sigma - 5), np.full(len(signal), model == "tiny"), np.full(len(signal), model == "xl")])
+
+
+@lru_cache(maxsize=1)
+def _head():
+    """Load the small inference head on demand."""
+    with np.load(Path(__file__).parent / "weights/diagnostics.npz") as archive:
+        return tuple(archive.values())
+
+
+@dataclass(frozen=True, kw_only=True)
+class Calibration:
+    """Independent pulse measurements in samples and native signal units.
+
+    Use :meth:`from_pulses` with isolated, baseline-to-baseline references.
+    The empirical shape and noise spectrum are diagnostic. Neural inference
+    assumes a Gaussian response with a common width.
+    """
+
+    sampling_rate: float
+    sigma: float
+    widths: np.ndarray
+    heights: np.ndarray
+    background: np.ndarray
+    response: np.ndarray
+    noise_psd: np.ndarray
+    frequency: np.ndarray
+    noise_rms: float
+    asymmetry: float
+    unit: str | None
+
+    @classmethod
+    def from_pulses(cls, *, signals, sampling_rate):
+        """Fit one Gaussian per isolated reference and align normalized shapes.
+
+        Parameters
+        ----------
+        signals : array_like or quantity
+            Shape (pulses, samples). Use at least three independent controls.
+        sampling_rate : float or quantity
+            Rate in Hz shared by all controls and subsequent traces.
+
+        Returns
+        -------
+        Calibration
+            Widths in samples, heights and baselines in storage units,
+            one-sided baseline noise power density per Hz.
+        """
+        from scipy.signal import periodogram
+        from .detection.width import fit_gaussians
+
+        rate = magnitude(sampling_rate, unit="Hz")
+        if rate <= 0:
+            raise ValueError("Sampling rate must be positive.")
+        if hasattr(signals, "to_base_units"):
+            signals = signals.to("volt") if signals.check("[electric_potential]") else signals.to_base_units()
+        unit = str(signals.units) if hasattr(signals, "units") else None
+        values = np.asarray(getattr(signals, "magnitude", signals))
+        sigma = Gaussian.from_isolated(signals=values).sigma
+        grid = np.arange(values.shape[1])
+        half = int(np.ceil(3 * sigma))
+        offsets = np.arange(-half, half + 1)
+        accepted, shapes, edges = [], [], []
+        for row in values.astype(float):
+            fit = fit_gaussians(samples=grid, observed=row, centers=np.array([row.argmax()]), sigma=sigma, bounds=(0.5, len(row) / 3))
+            center, height, width, base = fit.x
+            if not fit.success or fit.active_mask.any() or min(center, len(row) - 1 - center) < 3 * width or height <= 0 or np.sqrt(2 * fit.cost / len(row)) > 0.12 * height:
+                continue
+            accepted.append((height, width, base))
+            shapes.append(np.interp(center + offsets, grid, (row - base) / height, left=0, right=0))
+            edge = max(2, len(row) // 10)
+            edges.extend([row[:edge], row[-edge:]])
+        if len(accepted) < 3 or len(accepted) * 2 <= len(values):
+            raise ValueError("Insufficient independent isolated pulses.")
+        heights, widths, background = np.array(accepted).T
+        frequency, spectra = periodogram(edges, fs=rate)
+        response = np.median(shapes, axis=0)
+        asymmetry = (response[half + 1 :].sum() - response[:half].sum()) / response.sum()
+        return cls(sampling_rate=rate, sigma=float(np.median(widths)), heights=heights, widths=widths, background=background, response=response, frequency=frequency, noise_psd=spectra.mean(0), noise_rms=float(np.mean(np.var(edges, axis=1, ddof=1)) ** 0.5), asymmetry=float(asymmetry), unit=unit)
+
+    def plot(self):
+        """Return a figure of response, spread, background and noise density."""
+        import matplotlib.pyplot as plt
+
+        figure, axes = plt.subplots(2, 2, constrained_layout=True)
+        axes[0, 0].plot(np.arange(len(self.response)) - len(self.response) // 2, self.response)
+        axes[0, 0].set(xlabel="Offset (samples)", ylabel="Normalized response")
+        axes[0, 1].scatter(self.widths, self.heights)
+        axes[0, 1].set(xlabel="Width σ (samples)", ylabel=f"Height ({self.unit or 'a.u.'})")
+        axes[1, 0].plot(self.background, ".")
+        axes[1, 0].set(xlabel="Reference", ylabel=f"Baseline ({self.unit or 'a.u.'})")
+        axes[1, 1].plot(self.frequency, self.noise_psd)
+        axes[1, 1].set(xlabel="Frequency (Hz)", ylabel=f"Noise ({self.unit or 'a.u.'}²/Hz)")
+        return figure
+
+
+@dataclass(kw_only=True)
+class WaveformResult:
+    """Aligned waveform and optional diagnostics in the input storage unit.
+
+    The empirical error band and ambiguity score are offline estimates trained
+    on simulated records. They do not establish experimental coverage.
+    """
+
+    trace: object
+    output: np.ndarray
+    sigma: float
+    scale: float
+    baseline: float
+    model: str
+
+    def _quantity(self, values):
+        """Attach the acquisition unit without changing the sample grid."""
+        unit = self.trace.metadata.get("signal_unit")
+        return values * ureg.Unit(unit) if unit else values
+
+    @property
+    def signal(self):
+        """Original input including its pedestal."""
+        return self.trace.values
+
+    @property
+    def deconvolved(self):
+        """Return the sharpened samples above baseline."""
+        return self._quantity(self.output)
+
+    @cached_property
+    def reconvolved(self):
+        """Nominal Gaussian forward response with original pedestal restored."""
+        return self._quantity(self.baseline + gaussian_filter1d(self.output, self.sigma * np.sqrt(0.91), mode="constant") / 0.3)
+
+    @property
+    def residual(self):
+        """Input minus reconvolution, sample by sample."""
+        return self.signal - self.reconvolved
+
+    @cached_property
+    def _estimates(self):
+        if self.model == "sparse":
+            raise ValueError("The learned diagnostics apply only to CNN output.")
+        features = _features(signal=(self.trace.signal - self.baseline) / self.scale, output=self.output / self.scale, sigma=self.sigma, model=self.model)
+        weights = _head()
+        for i in (0, 2):
+            features = np.maximum(0, features @ weights[i] + weights[i + 1])
+        return features @ weights[4] + weights[5]
+
+    @property
+    def uncertainty(self):
+        """Estimated 90th percentile of absolute sample error in signal units."""
+        return self._quantity(self.scale * np.logaddexp(0, self._estimates[:, 0]))
+
+    @property
+    def ambiguity(self):
+        """Uncalibrated score for a nearby doublet separated by less than 1.3σ."""
+        return expit(self._estimates[:, 1])
+
+    @property
+    def confidence(self):
+        """Complement of the ambiguity score, not a probability of correctness."""
+        return 1 - self.ambiguity
+
+    @property
+    def diagnostics(self):
+        """Return normalized forward error and maximum output in reference units."""
+        residual = self.residual
+        values = getattr(residual, "magnitude", residual)
+        return dict(model=self.model, sigma_samples=self.sigma, residual_rms=float(np.mean(values**2) ** 0.5 / self.scale), max_relative_height=float(self.output.max() / self.scale), exceeds_training_height=bool(self.output.max() > 1.32 * self.scale), edge_samples=23)
+
+    def detect(self, *, threshold=None, prominence=None):
+        """Extract sample maxima with height and prominence in trace units.
+
+        Returns
+        -------
+        Events
+            Thresholds default to 20 percent of the reference. Heights are
+            sampled maxima and may be biased for very close pulses.
+        """
+        unit = self.trace.metadata.get("signal_unit")
+        height = 0.2 * self.scale if threshold is None else magnitude(threshold, unit=unit)
+        contrast = height if prominence is None else magnitude(prominence, unit=unit)
+        if min(height, contrast) < 0:
+            raise ValueError("Thresholds must be nonnegative.")
+        peaks = find_peaks(self.output, height=height, prominence=contrast)[0]
+        if self.model == "sparse":
+            scores = errors = np.full(len(peaks), np.nan)
+        else:
+            scores = self.confidence[peaks]
+            # Events.scales is a standard error for fitted heights. The
+            # sample-wise quantile is deliberately kept on the waveform.
+            errors = np.full(len(peaks), np.nan)
+        return Events(positions=peaks.astype(float), amplitudes=self.output[peaks], widths=np.full(len(peaks), self.sigma), confidence=scores, uncertainty=errors, ambiguous=scores < 0.5, baseline=np.full(len(self.output), self.baseline), trace=self.trace)
+
+    @property
+    def events(self):
+        """Extract events only when requested, using default thresholds."""
+        return self.detect()
+
+    def plot(self, *, show_uncertainty=False):
+        """Return a figure with raw data, waveform, forward check and residual."""
+        import matplotlib.pyplot as plt
+
+        figure, axes = plt.subplots(3, 1, figsize=(11, 6), sharex=True, constrained_layout=True)
+        time = self.trace.time
+        x = time.m_as("us") if hasattr(time, "units") else time
+        unit = self.trace.metadata.get("signal_unit", "a.u.")
+        restored = self.reconvolved
+        forward = getattr(restored, "magnitude", restored)
+        axes[0].plot(x, self.trace.signal, color="#193353", label="Measured")
+        axes[0].plot(x, forward, "--", color="#ce5416", label="Reconvolution")
+        axes[1].plot(x, self.output, color="#6437b6", label=self.model + (" rendered events" if self.model == "sparse" else " CNN output"))
+        if show_uncertainty:
+            band = self.uncertainty
+            error = getattr(band, "magnitude", band)
+            axes[1].fill_between(x, np.maximum(0, self.output - error), self.output + error, alpha=0.2, color="#6437b6", label="Estimated error band")
+        axes[2].plot(x, self.trace.signal - forward, color="#098479", label="Residual")
+        for axis in axes:
+            axis.set_ylabel(unit)
+            axis.legend(loc="upper right", ncols=2, frameon=False)
+            axis.spines[["top", "right"]].set_visible(False)
+        axes[-1].set_xlabel("Time (µs)" if hasattr(time, "units") else "Coordinate")
+        return figure
+
+
+@lru_cache(maxsize=32)
+def _core(*, model, width, noise_ratio=None):
+    """Reuse immutable inference coefficients across independent traces."""
+    return Pipeline(model=model, sigma=width, noise_ratio=noise_ratio)
+
+
+@dataclass(frozen=True, kw_only=True)
+class Waveform:
+    """Pretrained fixed-point network with width conditioning.
+
+    Parameters
+    ----------
+    amplitude : scalar or quantity
+        Reference height in storage units. Maps to 4096 counts.
+    sigma : scalar or quantity
+        Gaussian input width in samples or time. Native range 4 to 6 samples.
+    baseline : scalar or quantity
+        Constant background in storage units.
+    noise_std : scalar or quantity, optional
+        Measured white noise RMS in the same units as amplitude.
+    sampling_rate : scalar or quantity, optional
+        Rate in Hz for physical widths and hardware conversion.
+    """
+
+    amplitude: object = 1.0
+    sigma: object = 5.0
+    baseline: object = 0.0
+    sampling_rate: object = None
+    noise_std: object = None
+    name = "standard"
+
+    @classmethod
+    def from_calibration(cls, *, calibration, use_noise=False):
+        """Use median pedestal and width, and the 90th reference height percentile."""
+        unit = ureg.Unit(calibration.unit) if calibration.unit else 1
+        return cls(noise_std=calibration.noise_rms * unit if use_noise else None, amplitude=np.percentile(calibration.heights, 90) * unit, sigma=calibration.sigma, baseline=np.median(calibration.background) * unit, sampling_rate=calibration.sampling_rate)
+
+    def deconvolve(self, trace):
+        """Infer one sharpened amplitude per original sample.
+
+        Parameters
+        ----------
+        trace : DeepPeak.Trace
+            Uniformly sampled input in compatible units.
+
+        Returns
+        -------
+        WaveformResult
+            Direct integer CNN output scaled to storage units, or a rendered
+            classical reference for Sparse. No network delay remains.
+        """
+        unit = trace.metadata.get("signal_unit")
+        scale = magnitude(self.amplitude, unit=unit)
+        baseline = magnitude(self.baseline, unit=unit)
+        width = trace.samples(self.sigma)
+        if scale <= 0 or width <= 0 or not np.isfinite(trace.signal).all():
+            raise ValueError("Expected finite data, positive amplitude and width.")
+        if self.sampling_rate is not None and (trace.sampling_rate is None or not np.isclose(trace.dx * magnitude(self.sampling_rate, unit="Hz"), 1)):
+            raise ValueError("Trace and calibration sampling rates disagree.")
+        if self.name == "sparse":
+            from .detectors import Sparse as Locator
+
+            events = trace.detect(Locator(kernel=Gaussian(sigma=width)))
+            output = np.zeros_like(trace.signal)
+            for position, height in zip(events.positions, events.heights):
+                start, stop = max(0, int(position - 3 * width)), min(trace.n_samples, int(position + 3 * width) + 1)
+                output[start:stop] += height * np.exp(-0.5 * ((np.arange(start, stop) - position) / (0.3 * width)) ** 2)
+        else:
+            noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
+            core = _core(model=self.name, width=width, noise_ratio=noise)
+            adc = np.floor((trace.signal - baseline) * (4096 / scale) + 0.5)
+            if np.any((adc < -32768) | (adc > 32767)):
+                raise ValueError("Select a larger reference amplitude for signed 16-bit input.")
+            output = core.run(adc=adc.astype(np.int16))["waveform"][core.latency :] * (scale / 4096)
+            width = core.sigma
+        return WaveformResult(trace=trace, output=output, sigma=width, baseline=baseline, scale=scale, model=self.name)
+
+    def detect(self, trace):
+        """Use default sample maxima in existing event benchmarks."""
+        from .core.types import Trace
+
+        return self.deconvolve(trace if isinstance(trace, Trace) else Trace(signal=trace)).events
+
+    def select_precision(self, *, adc, max_rmse, **settings):
+        """Choose the sparsest core meeting a validation error budget.
+
+        Parameters
+        ----------
+        adc : array_like
+            Independent nonblank validation stream of signed ADC words.
+        max_rmse : float
+            Maximum RMS deviation from the full integer model in ADC counts.
+        **settings : dict
+            Shared clock, sampling rate or pedestal settings for all candidates.
+
+        Returns
+        -------
+        DeepPeak.fpga.Pipeline
+            Fewest nonzero coefficients, then lowest effective precision.
+            Evaluate separately on held-out traces before deployment.
+        """
+        core = self.to_fpga(**settings)
+        reference = core.run(adc=adc)["waveform"][core.latency :]
+        if not reference.any() or not np.isfinite(max_rmse) or max_rmse < 0:
+            raise ValueError("Provide nonblank controls and a nonnegative RMS budget.")
+        candidates = []
+        for bits in range(4, 9):
+            for cutoff, channels in ((0, 0), (1, 0), (2, 0), (4, 0), (0, 1)):
+                try:
+                    candidate = self.to_fpga(weight_bits=bits, prune=cutoff, drop_channels=channels, **settings)
+                except DisconnectedLayer:
+                    continue
+                result = candidate.run(adc=adc)["waveform"][candidate.latency :]
+                if np.mean((result - reference) ** 2) <= max_rmse**2:
+                    candidates.append(candidate)
+        return min(candidates, key=lambda item: (item.resources["nonzero_products"], item.weight_bits))
+
+    def to_fpga(self, *, input_bits=16, weight_bits=8, clock_frequency=125e6, baseline=None, sampling_rate=None, prune=0, drop_channels=0):
+        """Build a fixed-latency core with a signed ADC pedestal in counts.
+
+        Supply the sample rate in Hz for time-valued sigma. Physical voltages
+        must map one reference amplitude to 4096 counts before the core.
+        """
+        if self.name == "sparse" or input_bits != 16:
+            raise ValueError("FPGA export requires a CNN and signed 16-bit samples.")
+        if sampling_rate is not None and self.sampling_rate is not None and not np.isclose(magnitude(sampling_rate, unit="Hz"), magnitude(self.sampling_rate, unit="Hz")):
+            raise ValueError("Hardware and calibration sampling rates disagree.")
+        width = self.sigma
+        if hasattr(width, "to"):
+            rate = self.sampling_rate if sampling_rate is None else sampling_rate
+            if rate is None:
+                raise ValueError("Supply the sampling rate to convert sigma to samples.")
+            width = magnitude(width, unit="s") * magnitude(rate, unit="Hz")
+        unit = getattr(self.amplitude, "units", None)
+        scale = magnitude(self.amplitude, unit=unit)
+        if scale <= 0:
+            raise ValueError("Positive amplitude required.")
+        if baseline is None:
+            baseline = int(np.floor(magnitude(self.baseline, unit=unit) * 4096 / scale + 0.5))
+        noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
+        return Pipeline(model=self.name, sigma=width, noise_ratio=noise, baseline=baseline, weight_bits=weight_bits, clock_frequency=clock_frequency, prune=prune, drop_channels=drop_channels)
+
+
+class WaveformTiny(Waveform):
+    """Five-channel network distilled from WaveformXL."""
+
+    name = "tiny"
+
+
+class WaveformXL(Waveform):
+    """Sixteen-channel network for comparison against smaller cores."""
+
+    name = "xl"
+
+
+class Sparse(Waveform):
+    """Classical reference rendered from fitted events at target width."""
+
+    name = "sparse"
+
+
+class Comparison(list):
+    """Ordered results on one acquisition."""
+
+    def plot(self):
+        """Return a shared-axis figure comparing waveform outputs."""
+        import matplotlib.pyplot as plt
+
+        figure, axes = plt.subplots(len(self) + 1, 1, sharex=True, figsize=(10, 2 * (len(self) + 1)), constrained_layout=True)
+        trace = self[0].trace
+        x = np.arange(trace.n_samples)
+        axes[0].plot(x, trace.signal, color="#183859")
+        axes[0].set_ylabel("Input")
+        for axis, result in zip(axes[1:], self):
+            axis.plot(x, result.output, color="#6437b6")
+            axis.set_ylabel(result.model)
+        axes[-1].set_xlabel("Sample")
+        figure.suptitle(f"Waveforms ({trace.metadata.get('signal_unit', 'a.u.')})")
+        return figure
+
+
+def compare(*, trace, models):
+    """Run each supplied model on the same Trace and return a plottable Comparison."""
+    results = Comparison(model.deconvolve(trace) for model in models)
+    if not results:
+        raise ValueError("Supply at least one model.")
+    return results
