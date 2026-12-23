@@ -117,7 +117,7 @@ grid lands on it exactly. Change the arrival time to test another phase.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.060 seconds)
+   **Total running time of the script:** (0 minutes 0.063 seconds)
 
 
 .. _sphx_glr_download_gallery_generation_sampling_rate.py:

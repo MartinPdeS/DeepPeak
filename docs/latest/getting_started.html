@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Get started &#8212; DeepPeak 0.9.3 documentation</title>
+    <title>Get started &#8212; DeepPeak 0.12.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=889b7931"></script>
+    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -74,7 +74,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.3" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -530,9 +530,14 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/inverse/index.html">Neural deconvolution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/calibrate_width.html">Calibrate width with isolated pulses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/calibrated.html">Calibrate on independent references and inspect uncertainty</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/conditioned.html">Compare direct CNN outputs on a crowded trace</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/waveform.html">Sharpen an overlapping waveform with a pretrained CNN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/waveform_v2.html">Read the direct V2 waveform and check resolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/waveform_v3.html">See the five direct V3 outputs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/detection/index.html">Peak detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -547,15 +552,18 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/generation/index.html">Synthetic signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/generation/data_generation.html">Generating and Visualizing Signal Data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/generation/electronics.html">Simulate ringing, pink noise and ADC clipping</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/analysis/index.html">Trace measurements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/doublet_information.html">Estimate the local resolution limit of a doublet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/resolution_map.html">Map resolution across widths and gaps</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -571,13 +579,20 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fpga/index.html">FPGA streaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fpga/compare_recovery.html">Check the FPGA readout under width errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fpga/select_v3.html">Select a streaming model from a reference trace</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/fpga/stream_gaps.html">Trace a gap in the ADC stream</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/fpga/stream_timing.html">Measure the delay from input to output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fpga/waveform_precision.html">Choose precision on an independent calibration stream</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="models.html">Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="waveform_v3.html">Five simultaneous waveform outputs with V3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waveform_v2.html">Resolving close pulses with WaveformV2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conditioned.html">Waveform deconvolution from calibration to FPGA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waveform.html">Waveform deconvolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inverse.html">Neural deconvolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compact.html">Compact pulse detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pulse_width.html">When the pulse width is uncertain</a></li>
@@ -667,10 +682,33 @@ uses a prominence threshold.</p>
 <section id="install-deeppeak">
 <h2>Install DeepPeak<a class="headerlink" href="#install-deeppeak" title="Link to this heading">#</a></h2>
 <p>Use Python 3.10 or later. Both examples run on a CPU with the base package.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"DeepPeak&gt;=0.9.1"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"DeepPeak&gt;=0.11.0"</span>
 </pre></div>
 </div>
 <p>To train your own networks, install <code class="docutils literal notranslate"><span class="pre">DeepPeak[ml]</span></code>.</p>
+</section>
+<section id="inspect-a-deconvolved-waveform">
+<h2>Inspect a deconvolved waveform<a class="headerlink" href="#inspect-a-deconvolved-waveform" title="Link to this heading">#</a></h2>
+<p>The network returns one voltage value per input sample. See <a class="reference internal" href="conditioned.html"><span class="doc">Waveform deconvolution from calibration to FPGA</span></a> for calibration and hardware support.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Sharpen a noisy Gaussian doublet at two million samples per second."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span>
+<span class="n">pulses</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">samples</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="p">[</span><span class="mi">54</span><span class="p">,</span> <span class="mi">62</span><span class="p">])</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">signal</span> <span class="o">=</span> <span class="n">pulses</span> <span class="o">@</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span>
+<span class="n">trace</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">Trace</span><span class="p">(</span><span class="n">signal</span><span class="o">=</span><span class="n">signal</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">,</span> <span class="n">sampling_rate</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">MHz</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">Waveform</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">us</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">deconvolve</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">deconvolved</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"mV"</span><span class="p">))</span>
+<span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show_uncertainty</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
 </section>
 <section id="deconvolve-a-peak-with-a-neural-network">
 <h2>Deconvolve a peak with a neural network<a class="headerlink" href="#deconvolve-a-peak-with-a-neural-network" title="Link to this heading">#</a></h2>
@@ -776,6 +814,7 @@ To display a figure in a script, call <code class="docutils literal notranslate"
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-deeppeak">Install DeepPeak</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-a-deconvolved-waveform">Inspect a deconvolved waveform</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deconvolve-a-peak-with-a-neural-network">Deconvolve a peak with a neural network</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measure-two-arrival-times">Measure two arrival times</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-result">Inspect the result</a></li>

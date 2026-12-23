@@ -53,6 +53,23 @@ Generate noisy traces with known pulse parameters and choose a pulse kernel.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the pre-electronics truth to a quantized acquisition. The asymmetric response is a domain-shift test for Gaussian models.">
+
+.. only:: html
+
+  .. image:: /gallery/generation/images/thumb/sphx_glr_electronics_thumb.png
+    :alt:
+
+  :doc:`/gallery/generation/electronics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Simulate ringing, pink noise and ADC clipping</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A 100 mV pulse arrives at 5.25 µs. Its Gaussian standard deviation is 0.45 µs. How much height is lost when the peak falls between ADC ticks?">
 
 .. only:: html
@@ -80,5 +97,6 @@ Generate noisy traces with known pulse parameters and choose a pulse kernel.
 
    /gallery/generation/data_generation
    /gallery/generation/data_generation_custom_kernel
+   /gallery/generation/electronics
    /gallery/generation/sampling_rate
 

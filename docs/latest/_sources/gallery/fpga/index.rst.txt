@@ -38,6 +38,40 @@ See :doc:`/fpga` for the register interface and SystemVerilog testbench.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Use the frozen integer simulation scores. Each point requires exactly two events, each within two samples and 10% of its true height. The reference pulses have σ of five samples and 3.5% RMS input noise.">
+
+.. only:: html
+
+  .. image:: /gallery/fpga/images/thumb/sphx_glr_compare_recovery_thumb.png
+    :alt:
+
+  :doc:`/gallery/fpga/compare_recovery`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check the FPGA readout under width errors</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use a separate recording of isolated pulses to choose a fixed hardware configuration. Resource limits count constant products before mapping.">
+
+.. only:: html
+
+  .. image:: /gallery/fpga/images/thumb/sphx_glr_select_v3_thumb.png
+    :alt:
+
+  :doc:`/gallery/fpga/select_v3`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Select a streaming model from a reference trace</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Mark 24 samples as missing in a 512-clock capture. Check whether the gap pauses the sample counter or shifts the output for later samples.">
 
 .. only:: html
@@ -70,6 +104,23 @@ See :doc:`/fpga` for the register interface and SystemVerilog testbench.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Select a coefficient precision using a five-count RMS budget on a calibration record. Check integer arithmetic on a separate doublet. The floating calculation keeps the stored coefficients unchanged.">
+
+.. only:: html
+
+  .. image:: /gallery/fpga/images/thumb/sphx_glr_waveform_precision_thumb.png
+    :alt:
+
+  :doc:`/gallery/fpga/waveform_precision`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Choose precision on an independent calibration stream</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -81,6 +132,9 @@ See :doc:`/fpga` for the register interface and SystemVerilog testbench.
    :hidden:
 
    /gallery/fpga/choose_spacing
+   /gallery/fpga/compare_recovery
+   /gallery/fpga/select_v3
    /gallery/fpga/stream_gaps
    /gallery/fpga/stream_timing
+   /gallery/fpga/waveform_precision
 

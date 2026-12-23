@@ -10,7 +10,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>DeepPeak.benchmarking &#8212; DeepPeak 0.9.3 documentation</title>
+    <title>DeepPeak.benchmarking &#8212; DeepPeak 0.12.0 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=889b7931"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.3" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -862,18 +862,61 @@
 <a class="viewcode-back" href="../../code.html#DeepPeak.Benchmark">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Benchmark</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Compare named detectors on shared benchmark cases or a simulated Dataset."""</span>
+<span class="w">    </span><span class="sd">"""Compare event detectors or run a paired waveform resolution study.</span>
 
-    <span class="n">detectors</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Detector</span> <span class="o">|</span> <span class="n">PulseDetector</span><span class="p">]</span>
-    <span class="n">dataset</span><span class="p">:</span> <span class="nb">object</span>
-    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="mf">5.0</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    detectors, dataset : mapping, Dataset</span>
+<span class="sd">        Named event detectors and acquisition-grouped labelled traces.</span>
+<span class="sd">    models : sequence, optional</span>
+<span class="sd">        Alternative waveform experiment with distinct model types. Uses</span>
+<span class="sd">        unit reference amplitude, zero pedestal and normalized doublets.</span>
+<span class="sd">    separation, pulse_width : sequence</span>
+<span class="sd">        Gaps and true Gaussian standard deviations in samples.</span>
+<span class="sd">    snr, amplitude_ratio : sequence</span>
+<span class="sd">        Reference-to-noise ratios in dB and smaller/larger height ratios.</span>
+<span class="sd">    interpolate : bool</span>
+<span class="sd">        Apply three-sample parabolic readout in the waveform sweep.</span>
+<span class="sd">    calibrated : bool</span>
+<span class="sd">        Supply true widths, otherwise use the models' configured sample widths.</span>
+<span class="sd">    trials, seed : int</span>
+<span class="sd">        Independent doublets per condition and random seed.</span>
+<span class="sd">    tolerance : float</span>
+<span class="sd">        Matching tolerance in samples, default 2 for waveforms, 5 for events.</span>
+<span class="sd">        Dataset evaluation also accepts time quantities.</span>
+<span class="sd">    """</span>
+
+    <span class="n">detectors</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Detector</span> <span class="o">|</span> <span class="n">PulseDetector</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">dataset</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">models</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">separation</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+    <span class="n">snr</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mf">29.11863911299449</span><span class="p">,)</span>
+    <span class="n">amplitude_ratio</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.7</span><span class="p">,)</span>
+    <span class="n">pulse_width</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+    <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">583215</span>
+    <span class="n">calibrated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">interpolate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">models</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">5.0</span>
 
 <div class="viewcode-block" id="Benchmark.run">
 <a class="viewcode-back" href="../../code.html#DeepPeak.Benchmark.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Return matched-event metrics with acquisition bootstrap intervals."""</span>
+<span class="w">        </span><span class="sd">"""Return matched-event metrics or a waveform resolution report."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">models</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.resolution</span><span class="w"> </span><span class="kn">import</span> <span class="n">sweep</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">detectors</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Choose either models or detectors and dataset."</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">sweep</span><span class="p">(</span><span class="n">benchmark</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">detectors</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Provide models or detectors with a dataset."</span><span class="p">)</span>
         <span class="n">cases</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span>
         <span class="n">tolerance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cases</span><span class="p">,</span> <span class="n">Dataset</span><span class="p">):</span>

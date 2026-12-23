@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>Neural deconvolution &#8212; DeepPeak 0.9.3 documentation</title>
+    <title>Neural deconvolution &#8212; DeepPeak 0.12.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=889b7931"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -74,7 +74,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.3" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -513,9 +513,14 @@
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Neural deconvolution</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a></li>
 <li class="toctree-l2"><a class="reference internal" href="calibrate_width.html">Calibrate width with isolated pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibrated.html">Calibrate on independent references and inspect uncertainty</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compare_networks.html">Compare three neural deconvolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conditioned.html">Compare direct CNN outputs on a crowded trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="recover_doublet.html">Refine neural predictions with a Gaussian fit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="variable_width.html">Fit pulses with different widths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waveform.html">Sharpen an overlapping waveform with a pretrained CNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waveform_v2.html">Read the direct V2 waveform and check resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waveform_v3.html">See the five direct V3 outputs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../detection/index.html">Peak detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -530,15 +535,18 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../generation/index.html">Synthetic signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../generation/data_generation.html">Generating and Visualizing Signal Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generation/electronics.html">Simulate ringing, pink noise and ADC clipping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generation/sampling_rate.html">Sample the same pulse at three rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../analysis/index.html">Trace measurements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/doublet_information.html">Estimate the local resolution limit of a doublet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/resolution_map.html">Map resolution across widths and gaps</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -554,8 +562,11 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../fpga/index.html">FPGA streaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/compare_recovery.html">Check the FPGA readout under width errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/select_v3.html">Select a streaming model from a reference trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fpga/stream_gaps.html">Trace a gap in the ADC stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fpga/stream_timing.html">Measure the delay from input to output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/waveform_precision.html">Choose precision on an independent calibration stream</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -624,11 +635,15 @@
   <section id="neural-deconvolution">
 <h1>Neural deconvolution<a class="headerlink" href="#neural-deconvolution" title="Link to this heading">#</a></h1>
 <ol class="arabic simple">
+<li><p><a class="reference internal" href="waveform_v2.html"><span class="doc">Inspect V2 and compare interpolated heights</span></a>.</p></li>
+<li><p><a class="reference internal" href="conditioned.html"><span class="doc">Compare three direct waveform outputs</span></a> on a crowded trace.</p></li>
+<li><p><a class="reference internal" href="calibrated.html"><span class="doc">Calibrate the network</span></a> and inspect its error band.</p></li>
+<li><p><a class="reference internal" href="waveform.html"><span class="doc">Sharpen a 200 µs waveform</span></a> directly without extracting events.</p></li>
 <li><p><a class="reference internal" href="apply_neural_deconvolution.html"><span class="doc">Deconvolve the homepage doublet</span></a> using only the pretrained network.</p></li>
 <li><p><a class="reference internal" href="recover_doublet.html"><span class="doc">Refine neural estimates</span></a> with a Gaussian fit on noisy data.</p></li>
 <li><p><a class="reference internal" href="compare_networks.html"><span class="doc">Compare three neural networks</span></a> as pulse separation changes.</p></li>
 </ol>
-<p>The base package includes all three models. See <a class="reference internal" href="../../inverse.html"><span class="doc">Neural deconvolution</span></a> for the
+<p>The base package includes these models. See <a class="reference internal" href="../../inverse.html"><span class="doc">Neural deconvolution</span></a> for the
 limits of event recovery and <a class="reference internal" href="../../pulse_width.html"><span class="doc">When the pulse width is uncertain</span></a> for calibration.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The homepage shows one maximum made from two pulses. Can a neural network recover their arrival times and heights without knowing either center? Run the bundled unrolled network on a CPU with the base DeepPeak install. This example disables fitting so you can inspect the network&#x27;s own estimates."><img alt="" src="../../_images/sphx_glr_apply_neural_deconvolution_thumb.png" />
 <p><a class="reference internal" href="apply_neural_deconvolution.html"><span class="doc">Deconvolve two pulses with a pretrained neural network</span></a></p>
@@ -636,15 +651,30 @@ limits of event recovery and <a class="reference internal" href="../../pulse_wid
 </div><div class="sphx-glr-thumbcontainer" tooltip="Estimate the common Gaussian width from 25 independent reference traces. The pulse positions and heights vary between acquisitions."><img alt="" src="../../_images/sphx_glr_calibrate_width_thumb.png" />
 <p><a class="reference internal" href="calibrate_width.html"><span class="doc">Calibrate width with isolated pulses</span></a></p>
   <div class="sphx-glr-thumbnail-title">Calibrate width with isolated pulses</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="How close can two pulses get before the network misses one? Compare the unrolled CNN, U-Net and set predictor on the same simulated measurements. All three use bundled weights with Gaussian refinement disabled."><img alt="" src="../../_images/sphx_glr_compare_networks_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Use separate isolated pulses to choose a width, reference amplitude and constant pedestal. The simulated test trace does not enter calibration."><img alt="" src="../../_images/sphx_glr_calibrated_thumb.png" />
+<p><a class="reference internal" href="calibrated.html"><span class="doc">Calibrate on independent references and inspect uncertainty</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Calibrate on independent references and inspect uncertainty</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How well can a network separate two pulses under one maximum? Compare the unrolled CNN, U-Net and set predictor on the same simulated measurements. All three use bundled weights with Gaussian refinement disabled."><img alt="" src="../../_images/sphx_glr_compare_networks_thumb.png" />
 <p><a class="reference internal" href="compare_networks.html"><span class="doc">Compare three neural deconvolution models</span></a></p>
   <div class="sphx-glr-thumbnail-title">Compare three neural deconvolution models</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="All three networks see exactly the same noisy voltage samples. Dashed orange curves are simulated targets. Only the last row displays a forward projection. No event locator is used to draw the CNN outputs."><img alt="" src="../../_images/sphx_glr_conditioned_thumb.png" />
+<p><a class="reference internal" href="conditioned.html"><span class="doc">Compare direct CNN outputs on a crowded trace</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Compare direct CNN outputs on a crowded trace</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="The unrolled neural network proposes events. A joint Gaussian fit then adjusts their centers and heights. Compare the estimates on the same noisy trace before and after the fit."><img alt="" src="../../_images/sphx_glr_recover_doublet_thumb.png" />
 <p><a class="reference internal" href="recover_doublet.html"><span class="doc">Refine neural predictions with a Gaussian fit</span></a></p>
   <div class="sphx-glr-thumbnail-title">Refine neural predictions with a Gaussian fit</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A narrow and a broad pulse occur far apart in the same acquisition. Compare a shared width with a separate width estimate for each group."><img alt="" src="../../_images/sphx_glr_variable_width_thumb.png" />
 <p><a class="reference internal" href="variable_width.html"><span class="doc">Fit pulses with different widths</span></a></p>
   <div class="sphx-glr-thumbnail-title">Fit pulses with different widths</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Recover a waveform directly from a noisy 200 µs record. The CNN produces one amplitude per sample. No event detection, peak fitting or waveform synthesis from predicted events is involved."><img alt="" src="../../_images/sphx_glr_waveform_thumb.png" />
+<p><a class="reference internal" href="waveform.html"><span class="doc">Sharpen an overlapping waveform with a pretrained CNN</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sharpen an overlapping waveform with a pretrained CNN</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compare the same 200 µs record with Standard and V2. Each network emits one voltage per input sample. True arrival times are used only to simulate the input and draw the targets. Event extraction happens after inference."><img alt="" src="../../_images/sphx_glr_waveform_v2_thumb.png" />
+<p><a class="reference internal" href="waveform_v2.html"><span class="doc">Read the direct V2 waveform and check resolution</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Read the direct V2 waveform and check resolution</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compare the same acquisition as the V2 example. The dashed targets use known arrivals. No peak finder or fit contributes to the solid traces."><img alt="" src="../../_images/sphx_glr_waveform_v3_thumb.png" />
+<p><a class="reference internal" href="waveform_v3.html"><span class="doc">See the five direct V3 outputs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">See the five direct V3 outputs</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>

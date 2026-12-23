@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>Amplitude Retrieval for Overlapping Pulses &#8212; DeepPeak 0.9.3 documentation</title>
+    <title>Amplitude Retrieval for Overlapping Pulses &#8212; DeepPeak 0.12.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=889b7931"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -74,7 +74,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.3" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -517,9 +517,14 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../inverse/index.html">Neural deconvolution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/calibrate_width.html">Calibrate width with isolated pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/calibrated.html">Calibrate on independent references and inspect uncertainty</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/compare_networks.html">Compare three neural deconvolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/conditioned.html">Compare direct CNN outputs on a crowded trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/variable_width.html">Fit pulses with different widths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/waveform.html">Sharpen an overlapping waveform with a pretrained CNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/waveform_v2.html">Read the direct V2 waveform and check resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/waveform_v3.html">See the five direct V3 outputs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../detection/index.html">Peak detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -534,15 +539,18 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../generation/index.html">Synthetic signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../generation/data_generation.html">Generating and Visualizing Signal Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generation/data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generation/electronics.html">Simulate ringing, pink noise and ADC clipping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generation/sampling_rate.html">Sample the same pulse at three rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Trace measurements</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Amplitude Retrieval for Overlapping Pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="csv_arrivals.html">Measure arrival times in a CSV trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doublet_information.html">Estimate the local resolution limit of a doublet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resolution_map.html">Map resolution across widths and gaps</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../neural/index.html">Model training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -558,8 +566,11 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../fpga/index.html">FPGA streaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../fpga/choose_spacing.html">Choose a tap spacing for broad pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/compare_recovery.html">Check the FPGA readout under width errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/select_v3.html">Select a streaming model from a reference trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fpga/stream_gaps.html">Trace a gap in the ADC stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fpga/stream_timing.html">Measure the delay from input to output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fpga/waveform_precision.html">Choose precision on an independent calibration stream</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -724,7 +735,7 @@ center so that a missed peak does not shift the remaining comparisons.</p>
 </span><span class="n">figure</span><span class="o">.</span><span class="n">supylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Amplitude (arbitrary units)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_amplitude_retrieval_003.png" srcset="../../_images/sphx_glr_amplitude_retrieval_003.png" alt="Trace 1, Trace 2, Trace 3, Trace 4" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.634 seconds)</p>
+<img src="../../_images/sphx_glr_amplitude_retrieval_003.png" srcset="../../_images/sphx_glr_amplitude_retrieval_003.png" alt="Trace 1, Trace 2, Trace 3, Trace 4" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.661 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-analysis-amplitude-retrieval-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/44e9dc5445188a1d491fbab1d6cc53dd/amplitude_retrieval.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">amplitude_retrieval.ipynb</span></code></a></p>

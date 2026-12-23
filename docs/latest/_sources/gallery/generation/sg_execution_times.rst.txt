@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:01.006** total execution time for 3 files **from gallery/generation**:
+**00:01.119** total execution time for 4 files **from gallery/generation**:
 
 .. container::
 
@@ -33,11 +33,14 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_generation_data_generation.py` (``data_generation.py``)
-     - 00:00.477
+     - 00:00.483
      - 0.0
    * - :ref:`sphx_glr_gallery_generation_data_generation_custom_kernel.py` (``data_generation_custom_kernel.py``)
-     - 00:00.469
+     - 00:00.475
+     - 0.0
+   * - :ref:`sphx_glr_gallery_generation_electronics.py` (``electronics.py``)
+     - 00:00.098
      - 0.0
    * - :ref:`sphx_glr_gallery_generation_sampling_rate.py` (``sampling_rate.py``)
-     - 00:00.060
+     - 00:00.063
      - 0.0

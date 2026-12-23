@@ -1,0 +1,219 @@
+:orphan:
+
+Neural deconvolution
+====================
+
+#. :doc:`Inspect V2 and compare interpolated heights <waveform_v2>`.
+#. :doc:`Compare three direct waveform outputs <conditioned>` on a crowded trace.
+#. :doc:`Calibrate the network <calibrated>` and inspect its error band.
+#. :doc:`Sharpen a 200 µs waveform <waveform>` directly without extracting events.
+#. :doc:`Deconvolve the homepage doublet <apply_neural_deconvolution>` using only the pretrained network.
+#. :doc:`Refine neural estimates <recover_doublet>` with a Gaussian fit on noisy data.
+#. :doc:`Compare three neural networks <compare_networks>` as pulse separation changes.
+
+The base package includes these models. See :doc:`/inverse` for the
+limits of event recovery and :doc:`/pulse_width` for calibration.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The homepage shows one maximum made from two pulses. Can a neural network recover their arrival times and heights without knowing either center? Run the bundled unrolled network on a CPU with the base DeepPeak install. This example disables fitting so you can inspect the network&#x27;s own estimates.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_apply_neural_deconvolution_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/apply_neural_deconvolution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deconvolve two pulses with a pretrained neural network</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Estimate the common Gaussian width from 25 independent reference traces. The pulse positions and heights vary between acquisitions.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_calibrate_width_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/calibrate_width`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibrate width with isolated pulses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use separate isolated pulses to choose a width, reference amplitude and constant pedestal. The simulated test trace does not enter calibration.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_calibrated_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/calibrated`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibrate on independent references and inspect uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How well can a network separate two pulses under one maximum? Compare the unrolled CNN, U-Net and set predictor on the same simulated measurements. All three use bundled weights with Gaussian refinement disabled.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_compare_networks_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/compare_networks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare three neural deconvolution models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="All three networks see exactly the same noisy voltage samples. Dashed orange curves are simulated targets. Only the last row displays a forward projection. No event locator is used to draw the CNN outputs.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_conditioned_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/conditioned`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare direct CNN outputs on a crowded trace</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The unrolled neural network proposes events. A joint Gaussian fit then adjusts their centers and heights. Compare the estimates on the same noisy trace before and after the fit.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_recover_doublet_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/recover_doublet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Refine neural predictions with a Gaussian fit</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A narrow and a broad pulse occur far apart in the same acquisition. Compare a shared width with a separate width estimate for each group.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_variable_width_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/variable_width`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fit pulses with different widths</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Recover a waveform directly from a noisy 200 µs record. The CNN produces one amplitude per sample. No event detection, peak fitting or waveform synthesis from predicted events is involved.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_waveform_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/waveform`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sharpen an overlapping waveform with a pretrained CNN</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the same 200 µs record with Standard and V2. Each network emits one voltage per input sample. True arrival times are used only to simulate the input and draw the targets. Event extraction happens after inference.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_waveform_v2_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/waveform_v2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read the direct V2 waveform and check resolution</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the same acquisition as the V2 example. The dashed targets use known arrivals. No peak finder or fit contributes to the solid traces.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_waveform_v3_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/waveform_v3`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">See the five direct V3 outputs</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/inverse/apply_neural_deconvolution
+   /gallery/inverse/calibrate_width
+   /gallery/inverse/calibrated
+   /gallery/inverse/compare_networks
+   /gallery/inverse/conditioned
+   /gallery/inverse/recover_doublet
+   /gallery/inverse/variable_width
+   /gallery/inverse/waveform
+   /gallery/inverse/waveform_v2
+   /gallery/inverse/waveform_v3
+

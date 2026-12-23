@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Fixed-latency FPGA pulse detection &#8212; DeepPeak 0.9.3 documentation</title>
+    <title>Fixed-latency FPGA pulse detection &#8212; DeepPeak 0.12.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=889b7931"></script>
+    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -74,7 +74,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.3" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -515,6 +515,10 @@
   </p>
   <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Use a model</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="waveform_v3.html">Five simultaneous waveform outputs with V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waveform_v2.html">Resolving close pulses with WaveformV2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditioned.html">Waveform deconvolution from calibration to FPGA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waveform.html">Waveform deconvolution</a></li>
 <li class="toctree-l1"><a class="reference internal" href="inverse.html">Neural deconvolution</a></li>
 <li class="toctree-l1"><a class="reference internal" href="compact.html">Compact pulse detector</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pulse_width.html">When the pulse width is uncertain</a></li>
@@ -591,6 +595,8 @@
   
   <section id="fixed-latency-fpga-pulse-detection">
 <h1>Fixed-latency FPGA pulse detection<a class="headerlink" href="#fixed-latency-fpga-pulse-detection" title="Link to this heading">#</a></h1>
+<p>For a sharpened sample stream, see <a class="reference internal" href="waveform.html"><span class="doc">Waveform deconvolution</span></a>. The following
+sections cover the default event model.</p>
 <p>Use this core for positive Gaussian pulses on a continuous signed 16-bit ADC
 stream. Two learned convolution steps use the residual from a fixed Gaussian
 response, followed by two 12-channel convolutions and five output channels.
@@ -639,7 +645,7 @@ downstream buffering add their own delays.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dp</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">fpga</span><span class="o">.</span><span class="n">available_models</span><span class="p">())</span>  <span class="c1"># ("unrolled",)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">fpga</span><span class="o">.</span><span class="n">available_models</span><span class="p">())</span>
 <span class="n">pipeline</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">fpga</span><span class="o">.</span><span class="n">Pipeline</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"unrolled"</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">pipeline</span><span class="o">.</span><span class="n">weights_path</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">weights_sha256</span><span class="p">)</span>

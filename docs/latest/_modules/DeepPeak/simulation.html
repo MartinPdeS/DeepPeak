@@ -10,7 +10,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>DeepPeak.simulation &#8212; DeepPeak 0.9.3 documentation</title>
+    <title>DeepPeak.simulation &#8212; DeepPeak 0.12.0 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=889b7931"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.3" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -689,7 +689,7 @@
 <div class="viewcode-block" id="Simulator">
 <a class="viewcode-back" href="../../code.html#DeepPeak.Simulator">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Simulator</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Simulate positive Gaussian events on a uniform grid in volts and seconds."""</span>
+<span class="w">    </span><span class="sd">"""Simulate positive pulse events on a uniform grid in volts and seconds."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sampling_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rate</span> <span class="o">=</span> <span class="n">magnitude</span><span class="p">(</span><span class="n">sampling_rate</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"Hz"</span><span class="p">)</span>
@@ -744,9 +744,17 @@
                         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Positive finite heights and widths required."</span><span class="p">)</span>
                     <span class="n">parameters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">draws</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">center</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">times</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span> <span class="n">parameters</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">parameters</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">rate</span><span class="p">):</span>
-                    <span class="n">left</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">center</span> <span class="o">-</span> <span class="mi">7</span> <span class="o">*</span> <span class="n">width</span><span class="p">))</span>
-                    <span class="n">right</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">center</span> <span class="o">+</span> <span class="mi">7</span> <span class="o">*</span> <span class="n">width</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-                    <span class="n">clean</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">left</span><span class="p">:</span><span class="n">right</span><span class="p">]</span> <span class="o">+=</span> <span class="n">height</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+                    <span class="n">kernel</span> <span class="o">=</span> <span class="n">population</span><span class="o">.</span><span class="n">kernel</span>
+                    <span class="n">extent</span> <span class="o">=</span> <span class="mi">7</span>
+                    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="s2">"evaluate"</span><span class="p">):</span>
+                        <span class="n">extent</span> <span class="o">=</span> <span class="mi">64</span>
+                        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="s2">"response"</span><span class="p">):</span>
+                            <span class="n">extent</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">kernel</span><span class="o">.</span><span class="n">response</span><span class="p">)</span> <span class="o">/</span> <span class="n">kernel</span><span class="o">.</span><span class="n">samples_per_sigma</span>
+                    <span class="n">left</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">center</span> <span class="o">-</span> <span class="n">extent</span> <span class="o">*</span> <span class="n">width</span><span class="p">))</span>
+                    <span class="n">right</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">center</span> <span class="o">+</span> <span class="n">extent</span> <span class="o">*</span> <span class="n">width</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="n">offset</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span>
+                    <span class="n">response</span> <span class="o">=</span> <span class="n">kernel</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="s2">"evaluate"</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">offset</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+                    <span class="n">clean</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">left</span><span class="p">:</span><span class="n">right</span><span class="p">]</span> <span class="o">+=</span> <span class="n">height</span> <span class="o">*</span> <span class="n">response</span>
                     <span class="n">labels</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">center</span><span class="p">)]</span> <span class="o">+=</span> <span class="mi">1</span>
                     <span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">center</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">population</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
             <span class="n">components</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
@@ -775,6 +783,57 @@
             <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
             <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"seed"</span><span class="p">:</span> <span class="n">seed</span><span class="p">,</span> <span class="s2">"signal_unit"</span><span class="p">:</span> <span class="s2">"volt"</span><span class="p">},</span>
         <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ADC">
+<a class="viewcode-back" href="../../code.html#DeepPeak.ADC">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ADC</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Uniform quantizer with bit depth and clipping bounds in volts."""</span>
+
+    <span class="n">bits</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">voltage_range</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Simulation">
+<a class="viewcode-back" href="../../code.html#DeepPeak.Simulation">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Simulation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Single-population acquisition recipe in physical units.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sampling_rate, duration : scalar or quantity</span>
+<span class="sd">        Samples per second and record length in seconds.</span>
+<span class="sd">    pulse, events : object</span>
+<span class="sd">        Pulse kernel and arrival process. Heights in volts and widths in seconds.</span>
+<span class="sd">    noise : sequence</span>
+<span class="sd">        Noise and electronics applied in order before quantization.</span>
+<span class="sd">    adc : ADC, optional</span>
+<span class="sd">        ADC bit depth and voltage limits.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Seed used for independent acquisition IDs and reproducible draws.</span>
+<span class="sd">    """</span>
+
+    <span class="n">sampling_rate</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">duration</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">pulse</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">events</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">noise</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">adc</span><span class="p">:</span> <span class="n">ADC</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span>
+
+<div class="viewcode-block" id="Simulation.generate">
+<a class="viewcode-back" href="../../code.html#DeepPeak.Simulation.generate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return a Dataset of size independent recordings with individual event truth."""</span>
+        <span class="n">instrument</span> <span class="o">=</span> <span class="n">Instrument</span><span class="p">(</span><span class="n">noise</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">noise</span><span class="p">,</span> <span class="n">bit_depth</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">adc</span><span class="o">.</span><span class="n">bits</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">adc</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">voltage_range</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">adc</span><span class="o">.</span><span class="n">voltage_range</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">adc</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">simulator</span> <span class="o">=</span> <span class="n">Simulator</span><span class="p">(</span><span class="n">sampling_rate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sampling_rate</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">population</span> <span class="o">=</span> <span class="n">Population</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"signal"</span><span class="p">,</span> <span class="n">arrival</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pulse</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">simulator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">n_traces</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">populations</span><span class="o">=</span><span class="p">[</span><span class="n">population</span><span class="p">],</span> <span class="n">instrument</span><span class="o">=</span><span class="n">instrument</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

@@ -1,6 +1,9 @@
 Fixed-latency FPGA pulse detection
 ===================================
 
+For a sharpened sample stream, see :doc:`waveform`. The following
+sections cover the default event model.
+
 Use this core for positive Gaussian pulses on a continuous signed 16-bit ADC
 stream. Two learned convolution steps use the residual from a fixed Gaussian
 response, followed by two 12-channel convolutions and five output channels.
@@ -36,7 +39,7 @@ Simulate and export
    import numpy as np
    import DeepPeak as dp
 
-   print(dp.fpga.available_models())  # ("unrolled",)
+   print(dp.fpga.available_models())
    pipeline = dp.fpga.Pipeline(model="unrolled", baseline=200, spacing=6)
    print(pipeline)
    print(pipeline.weights_path, pipeline.weights_sha256)

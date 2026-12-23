@@ -3,11 +3,15 @@
 Neural deconvolution
 ====================
 
+#. :doc:`Inspect V2 and compare interpolated heights <waveform_v2>`.
+#. :doc:`Compare three direct waveform outputs <conditioned>` on a crowded trace.
+#. :doc:`Calibrate the network <calibrated>` and inspect its error band.
+#. :doc:`Sharpen a 200 µs waveform <waveform>` directly without extracting events.
 #. :doc:`Deconvolve the homepage doublet <apply_neural_deconvolution>` using only the pretrained network.
 #. :doc:`Refine neural estimates <recover_doublet>` with a Gaussian fit on noisy data.
 #. :doc:`Compare three neural networks <compare_networks>` as pulse separation changes.
 
-The base package includes all three models. See :doc:`/inverse` for the
+The base package includes these models. See :doc:`/inverse` for the
 limits of event recovery and :doc:`/pulse_width` for calibration.
 
 
@@ -58,7 +62,24 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="How close can two pulses get before the network misses one? Compare the unrolled CNN, U-Net and set predictor on the same simulated measurements. All three use bundled weights with Gaussian refinement disabled.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Use separate isolated pulses to choose a width, reference amplitude and constant pedestal. The simulated test trace does not enter calibration.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_calibrated_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/calibrated`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibrate on independent references and inspect uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How well can a network separate two pulses under one maximum? Compare the unrolled CNN, U-Net and set predictor on the same simulated measurements. All three use bundled weights with Gaussian refinement disabled.">
 
 .. only:: html
 
@@ -70,6 +91,23 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Compare three neural deconvolution models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="All three networks see exactly the same noisy voltage samples. Dashed orange curves are simulated targets. Only the last row displays a forward projection. No event locator is used to draw the CNN outputs.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_conditioned_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/conditioned`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare direct CNN outputs on a crowded trace</div>
     </div>
 
 
@@ -107,6 +145,57 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Recover a waveform directly from a noisy 200 µs record. The CNN produces one amplitude per sample. No event detection, peak fitting or waveform synthesis from predicted events is involved.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_waveform_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/waveform`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sharpen an overlapping waveform with a pretrained CNN</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the same 200 µs record with Standard and V2. Each network emits one voltage per input sample. True arrival times are used only to simulate the input and draw the targets. Event extraction happens after inference.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_waveform_v2_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/waveform_v2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read the direct V2 waveform and check resolution</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the same acquisition as the V2 example. The dashed targets use known arrivals. No peak finder or fit contributes to the solid traces.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_waveform_v3_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/waveform_v3`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">See the five direct V3 outputs</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -119,7 +208,12 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
 
    /gallery/inverse/apply_neural_deconvolution
    /gallery/inverse/calibrate_width
+   /gallery/inverse/calibrated
    /gallery/inverse/compare_networks
+   /gallery/inverse/conditioned
    /gallery/inverse/recover_doublet
    /gallery/inverse/variable_width
+   /gallery/inverse/waveform
+   /gallery/inverse/waveform_v2
+   /gallery/inverse/waveform_v3
 

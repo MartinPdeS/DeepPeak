@@ -53,6 +53,23 @@ Measure arrival times, examine pulse shapes, and recover amplitudes from overlap
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Assume two Gaussian pulses of heights 100 and 70 mV, known common sigma of five samples and independent Gaussian noise of RMS 3.5 mV. Evaluate the local lower bounds on estimator standard deviation. These assume known count and local unbiasedness. They do not predict CNN success.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_doublet_information_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/doublet_information`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Estimate the local resolution limit of a doublet</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Use the analysis layer to characterize noise regions and align detected pulses for shape statistics.">
 
 .. only:: html
@@ -102,6 +119,23 @@ Measure arrival times, examine pulse shapes, and recover amplitudes from overlap
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Each cell uses 20 synthetic doublets with independent timing offsets and white noise of RMS 0.035 reference units. The smaller pulse has 70 percent of the larger height. Count a success only when both times are within two samples and both heights within ten percent, with no extras.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_resolution_map_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/resolution_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Map resolution across widths and gaps</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -114,7 +148,9 @@ Measure arrival times, examine pulse shapes, and recover amplitudes from overlap
 
    /gallery/analysis/amplitude_retrieval
    /gallery/analysis/csv_arrivals
+   /gallery/analysis/doublet_information
    /gallery/analysis/noise_and_pulse_analysis
    /gallery/analysis/overlapping_pulses
    /gallery/analysis/pulse_kernel_extraction
+   /gallery/analysis/resolution_map
 

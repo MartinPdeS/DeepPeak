@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:01.895** total execution time for 5 files **from gallery/inverse**:
+**00:03.902** total execution time for 10 files **from gallery/inverse**:
 
 .. container::
 
@@ -33,17 +33,32 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_inverse_apply_neural_deconvolution.py` (``apply_neural_deconvolution.py``)
-     - 00:01.134
+     - 00:01.152
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_compare_networks.py` (``compare_networks.py``)
-     - 00:00.475
+     - 00:00.800
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_calibrated.py` (``calibrated.py``)
+     - 00:00.403
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_waveform_v2.py` (``waveform_v2.py``)
+     - 00:00.380
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_waveform.py` (``waveform.py``)
+     - 00:00.325
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_conditioned.py` (``conditioned.py``)
+     - 00:00.278
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_waveform_v3.py` (``waveform_v3.py``)
+     - 00:00.271
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_calibrate_width.py` (``calibrate_width.py``)
-     - 00:00.103
+     - 00:00.107
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_recover_doublet.py` (``recover_doublet.py``)
-     - 00:00.092
+     - 00:00.094
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_variable_width.py` (``variable_width.py``)
-     - 00:00.091
+     - 00:00.094
      - 0.0
