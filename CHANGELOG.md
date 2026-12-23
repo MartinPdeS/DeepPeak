@@ -2,6 +2,14 @@
 
 All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
+## 0.13.0
+
+- Train a waveform network on isolated instrument controls and save the measured response, acquisition scales and weights in one archive.
+- Add pretrained Scientific Adaptive and Gaussian networks for offline waveform recovery, including learned response diagnostics and optional Apple silicon acceleration.
+- Refine Gaussian doublets at a calibrated five-sample width and estimate timing, height uncertainty and noise-dependent resolution.
+- Add WaveformV4 profiles, local width prediction, streaming model selection and FPGA export.
+- Compare models on paired synthetic signals with instrument replay, waveform error and joint event recovery benchmarks.
+
 ## 0.12.0
 
 - Add WaveformV3 with three waveform resolutions, local height and error estimates. Nano, Standard and Precision each include three width ranges.

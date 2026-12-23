@@ -348,6 +348,7 @@ class Benchmark:
     seed: int = 583215
     calibrated: bool = True
     interpolate: bool = True
+    instrument: object = None
 
     def __post_init__(self):
         if self.tolerance is None:
@@ -362,6 +363,10 @@ class Benchmark:
 
             if self.detectors is not None or self.dataset is not None:
                 raise ValueError("Choose either models or detectors and dataset.")
+            if self.instrument is not None:
+                from .instrument_benchmark import compare_instrument
+
+                return compare_instrument(benchmark=self)
             return sweep(benchmark=self)
         if self.detectors is None or self.dataset is None:
             raise ValueError("Provide models or detectors with a dataset.")

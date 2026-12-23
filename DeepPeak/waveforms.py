@@ -1,6 +1,6 @@
 """Waveform inference, offline diagnostics and calibration for positive pulses."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from functools import cached_property, lru_cache
 from pathlib import Path
 import numpy as np
@@ -35,8 +35,8 @@ class Calibration:
     """Independent pulse measurements in samples and native signal units.
 
     Use :meth:`from_pulses` with isolated, baseline-to-baseline references.
-    The empirical shape and noise spectrum are diagnostic. Neural inference
-    assumes a Gaussian response with a common width.
+    Instrument.train uses the empirical shape and noise spectrum for training.
+    Pretrained Gaussian models use the common width.
     """
 
     sampling_rate: float
@@ -206,24 +206,36 @@ class WaveformResult:
 
     @property
     def high_resolution(self):
-        """Literal V3 output at 0.18 times the input sigma, in signal units."""
-        if self.heads is None:
-            raise ValueError("Multiple outputs require WaveformV3.")
+        """Literal multi-output CNN estimate at 0.18 times the input sigma, in signal units."""
+        if not self.heads or "high_resolution" not in self.heads:
+            raise ValueError("Multiple outputs require WaveformV3 or WaveformV4.")
         return self._quantity(self.heads["high_resolution"])
 
     @property
     def high_fidelity(self):
-        """Literal V3 output at 0.35 times the input sigma, in signal units."""
-        if self.heads is None:
-            raise ValueError("Multiple outputs require WaveformV3.")
+        """Literal multi-output CNN estimate at 0.35 times the input sigma, in signal units."""
+        if not self.heads or "high_fidelity" not in self.heads:
+            raise ValueError("Multiple outputs require WaveformV3 or WaveformV4.")
         return self._quantity(self.heads["high_fidelity"])
 
     @property
     def amplitude(self):
-        """V3 height prediction in signal units, meaningful only near pulse centers."""
+        """Local height prediction in signal units, meaningful only near pulse centers."""
         if self.heads is None:
-            raise ValueError("Amplitude head requires WaveformV3.")
+            raise ValueError("Amplitude head requires WaveformV3 or WaveformV4.")
         return self._quantity(self.heads["amplitude"])
+
+    @property
+    def local_width(self):
+        """Local width estimate in samples, meaningful only near pulse centers."""
+        if not self.heads or "width_ratio" not in self.heads:
+            raise ValueError("Local widths require V4 or Scientific.")
+        return self.heads["width_ratio"] * self.sigma
+
+    @property
+    def reconstructed(self):
+        """Forward prediction on the acquisition grid including the pedestal."""
+        return self.reconvolved
 
     def _quantity(self, values):
         """Attach the acquisition unit without changing the sample grid."""
@@ -269,7 +281,7 @@ class WaveformResult:
 
     @property
     def ambiguity(self):
-        """Nearby doublet score, unavailable (NaN) for V3."""
+        """Nearby doublet score, unavailable (NaN) for V3 and V4."""
         if self.heads is not None:
             return np.full_like(self.output, np.nan)
         return expit(self._estimates[:, 1])
@@ -284,9 +296,9 @@ class WaveformResult:
         """Return normalized forward error and maximum output in reference units."""
         residual = self.residual
         values = getattr(residual, "magnitude", residual)
-        edge = 10 if self.model == "v3-nano" else 23
+        edge = 10 if self.model.endswith("-nano") else 23
         if self.sigma > 6 and self.heads is not None:
-            edge = 17 if self.model == "v3-nano" else 38
+            edge = 17 if self.model.endswith("-nano") else 38
         return dict(model=self.model, sigma_samples=self.sigma, residual_rms=float(np.mean(values**2) ** 0.5 / self.scale), max_relative_height=float(self.output.max() / self.scale), exceeds_training_height=bool(self.output.max() > 1.32 * self.scale), edge_samples=edge)
 
     def detect(self, *, threshold=None, prominence=None, interpolate=True):
@@ -306,7 +318,7 @@ class WaveformResult:
         -------
         Events
             Fractional sample positions and heights in input units.
-            Close neighbours can bias interpolation. V3 uses the height
+            Close neighbours can bias interpolation. V3 and V4 use the height
             head at the selected sample, independent of timing refinement.
         """
         unit = self.trace.metadata.get("signal_unit")
@@ -328,12 +340,52 @@ class WaveformResult:
             # Events.scales is a standard error for fitted heights. The
             # sample-wise quantile is deliberately kept on the waveform.
             errors = np.full(len(peaks), np.nan)
-        return Events(positions=positions, amplitudes=amplitudes, widths=np.full(len(peaks), self.sigma), confidence=scores, uncertainty=errors, ambiguous=scores < 0.5, baseline=np.full(len(self.output), self.baseline), trace=self.trace)
+        return Events(positions=positions, amplitudes=amplitudes, widths=self.local_width[peaks] if self.model.startswith("v4-") else np.full(len(peaks), self.sigma), confidence=scores, uncertainty=errors, ambiguous=scores < 0.5, baseline=np.full(len(self.output), self.baseline), trace=self.trace)
 
     @property
     def events(self):
         """Extract events only when requested, using default thresholds."""
         return self.detect()
+
+    def _panel(self, *, kind):
+        """Plot aligned outputs on the original integer sample grid."""
+        import matplotlib.pyplot as plt
+
+        figure, axis = plt.subplots(figsize=(10, 3.5), layout="constrained")
+        grid = np.arange(len(self.output))
+        if kind == "Residual":
+            axis.plot(grid, self.trace.signal - getattr(self.reconstructed, "magnitude", self.reconstructed), label=kind, color="#00746a")
+            axis.axhline(0, color="gray", lw=0.8)
+        else:
+            axis.plot(grid, self.output, label="Deconvolved", color="#52389c")
+            if kind == "Events":
+                events = self.events
+                axis.scatter(events.positions, events.heights, color="#cf5524", label="Estimated heights")
+            elif kind == "Uncertainty":
+                band = self.uncertainty
+                error = getattr(band, "magnitude", band)
+                axis.fill_between(grid, np.maximum(0, self.output - error), self.output + error, alpha=0.22, label="Estimated 90% band")
+            else:
+                axis.plot(grid, self.trace.signal - getattr(self.baseline, "magnitude", self.baseline), label="Input above baseline", alpha=0.7)
+        axis.set(xlabel="Sample", ylabel=self.trace.metadata.get("signal_unit", "a.u."))
+        axis.legend(frameon=False)
+        return figure
+
+    def plot_deconvolution(self):
+        """Compare raw input and direct output above baseline."""
+        return self._panel(kind="Deconvolution")
+
+    def plot_residuals(self):
+        """Show input minus nominal Gaussian forward prediction."""
+        return self._panel(kind="Residual")
+
+    def plot_events(self):
+        """Overlay detected heights on the output waveform."""
+        return self._panel(kind="Events")
+
+    def plot_uncertainty(self):
+        """Show the empirical absolute error band on the main output."""
+        return self._panel(kind="Uncertainty")
 
     def plot(self, *, show_uncertainty=False):
         """Return a figure with raw data, waveform, forward check and residual."""
@@ -362,9 +414,9 @@ class WaveformResult:
 
 
 @lru_cache(maxsize=32)
-def _core(*, model, width, noise_ratio=None, weight_bits=8, prune=0, arithmetic="uniform"):
+def _core(*, model, width, weights=None, noise_ratio=None, weight_bits=8, prune=0, arithmetic="uniform"):
     """Reuse immutable inference coefficients across independent traces."""
-    return Pipeline(model=model, sigma=width, noise_ratio=noise_ratio, weight_bits=weight_bits, prune=prune, arithmetic=arithmetic)
+    return Pipeline(model=model, sigma=width, weights=weights, noise_ratio=noise_ratio, weight_bits=weight_bits, prune=prune, arithmetic=arithmetic)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -394,6 +446,7 @@ class Waveform:
     clock_frequency = 125e6
     weight_bits = 8
     prune = 0
+    coefficients = None
     name = "standard"
     target_ratio = 0.3
 
@@ -436,14 +489,14 @@ class Waveform:
                 output[start:stop] += height * np.exp(-0.5 * ((np.arange(start, stop) - position) / (self.target_ratio * width)) ** 2)
         else:
             noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
-            core = _core(model=self.name, width=width, noise_ratio=noise, arithmetic=self.arithmetic, weight_bits=self.weight_bits, prune=self.prune)
+            core = _core(model=self.name, width=width, weights=self.coefficients, noise_ratio=noise, arithmetic=self.arithmetic, weight_bits=self.weight_bits, prune=self.prune)
             adc = np.floor((trace.signal - baseline) * (4096 / scale) + 0.5)
             if np.any((adc < -32768) | (adc > 32767)):
                 raise ValueError("Select a larger reference amplitude for signed 16-bit input.")
             streams = core.run(adc=adc.astype(np.int16))
             output = streams["waveform"][core.latency :] * (scale / 4096)
-            if self.name.startswith("v3-"):
-                heads = {key: value[core.latency :] * (scale / 4096) for key, value in streams.items() if key not in ("valid", "index", "waveform")}
+            if self.name.startswith(("v3-", "v4-")):
+                heads = {key: value[core.latency :] * ((1 if key == "width_ratio" else scale) / 4096) for key, value in streams.items() if key not in ("valid", "index", "waveform")}
             width = core.sigma
         return WaveformResult(heads=heads, trace=trace, output=output, sigma=width, baseline=baseline, scale=scale, model=self.name, target_ratio=self.target_ratio)
 
@@ -478,7 +531,7 @@ class Waveform:
         candidates = []
         for bits in range(4, 9):
             for cutoff, channels in ((0, 0), (1, 0), (2, 0), (4, 0), (0, 1)):
-                if channels and self.name.startswith("v3-"):
+                if channels and self.name.startswith(("v3-", "v4-")):
                     continue
                 try:
                     candidate = self.to_fpga(weight_bits=bits, prune=cutoff, drop_channels=channels, **settings)
@@ -489,7 +542,7 @@ class Waveform:
                     candidates.append(candidate)
         return min(candidates, key=lambda item: (item.resources["nonzero_products"], item.weight_bits))
 
-    def to_fpga(self, *, input_bits=16, weight_bits=None, clock_frequency=None, baseline=None, sampling_rate=None, prune=None, drop_channels=0):
+    def to_fpga(self, *, input_bits=16, weight_bits=None, clock_frequency=None, baseline=None, sampling_rate=None, prune=None, drop_channels=0, max_latency=None, max_multipliers=None):
         """Build a fixed-latency core with a signed ADC pedestal in counts.
 
         Supply the sample rate in Hz for time-valued sigma. Physical voltages
@@ -512,8 +565,9 @@ class Waveform:
         if baseline is None:
             baseline = int(np.floor(magnitude(self.baseline, unit=unit) * 4096 / scale + 0.5))
         noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
-        return Pipeline(
+        core = Pipeline(
             model=self.name,
+            weights=self.coefficients,
             sigma=width,
             noise_ratio=noise,
             arithmetic=self.arithmetic,
@@ -523,6 +577,10 @@ class Waveform:
             prune=self.prune if prune is None else prune,
             drop_channels=drop_channels,
         )
+        for limit, value in ((max_latency, core.latency), (max_multipliers, core.resources["nonzero_products"])):
+            if limit is not None and (type(limit) is not int or limit < value):
+                raise ValueError("Selected core exceeds hardware limits. Use Optimizer to select a smaller profile.")
+        return core
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -551,9 +609,78 @@ class WaveformV3(Waveform):
     @classmethod
     def from_calibration(cls, *, calibration, use_noise=True, profile="precision"):
         """Freeze gain, width, pedestal and optionally RMS from independent controls."""
-        from dataclasses import replace
 
         return replace(super().from_calibration(calibration=calibration, use_noise=use_noise), profile=profile)
+
+
+@dataclass(frozen=True, kw_only=True)
+class WaveformV4(WaveformV3):
+    """Compressed waveform student with a sixth output for local pulse width.
+
+    Parameters
+    ----------
+    profile : str
+        Nano, standard or precision in lowercase. Width support is 3–12 samples.
+    coefficients : bytes, optional
+        Custom training archive. Leave unset for packaged weights.
+    """
+
+    coefficients: bytes | None = field(default=None, repr=False)
+
+    @property
+    def name(self):
+        """FPGA archive identifier."""
+        return f"v4-{self.profile}"
+
+    @classmethod
+    def train(cls, *, dataset, profile="precision", steps=1000, seed=483971):
+        """Train on calibrated labelled windows using optional TensorFlow.
+
+        Parameters
+        ----------
+        dataset : Dataset
+            Training split returned by Instrument.simulate. Hold out entire
+            acquisitions before calling this method.
+        profile : str
+            Hardware profile to train.
+        steps, seed : int
+            Adam updates and random sampling seed.
+
+        Returns
+        -------
+        WaveformV4
+            Calibrated model with in-memory weights ready for export.
+        """
+        from .training_v4 import fit
+
+        calibration = dataset.metadata.get("calibration")
+        if calibration is None:
+            raise ValueError("Use a calibrated synthetic dataset.")
+        model = cls.from_calibration(calibration=calibration, profile=profile)
+        trained = replace(model, coefficients=fit(profile=profile, sigma=model.sigma, steps=steps, seed=seed, dataset=dataset))
+        trained.to_fpga()
+        return trained
+
+
+class Model:
+    """Select a bundled network by hardware profile and instrument calibration."""
+
+    @staticmethod
+    def pretrained(*, name="precision", instrument):
+        """Build a calibrated Scientific, Streaming, V4 or V3 model."""
+        if instrument.calibration is None:
+            raise ValueError("Calibrate the instrument first.")
+        if name in ("scientific", "streaming", "scientific-gaussian"):
+            from .scientific import Scientific, Streaming
+
+            if name == "streaming":
+                return Streaming.from_calibration(calibration=instrument.calibration)
+            return Scientific.from_calibration(calibration=instrument.calibration, response="gaussian" if name == "scientific-gaussian" else "adaptive")
+        model = WaveformV3 if name.startswith("v3-") else WaveformV4
+        profile = name.removeprefix("v3-").removeprefix("v4-")
+        if profile not in ("nano", "standard", "precision"):
+            raise ValueError("Unknown waveform profile.")
+        return model.from_calibration(calibration=instrument.calibration, profile=profile)
 
 
 class WaveformV2(Waveform):

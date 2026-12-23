@@ -74,6 +74,8 @@ def sweep(*, benchmark):
     if not np.isfinite(benchmark.tolerance) or benchmark.tolerance < 0:
         raise ValueError("Provide nonnegative sample tolerance.")
     names = [model.name for model in benchmark.models]
+    if "instrument" in names:
+        raise ValueError("Provide the calibrated instrument for an empirical waveform benchmark.")
     if len(set(names)) != len(names):
         raise ValueError("Use distinct models.")
     rng = np.random.default_rng(benchmark.seed)
@@ -104,7 +106,7 @@ def sweep(*, benchmark):
         for name, trials in metrics.items():
             timing, joint, extra, missed, time, height, error, power, residual, coverage = np.mean(trials, 0)
             matches = 2 - missed
-            core = None if name == "sparse" else _core(model=name, width=next(m.sigma for m in models if m.name == name))
+            core = None if name in ("sparse", "scientific", "scientific-gaussian") else _core(model=name, width=next(m.sigma for m in models if m.name == name))
             rows.append(
                 dict(
                     model=name,

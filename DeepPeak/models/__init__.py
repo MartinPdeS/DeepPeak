@@ -9,6 +9,10 @@ from typing import Any
 
 
 __all__ = [
+    "InstrumentModel",
+    "Scientific",
+    "Streaming",
+    "WaveformV4",
     "WaveformV3",
     "leaderboard",
     "WaveformV2",
@@ -36,6 +40,10 @@ __all__ = [
 
 
 _EXPORTS = {
+    "InstrumentModel": ("..instrument_model", "InstrumentModel"),
+    "Scientific": ("..scientific", "Scientific"),
+    "Streaming": ("..scientific", "Streaming"),
+    "WaveformV4": ("..waveforms", "WaveformV4"),
     "leaderboard": ("..study", "leaderboard"),
     "WaveformV3": ("..waveforms", "WaveformV3"),
     "WaveformV2": ("..waveforms", "WaveformV2"),

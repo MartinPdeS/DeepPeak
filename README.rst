@@ -15,8 +15,8 @@ DeepPeak
 
 DeepPeak sharpens overlapping pulses in one-dimensional signals. Its
 pretrained neural networks return one amplitude per sample. Inspect their
-output, measure individual events, or export the same integer computation
-as fixed-latency SystemVerilog. The base install works without TensorFlow.
+output and measure individual events. The Streaming models also export
+fixed-latency SystemVerilog. The base install works without TensorFlow.
 
 `Documentation <https://martinpdes.github.io/DeepPeak/>`__ · `Examples <https://martinpdes.github.io/DeepPeak/docs/latest/examples.html>`__ · `Benchmarks <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__
 
@@ -65,12 +65,17 @@ Use Python 3.10 or later.
 
    python -m pip install "DeepPeak>=0.12.0"
 
-For training, use ``python -m pip install "DeepPeak[ml]>=0.12.0"``.
+Instrument-specific training runs on NumPy with the base dependencies.
+For TensorFlow training, use ``python -m pip install "DeepPeak[ml]>=0.12.0"``.
 
 Choose a waveform model
 -----------------------
 
+* **Instrument** — For a repeatable pulse shape, run ``dp.Instrument.from_trace(trace=controls).train(n_signals=1_000_000)`` on a separate acquisition of isolated pulses. The resulting network uses the measured response. See the `asymmetric pulse example <https://martinpdes.github.io/DeepPeak/docs/latest/gallery/inverse/instrument_training.html>`_.
+* **Scientific** — Inspect the offline neural waveform and its estimated error. Use ``response="gaussian"`` for a known Gaussian width or the default adaptive model for variable pulse shapes. See the `200 µs comparison <https://martinpdes.github.io/DeepPeak/docs/latest/gallery/inverse/scientific.html>`_. Both checkpoints ship in this checkout.
+* **Streaming** — Choose ``profile="precision"`` for V3 Precision or ``"standard"`` and ``"nano"`` for smaller V4 FPGA designs.
 * **Waveform** — Start here for a calibrated Gaussian width of four to six samples.
+* **WaveformV4** — Use six parallel outputs, including local width. Compare the smaller FPGA cores with V3 on held-out doublets using ``dp.models.leaderboard()``.
 * **WaveformV3** — Get three direct waveform resolutions, local height and estimated error in parallel. See the `five outputs on overlapping signals <https://martinpdes.github.io/DeepPeak/docs/latest/gallery/inverse/waveform_v3.html>`_.
 * **WaveformV2** — Try a narrower target and interpolated peaks. Calibrate the width on isolated references first.
 * **WaveformTiny** — Use fewer products and a 61-clock streaming delay.
@@ -78,7 +83,7 @@ Choose a waveform model
 * **Sparse** — Compare against an offline sparse locator with local fitting.
 
 ``result.deconvolved`` gives the waveform. Use ``result.events`` to extract
-maxima, or ``result.residual`` to check the Gaussian forward model.
+event estimates, or ``result.residual`` to check the forward model.
 See the `resolution study <https://martinpdes.github.io/DeepPeak/docs/latest/conditioned.html>`__
 before interpreting close pairs. Accuracy figures come from simulation.
 

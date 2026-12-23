@@ -48,6 +48,10 @@ def test_generation_package_exposes_domain_modules():
 
 def test_neural_network_package_declares_lazy_public_api():
     assert models.__all__ == [
+        "InstrumentModel",
+        "Scientific",
+        "Streaming",
+        "WaveformV4",
         "WaveformV3",
         "leaderboard",
         "WaveformV2",

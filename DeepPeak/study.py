@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from .benchmarking import _match_peaks
 from .fpga import Constraints, DisconnectedLayer
-from .waveforms import Calibration, WaveformV3, _read_peaks, _noise_rms
+from .waveforms import Calibration, WaveformV3, WaveformV4, _read_peaks, _noise_rms
 
 
 def leaderboard():
@@ -14,8 +14,8 @@ def leaderboard():
     return pd.read_csv(Path(__file__).parent / "weights" / "leaderboard.csv")
 
 
-def evaluate(*, core, width, noise, gap, trials, seed, weak=False):
-    """Score guarded independent windows in reference units with exact event counts."""
+def _trials(*, width, noise, gap, trials, seed, weak, target_ratio):
+    """Generate identical independent records for neural and hardware comparisons."""
     rng = np.random.default_rng([seed, round(gap * 1000) + 1000])
     centers = rng.uniform(55, 73, (trials, 1)) + np.array([-gap / 2, gap / 2])
     heights = rng.uniform(0.45, 1.3, centers.shape)
@@ -28,7 +28,13 @@ def evaluate(*, core, width, noise, gap, trials, seed, weak=False):
     distance = np.arange(128)[None, :, None] - centers[:, None, :]
     signal = (np.exp(-0.5 * (distance / width) ** 2) * heights[:, None]).sum(2)
     signal += rng.normal(0, noise, signal.shape)
-    target = (np.exp(-0.5 * (distance / (width * core.target_ratio)) ** 2) * heights[:, None]).sum(2)
+    target = (np.exp(-0.5 * (distance / (width * target_ratio)) ** 2) * heights[:, None]).sum(2)
+    return centers, heights, signal, target
+
+
+def evaluate(*, core, width, noise, gap, trials, seed, weak=False):
+    """Score guarded independent windows in reference units with exact event counts."""
+    centers, heights, signal, target = _trials(width=width, noise=noise, gap=gap, trials=trials, seed=seed, weak=weak, target_ratio=core.target_ratio)
     guard = max(24, core.resources["lookahead"])
     padded = np.pad(signal, ((0, 0), (guard, guard)))
     codes = np.floor(padded.ravel() * 4096 + 0.5) + core.baseline
@@ -50,6 +56,7 @@ def evaluate(*, core, width, noise, gap, trials, seed, weak=False):
     levels = hardware["height"][selected] / 4096
     timing = joint = extras = hardware_joint = 0
     contrasts = np.minimum(0.2, 0.5 * _noise_rms(values=signal))
+    bias = squared = matched = 0
     for i, values in enumerate(output):
         peaks, positions, estimates = _read_peaks(values=values, height=0.2, prominence=contrasts[i], interpolate=True)
         if amplitude is not None:
@@ -61,6 +68,9 @@ def evaluate(*, core, width, noise, gap, trials, seed, weak=False):
             hardware_joint += int(np.all(abs(levels[within][predicted] / heights[i, valid][matches] - 1) <= 0.1))
         expected, found = _match_peaks(centers[i, valid], positions, 2)
         extras += len(positions) - len(found)
+        matched += len(found)
+        bias += np.sum(estimates[found] / heights[i, valid][expected] - 1)
+        squared += np.sum((positions[found] - centers[i, valid][expected]) ** 2)
         if len(found) == len(peaks) == valid.sum():
             timing += 1
             joint += int(np.all(abs(estimates[found] / heights[i, valid][expected] - 1) <= 0.1))
@@ -75,6 +85,8 @@ def evaluate(*, core, width, noise, gap, trials, seed, weak=False):
         timing=timing / trials,
         joint=joint / trials,
         hardware_joint=hardware_joint / trials,
+        height_bias=bias / matched if matched else np.nan,
+        timing_rmse=np.sqrt(squared / matched) if matched else np.nan,
         extras=extras,
         rmse=np.sqrt(np.mean((output - target) ** 2)),
         coverage=coverage,
@@ -117,12 +129,12 @@ class Study:
 
 @dataclass(frozen=True, kw_only=True)
 class Optimizer:
-    """Screen V3 quantization and pruning variants against a calibration and FPGA limits."""
+    """Screen V3 and V4 quantization and pruning variants against a calibration and FPGA limits."""
 
     calibration: Calibration
     constraints: Constraints = Constraints()
 
-    def run(self, *, trials=64, seed=35091):
+    def run(self, *, trials=64, seed=35091, generations=("v3", "v4")):
         """Rank feasible candidates on paired synthetic trials per condition.
 
         Returns
@@ -135,8 +147,11 @@ class Optimizer:
             raise ValueError("Provide a positive trial count.")
         rows = []
         models = {}
-        for profile in ("nano", "standard", "precision"):
-            base = WaveformV3.from_calibration(calibration=self.calibration, profile=profile)
+        if not generations or not set(generations) <= {"v3", "v4"}:
+            raise ValueError("Choose V3 or V4.")
+        for generation, profile in ((generation, profile) for generation in generations for profile in ("nano", "standard", "precision")):
+            family = WaveformV4 if generation == "v4" else WaveformV3
+            base = family.from_calibration(calibration=self.calibration, profile=profile)
             for bits, cutoff, arithmetic in ((8, 0, "uniform"), (7, 0, "mixed"), (8, 1, "uniform"), (8, 0, "shift")):
                 model = replace(base, arithmetic=arithmetic, weight_bits=bits, prune=cutoff, clock_frequency=self.constraints.clock_frequency)
                 try:
@@ -145,13 +160,13 @@ class Optimizer:
                     continue
                 if core.latency > self.constraints.max_latency or core.resources["nonzero_products"] > self.constraints.max_multipliers:
                     continue
-                name = f"{profile} {arithmetic} {bits}b p{cutoff}"
+                name = f"{generation}-{profile} {arithmetic} {bits}b p{cutoff}"
                 models[name] = model
                 for gap, error in ((0.8, 0), (1.2, 0), (1.6, 0), (2, 0), (1.6, -0.1), (1.6, 0.1)):
                     metrics = evaluate(core=core, width=model.sigma * (1 + error), noise=core.noise_ratio, gap=model.sigma * gap, trials=trials, seed=seed)
                     rows.append(dict(candidate=name, error=error, **metrics))
         if not rows:
-            raise ValueError("No feasible V3 profile under the supplied limits.")
+            raise ValueError("No feasible profile under the supplied limits.")
         results = pd.DataFrame(rows)
         ranking = results.groupby("candidate")[["hardware_joint", "rmse", "products"]].mean().sort_values(["hardware_joint", "rmse", "products"], ascending=[False, True, True])
         return Study(results=results, best_model=models[ranking.index[0]])

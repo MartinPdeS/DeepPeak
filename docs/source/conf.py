@@ -26,6 +26,21 @@ if execution_mode != "1":
 
 gallery_sections = ["inverse", "detection", "generation", "analysis", "neural", "fpga"]
 featured = {
+    "gallery/inverse/instrument_training": {
+        "title": "Train on your instrument response",
+        "difficulty": "Intermediate",
+        "tags": ["calibration", "neural deconvolution", "uncertainty"],
+    },
+    "gallery/inverse/scientific": {
+        "title": "Recover overlapping pulses with Scientific",
+        "difficulty": "Beginner",
+        "tags": ["waveform", "neural deconvolution", "uncertainty"],
+    },
+    "gallery/inverse/waveform_v4": {
+        "title": "Compare V3 and V4 on overlapping pulses",
+        "difficulty": "Beginner",
+        "tags": ["waveform", "neural deconvolution", "FPGA"],
+    },
     "gallery/inverse/waveform_v3": {
         "title": "See five V3 outputs on overlapping pulses",
         "difficulty": "Beginner",
@@ -64,6 +79,11 @@ featured = {
 }
 examples = {
     **featured,
+    "gallery/inverse/continuous_doublets": {
+        "title": "Estimate fractional arrival times and heights",
+        "difficulty": "Intermediate",
+        "tags": ["neural deconvolution", "timing", "uncertainty"],
+    },
     "gallery/fpga/stream_timing": {
         "title": "Measure latency for a streaming neural network",
         "difficulty": "Advanced",
@@ -109,7 +129,7 @@ globals().update(
             "eyebrow": "Neural deconvolution in Python",
             "description": "Sharpen overlapping pulses with a pretrained CNN. Inspect every output sample and deploy the same integer network in a fixed-latency FPGA pipeline.",
             "links": {
-                "Try neural deconvolution": "gallery/inverse/waveform_v2",
+                "Try neural deconvolution": "gallery/inverse/scientific",
                 "Explore examples": "examples",
             },
             "install": "pip install DeepPeak",

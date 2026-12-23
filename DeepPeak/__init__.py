@@ -20,6 +20,7 @@ _EXPORTS = {
     "ADC": ("simulation", "ADC"),
     "compare": ("waveforms", "compare"),
     "WaveformResult": ("waveforms", "WaveformResult"),
+    "Model": ("waveforms", "Model"),
     "Optimizer": ("study", "Optimizer"),
     "Calibration": ("waveforms", "Calibration"),
     "BenchmarkReport": ("benchmarking", "BenchmarkReport"),

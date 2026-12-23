@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 import numpy as np
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d
@@ -13,7 +16,8 @@ from ..core.acquisition import magnitude
 
 
 V3_HEADS = ("waveform", "high_resolution", "high_fidelity", "amplitude", "uncertainty")
-_CHANNELS = {"tiny": 5, "standard": 10, "xl": 16, "v2": 10, "v3-nano": 3, "v3-standard": 5, "v3-precision": 10}
+V4_HEADS = (*V3_HEADS, "width_ratio")
+_CHANNELS = {"tiny": 5, "standard": 10, "xl": 16, "v2": 10, "v3-nano": 3, "v3-standard": 5, "v3-precision": 10, "v4-nano": 3, "v4-standard": 5, "v4-precision": 10}
 V2_RATIO = 0.26
 _MODELS = {"unrolled": "stream.npz", "waveform": "waveform.npz", **{name: f"{name}.npz" for name in _CHANNELS}}
 
@@ -145,18 +149,18 @@ class Pipeline:
     Parameters
     ----------
     model : str
-        Use "unrolled" for events or "waveform", "tiny", "standard", "xl", "v2" or a V3 profile for a sharpened
+        Use "unrolled" for events or "waveform", "tiny", "standard", "xl", "v2" or a V3 or V4 profile for a sharpened
         sample stream. Only the event model accepts spacing and threshold.
     baseline : int
         Frozen ADC pedestal in counts. A unit pulse is 4096 counts.
     sigma : float, optional
-        Width in samples, quantized to 1/256. V3 accepts 3–12 and other conditioned networks accept 4–6.
+        Width in samples, quantized to 1/256. V3 and V4 accept 3–12 and other conditioned networks accept 4–6.
     arithmetic : str
-        V3 supports uniform, mixed (8-bit outer layers), or shift-only taps.
+        V3 and V4 support uniform, mixed (8-bit outer layers), or shift-only taps.
     weight_bits : int
         Effective signed precision in the Q6 datapath, 4 to 8.
     noise_ratio : float, optional
-        White RMS divided by reference height (0.002 to 0.07, or 0 to 0.07 for V3).
+        White RMS divided by reference height (0.002 to 0.07, or 0 to 0.07 for V3 and V4).
         Fold bias corrections into the exported network for bundled weights.
     drop_channels : int
         Remove low-norm hidden channels per layer. Requires revalidation.
@@ -181,22 +185,24 @@ class Pipeline:
             raise ValueError("Clock frequency must be positive.")
         if model not in _CHANNELS and (sigma is not None or weight_bits != 8 or prune or drop_channels):
             raise ValueError("Width and precision options require tiny, standard, xl or v2.")
-        v3 = model.startswith("v3-")
-        if arithmetic != "uniform" and (not v3 or arithmetic not in ("mixed", "shift")):
-            raise ValueError("Mixed or shift arithmetic requires V3.")
+        multi = model.startswith(("v3-", "v4-"))
+        custom = model.startswith("v4-") and isinstance(weights, bytes)
+        self.heads = V4_HEADS if model.startswith("v4-") else (V3_HEADS if multi else ("waveform",))
+        if arithmetic != "uniform" and (not multi or arithmetic not in ("mixed", "shift")):
+            raise ValueError("Mixed or shift arithmetic requires V3 or V4.")
         self.arithmetic = arithmetic
         self.noise_ratio = None
         self.noise_sha256 = None
         if noise_ratio is not None:
             self.noise_ratio = magnitude(noise_ratio, unit=None)
-            if weights is not None or model not in _CHANNELS or not (0 if v3 else 0.002) <= self.noise_ratio <= 0.07:
+            if (weights is not None and not custom) or model not in _CHANNELS or not (0 if multi else 0.002) <= self.noise_ratio <= 0.07:
                 raise ValueError("Noise ratio requires bundled conditioned weights and RMS/reference in [0.002, 0.07].")
         self.sigma = None
         if model in _CHANNELS:
             width = 5 if sigma is None else magnitude(sigma, unit=None)
-            if v3 and not 3 <= width <= 12:
-                raise ValueError("V3 requires sigma 3 to 12 samples.")
-            if not v3 and not 4 <= width <= 6:
+            if multi and not 3 <= width <= 12:
+                raise ValueError("V3 and V4 require sigma 3 to 12 samples.")
+            if not multi and not 4 <= width <= 6:
                 raise ValueError("Conditioned models support sigma 4 to 6 samples.")
             self.sigma = int(np.floor(width * 256 + 0.5)) / 256
         if not isinstance(weight_bits, int) or not 4 <= weight_bits <= 8 or not isinstance(prune, int) or not 0 <= prune < 128:
@@ -207,7 +213,7 @@ class Pipeline:
         self.weight_bits = weight_bits
         self.prune = prune
         self.model = model
-        self.target_ratio = V2_RATIO if v3 or model == "v2" else (None if model == "unrolled" else 0.3)
+        self.target_ratio = V2_RATIO if multi or model == "v2" else (None if model == "unrolled" else 0.3)
         waveform = model != "unrolled"
         if waveform and (spacing is not None or threshold is not None):
             raise ValueError("The waveform model has fixed taps and no event threshold.")
@@ -222,27 +228,32 @@ class Pipeline:
         self.spacing = None if waveform else int(spacing)
         self._radius = 0 if waveform else int(spacing)
         self.threshold = None if waveform else int(threshold)
-        path = Path(weights) if weights is not None else Path(__file__).parents[1] / "weights" / _MODELS[model]
-        wide = v3 and self.sigma > 6
-        if v3 and (wide or self.sigma < 4):
+        path = Path("trained.npz") if custom else Path(weights) if weights is not None else Path(__file__).parents[1] / "weights" / _MODELS[model]
+        wide = multi and self.sigma > 6
+        if multi and not custom and (wide or self.sigma < 4):
             path = path.with_name(path.stem + ("-wide.npz" if wide else "-narrow.npz"))
         self.weights_path = path
-        contents = path.read_bytes()
+        contents = weights if custom else path.read_bytes()
         self.weights_sha256 = sha256(contents).hexdigest()
-        if v3:
-            if weights is not None or drop_channels:
-                raise ValueError("Use a bundled V3 profile without channel removal.")
+        if multi:
+            if (weights is not None and not custom) or drop_channels:
+                raise ValueError("Use a supported V3 or V4 profile without channel removal.")
             self.slopes = []
             self.layers = []
             self.parameter_count = 0
             offset = self.sigma / (2 if wide else 1) - 5
             noise = 0 if self.noise_ratio is None else self.noise_ratio / 0.035 - 1
-            dilations = (1, 2, 4, 1) if model == "v3-nano" else (1, 2, 4, 5, 2, 1)
+            dilations = (1, 2, 4, 1) if model.endswith("-nano") else (1, 2, 4, 5, 2, 1)
             if wide:
-                dilations = (1, 4, 8, 2) if model == "v3-nano" else (1, 4, 8, 10, 4, 1)
+                dilations = (1, 4, 8, 2) if model.endswith("-nano") else (1, 4, 8, 10, 4, 1)
             with np.load(BytesIO(contents), allow_pickle=False) as archive:
                 for i, dilation in enumerate(dilations):
                     kernel, bias, slope, shift, width_gain, noise_gain = [archive[f"{key}{i}"] for key in "wbsngh"]
+                    channels = _CHANNELS[model]
+                    out = len(self.heads) if i == len(dilations) - 1 else channels
+                    taps = ((7, 3, 3, 3) if model.endswith("-nano") else (13, 5, 3, 3, 3, 5))[i]
+                    if kernel.shape != (taps, 1 if i == 0 else channels, out) or not np.isfinite(kernel).all() or any(v.shape != (out,) or not np.isfinite(v).all() for v in (bias, slope, shift, width_gain, noise_gain)):
+                        raise ValueError("Invalid multi-output coefficient archive.")
                     # Fold channel modulation once, before allocating hardware.
                     gain = 1 + offset * width_gain + noise * noise_gain
                     bits = 8 if arithmetic == "mixed" and i in (0, len(dilations) - 1) else weight_bits
@@ -252,7 +263,7 @@ class Pipeline:
                         codes = np.sign(codes) * np.minimum(64, 2 ** np.rint(np.log2(np.maximum(abs(codes), 1))))
                     taps = np.where(abs(codes) <= prune, 0, codes).astype(np.int8)
                     if not taps.any(axis=(0, 1)).all():
-                        raise DisconnectedLayer("V3 pruning disconnected an output channel.")
+                        raise DisconnectedLayer("Coefficient pruning disconnected an output channel.")
                     biases = np.clip(np.floor((bias + offset * slope + noise * shift) * 262144 + 0.5), -2097152, 2097151).astype(np.int64)
                     if i == 0:
                         biases -= self.baseline * taps.sum(axis=(0, 1), dtype=np.int64)
@@ -413,8 +424,9 @@ class Pipeline:
             Integer arrays of length len(adc) + latency including pipeline fill
             and drain. Read outputs only on valid ticks. The waveform model
             returns valid, index and waveform (counts above the pedestal).
-            V3 adds high_resolution, high_fidelity, amplitude and uncertainty
-            in the same units on the same ticks.
+            V3 and V4 add high_resolution, high_fidelity, amplitude and uncertainty
+            in the same units on the same ticks. V4 also emits the local
+            width ratio in Q12 relative to configured sigma.
             For the event model, offset is in spacing
             intervals, sigma in units of four intervals, height and error in
             units of 4096 counts. These four fields and logit use 12 fractional
@@ -437,7 +449,7 @@ class Pipeline:
             signal = np.clip((accum + layer.bias + 32) >> 6, np.where(layer.rectified, 0, -32768), 32767)
             signal[~valid] = 0
         if self.model != "unrolled":
-            output = dict(valid=valid, index=np.arange(len(adc), dtype=np.uint32), **dict(zip(V3_HEADS, signal.T)))
+            output = dict(valid=valid, index=np.arange(len(adc), dtype=np.uint32), **dict(zip(self.heads, signal.T)))
             return {key: np.pad(values, (self.latency, 0)) for key, values in output.items()}
         logit, height, offset, sigma, error = signal.T
         padded = np.pad(np.where(valid, logit, -32769), self.spacing, constant_values=-32769)
@@ -474,6 +486,33 @@ class Pipeline:
             selected = peaks["valid"]
             peaks["height"][selected] = words["amplitude"][self.latency :][peaks["index"][selected]]
         return {key: np.pad(values, (self.latency + 1, 0)) for key, values in peaks.items()}
+
+    def verify(self, *, executable="verilator"):
+        """Execute generated bit-exact tests for waveform and registered peak streams.
+
+        Returns
+        -------
+        dict
+            Simulator logs by top module. Requires Verilator and a C++20 compiler.
+        """
+        if self.target_ratio is None:
+            raise ValueError("Select a waveform core.")
+        with TemporaryDirectory() as directory:
+            self.export(directory=directory)
+            logs = {}
+            for top, sources in (("tb", ["deeppeak.sv"]), ("tb_axis", ["deeppeak_axis.sv"]), ("tb_interpolator", ["-DCHAIN", "deeppeak.sv", "peak_interpolator.sv", "deeppeak_peaks.sv"])):
+                subprocess.run([executable, "--binary", "--timing", "-CFLAGS", "-std=c++20", "--top-module", top, *sources, top + ".sv"], cwd=directory, check=True, stdout=subprocess.PIPE)
+                logs[top] = subprocess.run([Path(directory) / "obj_dir" / ("V" + top)], cwd=directory, check=True, capture_output=True, text=True).stdout
+            return logs
+
+    def synthesize(self, *, executable=None):
+        """Return the generic Yosys synthesis log for the waveform core before technology mapping."""
+        if self.target_ratio is None:
+            raise ValueError("Select a waveform core.")
+        program = executable or shutil.which("yosys") or "yowasp-yosys"
+        with TemporaryDirectory() as directory:
+            self.export(directory=directory)
+            return subprocess.run([program, "-p", "read_verilog -sv deeppeak.sv; hierarchy -top deeppeak; proc; opt; wreduce; opt; check -assert; stat"], cwd=directory, check=True, text=True, stdout=subprocess.PIPE).stdout
 
     def export(self, *, directory):
         """Write a synthesizable RTL core, constraints, test vectors and testbench."""

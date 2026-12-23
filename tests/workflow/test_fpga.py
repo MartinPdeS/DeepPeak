@@ -81,6 +81,9 @@ def test_stream_export(tmp_path):
         ("tb_axis", "deeppeak_axis", "v2"),
         ("tb_axis", "deeppeak_axis", "v3-standard"),
         ("tb", "deeppeak", "v3-precision"),
+        ("tb", "deeppeak", "v4-precision"),
+        ("tb_axis", "deeppeak_axis", "v4-standard"),
+        ("tb_interpolator", "deeppeak_peaks", "v4-nano"),
         ("tb_interpolator", "deeppeak_peaks", "v3-nano"),
         ("tb_interpolator", "peak_interpolator", "v2"),
         ("tb_interpolator", "deeppeak_peaks", "v2"),
@@ -96,7 +99,7 @@ def test_stream_rtl(tmp_path, top, source, model):
 
 def test_model_selection(tmp_path):
     """The named default retains its weights when tap spacing changes."""
-    assert dp.fpga.available_models() == ("unrolled", "waveform", "tiny", "standard", "xl", "v2", "v3-nano", "v3-standard", "v3-precision")
+    assert dp.fpga.available_models() == ("unrolled", "waveform", "tiny", "standard", "xl", "v2", "v3-nano", "v3-standard", "v3-precision", "v4-nano", "v4-standard", "v4-precision")
     default = dp.fpga.Pipeline()
     named = dp.fpga.Pipeline(model="unrolled", spacing=7)
     assert default.model == named.model == "unrolled"

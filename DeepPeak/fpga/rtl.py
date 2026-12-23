@@ -17,9 +17,7 @@ def export(*, pipeline, directory):
     directory.mkdir(exist_ok=True, parents=True)
     latency = pipeline.latency
     waveform = pipeline.model != "unrolled"
-    from . import V3_HEADS
-
-    heads = V3_HEADS if pipeline.model.startswith("v3-") else ("waveform",)
+    heads = pipeline.heads
     extra = "".join(", " + name for name in heads[1:])
     ports = (
         f"""    output reg out_valid,
@@ -79,13 +77,19 @@ endfunction
                 lines.append(f"reg signed [15:0] {base}_{age};")
                 lines.append(f"always @(posedge clk) {base}_{age} <= rst ? {padding} : {base}_{age - 1};")
         inputs = []
+        products = {}
         for channel, bias in enumerate(layer.bias):
             label = f"{prefix}_y{channel}"
             terms = [_literal(value=int(bias) + 32, bits=32)]
             for tap, source in zip(*np.nonzero(layer.weights[:, :, channel])):
                 age = (taps - 1 - tap) * layer.spacing
                 weight = _literal(value=layer.weights[tap, source, channel], bits=8)
+                key = (source, age, weight)
+                if key in products:
+                    terms.append(products[key])
+                    continue
                 product = f"{label}_p{len(terms)}"
+                products[key] = product
                 lines.append(f"reg signed [31:0] {product};")
                 lines.append(f"always @(posedge clk) {product} <= {prefix}_x{source}_{age} * {weight};")
                 terms.append(product)
@@ -179,8 +183,8 @@ assign m_axis_tdata=waveform;
         """    wire out_valid;
     wire peak = 0;
     wire signed [15:0] waveform%s;
-    wire [127:0] actual = {%d'b0,sample_index,waveform%s};"""
-        % (extra, 96 - 16 * len(heads), extra)
+    wire [127:0] actual = {%ssample_index,waveform%s};"""
+        % (extra, f"{96 - 16 * len(heads)}'b0," if len(heads) < 6 else "", extra)
         if waveform
         else """    wire out_valid, peak;
     wire signed [15:0] logit, height, offset, width, error;
