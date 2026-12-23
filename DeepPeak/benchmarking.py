@@ -325,6 +325,8 @@ class Benchmark:
         Gaps and true Gaussian standard deviations in samples.
     snr, amplitude_ratio : sequence
         Reference-to-noise ratios in dB and smaller/larger height ratios.
+    interpolate : bool
+        Apply three-sample parabolic readout in the waveform sweep.
     calibrated : bool
         Supply true widths, otherwise use the models' configured sample widths.
     trials, seed : int
@@ -345,6 +347,7 @@ class Benchmark:
     trials: int = 100
     seed: int = 583215
     calibrated: bool = True
+    interpolate: bool = True
 
     def __post_init__(self):
         if self.tolerance is None:

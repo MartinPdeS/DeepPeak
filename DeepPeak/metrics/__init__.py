@@ -1,5 +1,6 @@
 """Stable metrics namespace."""
 
+from .resolution import gaussian_bounds
 from ..analysis.metrics import (
     EventArrivalDistribution,
     PeakAmplitudeDistribution,
@@ -13,6 +14,7 @@ from ..analysis.metrics import (
 from ..core.types import DetectionResult, MetricResult, SeriesResult
 
 __all__ = [
+    "gaussian_bounds",
     "DetectionResult",
     "EventArrivalDistribution",
     "MetricResult",

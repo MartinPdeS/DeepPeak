@@ -9,6 +9,7 @@ from typing import Any
 
 
 __all__ = [
+    "WaveformV2",
     "Sparse",
     "WaveformXL",
     "WaveformTiny",
@@ -33,6 +34,7 @@ __all__ = [
 
 
 _EXPORTS = {
+    "WaveformV2": ("..waveforms", "WaveformV2"),
     "Sparse": ("..waveforms", "Sparse"),
     "WaveformXL": ("..waveforms", "WaveformXL"),
     "WaveformTiny": ("..waveforms", "WaveformTiny"),

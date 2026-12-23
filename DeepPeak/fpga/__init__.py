@@ -12,7 +12,8 @@ from TypedUnit import ureg
 from ..core.acquisition import magnitude
 
 
-_CHANNELS = {"tiny": 5, "standard": 10, "xl": 16}
+_CHANNELS = {"tiny": 5, "standard": 10, "xl": 16, "v2": 10}
+V2_RATIO = 0.26
 _MODELS = {"unrolled": "stream.npz", "waveform": "waveform.npz", **{name: f"{name}.npz" for name in _CHANNELS}}
 
 
@@ -67,6 +68,47 @@ def deconvolve_waveform(*, trace, amplitude, sigma=5):
     return result * ureg.Unit(unit) if unit else result
 
 
+def interpolate(*, waveform, valid=None, min_height=819):
+    """Simulate the optional 14-clock parabolic readout after a waveform core.
+
+    Parameters
+    ----------
+    waveform : array_like
+        One nonnegative integer ADC code per clock (0 to 32767).
+    valid : array_like of bool, optional
+        All three samples must be valid to produce a strict local maximum.
+    min_height : int
+        Minimum center code before interpolation. No prominence test.
+
+    Returns
+    -------
+    dict
+        Arrays of length n + 14. Read index, signed Q12 sample offset
+        and rounded unsigned height only at ticks marked valid.
+    """
+    codes = np.asarray(waveform)
+    if codes.ndim != 1 or not codes.size or codes.dtype.kind not in "ui" or codes.max() > 32767 or codes.min() < 0:
+        raise ValueError("Supply nonnegative 15-bit waveform codes.")
+    if not isinstance(min_height, (int, np.integer)) or not 0 <= min_height <= 32767:
+        raise ValueError("Expected a nonnegative 15-bit threshold.")
+    mask = np.ones(codes.size, bool) if valid is None else np.asarray(valid)
+    if mask.shape != codes.shape or mask.dtype != bool:
+        raise ValueError("Expected aligned boolean validity.")
+    codes = codes.astype(np.int64)
+    left, center, right = codes[:-2], codes[1:-1], codes[2:]
+    keep = mask[:-2] & mask[1:-1] & mask[2:] & (center >= min_height) & (center > left) & (center > right)
+    indices = np.flatnonzero(keep) + 1
+    delta = (right - left)[keep]
+    quotient = (np.abs(delta) << 12) // (2 * center - left - right)[keep]
+    ticks = indices + 14
+    words = {key: np.zeros(len(codes) + 14, dtype=dtype) for key, dtype in (("valid", bool), ("index", np.uint32), ("offset_q12", np.int16), ("height", np.uint16))}
+    words["valid"][ticks] = True
+    words["index"][ticks] = indices
+    words["offset_q12"][ticks] = np.sign(delta) * ((quotient + 1) // 2)
+    words["height"][ticks] = center[keep] + ((np.abs(delta) * quotient + 16384) >> 15)
+    return words
+
+
 def available_models() -> tuple[str, ...]:
     """Return names of bundled FPGA models accepted by Pipeline."""
     return tuple(_MODELS)
@@ -102,12 +144,12 @@ class Pipeline:
     Parameters
     ----------
     model : str
-        Use "unrolled" for events or "waveform", "tiny", "standard" or "xl" for a sharpened
+        Use "unrolled" for events or "waveform", "tiny", "standard", "xl" or "v2" for a sharpened
         sample stream. Only the event model accepts spacing and threshold.
     baseline : int
         Frozen ADC pedestal in counts. A unit pulse is 4096 counts.
     sigma : float, optional
-        Width in samples for tiny, standard and xl, quantized to 1/256.
+        Width in samples for tiny, standard, xl and v2, quantized to 1/256.
     weight_bits : int
         Effective signed precision in the Q6 datapath, 4 to 8.
     noise_ratio : float, optional
@@ -135,7 +177,7 @@ class Pipeline:
         if self.clock_frequency <= 0:
             raise ValueError("Clock frequency must be positive.")
         if model not in _CHANNELS and (sigma is not None or weight_bits != 8 or prune or drop_channels):
-            raise ValueError("Width and precision options require tiny, standard or xl.")
+            raise ValueError("Width and precision options require tiny, standard, xl or v2.")
         self.noise_ratio = None
         self.noise_sha256 = None
         if noise_ratio is not None:
@@ -156,6 +198,7 @@ class Pipeline:
         self.weight_bits = weight_bits
         self.prune = prune
         self.model = model
+        self.target_ratio = V2_RATIO if model == "v2" else (None if model == "unrolled" else 0.3)
         waveform = model != "unrolled"
         if waveform and (spacing is not None or threshold is not None):
             raise ValueError("The waveform model has fixed taps and no event threshold.")
@@ -200,7 +243,7 @@ class Pipeline:
                 reduced = np.clip(np.floor(weights[i] / step + 0.5) * step, -128, 128 - step)
                 weights[i] = np.where(abs(reduced) <= prune, 0, reduced).astype(np.int8)
             if self.noise_ratio is not None:
-                correction = (path.parent / "noise.npz").read_bytes()
+                correction = (path.parent / ("v2-noise.npz" if model == "v2" else "noise.npz")).read_bytes()
                 self.noise_sha256 = sha256(correction).hexdigest()
                 with np.load(BytesIO(correction), allow_pickle=False) as noise:
                     for i, bias in enumerate(biases):
@@ -274,6 +317,8 @@ class Pipeline:
             drop_channels=self.drop_channels,
             noise_ratio=self.noise_ratio,
             noise_sha256=self.noise_sha256,
+            target_ratio=self.target_ratio,
+            peak_latency=self.latency + 15 if self.target_ratio else None,
             clock_hz=self.clock_frequency,
             latency_ns=self.latency * 1e9 / self.clock_frequency,
             samples_per_clock=1,
@@ -355,6 +400,28 @@ class Pipeline:
         event = valid & (logit >= self.threshold) & (logit > window[:, : self.spacing].max(axis=1)) & (logit >= window[:, self.spacing + 1 :].max(axis=1))
         output = dict(valid=valid, event=event, index=np.arange(len(adc), dtype=np.uint32), logit=logit, score=self.score_lut[(logit >> 8) + 128], height=height.clip(0), offset=offset.clip(-4096, 4096), width=sigma.clip(0), error=error.clip(0))
         return {key: np.pad(values, (self.latency, 0)) for key, values in output.items()}
+
+    def run_peaks(self, *, adc, valid=None, min_height=819):
+        """Simulate the complete registered ADC-to-peak path.
+
+        Parameters
+        ----------
+        adc, valid : array_like
+            ADC codes and optional validity flags as in ``run``.
+        min_height : int
+            Minimum waveform center code in counts above the pedestal.
+
+        Returns
+        -------
+        dict
+            Clock-aligned peak words as in ``interpolate``, with core delay
+            and one connecting register cycle included.
+        """
+        if self.target_ratio is None:
+            raise ValueError("The peak interpolator requires waveform output.")
+        words = self.run(adc=adc, valid=valid)
+        peaks = interpolate(waveform=words["waveform"][self.latency :], valid=words["valid"][self.latency :], min_height=min_height)
+        return {key: np.pad(values, (self.latency + 1, 0)) for key, values in peaks.items()}
 
     def export(self, *, directory):
         """Write a synthesizable RTL core, constraints, test vectors and testbench."""

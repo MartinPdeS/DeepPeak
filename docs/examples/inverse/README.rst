@@ -1,6 +1,7 @@
 Neural deconvolution
 ====================
 
+#. :doc:`Inspect V2 and compare interpolated heights <waveform_v2>`.
 #. :doc:`Compare three direct waveform outputs <conditioned>` on a crowded trace.
 #. :doc:`Calibrate the network <calibrated>` and inspect its error band.
 #. :doc:`Sharpen a 200 µs waveform <waveform>` directly without extracting events.

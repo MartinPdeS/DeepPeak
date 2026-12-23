@@ -1,6 +1,8 @@
 Waveform deconvolution from calibration to FPGA
 ===============================================
 
+For narrower targets and sub-sample event readout see :doc:`waveform_v2`.
+
 Start with :class:`DeepPeak.models.Waveform` for positive, baseline-corrected
 Gaussian pulses with a common standard deviation of four to six samples.
 Use :doc:`gallery/inverse/conditioned` to see the raw CNN outputs.
@@ -31,6 +33,8 @@ Neural deconvolution
 Use ``result.deconvolved`` for the direct waveform. Only ``result.events``
 or ``result.detect(threshold=30 * ureg.mV)`` selects local maxima.
 By default, minimum height and prominence both equal 20% of the reference.
+Strict maxima are refined with three-point interpolation. For discrete
+sample values use ``result.detect(interpolate=False)``.
 The ``Sparse`` comparison renders fitted events at the target width.
 Check agreement across approaches on your own traces.
 
@@ -194,7 +198,7 @@ Scientific validation
 ---------------------
 
 On the :doc:`same 100 pairs per condition <waveform>` eight samples apart,
-Standard recovered both times and heights in 67, 76 and 48 trials at
+With sampled maxima, Standard recovered both times and heights in 67, 76 and 48 trials at
 σ = 4, 5 and 6. The original fixed core achieved 0, 78 and 4. With
 offline resampling the original model reached 81 and 66 at σ = 4 and 6.
 Use measured widths. These results do not imply robustness to an
@@ -205,7 +209,8 @@ height ratio 0.7, larger height uniform from 0.65 to 1.3, random pulse
 order and additive Gaussian noise of RMS 0.035 reference units. All
 methods receive the true width. The scoring rule requires exactly two
 maxima, both within two samples and 10% height of the injected events.
-The same downstream rule applies to the rendered Sparse waveform.
+All models use the same interpolated peak readout, including the rendered
+Sparse waveform. V2 uses a 0.26σ target. The remaining rows use 0.3σ.
 
 .. list-table:: Joint successes out of 100 at σ = 5 samples
    :header-rows: 1
@@ -213,31 +218,37 @@ The same downstream rule applies to the rendered Sparse waveform.
    * - Gap (samples)
      - Tiny
      - Standard
+     - V2
      - XL
      - Sparse
    * - 4
      - 0
      - 0
+     - 2
      - 1
      - 0
    * - 6
-     - 39
      - 43
-     - 42
+     - 51
+     - 45
+     - 51
      - 0
    * - 8
-     - 48
-     - 70
      - 57
-     - 81
+     - 73
+     - 74
+     - 64
+     - 86
    * - 10
-     - 53
+     - 59
+     - 95
+     - 95
      - 93
-     - 89
-     - 99
+     - 100
    * - 14
-     - 94
+     - 98
      - 99
+     - 100
      - 100
      - 100
 

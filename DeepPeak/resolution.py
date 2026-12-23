@@ -89,11 +89,11 @@ def sweep(*, benchmark):
             heights = rng.uniform(0.65, 1.3) * rng.permutation([1.0, ratio])
             offset = samples[:, None] - centers
             measured = np.exp(-0.5 * (offset / sigma) ** 2) @ heights
-            target = np.exp(-0.5 * (offset / (0.3 * sigma)) ** 2) @ heights
             trace = Trace(signal=measured + rng.normal(0, 10 ** (-snr / 20), len(samples)))
             for model in models:
                 result = model.deconvolve(trace)
-                events = result.events
+                target = np.exp(-0.5 * (offset / (result.target_ratio * sigma)) ** 2) @ heights
+                events = result.detect(interpolate=benchmark.interpolate)
                 a, b = _match_peaks(centers, events.positions, benchmark.tolerance)
                 timings = abs(events.positions[b] - centers[a])
                 errors = abs(events.heights[b] / heights[a] - 1)
@@ -113,6 +113,7 @@ def sweep(*, benchmark):
                     ratio=ratio,
                     sigma_samples=sigma,
                     trials=len(trials),
+                    target_ratio=next(model.target_ratio for model in models if model.name == name),
                     timing=timing,
                     joint=joint,
                     extra=extra,

@@ -70,17 +70,30 @@ def test_stream_export(tmp_path):
 
 
 @pytest.mark.skipif(not shutil.which("verilator"), reason="requires Verilator")
-@pytest.mark.parametrize("top,source,model", [("tb", "deeppeak", "unrolled"), ("tb_fifo", "event_fifo", "unrolled"), ("tb", "deeppeak", "waveform"), ("tb_axis", "deeppeak_axis", "tiny"), ("tb_axis", "deeppeak_axis", "standard")])
+@pytest.mark.parametrize(
+    "top,source,model",
+    [
+        ("tb", "deeppeak", "unrolled"),
+        ("tb_fifo", "event_fifo", "unrolled"),
+        ("tb", "deeppeak", "waveform"),
+        ("tb_axis", "deeppeak_axis", "tiny"),
+        ("tb_axis", "deeppeak_axis", "standard"),
+        ("tb_axis", "deeppeak_axis", "v2"),
+        ("tb_interpolator", "peak_interpolator", "v2"),
+        ("tb_interpolator", "deeppeak_peaks", "v2"),
+    ],
+)
 def test_stream_rtl(tmp_path, top, source, model):
     """Check valid words bit for bit or verify queue overflow and ordering."""
-    dp.fpga.Pipeline(model=model, sigma={"tiny": 5.75, "standard": 4.25}.get(model), noise_ratio=0.06 if model == "standard" else None).export(directory=tmp_path)
-    subprocess.run(["verilator", "--binary", "--timing", "-CFLAGS", "-std=c++20", "--top-module", top, source + ".sv", top + ".sv"], cwd=tmp_path, check=True)
+    dp.fpga.Pipeline(model=model, sigma={"tiny": 5.75, "standard": 4.25, "v2": 5.625}.get(model), noise_ratio=0.06 if model == "standard" else None).export(directory=tmp_path)
+    options = ["-DCHAIN", "deeppeak.sv", "peak_interpolator.sv"] if source == "deeppeak_peaks" else []
+    subprocess.run(["verilator", *options, "--binary", "--timing", "-CFLAGS", "-std=c++20", "--top-module", top, source + ".sv", top + ".sv"], cwd=tmp_path, check=True)
     subprocess.run([tmp_path / "obj_dir" / ("V" + top)], cwd=tmp_path, check=True)
 
 
 def test_model_selection(tmp_path):
     """The named default retains its weights when tap spacing changes."""
-    assert dp.fpga.available_models() == ("unrolled", "waveform", "tiny", "standard", "xl")
+    assert dp.fpga.available_models() == ("unrolled", "waveform", "tiny", "standard", "xl", "v2")
     default = dp.fpga.Pipeline()
     named = dp.fpga.Pipeline(model="unrolled", spacing=7)
     assert default.model == named.model == "unrolled"

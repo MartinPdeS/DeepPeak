@@ -25,6 +25,11 @@ if execution_mode != "1":
 
 gallery_sections = ["inverse", "detection", "generation", "analysis", "neural", "fpga"]
 featured = {
+    "gallery/inverse/waveform_v2": {
+        "title": "Compare V2 with Standard on a 200 µs record",
+        "difficulty": "Beginner",
+        "tags": ["waveform", "neural deconvolution", "FPGA"],
+    },
     "gallery/inverse/conditioned": {
         "title": "Compare three waveform CNNs",
         "difficulty": "Beginner",
@@ -98,7 +103,7 @@ globals().update(
             "eyebrow": "Neural deconvolution in Python",
             "description": "Sharpen overlapping pulses with a pretrained CNN. Inspect every output sample and deploy the same integer network in a fixed-latency FPGA pipeline.",
             "links": {
-                "Try neural deconvolution": "gallery/inverse/conditioned",
+                "Try neural deconvolution": "gallery/inverse/waveform_v2",
                 "Explore examples": "examples",
             },
             "install": "pip install DeepPeak",

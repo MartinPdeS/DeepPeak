@@ -1,6 +1,8 @@
 """Fit offline conditional error and close-pair heads on independent synthetic records."""
 
+import argparse
 from pathlib import Path
+from DeepPeak.fpga import V2_RATIO
 import numpy as np
 import tensorflow as tf
 from DeepPeak.fpga import Pipeline
@@ -8,11 +10,16 @@ from DeepPeak.waveforms import _features
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--v2", action="store_true", help="Train against the V2 archive and target only")
+    args = parser.parse_args()
+    ratio = V2_RATIO if args.v2 else 0.3
+    archive = ("v2-" if args.v2 else "") + "diagnostics.npz"
     tf.keras.utils.set_random_seed(86524)
     rng = np.random.default_rng(86524)
     samples = np.arange(112)
     inputs, labels = [], []
-    for model in ("tiny", "standard", "xl"):
+    for model in ("v2",) if args.v2 else ("tiny", "standard", "xl"):
         for sigma in np.linspace(4, 6, 9):
             core = Pipeline(model=model, sigma=sigma)
             count = 768
@@ -24,7 +31,7 @@ if __name__ == "__main__":
             distance = samples[None, :, None] - centers[:, None, :]
             signals = (np.exp(-0.5 * (distance / sigma) ** 2) * heights[:, None, :]).sum(2)
             signals += rng.normal(size=signals.shape) * rng.uniform(0.003, 0.065, (count, 1))
-            target = (np.exp(-0.5 * (distance / (0.3 * sigma)) ** 2) * heights[:, None, :]).sum(2)
+            target = (np.exp(-0.5 * (distance / (ratio * sigma)) ** 2) * heights[:, None, :]).sum(2)
             adc = np.floor(signals.ravel() * 4096 + 0.5).astype(int)
             prediction = core.run(adc=adc)["waveform"][core.latency :].reshape(signals.shape) / 4096
             feature = _features(signal=signals.ravel(), output=prediction.ravel(), sigma=sigma, model=model)
@@ -53,4 +60,4 @@ if __name__ == "__main__":
 
     head.compile(optimizer=tf.keras.optimizers.Adam(0.003), loss=objective)
     head.fit(features, outcomes, batch_size=512, epochs=18, verbose=2)
-    np.savez_compressed(Path(__file__).resolve().parents[1] / "DeepPeak/weights/diagnostics.npz", *head.get_weights())
+    np.savez_compressed(Path(__file__).resolve().parents[1] / "DeepPeak/weights" / archive, *head.get_weights())

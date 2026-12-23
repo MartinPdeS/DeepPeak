@@ -13,7 +13,7 @@ DeepPeak
 
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-DeepPeak sharpens overlapping pulses in one-dimensional signals. Three
+DeepPeak sharpens overlapping pulses in one-dimensional signals. Its
 pretrained neural networks return one amplitude per sample. Inspect their
 output, measure individual events, or export the same integer computation
 as fixed-latency SystemVerilog. The base install works without TensorFlow.
@@ -63,14 +63,15 @@ Use Python 3.10 or later.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.10.0"
+   python -m pip install "DeepPeak>=0.11.0"
 
-For training, use ``python -m pip install "DeepPeak[ml]>=0.10.0"``.
+For training, use ``python -m pip install "DeepPeak[ml]>=0.11.0"``.
 
 Choose a waveform model
 -----------------------
 
 * **Waveform** — Start here for a calibrated Gaussian width of four to six samples.
+* **WaveformV2** — Try a narrower target and interpolated peaks. Calibrate the width on isolated references first.
 * **WaveformTiny** — Use fewer products and a 61-clock streaming delay.
 * **WaveformXL** — Compare a larger network on the same measurement.
 * **Sparse** — Compare against an offline sparse locator with local fitting.

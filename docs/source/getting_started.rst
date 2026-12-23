@@ -12,7 +12,7 @@ Use Python 3.10 or later. Both examples run on a CPU with the base package.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.10.0"
+   python -m pip install "DeepPeak>=0.11.0"
 
 To train your own networks, install ``DeepPeak[ml]``.
 

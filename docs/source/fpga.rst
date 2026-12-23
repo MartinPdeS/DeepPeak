@@ -39,7 +39,7 @@ Simulate and export
    import numpy as np
    import DeepPeak as dp
 
-   print(dp.fpga.available_models())  # ("unrolled", "waveform")
+   print(dp.fpga.available_models())
    pipeline = dp.fpga.Pipeline(model="unrolled", baseline=200, spacing=6)
    print(pipeline)
    print(pipeline.weights_path, pipeline.weights_sha256)

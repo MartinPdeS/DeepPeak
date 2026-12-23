@@ -2,6 +2,13 @@
 
 All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
+## 0.11.0
+
+- Add WaveformV2 with a 0.26σ output target, independent error and noise calibration, and reproducible multi-objective training experiments.
+- Refine strict waveform maxima by quadratic interpolation by default. Use `result.detect(interpolate=False)` for sampled positions and heights. Raw waveforms are unchanged.
+- Export a fixed-latency FPGA interpolator and an integrated ADC-to-peak path with bit-exact reference simulation.
+- Add Gaussian doublet information bounds, held-out resolution and calibration stress studies, and two illustrated examples.
+
 ## 0.10.0
 
 - Deconvolve voltage traces directly with pretrained Tiny, Standard and XL networks. Compare waveforms, forward residuals and optional event estimates without TensorFlow.

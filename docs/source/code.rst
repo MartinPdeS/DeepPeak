@@ -10,6 +10,12 @@ Waveform recovery
 .. autoclass:: DeepPeak.models.Waveform
    :members: from_calibration, deconvolve, to_fpga, select_precision
 
+.. autoclass:: DeepPeak.models.WaveformV2
+
+.. autofunction:: DeepPeak.metrics.gaussian_bounds
+
+.. autofunction:: DeepPeak.fpga.interpolate
+
 .. autoclass:: DeepPeak.models.WaveformTiny
 
 .. autoclass:: DeepPeak.models.WaveformXL

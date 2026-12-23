@@ -1,16 +1,23 @@
 """Fit noise-dependent bias corrections without changing the nominal network."""
 
+import argparse
 from pathlib import Path
+from DeepPeak.fpga import V2_RATIO
 import numpy as np
 import tensorflow as tf
 from train_waveform import quantize
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--v2", action="store_true", help="Train against the V2 archive and target only")
+    args = parser.parse_args()
+    ratio = V2_RATIO if args.v2 else 0.3
+    archive = ("v2-" if args.v2 else "") + "noise.npz"
     rng = np.random.default_rng(942219)
     root = Path(__file__).resolve().parents[1] / "DeepPeak/weights"
     corrections = {}
-    for model in ("tiny", "standard", "xl"):
+    for model in ("v2",) if args.v2 else ("tiny", "standard", "xl"):
         tensors = dict(np.load(root / f"{model}.npz"))
         offsets = [tf.Variable(tf.zeros(tensors[f"b{i}"].shape)) for i in range(6)]
         optimizer = tf.keras.optimizers.Adam(tf.keras.optimizers.schedules.CosineDecay(0.0006, 3000))
@@ -43,7 +50,7 @@ if __name__ == "__main__":
             heights = rng.uniform(0.36, 1.32, (count, 3)) * (np.arange(3) < number)
             distance = np.arange(88)[None, :, None] - positions[:, None, :]
             signals = (np.exp(-0.5 * (distance / width) ** 2) * heights[:, None, :]).sum(2)
-            target = (np.exp(-0.5 * (distance / (0.3 * width)) ** 2) * heights[:, None, :]).sum(2)
+            target = (np.exp(-0.5 * (distance / (ratio * width)) ** 2) * heights[:, None, :]).sum(2)
             signals += rng.normal(0, noise, signals.shape)
             loss = step(
                 signals[:, :, None].astype("float32"),
@@ -54,4 +61,4 @@ if __name__ == "__main__":
         print(model, float(loss), flush=True)
         for i, offset in enumerate(offsets):
             corrections[f"{model}{i}"] = np.rint(offset.numpy() * 262144).astype(np.int32)
-        np.savez_compressed(root / "noise.npz", **corrections)
+        np.savez_compressed(root / archive, **corrections)

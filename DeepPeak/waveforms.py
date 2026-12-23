@@ -10,7 +10,7 @@ from scipy.special import expit
 from TypedUnit import ureg
 from .core.acquisition import magnitude
 from .events import Events
-from .fpga import DisconnectedLayer, Pipeline
+from .fpga import DisconnectedLayer, Pipeline, V2_RATIO
 from .kernels import Gaussian
 
 
@@ -22,10 +22,11 @@ def _features(*, signal, output, sigma, model):
     return np.column_stack([*columns, np.full(len(signal), sigma - 5), np.full(len(signal), model == "tiny"), np.full(len(signal), model == "xl")])
 
 
-@lru_cache(maxsize=1)
-def _head():
+@lru_cache(maxsize=2)
+def _head(*, v2):
     """Load the small inference head on demand."""
-    with np.load(Path(__file__).parent / "weights/diagnostics.npz") as archive:
+    name = "v2-diagnostics.npz" if v2 else "diagnostics.npz"
+    with np.load(Path(__file__).parent / "weights" / name) as archive:
         return tuple(archive.values())
 
 
@@ -115,6 +116,21 @@ class Calibration:
         return figure
 
 
+def _read_peaks(*, values, height, prominence, interpolate):
+    """Read candidate maxima, optionally refining strict peaks on their local parabola."""
+    indices = find_peaks(values, height=height, prominence=prominence)[0]
+    positions = indices.astype(float)
+    amplitudes = values[indices].astype(float)
+    if interpolate:
+        left, right = values[indices - 1], values[indices + 1]
+        strict = (amplitudes > left) & (amplitudes > right)
+        curvature = (amplitudes - left) + (amplitudes - right)
+        delta = np.divide(right - left, 2 * curvature, out=np.zeros_like(positions), where=strict)
+        positions += delta
+        amplitudes += 0.25 * delta * (right - left)
+    return indices, positions, amplitudes
+
+
 @dataclass(kw_only=True)
 class WaveformResult:
     """Aligned waveform and optional diagnostics in the input storage unit.
@@ -129,6 +145,7 @@ class WaveformResult:
     scale: float
     baseline: float
     model: str
+    target_ratio: float = 0.3
 
     def _quantity(self, values):
         """Attach the acquisition unit without changing the sample grid."""
@@ -148,7 +165,7 @@ class WaveformResult:
     @cached_property
     def reconvolved(self):
         """Nominal Gaussian forward response with original pedestal restored."""
-        return self._quantity(self.baseline + gaussian_filter1d(self.output, self.sigma * np.sqrt(0.91), mode="constant") / 0.3)
+        return self._quantity(self.baseline + gaussian_filter1d(self.output, self.sigma * np.sqrt(1 - self.target_ratio**2), mode="constant") / self.target_ratio)
 
     @property
     def residual(self):
@@ -160,7 +177,7 @@ class WaveformResult:
         if self.model == "sparse":
             raise ValueError("The learned diagnostics apply only to CNN output.")
         features = _features(signal=(self.trace.signal - self.baseline) / self.scale, output=self.output / self.scale, sigma=self.sigma, model=self.model)
-        weights = _head()
+        weights = _head(v2=self.model == "v2")
         for i in (0, 2):
             features = np.maximum(0, features @ weights[i] + weights[i + 1])
         return features @ weights[4] + weights[5]
@@ -187,21 +204,30 @@ class WaveformResult:
         values = getattr(residual, "magnitude", residual)
         return dict(model=self.model, sigma_samples=self.sigma, residual_rms=float(np.mean(values**2) ** 0.5 / self.scale), max_relative_height=float(self.output.max() / self.scale), exceeds_training_height=bool(self.output.max() > 1.32 * self.scale), edge_samples=23)
 
-    def detect(self, *, threshold=None, prominence=None):
+    def detect(self, *, threshold=None, prominence=None, interpolate=True):
         """Extract sample maxima with height and prominence in trace units.
+
+        Parameters
+        ----------
+        threshold, prominence : float or quantity, optional
+            Minimum height and prominence. Height defaults to 20 percent
+            of the reference. Prominence defaults to the chosen height.
+        interpolate : bool
+            Refine strict maxima with a three-sample parabolic fit. This
+            leaves candidate selection, flat tops and raw samples unchanged.
 
         Returns
         -------
         Events
-            Thresholds default to 20 percent of the reference. Heights are
-            sampled maxima and may be biased for very close pulses.
+            Fractional sample positions and heights in input units.
+            Close neighbours can bias interpolation.
         """
         unit = self.trace.metadata.get("signal_unit")
         height = 0.2 * self.scale if threshold is None else magnitude(threshold, unit=unit)
         contrast = height if prominence is None else magnitude(prominence, unit=unit)
         if min(height, contrast) < 0:
             raise ValueError("Thresholds must be nonnegative.")
-        peaks = find_peaks(self.output, height=height, prominence=contrast)[0]
+        peaks, positions, amplitudes = _read_peaks(values=self.output, height=height, prominence=contrast, interpolate=interpolate)
         if self.model == "sparse":
             scores = errors = np.full(len(peaks), np.nan)
         else:
@@ -209,7 +235,7 @@ class WaveformResult:
             # Events.scales is a standard error for fitted heights. The
             # sample-wise quantile is deliberately kept on the waveform.
             errors = np.full(len(peaks), np.nan)
-        return Events(positions=peaks.astype(float), amplitudes=self.output[peaks], widths=np.full(len(peaks), self.sigma), confidence=scores, uncertainty=errors, ambiguous=scores < 0.5, baseline=np.full(len(self.output), self.baseline), trace=self.trace)
+        return Events(positions=positions, amplitudes=amplitudes, widths=np.full(len(peaks), self.sigma), confidence=scores, uncertainty=errors, ambiguous=scores < 0.5, baseline=np.full(len(self.output), self.baseline), trace=self.trace)
 
     @property
     def events(self):
@@ -272,6 +298,7 @@ class Waveform:
     sampling_rate: object = None
     noise_std: object = None
     name = "standard"
+    target_ratio = 0.3
 
     @classmethod
     def from_calibration(cls, *, calibration, use_noise=False):
@@ -308,7 +335,7 @@ class Waveform:
             output = np.zeros_like(trace.signal)
             for position, height in zip(events.positions, events.heights):
                 start, stop = max(0, int(position - 3 * width)), min(trace.n_samples, int(position + 3 * width) + 1)
-                output[start:stop] += height * np.exp(-0.5 * ((np.arange(start, stop) - position) / (0.3 * width)) ** 2)
+                output[start:stop] += height * np.exp(-0.5 * ((np.arange(start, stop) - position) / (self.target_ratio * width)) ** 2)
         else:
             noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
             core = _core(model=self.name, width=width, noise_ratio=noise)
@@ -317,7 +344,7 @@ class Waveform:
                 raise ValueError("Select a larger reference amplitude for signed 16-bit input.")
             output = core.run(adc=adc.astype(np.int16))["waveform"][core.latency :] * (scale / 4096)
             width = core.sigma
-        return WaveformResult(trace=trace, output=output, sigma=width, baseline=baseline, scale=scale, model=self.name)
+        return WaveformResult(trace=trace, output=output, sigma=width, baseline=baseline, scale=scale, model=self.name, target_ratio=self.target_ratio)
 
     def detect(self, trace):
         """Use default sample maxima in existing event benchmarks."""
@@ -383,6 +410,13 @@ class Waveform:
             baseline = int(np.floor(magnitude(self.baseline, unit=unit) * 4096 / scale + 0.5))
         noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
         return Pipeline(model=self.name, sigma=width, noise_ratio=noise, baseline=baseline, weight_bits=weight_bits, clock_frequency=clock_frequency, prune=prune, drop_channels=drop_channels)
+
+
+class WaveformV2(Waveform):
+    """Height-aware network trained on sub-sample arrivals and a narrower target."""
+
+    name = "v2"
+    target_ratio = V2_RATIO
 
 
 class WaveformTiny(Waveform):

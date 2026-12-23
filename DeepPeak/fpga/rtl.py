@@ -209,6 +209,28 @@ assign m_axis_tdata=waveform;
 endmodule
 """)
     if waveform:
+        from . import interpolate
+
+        for name in ("peak_interpolator.sv", "tb_interpolator.sv", "deeppeak_peaks.sv"):
+            copyfile(Path(__file__).with_name(name), directory / name)
+        for filename in ("interpolation.txt", "chain.txt"):
+            with (directory / filename).open("w") as stream:
+                for _ in range(2):
+                    codes = rng.integers(0, 32768, 1024)
+                    present = rng.random(1024) > 0.12
+                    if filename == "chain.txt":
+                        codes -= 16384
+                        expected = pipeline.run_peaks(adc=codes, valid=present)
+                    else:
+                        codes[:12] = [0, 32767, 32766, 0, 819, 0, 0, 820, 820, 0, 819, 3]
+                        present[:12] = True
+                        expected = interpolate(waveform=codes, valid=present)
+                    stream.write("1 0 0 0 0 0 0 0\n")
+                    for tick in range(len(expected["valid"])):
+                        values = [0, int(tick < len(codes) and present[tick]), int(codes[tick]) & 0xFFFF if tick < len(codes) else 0, tick]
+                        values.extend(int(expected[k][tick]) for k in ("valid", "index", "offset_q12", "height"))
+                        values[6] &= 65535
+                        stream.write(" ".join(f"{word:x}" for word in values) + "\n")
         cfg_port = ""
         if pipeline.slopes:
             word = _literal(value=round((pipeline.sigma - 5) * 256), bits=10)
