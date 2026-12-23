@@ -22,6 +22,6 @@ if __name__ == "__main__":
             print("Approximate width, gain reference (V), decimation", width, amplitude, stride)
         data = resample_poly(signal - np.median(signal), 1, stride)
         trace = dp.Trace(signal=data, sampling_rate=1 / (stride * np.median(spacing)))
-        for model in (dp.models.Waveform, dp.models.WaveformV2):
+        for model in (dp.models.Waveform, dp.models.WaveformV2, dp.models.WaveformV3):
             result = model(sigma=width / stride, amplitude=amplitude).deconvolve(trace)
             print(path.name, result.diagnostics, "local maxima", len(result.events))

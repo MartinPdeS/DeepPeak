@@ -32,7 +32,8 @@ Neural deconvolution
 
 Use ``result.deconvolved`` for the direct waveform. Only ``result.events``
 or ``result.detect(threshold=30 * ureg.mV)`` selects local maxima.
-By default, minimum height and prominence both equal 20% of the reference.
+Minimum height defaults to 20% of the reference. Prominence defaults to
+half the estimated input noise RMS, capped at the minimum height.
 Strict maxima are refined with three-point interpolation. For discrete
 sample values use ``result.detect(interpolate=False)``.
 The ``Sparse`` comparison renders fitted events at the target width.

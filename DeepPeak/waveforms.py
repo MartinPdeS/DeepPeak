@@ -52,6 +52,55 @@ class Calibration:
     unit: str | None
 
     @classmethod
+    def from_trace(cls, *, trace):
+        """Estimate calibration from a continuous reference acquisition.
+
+        Parameters
+        ----------
+        trace : Trace
+            Uniform positive pulses with quiet gaps and a known sample rate.
+
+        Returns
+        -------
+        Calibration
+            Robust Gaussian fits in acquisition units. Unresolved blends
+            indistinguishable from singles can bias the inferred width.
+        """
+        values = np.asarray(trace.signal, float)
+        if trace.sampling_rate is None or values.size < 32 or not np.isfinite(values).all():
+            raise ValueError("Provide a finite calibration trace with a sampling rate.")
+        noise = _noise_rms(values=values)
+        peaks, properties = find_peaks(values, prominence=max(9 * noise, 0.04 * np.ptp(values)), width=3)
+        if peaks.size < 3:
+            raise ValueError("Need at least three isolated positive pulses.")
+        widths = properties["widths"] / 2.355
+        width = np.median(widths)
+        radius = int(np.ceil(5 * width))
+        gaps = np.diff(np.r_[-1, peaks, len(values)])
+        keep = (np.minimum(gaps[:-1], gaps[1:]) > radius) & (abs(widths - width) < 0.3 * width)
+        if keep.sum() < 3:
+            raise ValueError("Need at least three isolated positive pulses.")
+        windows = values[peaks[keep, None] + np.arange(-radius, radius + 1)]
+        unit = trace.metadata.get("signal_unit")
+        return cls.from_pulses(signals=windows * ureg.Unit(unit) if unit else windows, sampling_rate=1 / trace.dx)
+
+    @property
+    def sigma_uncertainty(self):
+        """Approximate standard error of median width in samples for independent Gaussian scatter."""
+        return 1.858 * np.median(abs(self.widths - self.sigma)) / np.sqrt(len(self.widths))
+
+    @property
+    def baseline_drift(self):
+        """Robust baseline range in signal units between the fifth and 95th percentiles."""
+        return float(np.ptp(np.percentile(self.background, [5, 95])))
+
+    def changed(self, *, reference, tolerance=0.05):
+        """Flag a relative width shift above tolerance and three combined standard errors."""
+        if tolerance < 0 or not np.isfinite(tolerance) or not np.isclose(reference.sampling_rate, self.sampling_rate):
+            raise ValueError("Use matching sample rates and a finite nonnegative tolerance.")
+        return abs(self.sigma - reference.sigma) > max(reference.sigma * tolerance, 3 * np.hypot(self.sigma_uncertainty, reference.sigma_uncertainty))
+
+    @classmethod
     def from_pulses(cls, *, signals, sampling_rate):
         """Fit one Gaussian per isolated reference and align normalized shapes.
 
@@ -116,6 +165,12 @@ class Calibration:
         return figure
 
 
+def _noise_rms(*, values):
+    """Estimate white RMS from the MAD of second differences along the sample axis."""
+    differences = np.diff(values, n=2)
+    return np.median(abs(differences - np.median(differences, axis=-1, keepdims=True)), axis=-1) / 1.652
+
+
 def _read_peaks(*, values, height, prominence, interpolate):
     """Read candidate maxima, optionally refining strict peaks on their local parabola."""
     indices = find_peaks(values, height=height, prominence=prominence)[0]
@@ -146,6 +201,29 @@ class WaveformResult:
     baseline: float
     model: str
     target_ratio: float = 0.3
+
+    heads: dict | None = None
+
+    @property
+    def high_resolution(self):
+        """Literal V3 output at 0.18 times the input sigma, in signal units."""
+        if self.heads is None:
+            raise ValueError("Multiple outputs require WaveformV3.")
+        return self._quantity(self.heads["high_resolution"])
+
+    @property
+    def high_fidelity(self):
+        """Literal V3 output at 0.35 times the input sigma, in signal units."""
+        if self.heads is None:
+            raise ValueError("Multiple outputs require WaveformV3.")
+        return self._quantity(self.heads["high_fidelity"])
+
+    @property
+    def amplitude(self):
+        """V3 height prediction in signal units, meaningful only near pulse centers."""
+        if self.heads is None:
+            raise ValueError("Amplitude head requires WaveformV3.")
+        return self._quantity(self.heads["amplitude"])
 
     def _quantity(self, values):
         """Attach the acquisition unit without changing the sample grid."""
@@ -185,11 +263,15 @@ class WaveformResult:
     @property
     def uncertainty(self):
         """Estimated 90th percentile of absolute sample error in signal units."""
+        if self.heads is not None:
+            return self._quantity(self.heads["uncertainty"])
         return self._quantity(self.scale * np.logaddexp(0, self._estimates[:, 0]))
 
     @property
     def ambiguity(self):
-        """Uncalibrated score for a nearby doublet separated by less than 1.3σ."""
+        """Nearby doublet score, unavailable (NaN) for V3."""
+        if self.heads is not None:
+            return np.full_like(self.output, np.nan)
         return expit(self._estimates[:, 1])
 
     @property
@@ -202,7 +284,10 @@ class WaveformResult:
         """Return normalized forward error and maximum output in reference units."""
         residual = self.residual
         values = getattr(residual, "magnitude", residual)
-        return dict(model=self.model, sigma_samples=self.sigma, residual_rms=float(np.mean(values**2) ** 0.5 / self.scale), max_relative_height=float(self.output.max() / self.scale), exceeds_training_height=bool(self.output.max() > 1.32 * self.scale), edge_samples=23)
+        edge = 10 if self.model == "v3-nano" else 23
+        if self.sigma > 6 and self.heads is not None:
+            edge = 17 if self.model == "v3-nano" else 38
+        return dict(model=self.model, sigma_samples=self.sigma, residual_rms=float(np.mean(values**2) ** 0.5 / self.scale), max_relative_height=float(self.output.max() / self.scale), exceeds_training_height=bool(self.output.max() > 1.32 * self.scale), edge_samples=edge)
 
     def detect(self, *, threshold=None, prominence=None, interpolate=True):
         """Extract sample maxima with height and prominence in trace units.
@@ -211,7 +296,8 @@ class WaveformResult:
         ----------
         threshold, prominence : float or quantity, optional
             Minimum height and prominence. Height defaults to 20 percent
-            of the reference. Prominence defaults to the chosen height.
+            of the reference. CNN prominence defaults to half the estimated
+            noise RMS from second differences, capped at the height.
         interpolate : bool
             Refine strict maxima with a three-sample parabolic fit. This
             leaves candidate selection, flat tops and raw samples unchanged.
@@ -220,14 +306,21 @@ class WaveformResult:
         -------
         Events
             Fractional sample positions and heights in input units.
-            Close neighbours can bias interpolation.
+            Close neighbours can bias interpolation. V3 uses the height
+            head at the selected sample, independent of timing refinement.
         """
         unit = self.trace.metadata.get("signal_unit")
         height = 0.2 * self.scale if threshold is None else magnitude(threshold, unit=unit)
-        contrast = height if prominence is None else magnitude(prominence, unit=unit)
+        contrast = height
+        if prominence is not None:
+            contrast = magnitude(prominence, unit=unit)
+        elif self.model != "sparse" and self.output.size >= 3:
+            contrast = min(height, 0.5 * _noise_rms(values=self.trace.signal))
         if min(height, contrast) < 0:
             raise ValueError("Thresholds must be nonnegative.")
         peaks, positions, amplitudes = _read_peaks(values=self.output, height=height, prominence=contrast, interpolate=interpolate)
+        if self.heads is not None:
+            amplitudes = self.heads["amplitude"][peaks]
         if self.model == "sparse":
             scores = errors = np.full(len(peaks), np.nan)
         else:
@@ -269,9 +362,9 @@ class WaveformResult:
 
 
 @lru_cache(maxsize=32)
-def _core(*, model, width, noise_ratio=None):
+def _core(*, model, width, noise_ratio=None, weight_bits=8, prune=0, arithmetic="uniform"):
     """Reuse immutable inference coefficients across independent traces."""
-    return Pipeline(model=model, sigma=width, noise_ratio=noise_ratio)
+    return Pipeline(model=model, sigma=width, noise_ratio=noise_ratio, weight_bits=weight_bits, prune=prune, arithmetic=arithmetic)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -297,6 +390,10 @@ class Waveform:
     baseline: object = 0.0
     sampling_rate: object = None
     noise_std: object = None
+    arithmetic = "uniform"
+    clock_frequency = 125e6
+    weight_bits = 8
+    prune = 0
     name = "standard"
     target_ratio = 0.3
 
@@ -328,6 +425,7 @@ class Waveform:
             raise ValueError("Expected finite data, positive amplitude and width.")
         if self.sampling_rate is not None and (trace.sampling_rate is None or not np.isclose(trace.dx * magnitude(self.sampling_rate, unit="Hz"), 1)):
             raise ValueError("Trace and calibration sampling rates disagree.")
+        heads = None
         if self.name == "sparse":
             from .detectors import Sparse as Locator
 
@@ -338,13 +436,16 @@ class Waveform:
                 output[start:stop] += height * np.exp(-0.5 * ((np.arange(start, stop) - position) / (self.target_ratio * width)) ** 2)
         else:
             noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
-            core = _core(model=self.name, width=width, noise_ratio=noise)
+            core = _core(model=self.name, width=width, noise_ratio=noise, arithmetic=self.arithmetic, weight_bits=self.weight_bits, prune=self.prune)
             adc = np.floor((trace.signal - baseline) * (4096 / scale) + 0.5)
             if np.any((adc < -32768) | (adc > 32767)):
                 raise ValueError("Select a larger reference amplitude for signed 16-bit input.")
-            output = core.run(adc=adc.astype(np.int16))["waveform"][core.latency :] * (scale / 4096)
+            streams = core.run(adc=adc.astype(np.int16))
+            output = streams["waveform"][core.latency :] * (scale / 4096)
+            if self.name.startswith("v3-"):
+                heads = {key: value[core.latency :] * (scale / 4096) for key, value in streams.items() if key not in ("valid", "index", "waveform")}
             width = core.sigma
-        return WaveformResult(trace=trace, output=output, sigma=width, baseline=baseline, scale=scale, model=self.name, target_ratio=self.target_ratio)
+        return WaveformResult(heads=heads, trace=trace, output=output, sigma=width, baseline=baseline, scale=scale, model=self.name, target_ratio=self.target_ratio)
 
     def detect(self, trace):
         """Use default sample maxima in existing event benchmarks."""
@@ -377,6 +478,8 @@ class Waveform:
         candidates = []
         for bits in range(4, 9):
             for cutoff, channels in ((0, 0), (1, 0), (2, 0), (4, 0), (0, 1)):
+                if channels and self.name.startswith("v3-"):
+                    continue
                 try:
                     candidate = self.to_fpga(weight_bits=bits, prune=cutoff, drop_channels=channels, **settings)
                 except DisconnectedLayer:
@@ -386,7 +489,7 @@ class Waveform:
                     candidates.append(candidate)
         return min(candidates, key=lambda item: (item.resources["nonzero_products"], item.weight_bits))
 
-    def to_fpga(self, *, input_bits=16, weight_bits=8, clock_frequency=125e6, baseline=None, sampling_rate=None, prune=0, drop_channels=0):
+    def to_fpga(self, *, input_bits=16, weight_bits=None, clock_frequency=None, baseline=None, sampling_rate=None, prune=None, drop_channels=0):
         """Build a fixed-latency core with a signed ADC pedestal in counts.
 
         Supply the sample rate in Hz for time-valued sigma. Physical voltages
@@ -409,7 +512,48 @@ class Waveform:
         if baseline is None:
             baseline = int(np.floor(magnitude(self.baseline, unit=unit) * 4096 / scale + 0.5))
         noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
-        return Pipeline(model=self.name, sigma=width, noise_ratio=noise, baseline=baseline, weight_bits=weight_bits, clock_frequency=clock_frequency, prune=prune, drop_channels=drop_channels)
+        return Pipeline(
+            model=self.name,
+            sigma=width,
+            noise_ratio=noise,
+            arithmetic=self.arithmetic,
+            baseline=baseline,
+            weight_bits=self.weight_bits if weight_bits is None else weight_bits,
+            clock_frequency=self.clock_frequency if clock_frequency is None else clock_frequency,
+            prune=self.prune if prune is None else prune,
+            drop_channels=drop_channels,
+        )
+
+
+@dataclass(frozen=True, kw_only=True)
+class WaveformV3(Waveform):
+    """Five parallel fixed-point heads with offline gain and bias conditioning.
+
+    Parameters
+    ----------
+    profile : str
+        Choose nano, standard or precision. All accept sigma in [3,12]
+        samples and RMS up to seven percent of the reference amplitude.
+    """
+
+    profile: str = "precision"
+    arithmetic: str = "uniform"
+    clock_frequency: object = 125e6
+    weight_bits: int = 8
+    prune: int = 0
+    target_ratio = V2_RATIO
+
+    @property
+    def name(self):
+        """Bundled FPGA archive identifier."""
+        return f"v3-{self.profile}"
+
+    @classmethod
+    def from_calibration(cls, *, calibration, use_noise=True, profile="precision"):
+        """Freeze gain, width, pedestal and optionally RMS from independent controls."""
+        from dataclasses import replace
+
+        return replace(super().from_calibration(calibration=calibration, use_noise=use_noise), profile=profile)
 
 
 class WaveformV2(Waveform):

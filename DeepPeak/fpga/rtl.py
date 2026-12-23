@@ -17,10 +17,14 @@ def export(*, pipeline, directory):
     directory.mkdir(exist_ok=True, parents=True)
     latency = pipeline.latency
     waveform = pipeline.model != "unrolled"
+    from . import V3_HEADS
+
+    heads = V3_HEADS if pipeline.model.startswith("v3-") else ("waveform",)
+    extra = "".join(", " + name for name in heads[1:])
     ports = (
-        """    output reg out_valid,
+        f"""    output reg out_valid,
     output reg [31:0] sample_index,
-    output reg signed [15:0] waveform"""
+    output reg signed [15:0] waveform{extra}"""
         if waveform
         else """    output reg out_valid, peak,
     output reg [31:0] sample_index,
@@ -109,7 +113,7 @@ endfunction
         lines.append(f"""always @(posedge clk) begin
     out_valid <= !rst && v[LATENCY-1];
     sample_index <= tick - LATENCY;
-    waveform <= {inputs[0]};
+    {" ".join(f"{head} <= {value};" for head, value in zip(heads, inputs))}
 end
 endmodule
 """)
@@ -125,7 +129,7 @@ endmodule
     input wire aclk, aresetn, s_axis_tvalid,
     input wire signed [15:0] s_axis_tdata,
     output wire m_axis_tvalid,
-    output wire signed [15:0] m_axis_tdata,
+    output logic signed [15:0] m_axis_tdata{extra},
     output reg [31:0] sample_index
 );
 wire clk=aclk, rst=!aresetn, in_valid=s_axis_tvalid;
@@ -146,7 +150,7 @@ assign m_axis_tdata=waveform;
     (directory / "clock.xdc").write_text(f"create_clock -name adc_clock -period {1e9 / pipeline.clock_frequency:.3f} [get_ports clk]\n")
     (directory / "config.json").write_text(json.dumps(dict(weights=pipeline.weights_path.name, weights_sha256=pipeline.weights_sha256, parameter_count=pipeline.parameter_count, baseline=pipeline.baseline, spacing=pipeline.spacing, threshold=pipeline.threshold, **pipeline.report()), indent=2) + "\n")
     radius = pipeline.spacing or 1
-    fields = ("waveform",) if waveform else ("logit", "score", "height", "offset", "width", "error")
+    fields = heads if waveform else ("logit", "score", "height", "offset", "width", "error")
     rng = np.random.default_rng(451)
     with (directory / "vectors.txt").open("w") as stream:
         for case in (-1, 0, 1, 2):
@@ -174,8 +178,9 @@ assign m_axis_tdata=waveform;
     signals = (
         """    wire out_valid;
     wire peak = 0;
-    wire signed [15:0] waveform;
-    wire [127:0] actual = {80'b0,sample_index,waveform};"""
+    wire signed [15:0] waveform%s;
+    wire [127:0] actual = {%d'b0,sample_index,waveform%s};"""
+        % (extra, 96 - 16 * len(heads), extra)
         if waveform
         else """    wire out_valid, peak;
     wire signed [15:0] logit, height, offset, width, error;
@@ -213,6 +218,20 @@ endmodule
 
         for name in ("peak_interpolator.sv", "tb_interpolator.sv", "deeppeak_peaks.sv"):
             copyfile(Path(__file__).with_name(name), directory / name)
+        if extra:
+            chain = directory / "deeppeak_peaks.sv"
+            # The interpolator reports the center sample fourteen cycles
+            # after capture. Match that delay including the capture register.
+            wiring = f"""wire signed [15:0] {", ".join(heads[1:])};
+    deeppeak core(.*);
+    reg [15:0] heights [0:14];
+    always @(posedge clk) begin
+        heights[0] <= amplitude;
+        for (integer i=1; i<=14; i=i+1)
+            heights[i] <= heights[i-1];
+    end
+    assign height = heights[14];"""
+            chain.write_text(chain.read_text().replace("deeppeak core(.*);", wiring).replace(".height(height)", ".height()"))
         for filename in ("interpolation.txt", "chain.txt"):
             with (directory / filename).open("w") as stream:
                 for _ in range(2):
@@ -235,7 +254,8 @@ endmodule
         if pipeline.slopes:
             word = _literal(value=round((pipeline.sigma - 5) * 256), bits=10)
             cfg_port = f".width_delta_q8({word}),"
-        instance = f"""deeppeak_axis dut({cfg_port}.aclk(clk),.aresetn(!rst),.s_axis_tvalid(in_valid),
+        connections = "".join(f".{name}({name})," for name in heads[1:])
+        instance = f"""deeppeak_axis dut({connections}{cfg_port}.aclk(clk),.aresetn(!rst),.s_axis_tvalid(in_valid),
         .s_axis_tdata(adc),.m_axis_tvalid(out_valid),.m_axis_tdata(waveform),.sample_index(sample_index));"""
         test = (directory / "tb.sv").read_text().replace("module tb;", "module tb_axis;").replace("deeppeak dut(.*);", instance)
         (directory / "tb_axis.sv").write_text(test)

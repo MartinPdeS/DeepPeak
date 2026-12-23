@@ -35,6 +35,7 @@ sections:
   - title: Choose a waveform model
     content: |-
       * **Waveform** — Start here for a calibrated Gaussian width of four to six samples.
+      * **WaveformV3** — Get three direct waveform resolutions, local height and estimated error in parallel. See the `five outputs on overlapping signals <https://martinpdes.github.io/DeepPeak/docs/latest/gallery/inverse/waveform_v3.html>`_.
       * **WaveformV2** — Try a narrower target and interpolated peaks. Calibrate the width on isolated references first.
       * **WaveformTiny** — Use fewer products and a 61-clock streaming delay.
       * **WaveformXL** — Compare a larger network on the same measurement.

@@ -25,6 +25,11 @@ if execution_mode != "1":
 
 gallery_sections = ["inverse", "detection", "generation", "analysis", "neural", "fpga"]
 featured = {
+    "gallery/inverse/waveform_v3": {
+        "title": "See five V3 outputs on overlapping pulses",
+        "difficulty": "Beginner",
+        "tags": ["waveform", "neural deconvolution", "FPGA"],
+    },
     "gallery/inverse/waveform_v2": {
         "title": "Compare V2 with Standard on a 200 µs record",
         "difficulty": "Beginner",

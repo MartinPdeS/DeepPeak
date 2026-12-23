@@ -12,7 +12,8 @@ from TypedUnit import ureg
 from ..core.acquisition import magnitude
 
 
-_CHANNELS = {"tiny": 5, "standard": 10, "xl": 16, "v2": 10}
+V3_HEADS = ("waveform", "high_resolution", "high_fidelity", "amplitude", "uncertainty")
+_CHANNELS = {"tiny": 5, "standard": 10, "xl": 16, "v2": 10, "v3-nano": 3, "v3-standard": 5, "v3-precision": 10}
 V2_RATIO = 0.26
 _MODELS = {"unrolled": "stream.npz", "waveform": "waveform.npz", **{name: f"{name}.npz" for name in _CHANNELS}}
 
@@ -144,16 +145,18 @@ class Pipeline:
     Parameters
     ----------
     model : str
-        Use "unrolled" for events or "waveform", "tiny", "standard", "xl" or "v2" for a sharpened
+        Use "unrolled" for events or "waveform", "tiny", "standard", "xl", "v2" or a V3 profile for a sharpened
         sample stream. Only the event model accepts spacing and threshold.
     baseline : int
         Frozen ADC pedestal in counts. A unit pulse is 4096 counts.
     sigma : float, optional
-        Width in samples for tiny, standard, xl and v2, quantized to 1/256.
+        Width in samples, quantized to 1/256. V3 accepts 3–12 and other conditioned networks accept 4–6.
+    arithmetic : str
+        V3 supports uniform, mixed (8-bit outer layers), or shift-only taps.
     weight_bits : int
         Effective signed precision in the Q6 datapath, 4 to 8.
     noise_ratio : float, optional
-        White noise RMS divided by reference height (0.002 to 0.07).
+        White RMS divided by reference height (0.002 to 0.07, or 0 to 0.07 for V3).
         Fold bias corrections into the exported network for bundled weights.
     drop_channels : int
         Remove low-norm hidden channels per layer. Requires revalidation.
@@ -170,7 +173,7 @@ class Pipeline:
         Numeric archive from the quantization-aware training script.
     """
 
-    def __init__(self, *, model="unrolled", baseline=0, spacing=None, threshold=None, weights=None, sigma=None, clock_frequency=125e6, weight_bits=8, prune=0, drop_channels=0, noise_ratio=None):
+    def __init__(self, *, model="unrolled", baseline=0, spacing=None, threshold=None, weights=None, sigma=None, clock_frequency=125e6, weight_bits=8, prune=0, drop_channels=0, noise_ratio=None, arithmetic="uniform"):
         if not isinstance(model, str) or model not in _MODELS:
             raise ValueError(f"Unknown FPGA model {model!r}. Available models: {', '.join(available_models())}")
         self.clock_frequency = magnitude(clock_frequency, unit="Hz")
@@ -178,16 +181,22 @@ class Pipeline:
             raise ValueError("Clock frequency must be positive.")
         if model not in _CHANNELS and (sigma is not None or weight_bits != 8 or prune or drop_channels):
             raise ValueError("Width and precision options require tiny, standard, xl or v2.")
+        v3 = model.startswith("v3-")
+        if arithmetic != "uniform" and (not v3 or arithmetic not in ("mixed", "shift")):
+            raise ValueError("Mixed or shift arithmetic requires V3.")
+        self.arithmetic = arithmetic
         self.noise_ratio = None
         self.noise_sha256 = None
         if noise_ratio is not None:
             self.noise_ratio = magnitude(noise_ratio, unit=None)
-            if weights is not None or model not in _CHANNELS or not 0.002 <= self.noise_ratio <= 0.07:
+            if weights is not None or model not in _CHANNELS or not (0 if v3 else 0.002) <= self.noise_ratio <= 0.07:
                 raise ValueError("Noise ratio requires bundled conditioned weights and RMS/reference in [0.002, 0.07].")
         self.sigma = None
         if model in _CHANNELS:
             width = 5 if sigma is None else magnitude(sigma, unit=None)
-            if not 4 <= width <= 6:
+            if v3 and not 3 <= width <= 12:
+                raise ValueError("V3 requires sigma 3 to 12 samples.")
+            if not v3 and not 4 <= width <= 6:
                 raise ValueError("Conditioned models support sigma 4 to 6 samples.")
             self.sigma = int(np.floor(width * 256 + 0.5)) / 256
         if not isinstance(weight_bits, int) or not 4 <= weight_bits <= 8 or not isinstance(prune, int) or not 0 <= prune < 128:
@@ -198,7 +207,7 @@ class Pipeline:
         self.weight_bits = weight_bits
         self.prune = prune
         self.model = model
-        self.target_ratio = V2_RATIO if model == "v2" else (None if model == "unrolled" else 0.3)
+        self.target_ratio = V2_RATIO if v3 or model == "v2" else (None if model == "unrolled" else 0.3)
         waveform = model != "unrolled"
         if waveform and (spacing is not None or threshold is not None):
             raise ValueError("The waveform model has fixed taps and no event threshold.")
@@ -214,9 +223,42 @@ class Pipeline:
         self._radius = 0 if waveform else int(spacing)
         self.threshold = None if waveform else int(threshold)
         path = Path(weights) if weights is not None else Path(__file__).parents[1] / "weights" / _MODELS[model]
+        wide = v3 and self.sigma > 6
+        if v3 and (wide or self.sigma < 4):
+            path = path.with_name(path.stem + ("-wide.npz" if wide else "-narrow.npz"))
         self.weights_path = path
         contents = path.read_bytes()
         self.weights_sha256 = sha256(contents).hexdigest()
+        if v3:
+            if weights is not None or drop_channels:
+                raise ValueError("Use a bundled V3 profile without channel removal.")
+            self.slopes = []
+            self.layers = []
+            self.parameter_count = 0
+            offset = self.sigma / (2 if wide else 1) - 5
+            noise = 0 if self.noise_ratio is None else self.noise_ratio / 0.035 - 1
+            dilations = (1, 2, 4, 1) if model == "v3-nano" else (1, 2, 4, 5, 2, 1)
+            if wide:
+                dilations = (1, 4, 8, 2) if model == "v3-nano" else (1, 4, 8, 10, 4, 1)
+            with np.load(BytesIO(contents), allow_pickle=False) as archive:
+                for i, dilation in enumerate(dilations):
+                    kernel, bias, slope, shift, width_gain, noise_gain = [archive[f"{key}{i}"] for key in "wbsngh"]
+                    # Fold channel modulation once, before allocating hardware.
+                    gain = 1 + offset * width_gain + noise * noise_gain
+                    bits = 8 if arithmetic == "mixed" and i in (0, len(dilations) - 1) else weight_bits
+                    step = 1 << (8 - bits)
+                    codes = np.clip(np.floor(kernel * gain * 64 / step + 0.5) * step, -128, 128 - step)
+                    if arithmetic == "shift":
+                        codes = np.sign(codes) * np.minimum(64, 2 ** np.rint(np.log2(np.maximum(abs(codes), 1))))
+                    taps = np.where(abs(codes) <= prune, 0, codes).astype(np.int8)
+                    if not taps.any(axis=(0, 1)).all():
+                        raise DisconnectedLayer("V3 pruning disconnected an output channel.")
+                    biases = np.clip(np.floor((bias + offset * slope + noise * shift) * 262144 + 0.5), -2097152, 2097151).astype(np.int64)
+                    if i == 0:
+                        biases -= self.baseline * taps.sum(axis=(0, 1), dtype=np.int64)
+                    self.parameter_count += taps.size + biases.size
+                    self.layers.append(Layer(taps, biases, dilation, (True,) * len(bias)))
+            return
         count = 6 if waveform else 5
         with np.load(BytesIO(contents), allow_pickle=False) as archive:
             weights = [archive[f"w{i}"] for i in range(count)]
@@ -313,6 +355,7 @@ class Pipeline:
             sigma=self.sigma,
             parameters=self.parameter_count,
             weight_bits=self.weight_bits,
+            arithmetic=self.arithmetic,
             prune=self.prune,
             drop_channels=self.drop_channels,
             noise_ratio=self.noise_ratio,
@@ -370,6 +413,8 @@ class Pipeline:
             Integer arrays of length len(adc) + latency including pipeline fill
             and drain. Read outputs only on valid ticks. The waveform model
             returns valid, index and waveform (counts above the pedestal).
+            V3 adds high_resolution, high_fidelity, amplitude and uncertainty
+            in the same units on the same ticks.
             For the event model, offset is in spacing
             intervals, sigma in units of four intervals, height and error in
             units of 4096 counts. These four fields and logit use 12 fractional
@@ -392,7 +437,7 @@ class Pipeline:
             signal = np.clip((accum + layer.bias + 32) >> 6, np.where(layer.rectified, 0, -32768), 32767)
             signal[~valid] = 0
         if self.model != "unrolled":
-            output = dict(valid=valid, index=np.arange(len(adc), dtype=np.uint32), waveform=signal[:, 0])
+            output = dict(valid=valid, index=np.arange(len(adc), dtype=np.uint32), **dict(zip(V3_HEADS, signal.T)))
             return {key: np.pad(values, (self.latency, 0)) for key, values in output.items()}
         logit, height, offset, sigma, error = signal.T
         padded = np.pad(np.where(valid, logit, -32769), self.spacing, constant_values=-32769)
@@ -420,7 +465,14 @@ class Pipeline:
         if self.target_ratio is None:
             raise ValueError("The peak interpolator requires waveform output.")
         words = self.run(adc=adc, valid=valid)
+        return self._peak_words(words=words, min_height=min_height)
+
+    def _peak_words(self, *, words, min_height=819):
+        """Align selected heights to the registered interpolator timing."""
         peaks = interpolate(waveform=words["waveform"][self.latency :], valid=words["valid"][self.latency :], min_height=min_height)
+        if "amplitude" in words:
+            selected = peaks["valid"]
+            peaks["height"][selected] = words["amplitude"][self.latency :][peaks["index"][selected]]
         return {key: np.pad(values, (self.latency + 1, 0)) for key, values in peaks.items()}
 
     def export(self, *, directory):
@@ -428,3 +480,17 @@ class Pipeline:
         from .rtl import export
 
         return export(pipeline=self, directory=directory)
+
+
+@dataclass(frozen=True, kw_only=True)
+class Constraints:
+    """Pre-mapping limits in clocks and nonzero products for signed 16-bit streams."""
+
+    clock_frequency: object = 125e6
+    max_latency: int = 100
+    max_multipliers: int = 500
+    input_bits: int = 16
+
+    def __post_init__(self):
+        if self.input_bits != 16 or magnitude(self.clock_frequency, unit="Hz") <= 0 or any(type(value) is not int or value < 1 for value in (self.max_latency, self.max_multipliers)):
+            raise ValueError("Use signed 16-bit ADC words and positive clock and resource limits.")
