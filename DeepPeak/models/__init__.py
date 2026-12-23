@@ -77,7 +77,7 @@ def __getattr__(name: str) -> Any:
         )
     except ModuleNotFoundError as error:
         if error.name in {"tensorflow", "sklearn"}:
-            raise ModuleNotFoundError(f"{name} requires the optional DeepPeak machine-learning dependencies.") from error
+            raise AttributeError(f"{name} requires the optional DeepPeak machine-learning dependencies. Install DeepPeak[ml].") from error
         raise
 
     globals()[name] = value

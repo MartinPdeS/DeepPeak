@@ -10,6 +10,16 @@ Waveform recovery
 .. autoclass:: DeepPeak.models.Waveform
    :members: from_calibration, deconvolve, to_fpga, select_precision
 
+.. autoclass:: DeepPeak.models.WaveformV3
+   :members: from_calibration
+
+.. autoclass:: DeepPeak.Optimizer
+   :members: run
+
+.. autoclass:: DeepPeak.fpga.Constraints
+
+.. autofunction:: DeepPeak.models.leaderboard
+
 .. autoclass:: DeepPeak.models.WaveformV2
 
 .. autofunction:: DeepPeak.metrics.gaussian_bounds
@@ -240,7 +250,7 @@ Plotting is kept in ``DeepPeak.plotting`` and returns Matplotlib figures.
 Neural-network API
 ------------------
 
-All neural models reconstruct clean pulse traces. They accept a
+The trainable WaveNet, DenseNet and UNet1D models accept a
 ``TrainingConfig`` through ``fit(config=...)`` for reproducible training with
 optional early stopping, learning-rate scheduling, deterministic seeds, and
 best-model checkpointing.
@@ -261,24 +271,19 @@ best-model checkpointing.
    :show-inheritance:
 
 .. autoclass:: DeepPeak.models.WeightedBinaryCrossentropy
-   :members:
-   :undoc-members:
+   :no-members:
 
 .. autoclass:: DeepPeak.models.SmoothBinaryCrossentropy
-   :members:
-   :undoc-members:
+   :no-members:
 
 .. autoclass:: DeepPeak.models.WeightedHuber
-   :members:
-   :undoc-members:
+   :no-members:
 
 .. autoclass:: DeepPeak.models.ShapeAwarePulseLoss
-   :members:
-   :undoc-members:
+   :no-members:
 
 .. autoclass:: DeepPeak.models.BinaryIoU
-   :members:
-   :undoc-members:
+   :no-members:
 
 .. autoclass:: DeepPeak.models.TrainingConfig
    :members:

@@ -1,6 +1,7 @@
 """DeepPeak documentation configuration."""
 
 import os
+from importlib.util import find_spec
 from pathlib import Path
 
 import matplotlib
@@ -142,6 +143,9 @@ globals().update(
         html_css_files=["branding.css"],
     )
 )
+
+# Inspect the training API without loading optional runtimes in lightweight builds.
+autodoc_mock_imports = [name for name in ("tensorflow", "sklearn") if find_spec(name) is None]
 
 # Skip pages left by builds of the former flat gallery.
 exclude_patterns = [*globals().get("exclude_patterns", []), "gallery/*.rst"]

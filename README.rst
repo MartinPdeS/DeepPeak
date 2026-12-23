@@ -63,9 +63,9 @@ Use Python 3.10 or later.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.11.0"
+   python -m pip install "DeepPeak>=0.12.0"
 
-For training, use ``python -m pip install "DeepPeak[ml]>=0.11.0"``.
+For training, use ``python -m pip install "DeepPeak[ml]>=0.12.0"``.
 
 Choose a waveform model
 -----------------------

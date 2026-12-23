@@ -110,3 +110,23 @@ print(json.dumps({
         "matplotlib": False,
         "tensorflow": False,
     }
+
+
+def test_gallery_can_inspect_optional_models_without_tensorflow():
+    """Backreference discovery probes training names even in skipped examples."""
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            """
+import sys
+import DeepPeak as dp
+sys.modules["tensorflow"] = None
+assert dp.models.WaveformV3().to_fpga().latency > 0
+for namespace in (dp, dp.models):
+    assert getattr(namespace, "TrainingConfig", None) is None
+assert getattr(dp.models, "WaveNet", None) is None
+""",
+        ],
+        check=True,
+    )

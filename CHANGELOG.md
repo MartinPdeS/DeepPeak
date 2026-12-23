@@ -2,6 +2,15 @@
 
 All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
+## 0.12.0
+
+- Add WaveformV3 with three waveform resolutions, local height and error estimates. Nano, Standard and Precision each include three width ranges.
+- Calibrate from continuous reference traces and select a fixed-latency FPGA configuration using synthetic validation and resource limits.
+- Estimate default CNN peak prominence from noise. Set prominence explicitly to reproduce a fixed threshold.
+- Export five parallel waveform outputs and align V3 peak heights with the registered peak reader.
+- Add a reproducible waveform leaderboard and illustrated examples covering overlap and width errors.
+- Fix documentation builds without TensorFlow by letting optional training names participate in standard Python attribute discovery.
+
 ## 0.11.0
 
 - Add WaveformV2 with a 0.26σ output target, independent error and noise calibration, and reproducible multi-objective training experiments.

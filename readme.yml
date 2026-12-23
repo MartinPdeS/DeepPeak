@@ -29,9 +29,9 @@ sections:
 
       .. code-block:: bash
 
-         python -m pip install "DeepPeak>=0.11.0"
+         python -m pip install "DeepPeak>=0.12.0"
 
-      For training, use ``python -m pip install "DeepPeak[ml]>=0.11.0"``.
+      For training, use ``python -m pip install "DeepPeak[ml]>=0.12.0"``.
   - title: Choose a waveform model
     content: |-
       * **Waveform** — Start here for a calibrated Gaussian width of four to six samples.
