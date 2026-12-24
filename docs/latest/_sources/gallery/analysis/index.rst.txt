@@ -70,6 +70,23 @@ Measure arrival times, examine pulse shapes, and recover amplitudes from overlap
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="V3 and V4 process identical doublets drawn from an empirical response. The error bands show 95% Wilson intervals. This quick example uses few trials. Increase the trial count before making a design decision.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_instrument_resolution_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/instrument_resolution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure sensitivity to instrument drift</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Use the analysis layer to characterize noise regions and align detected pulses for shape statistics.">
 
 .. only:: html
@@ -149,6 +166,7 @@ Measure arrival times, examine pulse shapes, and recover amplitudes from overlap
    /gallery/analysis/amplitude_retrieval
    /gallery/analysis/csv_arrivals
    /gallery/analysis/doublet_information
+   /gallery/analysis/instrument_resolution
    /gallery/analysis/noise_and_pulse_analysis
    /gallery/analysis/overlapping_pulses
    /gallery/analysis/pulse_kernel_extraction

@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>Sample the same pulse at three rates &#8212; DeepPeak 0.12.0 documentation</title>
+    <title>Sample the same pulse at three rates &#8212; DeepPeak 0.13.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="../../_static/documentation_options.js?v=d304bea3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -70,11 +70,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Trace measurements" href="../analysis/index.html" />
-    <link rel="prev" title="Simulate ringing, pink noise and ADC clipping" href="electronics.html" />
+    <link rel="prev" title="Generate labelled windows from measured controls" href="replay_instrument.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -520,11 +520,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../inverse/calibrated.html">Calibrate on independent references and inspect uncertainty</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/compare_networks.html">Compare three neural deconvolution models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/conditioned.html">Compare direct CNN outputs on a crowded trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/instrument_training.html">Train on a stable asymmetric instrument response</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/scientific.html">See the Scientific network recover overlapping pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/variable_width.html">Fit pulses with different widths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/waveform.html">Sharpen an overlapping waveform with a pretrained CNN</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/waveform_v2.html">Read the direct V2 waveform and check resolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/waveform_v3.html">See the five direct V3 outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/waveform_v4.html">Compare direct V3 and V4 outputs on a long acquisition</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../detection/index.html">Peak detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -540,6 +544,7 @@
 <li class="toctree-l2"><a class="reference internal" href="data_generation.html">Generating and Visualizing Signal Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="data_generation_custom_kernel.html">Generating data With a Custom Kernel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="electronics.html">Simulate ringing, pink noise and ADC clipping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="replay_instrument.html">Generate labelled windows from measured controls</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Sample the same pulse at three rates</a></li>
 </ul>
 </details></li>
@@ -547,6 +552,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/amplitude_retrieval.html">Amplitude Retrieval for Overlapping Pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/doublet_information.html">Estimate the local resolution limit of a doublet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/instrument_resolution.html">Measure sensitivity to instrument drift</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/noise_and_pulse_analysis.html">Noise and Pulse-Shape Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/overlapping_pulses.html">Recover amplitudes of overlapping pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/pulse_kernel_extraction.html">Extract a library of pulse shapes</a></li>
@@ -701,7 +707,7 @@ The same width occupies more samples as the clock rate increases.</p>
 </div>
 <p>Here the 1 and 2 MHz grids both miss the center by 0.25 µs. The 8 MHz
 grid lands on it exactly. Change the arrival time to test another phase.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.063 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.045 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-generation-sampling-rate-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/e214ab885cab4d1dc16a406d41f23707/sampling_rate.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">sampling_rate.ipynb</span></code></a></p>

@@ -7,8 +7,37 @@ for the mapping from earlier entry points.
 Waveform recovery
 ------------------
 
+.. autoclass:: DeepPeak.models.Scientific
+   :members: from_calibration, deconvolve, detect
+
+.. autoclass:: DeepPeak.scientific.ScientificResult
+   :members: initial, timing, kernel_at, reconvolved, detect, refine_doublets, doublet_resolution
+
+.. autoclass:: DeepPeak.scientific.DoubletResult
+
+.. autoclass:: DeepPeak.models.Streaming
+   :members: name
+
 .. autoclass:: DeepPeak.models.Waveform
    :members: from_calibration, deconvolve, to_fpga, select_precision
+
+.. autoclass:: DeepPeak.Instrument
+   :members: from_trace, train, simulate, plot
+
+.. autoclass:: DeepPeak.models.InstrumentModel
+   :members: save, load, deconvolve, detect
+
+.. autoclass:: DeepPeak.instrument_model.InstrumentResult
+   :members: detect, events, timing_uncertainty, uncertainty, reconvolved
+
+.. autoclass:: DeepPeak.Model
+   :members: pretrained
+
+.. autoclass:: DeepPeak.models.WaveformV4
+   :members: train
+
+.. autoclass:: DeepPeak.instrument_benchmark.InstrumentReport
+   :members:
 
 .. autoclass:: DeepPeak.models.WaveformV3
    :members: from_calibration
@@ -38,7 +67,7 @@ Waveform recovery
 .. autofunction:: DeepPeak.compare
 
 .. autoclass:: DeepPeak.Calibration
-   :members: from_pulses, plot
+   :members: from_pulses, from_trace, plot, changed, sigma_uncertainty, baseline_drift
 
 .. autoclass:: DeepPeak.Simulation
    :members: generate

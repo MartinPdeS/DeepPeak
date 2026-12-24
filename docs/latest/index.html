@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>DeepPeak &#8212; DeepPeak 0.12.0 documentation</title>
+    <title>DeepPeak &#8212; DeepPeak 0.13.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="_static/documentation_options.js?v=d304bea3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -524,12 +524,12 @@
 
 <section class="mpd-hero">
   <div class="mpd-intro">
-    <div class="mpd-kicker">Neural deconvolution in Python<span>0.12.0</span></div>
+    <div class="mpd-kicker">Neural deconvolution in Python<span>0.13.0</span></div>
     <h1>DeepPeak</h1>
     <p>Sharpen overlapping pulses with a pretrained CNN. Inspect every output sample and deploy the same integer network in a fixed-latency FPGA pipeline.</p>
     <div class="mpd-actions">
       
-      <a href="gallery/inverse/waveform_v2.html">Try neural deconvolution <span aria-hidden="true">→</span></a>
+      <a href="gallery/inverse/scientific.html">Try neural deconvolution <span aria-hidden="true">→</span></a>
       
       <a href="examples.html">Explore examples</a>
       
@@ -552,6 +552,21 @@
   
   
   <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/inverse/instrument_training.html" data-section="Neural deconvolution" data-difficulty="Intermediate" data-tags="gallery/inverse/instrument_training calibration neural deconvolution uncertainty">
+      <img src="_images/sphx_glr_instrument_training_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Train on your instrument response</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/inverse/scientific.html" data-section="Neural deconvolution" data-difficulty="Beginner" data-tags="gallery/inverse/scientific waveform neural deconvolution uncertainty">
+      <img src="_images/sphx_glr_scientific_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Recover overlapping pulses with Scientific</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/inverse/waveform_v4.html" data-section="Neural deconvolution" data-difficulty="Beginner" data-tags="gallery/inverse/waveform_v4 waveform neural deconvolution FPGA">
+      <img src="_images/sphx_glr_waveform_v4_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Compare V3 and V4 on overlapping pulses</strong><span>Beginner</span></div>
+    </a>
     
     <a class="mpd-card" href="gallery/inverse/waveform_v3.html" data-section="Neural deconvolution" data-difficulty="Beginner" data-tags="gallery/inverse/waveform_v3 waveform neural deconvolution FPGA">
       <img src="_images/sphx_glr_waveform_v3_thumb.png" loading="lazy" alt="">
@@ -599,6 +614,7 @@
 <h1>DeepPeak<a class="headerlink" href="#deeppeak" title="Link to this heading">#</a></h1>
 <p><a class="reference internal" href="conditioned.html"><span class="doc">Start with waveform deconvolution</span></a> to compare three CNNs,
 inspect residuals and choose a hardware configuration.</p>
+<p><a class="reference internal" href="waveform_v4.html"><span class="doc">Calibrate your instrument</span></a>, <a class="reference internal" href="gallery/inverse/waveform_v4.html"><span class="doc">compare V3 and V4 on the same trace</span></a> or inspect the <a class="reference internal" href="waveform_cards.html"><span class="doc">model cards</span></a>.</p>
 <p>The two pulses above are eight samples apart. Their sum has one maximum.
 <a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html"><span class="doc">Run the pretrained network</span></a>
 to recover both events without supplying their centers. If you already

@@ -113,6 +113,40 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A 2 MHz digitizer samples two Gaussian doublets. The first pair is two microseconds apart and the second is four microseconds apart. Each pulse has a standard deviation of 2.5 µs. Known synthetic centers and heights enter the evaluation only.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_continuous_doublets_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/continuous_doublets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Estimate fractional arrival times and heights</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An instrument measures positive pulses at 2 MHz. The rising and falling sides have Gaussian widths of 2 and 3.25 µs. A separate control acquisition supplies the pulse shape, reference height, noise spectrum and pedestal. The unknown measurement contains two doublets and an isolated event.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_instrument_training_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/instrument_training`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Train on a stable asymmetric instrument response</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="The unrolled neural network proposes events. A joint Gaussian fit then adjusts their centers and heights. Compare the estimates on the same noisy trace before and after the fit.">
 
 .. only:: html
@@ -125,6 +159,23 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Refine neural predictions with a Gaussian fit</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare three direct neural waveforms against a known target on a 200 µs synthetic record. The input standard deviation is 2.5 µs. The target preserves isolated heights and reduces that width to 0.65 µs.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_scientific_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/scientific`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">See the Scientific network recover overlapping pulses</div>
     </div>
 
 
@@ -196,6 +247,23 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The input contains overlapping Gaussians of width 2.5 µs. Both networks receive the same noisy voltage samples. The dashed curve gives the known 0.26σ target. No peak detection or fitting enters either output.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_waveform_v4_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/waveform_v4`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare direct V3 and V4 outputs on a long acquisition</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -211,9 +279,13 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
    /gallery/inverse/calibrated
    /gallery/inverse/compare_networks
    /gallery/inverse/conditioned
+   /gallery/inverse/continuous_doublets
+   /gallery/inverse/instrument_training
    /gallery/inverse/recover_doublet
+   /gallery/inverse/scientific
    /gallery/inverse/variable_width
    /gallery/inverse/waveform
    /gallery/inverse/waveform_v2
    /gallery/inverse/waveform_v3
+   /gallery/inverse/waveform_v4
 

@@ -94,7 +94,7 @@ Compare the peak with the threshold
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.073 seconds)
+   **Total running time of the script:** (0 minutes 0.055 seconds)
 
 
 .. _sphx_glr_download_gallery_detection_detect_peaks.py:

@@ -120,7 +120,7 @@ with fresh controls and the target device's timing tools.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.773 seconds)
+   **Total running time of the script:** (0 minutes 0.902 seconds)
 
 
 .. _sphx_glr_download_gallery_fpga_select_v3.py:

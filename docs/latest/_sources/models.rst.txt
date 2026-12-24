@@ -1,7 +1,7 @@
 Neural models
 =============
 
-Start with :doc:`direct waveform outputs <gallery/inverse/waveform_v3>`
+For stable pulse shapes, start with :doc:`instrument_model`. For pretrained offline analysis, see :doc:`scientific_model`. For streaming, see :doc:`direct waveform outputs <gallery/inverse/waveform_v4>`
 or :doc:`compare three networks <gallery/inverse/compare_networks>`.
 A neural locator can
 propose several events where the measured signal has a single maximum.
@@ -12,6 +12,10 @@ scale seen during training.
    :maxdepth: 1
    :caption: Use a model
 
+   instrument_model
+   scientific_model
+   waveform_v4
+   waveform_cards
    waveform_v3
    waveform_v2
    conditioned

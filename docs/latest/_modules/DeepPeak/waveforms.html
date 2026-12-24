@@ -10,7 +10,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>DeepPeak.waveforms &#8212; DeepPeak 0.12.0 documentation</title>
+    <title>DeepPeak.waveforms &#8212; DeepPeak 0.13.0 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="../../_static/documentation_options.js?v=d304bea3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -548,7 +548,7 @@
   <h1>Source code for DeepPeak.waveforms</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Waveform inference, offline diagnostics and calibration for positive pulses."""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span><span class="p">,</span> <span class="n">lru_cache</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -585,8 +585,8 @@
 <span class="w">    </span><span class="sd">"""Independent pulse measurements in samples and native signal units.</span>
 
 <span class="sd">    Use :meth:`from_pulses` with isolated, baseline-to-baseline references.</span>
-<span class="sd">    The empirical shape and noise spectrum are diagnostic. Neural inference</span>
-<span class="sd">    assumes a Gaussian response with a common width.</span>
+<span class="sd">    Instrument.train uses the empirical shape and noise spectrum for training.</span>
+<span class="sd">    Pretrained Gaussian models use the common width.</span>
 <span class="sd">    """</span>
 
     <span class="n">sampling_rate</span><span class="p">:</span> <span class="nb">float</span>
@@ -771,24 +771,36 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">high_resolution</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Literal V3 output at 0.18 times the input sigma, in signal units."""</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Multiple outputs require WaveformV3."</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Literal multi-output CNN estimate at 0.18 times the input sigma, in signal units."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">or</span> <span class="s2">"high_resolution"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Multiple outputs require WaveformV3 or WaveformV4."</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quantity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">[</span><span class="s2">"high_resolution"</span><span class="p">])</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">high_fidelity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Literal V3 output at 0.35 times the input sigma, in signal units."""</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Multiple outputs require WaveformV3."</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Literal multi-output CNN estimate at 0.35 times the input sigma, in signal units."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">or</span> <span class="s2">"high_fidelity"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Multiple outputs require WaveformV3 or WaveformV4."</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quantity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">[</span><span class="s2">"high_fidelity"</span><span class="p">])</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">amplitude</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""V3 height prediction in signal units, meaningful only near pulse centers."""</span>
+<span class="w">        </span><span class="sd">"""Local height prediction in signal units, meaningful only near pulse centers."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Amplitude head requires WaveformV3."</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Amplitude head requires WaveformV3 or WaveformV4."</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quantity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">local_width</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Local width estimate in samples, meaningful only near pulse centers."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">or</span> <span class="s2">"width_ratio"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Local widths require V4 or Scientific."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">[</span><span class="s2">"width_ratio"</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reconstructed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Forward prediction on the acquisition grid including the pedestal."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reconvolved</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_quantity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Attach the acquisition unit without changing the sample grid."""</span>
@@ -834,7 +846,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">ambiguity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Nearby doublet score, unavailable (NaN) for V3."""</span>
+<span class="w">        </span><span class="sd">"""Nearby doublet score, unavailable (NaN) for V3 and V4."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">expit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_estimates</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
@@ -849,9 +861,9 @@
 <span class="w">        </span><span class="sd">"""Return normalized forward error and maximum output in reference units."""</span>
         <span class="n">residual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual</span>
         <span class="n">values</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">residual</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">,</span> <span class="n">residual</span><span class="p">)</span>
-        <span class="n">edge</span> <span class="o">=</span> <span class="mi">10</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s2">"v3-nano"</span> <span class="k">else</span> <span class="mi">23</span>
+        <span class="n">edge</span> <span class="o">=</span> <span class="mi">10</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"-nano"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">23</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">&gt;</span> <span class="mi">6</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">edge</span> <span class="o">=</span> <span class="mi">17</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s2">"v3-nano"</span> <span class="k">else</span> <span class="mi">38</span>
+            <span class="n">edge</span> <span class="o">=</span> <span class="mi">17</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"-nano"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">38</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">sigma_samples</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="p">,</span> <span class="n">residual_rms</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">values</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mf">0.5</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">),</span> <span class="n">max_relative_height</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">),</span> <span class="n">exceeds_training_height</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1.32</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">),</span> <span class="n">edge_samples</span><span class="o">=</span><span class="n">edge</span><span class="p">)</span>
 
 <div class="viewcode-block" id="WaveformResult.detect">
@@ -873,7 +885,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        Events</span>
 <span class="sd">            Fractional sample positions and heights in input units.</span>
-<span class="sd">            Close neighbours can bias interpolation. V3 uses the height</span>
+<span class="sd">            Close neighbours can bias interpolation. V3 and V4 use the height</span>
 <span class="sd">            head at the selected sample, independent of timing refinement.</span>
 <span class="sd">        """</span>
         <span class="n">unit</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"signal_unit"</span><span class="p">)</span>
@@ -895,13 +907,65 @@
             <span class="c1"># Events.scales is a standard error for fitted heights. The</span>
             <span class="c1"># sample-wise quantile is deliberately kept on the waveform.</span>
             <span class="n">errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">peaks</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Events</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">positions</span><span class="p">,</span> <span class="n">amplitudes</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">,</span> <span class="n">widths</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">peaks</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="p">),</span> <span class="n">confidence</span><span class="o">=</span><span class="n">scores</span><span class="p">,</span> <span class="n">uncertainty</span><span class="o">=</span><span class="n">errors</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="n">scores</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">baseline</span><span class="p">),</span> <span class="n">trace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Events</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">positions</span><span class="p">,</span> <span class="n">amplitudes</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">,</span> <span class="n">widths</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">local_width</span><span class="p">[</span><span class="n">peaks</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"v4-"</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">peaks</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="p">),</span> <span class="n">confidence</span><span class="o">=</span><span class="n">scores</span><span class="p">,</span> <span class="n">uncertainty</span><span class="o">=</span><span class="n">errors</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="n">scores</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">baseline</span><span class="p">),</span> <span class="n">trace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">events</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Extract events only when requested, using default thresholds."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_panel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">kind</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Plot aligned outputs on the original integer sample grid."""</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+        <span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+        <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"Residual"</span><span class="p">:</span>
+            <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="o">.</span><span class="n">signal</span> <span class="o">-</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reconstructed</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reconstructed</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#00746a"</span><span class="p">)</span>
+            <span class="n">axis</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Deconvolved"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#52389c"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"Events"</span><span class="p">:</span>
+                <span class="n">events</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">events</span>
+                <span class="n">axis</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">events</span><span class="o">.</span><span class="n">heights</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#cf5524"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Estimated heights"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"Uncertainty"</span><span class="p">:</span>
+                <span class="n">band</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">uncertainty</span>
+                <span class="n">error</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">band</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">,</span> <span class="n">band</span><span class="p">)</span>
+                <span class="n">axis</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">-</span> <span class="n">error</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">+</span> <span class="n">error</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.22</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Estimated 90% band"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="o">.</span><span class="n">signal</span> <span class="o">-</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">baseline</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">baseline</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Input above baseline"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+        <span class="n">axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Sample"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"signal_unit"</span><span class="p">,</span> <span class="s2">"a.u."</span><span class="p">))</span>
+        <span class="n">axis</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">figure</span>
+
+<div class="viewcode-block" id="WaveformResult.plot_deconvolution">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.WaveformResult.plot_deconvolution">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_deconvolution</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Compare raw input and direct output above baseline."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_panel</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"Deconvolution"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="WaveformResult.plot_residuals">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.WaveformResult.plot_residuals">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_residuals</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Show input minus nominal Gaussian forward prediction."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_panel</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"Residual"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="WaveformResult.plot_events">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.WaveformResult.plot_events">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_events</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Overlay detected heights on the output waveform."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_panel</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"Events"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="WaveformResult.plot_uncertainty">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.WaveformResult.plot_uncertainty">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_uncertainty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Show the empirical absolute error band on the main output."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_panel</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"Uncertainty"</span><span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="WaveformResult.plot">
 <a class="viewcode-back" href="../../code.html#DeepPeak.models.WaveformResult.plot">[docs]</a>
@@ -934,9 +998,9 @@
 
 
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_core</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">noise_ratio</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">arithmetic</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_core</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise_ratio</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">arithmetic</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Reuse immutable inference coefficients across independent traces."""</span>
-    <span class="k">return</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">noise_ratio</span><span class="o">=</span><span class="n">noise_ratio</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="n">weight_bits</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="n">prune</span><span class="p">,</span> <span class="n">arithmetic</span><span class="o">=</span><span class="n">arithmetic</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span> <span class="n">noise_ratio</span><span class="o">=</span><span class="n">noise_ratio</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="n">weight_bits</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="n">prune</span><span class="p">,</span> <span class="n">arithmetic</span><span class="o">=</span><span class="n">arithmetic</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Waveform">
@@ -968,6 +1032,7 @@
     <span class="n">clock_frequency</span> <span class="o">=</span> <span class="mf">125e6</span>
     <span class="n">weight_bits</span> <span class="o">=</span> <span class="mi">8</span>
     <span class="n">prune</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">coefficients</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"standard"</span>
     <span class="n">target_ratio</span> <span class="o">=</span> <span class="mf">0.3</span>
 
@@ -1015,14 +1080,14 @@
                 <span class="n">output</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">]</span> <span class="o">+=</span> <span class="n">height</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span> <span class="o">-</span> <span class="n">position</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_ratio</span> <span class="o">*</span> <span class="n">width</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">noise</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise_std</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">magnitude</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">noise_std</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span>
-            <span class="n">core</span> <span class="o">=</span> <span class="n">_core</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">noise_ratio</span><span class="o">=</span><span class="n">noise</span><span class="p">,</span> <span class="n">arithmetic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">arithmetic</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">weight_bits</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prune</span><span class="p">)</span>
+            <span class="n">core</span> <span class="o">=</span> <span class="n">_core</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">,</span> <span class="n">noise_ratio</span><span class="o">=</span><span class="n">noise</span><span class="p">,</span> <span class="n">arithmetic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">arithmetic</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">weight_bits</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prune</span><span class="p">)</span>
             <span class="n">adc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">trace</span><span class="o">.</span><span class="n">signal</span> <span class="o">-</span> <span class="n">baseline</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4096</span> <span class="o">/</span> <span class="n">scale</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">((</span><span class="n">adc</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">32768</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">adc</span> <span class="o">&gt;</span> <span class="mi">32767</span><span class="p">)):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Select a larger reference amplitude for signed 16-bit input."</span><span class="p">)</span>
             <span class="n">streams</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">adc</span><span class="o">=</span><span class="n">adc</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">))</span>
             <span class="n">output</span> <span class="o">=</span> <span class="n">streams</span><span class="p">[</span><span class="s2">"waveform"</span><span class="p">][</span><span class="n">core</span><span class="o">.</span><span class="n">latency</span> <span class="p">:]</span> <span class="o">*</span> <span class="p">(</span><span class="n">scale</span> <span class="o">/</span> <span class="mi">4096</span><span class="p">)</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"v3-"</span><span class="p">):</span>
-                <span class="n">heads</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="p">[</span><span class="n">core</span><span class="o">.</span><span class="n">latency</span> <span class="p">:]</span> <span class="o">*</span> <span class="p">(</span><span class="n">scale</span> <span class="o">/</span> <span class="mi">4096</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">streams</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"valid"</span><span class="p">,</span> <span class="s2">"index"</span><span class="p">,</span> <span class="s2">"waveform"</span><span class="p">)}</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"v3-"</span><span class="p">,</span> <span class="s2">"v4-"</span><span class="p">)):</span>
+                <span class="n">heads</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="p">[</span><span class="n">core</span><span class="o">.</span><span class="n">latency</span> <span class="p">:]</span> <span class="o">*</span> <span class="p">((</span><span class="mi">1</span> <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"width_ratio"</span> <span class="k">else</span> <span class="n">scale</span><span class="p">)</span> <span class="o">/</span> <span class="mi">4096</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">streams</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"valid"</span><span class="p">,</span> <span class="s2">"index"</span><span class="p">,</span> <span class="s2">"waveform"</span><span class="p">)}</span>
             <span class="n">width</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">sigma</span>
         <span class="k">return</span> <span class="n">WaveformResult</span><span class="p">(</span><span class="n">heads</span><span class="o">=</span><span class="n">heads</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="n">trace</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="n">output</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="n">baseline</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">target_ratio</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">target_ratio</span><span class="p">)</span></div>
 
@@ -1063,7 +1128,7 @@
         <span class="n">candidates</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">bits</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">):</span>
             <span class="k">for</span> <span class="n">cutoff</span><span class="p">,</span> <span class="n">channels</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
-                <span class="k">if</span> <span class="n">channels</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"v3-"</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">channels</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"v3-"</span><span class="p">,</span> <span class="s2">"v4-"</span><span class="p">)):</span>
                     <span class="k">continue</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">candidate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_fpga</span><span class="p">(</span><span class="n">weight_bits</span><span class="o">=</span><span class="n">bits</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="n">cutoff</span><span class="p">,</span> <span class="n">drop_channels</span><span class="o">=</span><span class="n">channels</span><span class="p">,</span> <span class="o">**</span><span class="n">settings</span><span class="p">)</span>
@@ -1077,7 +1142,7 @@
 
 <div class="viewcode-block" id="Waveform.to_fpga">
 <a class="viewcode-back" href="../../code.html#DeepPeak.models.Waveform.to_fpga">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">to_fpga</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">input_bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clock_frequency</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sampling_rate</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop_channels</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_fpga</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">input_bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">weight_bits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clock_frequency</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sampling_rate</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop_channels</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_latency</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_multipliers</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Build a fixed-latency core with a signed ADC pedestal in counts.</span>
 
 <span class="sd">        Supply the sample rate in Hz for time-valued sigma. Physical voltages</span>
@@ -1100,8 +1165,9 @@
         <span class="k">if</span> <span class="n">baseline</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">baseline</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">magnitude</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">baseline</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4096</span> <span class="o">/</span> <span class="n">scale</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span>
         <span class="n">noise</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise_std</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">magnitude</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">noise_std</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span>
-        <span class="k">return</span> <span class="n">Pipeline</span><span class="p">(</span>
+        <span class="n">core</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span>
             <span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">weights</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">,</span>
             <span class="n">sigma</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
             <span class="n">noise_ratio</span><span class="o">=</span><span class="n">noise</span><span class="p">,</span>
             <span class="n">arithmetic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">arithmetic</span><span class="p">,</span>
@@ -1110,7 +1176,11 @@
             <span class="n">clock_frequency</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">clock_frequency</span> <span class="k">if</span> <span class="n">clock_frequency</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">clock_frequency</span><span class="p">,</span>
             <span class="n">prune</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prune</span> <span class="k">if</span> <span class="n">prune</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">prune</span><span class="p">,</span>
             <span class="n">drop_channels</span><span class="o">=</span><span class="n">drop_channels</span><span class="p">,</span>
-        <span class="p">)</span></div>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">limit</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">((</span><span class="n">max_latency</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">latency</span><span class="p">),</span> <span class="p">(</span><span class="n">max_multipliers</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">resources</span><span class="p">[</span><span class="s2">"nonzero_products"</span><span class="p">])):</span>
+            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">limit</span> <span class="o">&lt;</span> <span class="n">value</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Selected core exceeds hardware limits. Use Optimizer to select a smaller profile."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">core</span></div>
 </div>
 
 
@@ -1145,9 +1215,90 @@
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_calibration</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">calibration</span><span class="p">,</span> <span class="n">use_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="s2">"precision"</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Freeze gain, width, pedestal and optionally RMS from independent controls."""</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
 
         <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">from_calibration</span><span class="p">(</span><span class="n">calibration</span><span class="o">=</span><span class="n">calibration</span><span class="p">,</span> <span class="n">use_noise</span><span class="o">=</span><span class="n">use_noise</span><span class="p">),</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="WaveformV4">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.WaveformV4">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WaveformV4</span><span class="p">(</span><span class="n">WaveformV3</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compressed waveform student with a sixth output for local pulse width.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    profile : str</span>
+<span class="sd">        Nano, standard or precision in lowercase. Width support is 3–12 samples.</span>
+<span class="sd">    coefficients : bytes, optional</span>
+<span class="sd">        Custom training archive. Leave unset for packaged weights.</span>
+<span class="sd">    """</span>
+
+    <span class="n">coefficients</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""FPGA archive identifier."""</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"v4-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">profile</span><span class="si">}</span><span class="s2">"</span>
+
+<div class="viewcode-block" id="WaveformV4.train">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.WaveformV4.train">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="s2">"precision"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">483971</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Train on calibrated labelled windows using optional TensorFlow.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dataset : Dataset</span>
+<span class="sd">            Training split returned by Instrument.simulate. Hold out entire</span>
+<span class="sd">            acquisitions before calling this method.</span>
+<span class="sd">        profile : str</span>
+<span class="sd">            Hardware profile to train.</span>
+<span class="sd">        steps, seed : int</span>
+<span class="sd">            Adam updates and random sampling seed.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        WaveformV4</span>
+<span class="sd">            Calibrated model with in-memory weights ready for export.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.training_v4</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit</span>
+
+        <span class="n">calibration</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"calibration"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">calibration</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use a calibrated synthetic dataset."</span><span class="p">)</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_calibration</span><span class="p">(</span><span class="n">calibration</span><span class="o">=</span><span class="n">calibration</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span>
+        <span class="n">trained</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">coefficients</span><span class="o">=</span><span class="n">fit</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">sigma</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="n">steps</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">))</span>
+        <span class="n">trained</span><span class="o">.</span><span class="n">to_fpga</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">trained</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Model">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.Model">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Model</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Select a bundled network by hardware profile and instrument calibration."""</span>
+
+<div class="viewcode-block" id="Model.pretrained">
+<a class="viewcode-back" href="../../code.html#DeepPeak.models.Model.pretrained">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pretrained</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"precision"</span><span class="p">,</span> <span class="n">instrument</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Build a calibrated Scientific, Streaming, V4 or V3 model."""</span>
+        <span class="k">if</span> <span class="n">instrument</span><span class="o">.</span><span class="n">calibration</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Calibrate the instrument first."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"scientific"</span><span class="p">,</span> <span class="s2">"streaming"</span><span class="p">,</span> <span class="s2">"scientific-gaussian"</span><span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.scientific</span><span class="w"> </span><span class="kn">import</span> <span class="n">Scientific</span><span class="p">,</span> <span class="n">Streaming</span>
+
+            <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"streaming"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Streaming</span><span class="o">.</span><span class="n">from_calibration</span><span class="p">(</span><span class="n">calibration</span><span class="o">=</span><span class="n">instrument</span><span class="o">.</span><span class="n">calibration</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Scientific</span><span class="o">.</span><span class="n">from_calibration</span><span class="p">(</span><span class="n">calibration</span><span class="o">=</span><span class="n">instrument</span><span class="o">.</span><span class="n">calibration</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="s2">"gaussian"</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"scientific-gaussian"</span> <span class="k">else</span> <span class="s2">"adaptive"</span><span class="p">)</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">WaveformV3</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"v3-"</span><span class="p">)</span> <span class="k">else</span> <span class="n">WaveformV4</span>
+        <span class="n">profile</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"v3-"</span><span class="p">)</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"v4-"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">profile</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nano"</span><span class="p">,</span> <span class="s2">"standard"</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown waveform profile."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">from_calibration</span><span class="p">(</span><span class="n">calibration</span><span class="o">=</span><span class="n">instrument</span><span class="o">.</span><span class="n">calibration</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span></div>
 </div>
 
 

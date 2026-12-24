@@ -4,6 +4,8 @@ DeepPeak
 :doc:`Start with waveform deconvolution <conditioned>` to compare three CNNs,
 inspect residuals and choose a hardware configuration.
 
+:doc:`Calibrate your instrument <waveform_v4>`, :doc:`compare V3 and V4 on the same trace <gallery/inverse/waveform_v4>` or inspect the :doc:`model cards <waveform_cards>`.
+
 The two pulses above are eight samples apart. Their sum has one maximum.
 :doc:`Run the pretrained network <gallery/inverse/apply_neural_deconvolution>`
 to recover both events without supplying their centers. If you already

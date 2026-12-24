@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Coding examples &#8212; DeepPeak 0.12.0 documentation</title>
+    <title>Coding examples &#8212; DeepPeak 0.13.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="_static/documentation_options.js?v=d304bea3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -74,7 +74,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -635,6 +635,21 @@ FPGA streaming</div>
   
   <div class="mpd-cards">
     
+    <a class="mpd-card" href="gallery/inverse/instrument_training.html" data-section="Neural deconvolution" data-difficulty="Intermediate" data-tags="gallery/inverse/instrument_training calibration neural deconvolution uncertainty">
+      <img src="_images/sphx_glr_instrument_training_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Train on your instrument response</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/inverse/scientific.html" data-section="Neural deconvolution" data-difficulty="Beginner" data-tags="gallery/inverse/scientific waveform neural deconvolution uncertainty">
+      <img src="_images/sphx_glr_scientific_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Recover overlapping pulses with Scientific</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/inverse/waveform_v4.html" data-section="Neural deconvolution" data-difficulty="Beginner" data-tags="gallery/inverse/waveform_v4 waveform neural deconvolution FPGA">
+      <img src="_images/sphx_glr_waveform_v4_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Compare V3 and V4 on overlapping pulses</strong><span>Beginner</span></div>
+    </a>
+    
     <a class="mpd-card" href="gallery/inverse/waveform_v3.html" data-section="Neural deconvolution" data-difficulty="Beginner" data-tags="gallery/inverse/waveform_v3 waveform neural deconvolution FPGA">
       <img src="_images/sphx_glr_waveform_v3_thumb.png" loading="lazy" alt="">
       <div class="mpd-caption"><small>Neural deconvolution</small><strong>See five V3 outputs on overlapping pulses</strong><span>Beginner</span></div>
@@ -668,6 +683,11 @@ FPGA streaming</div>
     <a class="mpd-card" href="gallery/inverse/compare_networks.html" data-section="Neural deconvolution" data-difficulty="Intermediate" data-tags="gallery/inverse/compare_networks NN neural network U-Net unrolled set">
       <img src="_images/sphx_glr_compare_networks_thumb.png" loading="lazy" alt="">
       <div class="mpd-caption"><small>Neural deconvolution</small><strong>Compare three neural deconvolution models</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/inverse/continuous_doublets.html" data-section="Neural deconvolution" data-difficulty="Intermediate" data-tags="gallery/inverse/continuous_doublets neural deconvolution timing uncertainty">
+      <img src="_images/sphx_glr_continuous_doublets_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Neural deconvolution</small><strong>Estimate fractional arrival times and heights</strong><span>Intermediate</span></div>
     </a>
     
     <a class="mpd-card" href="gallery/fpga/stream_timing.html" data-section="FPGA streaming" data-difficulty="Advanced" data-tags="gallery/fpga/stream_timing NN FPGA unrolled">
@@ -718,6 +738,11 @@ FPGA streaming</div>
     <a class="mpd-card" href="gallery/analysis/doublet_information.html" data-section="Trace measurements" data-difficulty="" data-tags="gallery/analysis/doublet_information ">
       <img src="_images/sphx_glr_doublet_information_thumb.png" loading="lazy" alt="">
       <div class="mpd-caption"><small>Trace measurements</small><strong>Estimate the local resolution limit of a doublet</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/instrument_resolution.html" data-section="Trace measurements" data-difficulty="" data-tags="gallery/analysis/instrument_resolution ">
+      <img src="_images/sphx_glr_instrument_resolution_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Trace measurements</small><strong>Measure sensitivity to instrument drift</strong></div>
     </a>
     
     <a class="mpd-card" href="gallery/analysis/noise_and_pulse_analysis.html" data-section="Trace measurements" data-difficulty="" data-tags="gallery/analysis/noise_and_pulse_analysis ">
@@ -788,6 +813,11 @@ FPGA streaming</div>
     <a class="mpd-card" href="gallery/generation/electronics.html" data-section="Synthetic signals" data-difficulty="" data-tags="gallery/generation/electronics ">
       <img src="_images/sphx_glr_electronics_thumb.png" loading="lazy" alt="">
       <div class="mpd-caption"><small>Synthetic signals</small><strong>Simulate ringing, pink noise and ADC clipping</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/generation/replay_instrument.html" data-section="Synthetic signals" data-difficulty="" data-tags="gallery/generation/replay_instrument ">
+      <img src="_images/sphx_glr_replay_instrument_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Synthetic signals</small><strong>Generate labelled windows from measured controls</strong></div>
     </a>
     
     <a class="mpd-card" href="gallery/generation/sampling_rate.html" data-section="Synthetic signals" data-difficulty="" data-tags="gallery/generation/sampling_rate ">

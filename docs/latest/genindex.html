@@ -10,7 +10,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Index &#8212; DeepPeak 0.12.0 documentation</title>
+    <title>Index &#8212; DeepPeak 0.13.0 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="_static/documentation_options.js?v=d304bea3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -547,6 +547,8 @@
 <h2 id="A">A</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.Instrument.acquire">acquire() (Instrument method)</a>
+</li>
       <li><a href="code.html#DeepPeak.Dataset.acquisition">acquisition (Dataset attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.detectors.Adaptive">Adaptive (class in DeepPeak.detectors)</a>
@@ -557,13 +559,19 @@
 </li>
       <li><a href="code.html#DeepPeak.SignalGenerator.add_to_set">add_to_set() (SignalGenerator method)</a>
 </li>
-      <li><a href="code.html#DeepPeak.WaveformResult.ambiguity">ambiguity (WaveformResult property)</a>
+      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.ambiguity">ambiguity (InstrumentResult property)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.WaveformResult.ambiguity">(WaveformResult property)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.Events.ambiguous">ambiguous (Events attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.Gaussian.amplitude">amplitude (Gaussian attribute)</a>, <a href="code.html#DeepPeak.kernels.Gaussian.amplitude">[1]</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.Scientific.amplitude">(Scientific attribute)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.Waveform.amplitude">(Waveform attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.WaveformResult.amplitude">(WaveformResult property)</a>
@@ -577,6 +585,8 @@
 </li>
       <li><a href="code.html#DeepPeak.core.DetectionConfig.amplitude_sigma_samples">amplitude_sigma_samples (DetectionConfig attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.Events.amplitude_uncertainties">amplitude_uncertainties (Events property)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.DetectionResult.amplitudes">amplitudes (DetectionResult attribute)</a>
@@ -585,8 +595,6 @@
         <li><a href="code.html#DeepPeak.Events.amplitudes">(Events attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.core.AnalysisConfig">AnalysisConfig (class in DeepPeak.core)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.AnalysisInputError">AnalysisInputError (class in DeepPeak.core)</a>
@@ -629,11 +637,19 @@
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.models.Scientific.backend">backend (Scientific attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.Calibration.background">background (Calibration attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.Instrument.bandwidth">bandwidth (Instrument attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.Events.baseline">baseline (Events attribute)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.baseline">(InstrumentModel attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Scientific.baseline">(Scientific attribute)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.Waveform.baseline">(Waveform attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.WaveformResult.baseline">(WaveformResult attribute)</a>
@@ -643,15 +659,17 @@
 </li>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.baseline_level">baseline_level (GenerationConfig attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.analysis.BasePeakTrigger">BasePeakTrigger (class in DeepPeak.analysis)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.analysis.BasePeakTrigger">BasePeakTrigger (class in DeepPeak.analysis)</a>
+</li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.batch_size">batch_size (TrainingConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.Benchmark">Benchmark (class in DeepPeak)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.BinaryIoU">BinaryIoU (class in DeepPeak.models)</a>
+</li>
+      <li><a href="code.html#DeepPeak.Instrument.bit_depth">bit_depth (Instrument attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.ADC.bits">bits (ADC attribute)</a>
 </li>
@@ -675,8 +693,12 @@
 </li>
       <li><a href="code.html#DeepPeak.Calibration">Calibration (class in DeepPeak)</a>
 </li>
-      <li><a href="code.html#DeepPeak.Optimizer.calibration">calibration (Optimizer attribute)</a>
+      <li><a href="code.html#DeepPeak.Instrument.calibration">calibration (Instrument attribute)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.Optimizer.calibration">(Optimizer attribute)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.callbacks">callbacks() (TrainingConfig method)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.categorical_peak_count">categorical_peak_count (GenerationConfig attribute)</a>
@@ -701,6 +723,12 @@
 </li>
       <li><a href="code.html#DeepPeak.core.SeriesConfig.cnn_low_pass">cnn_low_pass (SeriesConfig attribute)</a>
 </li>
+      <li><a href="code.html#DeepPeak.models.Waveform.coefficients">coefficients (Waveform attribute)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.models.WaveformV4.coefficients">(WaveformV4 attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.detectors.Compact">Compact (class in DeepPeak.detectors)</a>
 </li>
       <li><a href="code.html#DeepPeak.Experiment.compare">compare() (Experiment method)</a>
@@ -775,8 +803,14 @@
 </li>
       <li><a href="code.html#DeepPeak.Gaussian.decay_scale">decay_scale (Gaussian attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.models.Waveform.deconvolve">deconvolve() (Waveform method)</a>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel.deconvolve">deconvolve() (InstrumentModel method)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.models.Scientific.deconvolve">(Scientific method)</a>
 </li>
+        <li><a href="code.html#DeepPeak.models.Waveform.deconvolve">(Waveform method)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.deconvolve_waveform">deconvolve_waveform() (in module DeepPeak)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.TraceComparisonResult.deconvolved">deconvolved (TraceComparisonResult attribute)</a>
@@ -792,6 +826,14 @@
       <li><a href="code.html#DeepPeak.Dataset.detect">detect() (Dataset method)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.detect">(InstrumentModel method)</a>
+</li>
+        <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.detect">(InstrumentResult method)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Scientific.detect">(Scientific method)</a>
+</li>
+        <li><a href="code.html#DeepPeak.scientific.ScientificResult.detect">(ScientificResult method)</a>
+</li>
         <li><a href="code.html#DeepPeak.analysis.StandardTraceAnalyzer.detect">(StandardTraceAnalyzer method)</a>
 </li>
         <li><a href="code.html#DeepPeak.models.Waveform.detect">(Waveform method)</a>
@@ -809,14 +851,14 @@
         <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.detect_peaks">(PulseShapeAnalyzer method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.analysis.StandardTraceAnalyzer.detect_standard_peaks">detect_standard_peaks() (StandardTraceAnalyzer method)</a>
 
       <ul>
         <li><a href="code.html#DeepPeak.analysis.TraceAnalyzer.detect_standard_peaks">(TraceAnalyzer method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.PipelineResult.detection">detection (PipelineResult attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.TraceComparisonResult.detection">detection() (TraceComparisonResult method)</a>
@@ -835,8 +877,14 @@
 </li>
       <li><a href="code.html#DeepPeak.Benchmark.detectors">detectors (Benchmark attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.WaveformResult.diagnostics">diagnostics (WaveformResult property)</a>
+      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.diagnostics">diagnostics (InstrumentResult property)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.scientific.ScientificResult.diagnostics">(ScientificResult property)</a>
 </li>
+        <li><a href="code.html#DeepPeak.WaveformResult.diagnostics">(WaveformResult property)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.models.DenseNet.dilation_rates">dilation_rates (DenseNet attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.SeriesComparisonResult.distribution">distribution() (SeriesComparisonResult method)</a>
@@ -845,6 +893,10 @@
         <li><a href="code.html#DeepPeak.analysis.TraceComparisonResult.distribution">(TraceComparisonResult method)</a>
 </li>
       </ul></li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult.doublet_resolution">doublet_resolution() (ScientificResult method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.scientific.DoubletResult">DoubletResult (class in DeepPeak.scientific)</a>
+</li>
       <li><a href="code.html#DeepPeak.core.PlotConfig.dpi">dpi (PlotConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.drift">drift (GenerationConfig attribute)</a>
@@ -877,6 +929,12 @@
       </ul></li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.epochs">epochs (TrainingConfig attribute)</a>
 </li>
+      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.errors">errors (InstrumentResult attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult.estimated_kernel">estimated_kernel (ScientificResult property)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.estimator">estimator (InstrumentResult attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.Gaussian.evaluate">evaluate() (Gaussian method)</a>
 </li>
       <li><a href="code.html#DeepPeak.Events">Events (class in DeepPeak)</a>
@@ -884,6 +942,10 @@
       <li><a href="code.html#DeepPeak.Dataset.events">events (Dataset attribute)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.scientific.DoubletResult.events">(DoubletResult attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.events">(InstrumentResult property)</a>
+</li>
         <li><a href="code.html#DeepPeak.Simulation.events">(Simulation attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.WaveformResult.events">(WaveformResult property)</a>
@@ -927,9 +989,11 @@
 </li>
       <li><a href="code.html#DeepPeak.Calibration.frequency">frequency (Calibration attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.models.Waveform.from_calibration">from_calibration() (Waveform class method)</a>
+      <li><a href="code.html#DeepPeak.models.Scientific.from_calibration">from_calibration() (Scientific class method)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.Waveform.from_calibration">(Waveform class method)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.WaveformV3.from_calibration">(WaveformV3 class method)</a>
 </li>
       </ul></li>
@@ -958,6 +1022,8 @@
       <li><a href="code.html#DeepPeak.Calibration.from_trace">from_trace() (Calibration class method)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.Instrument.from_trace">(Instrument class method)</a>
+</li>
         <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.from_trace">(NoiseAnalyzer class method)</a>
 </li>
         <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.from_trace">(PulseShapeAnalyzer class method)</a>
@@ -969,6 +1035,8 @@
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.Instrument.gain_jitter">gain_jitter (Instrument attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.Gaussian">Gaussian (class in DeepPeak)</a>
 
       <ul>
@@ -1011,16 +1079,18 @@
 </li>
       <li><a href="code.html#DeepPeak.resolution.ResolutionReport.heatmap">heatmap() (ResolutionReport method)</a>
 </li>
+      <li><a href="code.html#DeepPeak.scientific.DoubletResult.height_radius">height_radius (DoubletResult attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.Calibration.heights">heights (Calibration attribute)</a>
 
       <ul>
         <li><a href="code.html#DeepPeak.Events.heights">(Events property)</a>
 </li>
       </ul></li>
-      <li><a href="code.html#DeepPeak.WaveformResult.high_fidelity">high_fidelity (WaveformResult property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.WaveformResult.high_fidelity">high_fidelity (WaveformResult property)</a>
+</li>
       <li><a href="code.html#DeepPeak.WaveformResult.high_resolution">high_resolution (WaveformResult property)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.DenseNet.history_">history_ (DenseNet attribute)</a>
@@ -1045,16 +1115,28 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.Events.indices">indices (Events property)</a>
 </li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult.initial">initial (ScientificResult property)</a>
+</li>
       <li><a href="code.html#DeepPeak.core.SeriesConfig.initial_concentration">initial_concentration (SeriesConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.fpga.Constraints.input_bits">input_bits (Constraints attribute)</a>
 </li>
+      <li><a href="code.html#DeepPeak.Benchmark.instrument">instrument (Benchmark attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.Instrument">Instrument (class in DeepPeak)</a>
+</li>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.instrument_response">instrument_response (GenerationConfig attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.Events.interarrival_times">interarrival_times (Events property)</a>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel">InstrumentModel (class in DeepPeak.models)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport">InstrumentReport (class in DeepPeak.instrument_benchmark)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult">InstrumentResult (class in DeepPeak.instrument_model)</a>
+</li>
+      <li><a href="code.html#DeepPeak.Events.interarrival_times">interarrival_times (Events property)</a>
+</li>
       <li><a href="code.html#DeepPeak.Benchmark.interpolate">interpolate (Benchmark attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.fpga.interpolate">interpolate() (in module DeepPeak.fpga)</a>
@@ -1077,6 +1159,10 @@
         <li><a href="code.html#DeepPeak.refiners.LeastSquares.kernel">(LeastSquares attribute)</a>
 </li>
       </ul></li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult.kernel_at">kernel_at() (ScientificResult method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.models.DenseNet.kernel_size">kernel_size (DenseNet attribute)</a>
 
       <ul>
@@ -1085,8 +1171,6 @@
         <li><a href="code.html#DeepPeak.models.WaveNet.kernel_size">(WaveNet attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.core.NoiseConfig.kind">kind (NoiseConfig attribute)</a>
 </li>
   </ul></td>
@@ -1108,6 +1192,8 @@
       <li><a href="code.html#DeepPeak.Events.load">load() (Events class method)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.load">(InstrumentModel class method)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.UNet1D.load">(UNet1D class method)</a>
 </li>
         <li><a href="code.html#DeepPeak.models.WaveNet.load">(WaveNet class method)</a>
@@ -1116,6 +1202,8 @@
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.local_time">local_time (PulseShapeAnalyzer property)</a>
+</li>
+      <li><a href="code.html#DeepPeak.WaveformResult.local_width">local_width (WaveformResult property)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.DenseNet.loss">loss (DenseNet attribute)</a>
 
@@ -1175,8 +1263,6 @@
       </ul></li>
       <li><a href="code.html#DeepPeak.core.MetricResult">MetricResult (class in DeepPeak.core)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.models.DenseNet.metrics">metrics (DenseNet attribute)</a>
 
       <ul>
@@ -1187,15 +1273,21 @@
         <li><a href="code.html#DeepPeak.models.WaveNet.metrics">(WaveNet attribute)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.min_delta">min_delta (TrainingConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.min_learning_rate">min_learning_rate (TrainingConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.minimum_level">minimum_level (GenerationConfig attribute)</a>
 </li>
+      <li><a href="code.html#DeepPeak.Instrument.missing_codes">missing_codes (Instrument attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.missing_peak_probability">missing_peak_probability (GenerationConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.MissingDetectorError">MissingDetectorError (class in DeepPeak.core)</a>
+</li>
+      <li><a href="code.html#DeepPeak.Model">Model (class in DeepPeak)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.DenseNet.model">model (DenseNet attribute)</a>
 
@@ -1223,10 +1315,18 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.core.Trace.n_samples">n_samples (Trace property)</a>
 </li>
-      <li><a href="code.html#DeepPeak.core.MetricResult.name">name (MetricResult attribute)</a>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel.n_signals">n_signals (InstrumentModel attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel.name">name (InstrumentModel attribute)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.core.MetricResult.name">(MetricResult attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Scientific.name">(Scientific property)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.Sparse.name">(Sparse attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Streaming.name">(Streaming property)</a>
 </li>
         <li><a href="code.html#DeepPeak.models.Waveform.name">(Waveform attribute)</a>
 </li>
@@ -1236,6 +1336,8 @@
 </li>
         <li><a href="code.html#DeepPeak.models.WaveformV3.name">(WaveformV3 property)</a>
 </li>
+        <li><a href="code.html#DeepPeak.models.WaveformV4.name">(WaveformV4 property)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.WaveformXL.name">(WaveformXL attribute)</a>
 </li>
       </ul></li>
@@ -1243,18 +1345,24 @@
 </li>
       <li><a href="code.html#DeepPeak.detectors.NeuralDeconvolution">NeuralDeconvolution (class in DeepPeak.detectors)</a>
 </li>
-      <li><a href="code.html#DeepPeak.Simulation.noise">noise (Simulation attribute)</a>
+      <li><a href="code.html#DeepPeak.Instrument.noise">noise (Instrument attribute)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.scientific.ScientificResult.noise">(ScientificResult property)</a>
 </li>
+        <li><a href="code.html#DeepPeak.Simulation.noise">(Simulation attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.noise_end_scale">noise_end_scale (GenerationConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.noise_mask">noise_mask (NoiseAnalyzer property)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.core.GenerationConfig.noise_profile">noise_profile (GenerationConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.Calibration.noise_psd">noise_psd (Calibration attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.Calibration.noise_rms">noise_rms (Calibration attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.noise_samples">noise_samples (NoiseAnalyzer property)</a>
@@ -1264,6 +1372,10 @@
       <li><a href="code.html#DeepPeak.core.GenerationConfig.noise_std">noise_std (GenerationConfig attribute)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.noise_std">(InstrumentModel attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Scientific.noise_std">(Scientific attribute)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.Waveform.noise_std">(Waveform attribute)</a>
 </li>
       </ul></li>
@@ -1333,6 +1445,8 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel.parameters">parameters (InstrumentModel attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.patience">patience (TrainingConfig attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.peak_amplitudes">peak_amplitudes (PulseShapeAnalyzer property)</a>
@@ -1371,6 +1485,8 @@
         <li><a href="code.html#DeepPeak.Events.peaks">(Events property)</a>
 </li>
       </ul></li>
+      <li><a href="code.html#DeepPeak.models.Scientific.phases">phases (Scientific attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.Pipeline">Pipeline (class in DeepPeak)</a>
 
       <ul>
@@ -1384,34 +1500,62 @@
       <li><a href="code.html#DeepPeak.Calibration.plot">plot() (Calibration method)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.Instrument.plot">(Instrument method)</a>
+</li>
         <li><a href="code.html#DeepPeak.WaveformResult.plot">(WaveformResult method)</a>
 </li>
       </ul></li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_amplitude_bias">plot_amplitude_bias() (InstrumentReport method)</a>
+</li>
       <li><a href="code.html#DeepPeak.resolution.ResolutionReport.plot_amplitude_error">plot_amplitude_error() (ResolutionReport method)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.plot_amplitude_vs_width">plot_amplitude_vs_width() (PulseShapeAnalyzer method)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_autocorrelation">plot_autocorrelation() (NoiseAnalyzer method)</a>
 </li>
+      <li><a href="code.html#DeepPeak.WaveformResult.plot_deconvolution">plot_deconvolution() (WaveformResult method)</a>
+</li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_distribution">plot_distribution() (NoiseAnalyzer method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_dynamic_range">plot_dynamic_range() (InstrumentReport method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.WaveformResult.plot_events">plot_events() (WaveformResult method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_hardware_efficiency">plot_hardware_efficiency() (InstrumentReport method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_information">plot_information() (InstrumentReport method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_noise_robustness">plot_noise_robustness() (InstrumentReport method)</a>
 </li>
       <li><a href="code.html#DeepPeak.resolution.ResolutionReport.plot_pareto">plot_pareto() (ResolutionReport method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_power_spectral_density">plot_power_spectral_density() (NoiseAnalyzer method)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.plot_predictions">plot_predictions() (in module DeepPeak.models)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.plot_pulses">plot_pulses() (PulseShapeAnalyzer method)</a>
 </li>
-      <li><a href="code.html#DeepPeak.resolution.ResolutionReport.plot_resolution">plot_resolution() (ResolutionReport method)</a>
+      <li><a href="code.html#DeepPeak.WaveformResult.plot_residuals">plot_residuals() (WaveformResult method)</a>
 </li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_resolution">plot_resolution() (InstrumentReport method)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.resolution.ResolutionReport.plot_resolution">(ResolutionReport method)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.resolution.ResolutionReport.plot_robustness">plot_robustness() (ResolutionReport method)</a>
 </li>
       <li><a href="code.html#DeepPeak.resolution.ResolutionReport.plot_timing_error">plot_timing_error() (ResolutionReport method)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.plot_trace">plot_trace() (NoiseAnalyzer method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.WaveformResult.plot_uncertainty">plot_uncertainty() (WaveformResult method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_uncertainty_calibration">plot_uncertainty_calibration() (InstrumentReport method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_width_robustness">plot_width_robustness() (InstrumentReport method)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.PlotConfig">PlotConfig (class in DeepPeak.core)</a>
 </li>
@@ -1433,7 +1577,11 @@
 </li>
       <li><a href="code.html#DeepPeak.analysis.TraceAnalyzer.prepare_model_input">prepare_model_input() (TraceAnalyzer method)</a>
 </li>
+      <li><a href="code.html#DeepPeak.Model.pretrained">pretrained() (Model static method)</a>
+</li>
       <li><a href="code.html#DeepPeak.models.WaveformV3.profile">profile (WaveformV3 attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel.projection">projection (InstrumentModel attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.detectors.Prominence">Prominence (class in DeepPeak.detectors)</a>
 </li>
@@ -1483,8 +1631,16 @@
 </li>
       <li><a href="code.html#DeepPeak.Events.reconstruct">reconstruct() (Events method)</a>
 </li>
-      <li><a href="code.html#DeepPeak.WaveformResult.reconvolved">reconvolved (WaveformResult property)</a>
+      <li><a href="code.html#DeepPeak.WaveformResult.reconstructed">reconstructed (WaveformResult property)</a>
 </li>
+      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.reconvolved">reconvolved (InstrumentResult property)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.scientific.ScientificResult.reconvolved">(ScientificResult property)</a>
+</li>
+        <li><a href="code.html#DeepPeak.WaveformResult.reconvolved">(WaveformResult property)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.PipelineResult.record">record (PipelineResult attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.SeriesComparisonResult.records">records (SeriesComparisonResult attribute)</a>
@@ -1497,6 +1653,10 @@
 </li>
       <li><a href="code.html#DeepPeak.refiners.LeastSquares.refine">refine() (LeastSquares method)</a>
 </li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult.refine_doublets">refine_doublets() (ScientificResult method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.scientific.DoubletResult.refined">refined (DoubletResult attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.fpga.Pipeline.report">report() (Pipeline method)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.BasePeakTrigger.required_samples_above_threshold">required_samples_above_threshold (BasePeakTrigger attribute)</a>
@@ -1505,10 +1665,10 @@
 </li>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.reset_peak_selection">reset_peak_selection() (PulseShapeAnalyzer method)</a>
 </li>
-      <li><a href="code.html#DeepPeak.WaveformResult.residual">residual (WaveformResult property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.WaveformResult.residual">residual (WaveformResult property)</a>
+</li>
       <li><a href="code.html#DeepPeak.Events.residuals">residuals() (Events method)</a>
 </li>
       <li><a href="code.html#DeepPeak.Benchmark.resolution">resolution() (Benchmark class method)</a>
@@ -1518,8 +1678,18 @@
       <li><a href="code.html#DeepPeak.fpga.Pipeline.resources">resources (Pipeline property)</a>
 </li>
       <li><a href="code.html#DeepPeak.Calibration.response">response (Calibration attribute)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.response">(InstrumentModel attribute)</a>
 </li>
+        <li><a href="code.html#DeepPeak.models.Scientific.response">(Scientific attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.restore_best_weights">restore_best_weights (TrainingConfig attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.results">results (InstrumentReport attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.Instrument.ringing">ringing (Instrument attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.Gaussian.rise_scale">rise_scale (Gaussian attribute)</a>
 </li>
@@ -1549,10 +1719,16 @@
         <li><a href="code.html#DeepPeak.NonstationaryGaussianNoise.sample">(NonstationaryGaussianNoise method)</a>
 </li>
       </ul></li>
+      <li><a href="code.html#DeepPeak.Instrument.sample_jitter">sample_jitter (Instrument attribute)</a>
+</li>
       <li><a href="code.html#DeepPeak.Calibration.sampling_rate">sampling_rate (Calibration attribute)</a>
 
       <ul>
         <li><a href="code.html#DeepPeak.Dataset.sampling_rate">(Dataset attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.sampling_rate">(InstrumentModel attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Scientific.sampling_rate">(Scientific attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.Simulation.sampling_rate">(Simulation attribute)</a>
 </li>
@@ -1568,6 +1744,8 @@
       <li><a href="code.html#DeepPeak.Events.save">save() (Events method)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.save">(InstrumentModel method)</a>
+</li>
         <li><a href="code.html#DeepPeak.models.UNet1D.save">(UNet1D method)</a>
 </li>
         <li><a href="code.html#DeepPeak.models.WaveNet.save">(WaveNet method)</a>
@@ -1577,13 +1755,19 @@
 </li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.save_weights_only">save_weights_only (TrainingConfig attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.core.NoiseConfig.scale">scale (NoiseConfig attribute)</a>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel.scale">scale (InstrumentModel attribute)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.core.NoiseConfig.scale">(NoiseConfig attribute)</a>
+</li>
         <li><a href="code.html#DeepPeak.WaveformResult.scale">(WaveformResult attribute)</a>
 </li>
       </ul></li>
       <li><a href="code.html#DeepPeak.Events.scales">scales (Events property)</a>
+</li>
+      <li><a href="code.html#DeepPeak.models.Scientific">Scientific (class in DeepPeak.models)</a>
+</li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult">ScientificResult (class in DeepPeak.scientific)</a>
 </li>
       <li><a href="code.html#DeepPeak.Events.scores">scores (Events property)</a>
 </li>
@@ -1593,6 +1777,8 @@
         <li><a href="code.html#DeepPeak.models.DenseNet.seed">(DenseNet attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.core.GenerationConfig.seed">(GenerationConfig attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.seed">(InstrumentModel attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.Simulation.seed">(Simulation attribute)</a>
 </li>
@@ -1627,10 +1813,10 @@
 </li>
       <li><a href="code.html#DeepPeak.core.SeriesConfig">SeriesConfig (class in DeepPeak.core)</a>
 </li>
-      <li><a href="code.html#DeepPeak.core.SeriesResult">SeriesResult (class in DeepPeak.core)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.core.SeriesResult">SeriesResult (class in DeepPeak.core)</a>
+</li>
       <li><a href="code.html#DeepPeak.models.shape_aware_pulse_loss">shape_aware_pulse_loss() (in module DeepPeak.models)</a>
 </li>
       <li><a href="code.html#DeepPeak.analysis.PulseShapeAnalyzer.shape_statistics">shape_statistics() (PulseShapeAnalyzer method)</a>
@@ -1649,6 +1835,10 @@
 
       <ul>
         <li><a href="code.html#DeepPeak.kernels.Gaussian.sigma">(Gaussian attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.sigma">(InstrumentModel attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Scientific.sigma">(Scientific attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.models.Waveform.sigma">(Waveform attribute)</a>
 </li>
@@ -1670,6 +1860,8 @@
       <li><a href="code.html#DeepPeak.SignalGenerator">SignalGenerator (class in DeepPeak)</a>
 </li>
       <li><a href="code.html#DeepPeak.Dataset.signals">signals (Dataset attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.Instrument.simulate">simulate() (Instrument method)</a>
 </li>
       <li><a href="code.html#DeepPeak.Simulation">Simulation (class in DeepPeak)</a>
 </li>
@@ -1707,6 +1899,8 @@
         <li><a href="code.html#DeepPeak.NonstationaryGaussianNoise.std">(NonstationaryGaussianNoise attribute)</a>
 </li>
       </ul></li>
+      <li><a href="code.html#DeepPeak.models.Streaming">Streaming (class in DeepPeak.models)</a>
+</li>
       <li><a href="code.html#DeepPeak.analysis.NoiseAnalyzer.summary">summary() (NoiseAnalyzer method)</a>
 
       <ul>
@@ -1717,15 +1911,21 @@
       </ul></li>
       <li><a href="code.html#DeepPeak.Benchmark.sweep">sweep() (Benchmark method)</a>
 </li>
+      <li><a href="code.html#DeepPeak.fpga.Pipeline.synthesize">synthesize() (Pipeline method)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#DeepPeak.models.Waveform.target_ratio">target_ratio (Waveform attribute)</a>
+      <li><a href="code.html#DeepPeak.models.InstrumentModel.target_ratio">target_ratio (InstrumentModel attribute)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.models.Scientific.target_ratio">(Scientific attribute)</a>
+</li>
+        <li><a href="code.html#DeepPeak.models.Waveform.target_ratio">(Waveform attribute)</a>
+</li>
         <li><a href="code.html#DeepPeak.WaveformResult.target_ratio">(WaveformResult attribute)</a>
 </li>
         <li><a href="code.html#DeepPeak.models.WaveformV2.target_ratio">(WaveformV2 attribute)</a>
@@ -1736,6 +1936,12 @@
       <li><a href="code.html#DeepPeak.core.DetectionResult.threshold">threshold (DetectionResult attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.Events.times">times (Events property)</a>
+</li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult.timing">timing (ScientificResult property)</a>
+</li>
+      <li><a href="code.html#DeepPeak.scientific.DoubletResult.timing_radius">timing_radius (DoubletResult attribute)</a>
+</li>
+      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.timing_uncertainty">timing_uncertainty (InstrumentResult property)</a>
 </li>
       <li><a href="code.html#DeepPeak.core.PlotConfig.title">title (PlotConfig attribute)</a>
 </li>
@@ -1793,6 +1999,12 @@
 </li>
       <li><a href="code.html#DeepPeak.core.TraceConfig">TraceConfig (class in DeepPeak.core)</a>
 </li>
+      <li><a href="code.html#DeepPeak.Instrument.train">train() (Instrument method)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.models.WaveformV4.train">(WaveformV4 class method)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig">TrainingConfig (class in DeepPeak.models)</a>
 </li>
       <li><a href="code.html#DeepPeak.Benchmark.trials">trials (Benchmark attribute)</a>
@@ -1808,15 +2020,23 @@
       <li><a href="code.html#DeepPeak.Events.uncertainty">uncertainty (Events attribute)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.uncertainty">(InstrumentResult property)</a>
+</li>
         <li><a href="code.html#DeepPeak.WaveformResult.uncertainty">(WaveformResult property)</a>
 </li>
       </ul></li>
-      <li><a href="code.html#DeepPeak.models.UNet1D">UNet1D (class in DeepPeak.models)</a>
+      <li><a href="code.html#DeepPeak.Instrument.undershoot">undershoot (Instrument attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#DeepPeak.Calibration.unit">unit (Calibration attribute)</a>
+      <li><a href="code.html#DeepPeak.models.UNet1D">UNet1D (class in DeepPeak.models)</a>
 </li>
+      <li><a href="code.html#DeepPeak.Calibration.unit">unit (Calibration attribute)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.models.InstrumentModel.unit">(InstrumentModel attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#DeepPeak.core.MetricResult.units">units (MetricResult attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.use_early_stopping">use_early_stopping (TrainingConfig attribute)</a>
@@ -1831,12 +2051,18 @@
 </li>
       <li><a href="code.html#DeepPeak.core.MetricResult.values">values (MetricResult attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.models.TrainingConfig.verbose">verbose (TrainingConfig attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.ADC.voltage_range">voltage_range (ADC attribute)</a>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.fpga.Pipeline.verify">verify() (Pipeline method)</a>
 </li>
+      <li><a href="code.html#DeepPeak.ADC.voltage_range">voltage_range (ADC attribute)</a>
+
+      <ul>
+        <li><a href="code.html#DeepPeak.Instrument.voltage_range">(Instrument attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -1852,6 +2078,8 @@
       <li><a href="code.html#DeepPeak.models.WaveformV2">WaveformV2 (class in DeepPeak.models)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.WaveformV3">WaveformV3 (class in DeepPeak.models)</a>
+</li>
+      <li><a href="code.html#DeepPeak.models.WaveformV4">WaveformV4 (class in DeepPeak.models)</a>
 </li>
       <li><a href="code.html#DeepPeak.models.WaveformXL">WaveformXL (class in DeepPeak.models)</a>
 </li>
