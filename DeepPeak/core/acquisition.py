@@ -7,7 +7,7 @@ import json
 import numpy as np
 from scipy.ndimage import median_filter
 from scipy.signal import butter, sosfiltfilt
-from TypedUnit import ureg
+from TypedUnit import ureg, validate_quantity
 
 
 def magnitude(value, *, unit):
@@ -20,6 +20,38 @@ def magnitude(value, *, unit):
     if not np.isfinite(result):
         raise ValueError("Expected a finite value.")
     return result
+
+
+def signal_magnitude(value, *, unit, name):
+    """Validate physical signal parameters and convert them to the trace unit."""
+    if unit is not None:
+        if name == "baseline" and not hasattr(value, "units") and np.isscalar(value) and value == 0:
+            return 0.0
+        validate_quantity(value, unit=unit, name=name, registry=ureg, scalar=True)
+    return magnitude(value, unit=unit)
+
+
+def display_scale(*, source, requested):
+    """Return a multiplicative conversion and a compact label for physical axes."""
+    if source is None:
+        if requested is not None:
+            raise ValueError("A physical display unit requires physical data.")
+        return 1.0, "a.u."
+    target = ureg.Unit(source if requested is None else requested)
+    factor = (1 * ureg.Unit(source)).m_as(target)
+    if (0 * ureg.Unit(source)).m_as(target) != 0 or not np.isfinite(factor) or factor <= 0:
+        raise ValueError("Use a multiplicative display unit.")
+    return float(factor), f"{target:~P}"
+
+
+def time_scale(*, seconds, requested):
+    """Return physical spacing and label or retain the sample index."""
+    if requested is None:
+        return 1.0, "Sample index"
+    if seconds is None:
+        raise ValueError("A physical time unit requires a sampling rate.")
+    factor, label = display_scale(source="s", requested=requested)
+    return seconds * factor, f"Time ({label})"
 
 
 class Acquisition:
@@ -60,7 +92,7 @@ class Acquisition:
             raise ValueError("CSV requires an increasing uniform time grid.")
         if signal_unit:
             values = values * ureg.Unit(signal_unit)
-        return cls(signal=values, sampling_rate=1 / np.median(step), x_values=seconds, filename=path)
+        return cls(signal=values, sampling_rate=ureg.Hz / np.median(step), x_values=seconds, filename=path)
 
     @property
     def values(self):

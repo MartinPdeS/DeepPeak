@@ -36,6 +36,13 @@ class Instrument:
     missing_codes: tuple = ()
 
     @classmethod
+    def calibrate(cls, *, signals, sampling_rate, **electronics):
+        """Fit isolated control rows at the supplied rate in Hz."""
+        from .waveforms import Calibration
+
+        return cls(calibration=Calibration.from_pulses(signals=signals, sampling_rate=sampling_rate), **electronics)
+
+    @classmethod
     def from_trace(cls, *, trace, **electronics):
         """Estimate pulse shape, noise and pedestal from separate isolated controls.
 

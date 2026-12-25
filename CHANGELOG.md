@@ -2,6 +2,14 @@
 
 All notable changes are documented here. DeepPeak follows Semantic Versioning.
 
+## 1.0.0
+
+- **Breaking change.** When constructing a trace or calibrating controls from physical quantities, specify rates with frequency units (for example, `2 * ureg.MHz`). Use compatible quantities for model amplitudes, noise and nonzero baselines. Normalized simulations and widths in samples still accept numbers.
+- Add experimental Joint and Reference estimators for isolated Gaussian clusters with up to four events and synchronized detectors.
+- Include a trained event-count network, conditional Fisher bounds, bootstrap refits, calibrated intervals and fit diagnostics.
+- Inspect direct neural waveforms and residuals with linked plots. Export an offline HTML report with per-channel physical units.
+- Add reproducible recovery and stress benchmarks and optional Scientific waveform distillation for quantized streaming students.
+
 ## 0.13.0
 
 - Train a waveform network on isolated instrument controls and save the measured response, acquisition scales and weights in one archive.

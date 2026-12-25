@@ -18,7 +18,7 @@ pretrained neural networks return one amplitude per sample. Inspect their
 output and measure individual events. The Streaming models also export
 fixed-latency SystemVerilog. The base install works without TensorFlow.
 
-`Documentation <https://martinpdes.github.io/DeepPeak/>`__ · `Examples <https://martinpdes.github.io/DeepPeak/docs/latest/examples.html>`__ · `Benchmarks <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__
+`Documentation <https://martinpdes.github.io/DeepPeak/>`__ · `Synchronized detectors <https://martinpdes.github.io/DeepPeak/docs/latest/joint.html>`__ · `Examples <https://martinpdes.github.io/DeepPeak/docs/latest/examples.html>`__ · `Benchmarks <https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html>`__
 
 |mps-docs| |mps-python|
 
@@ -32,7 +32,7 @@ fixed-latency SystemVerilog. The base install works without TensorFlow.
 Sharpen a noisy doublet
 -----------------------
 
-The experimental waveform API is available from DeepPeak 0.10.0.
+For physical signals, supply a frequency quantity and compatible signal units.
 At 2 MHz, a 2.5 µs Gaussian standard deviation spans five samples.
 The target preserves isolated pulse heights and reduces width to 30%.
 
@@ -63,10 +63,10 @@ Use Python 3.10 or later.
 
 .. code-block:: bash
 
-   python -m pip install "DeepPeak>=0.12.0"
+   python -m pip install "DeepPeak>=1.0.0"
 
 Instrument-specific training runs on NumPy with the base dependencies.
-For TensorFlow training, use ``python -m pip install "DeepPeak[ml]>=0.12.0"``.
+For TensorFlow training, use ``python -m pip install "DeepPeak[ml]>=1.0.0"``.
 
 Choose a waveform model
 -----------------------

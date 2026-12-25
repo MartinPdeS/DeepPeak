@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Mapping, Optional
 
 import numpy as np
-from TypedUnit import ureg
+from TypedUnit import Frequency, ureg, validate_quantity
 from .acquisition import Acquisition, magnitude
 
 
@@ -53,7 +53,7 @@ class Trace(Acquisition):
     x_values : array-like, optional
         Measured coordinate of each sample in acquisition units.
     sampling_rate : float or quantity, optional
-        Samples per second. Numeric signal storage uses base units.
+        Use frequency quantities for physical signals. Numeric signals also accept Hz as floats.
         Use values for quantities and signal for numeric processing.
     """
 
@@ -63,7 +63,7 @@ class Trace(Acquisition):
     metadata: dict[str, Any] = field(default_factory=dict)
 
     x_values: Optional[np.ndarray] = None
-    sampling_rate: Any = field(default=None, kw_only=True)
+    sampling_rate: Frequency | float | None = field(default=None, kw_only=True)
 
     def coordinates(self, indices: np.ndarray) -> np.ndarray:
         """Return measured coordinates or zero-origin indices scaled by dx."""
@@ -77,6 +77,8 @@ class Trace(Acquisition):
     def __post_init__(self) -> None:
         self.metadata = dict(self.metadata)
         if hasattr(self.signal, "to_base_units"):
+            if self.sampling_rate is not None:
+                validate_quantity(self.sampling_rate, unit="Hz", name="sampling_rate", registry=ureg, scalar=True, positive=True)
             quantity = self.signal.to("volt") if self.signal.check("[electric_potential]") else self.signal.to_base_units()
             self.metadata["signal_unit"] = str(quantity.units)
             self.signal = quantity.magnitude

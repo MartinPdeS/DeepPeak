@@ -7,6 +7,7 @@ introduction: |-
   fixed-latency SystemVerilog. The base install works without TensorFlow.
 links:
   Documentation: https://martinpdes.github.io/DeepPeak/
+  Synchronized detectors: https://martinpdes.github.io/DeepPeak/docs/latest/joint.html
   Examples: https://martinpdes.github.io/DeepPeak/docs/latest/examples.html
   Benchmarks: https://martinpdes.github.io/DeepPeak/docs/latest/benchmarks.html
 figure:
@@ -18,7 +19,7 @@ figure:
 quickstart:
   title: Sharpen a noisy doublet
   description: |-
-    The experimental waveform API is available from DeepPeak 0.10.0.
+    For physical signals, supply a frequency quantity and compatible signal units.
     At 2 MHz, a 2.5 µs Gaussian standard deviation spans five samples.
     The target preserves isolated pulse heights and reduces width to 30%.
   source: docs/snippets/waveform.py
@@ -29,10 +30,10 @@ sections:
 
       .. code-block:: bash
 
-         python -m pip install "DeepPeak>=0.12.0"
+         python -m pip install "DeepPeak>=1.0.0"
 
       Instrument-specific training runs on NumPy with the base dependencies.
-      For TensorFlow training, use ``python -m pip install "DeepPeak[ml]>=0.12.0"``.
+      For TensorFlow training, use ``python -m pip install "DeepPeak[ml]>=1.0.0"``.
   - title: Choose a waveform model
     content: |-
       * **Instrument** — For a repeatable pulse shape, run ``dp.Instrument.from_trace(trace=controls).train(n_signals=1_000_000)`` on a separate acquisition of isolated pulses. The resulting network uses the measured response. See the `asymmetric pulse example <https://martinpdes.github.io/DeepPeak/docs/latest/gallery/inverse/instrument_training.html>`_.

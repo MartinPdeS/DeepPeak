@@ -16,6 +16,7 @@ except ImportError:
 
 _NAMESPACES = ("fpga", "models", "events", "detectors", "refiners", "kernels", "noise", "distributions", "arrivals", "metrics")
 _EXPORTS = {
+    "IntervalCalibration": ("joint", "IntervalCalibration"),
     "Simulation": ("simulation", "Simulation"),
     "ADC": ("simulation", "ADC"),
     "compare": ("waveforms", "compare"),

@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d
-from TypedUnit import ureg
+from TypedUnit import ureg, validate_quantity
 from ._scientific_network import LENGTH, RATIO, ITERATIONS, infer
-from .core.acquisition import magnitude
+from .core.acquisition import magnitude, signal_magnitude
 from .events import Events
 from ._doublet import GRID, estimate, CALIBRATION, trials as doublet_trials
 from .waveforms import Calibration, Waveform, WaveformResult, WaveformV3, _noise_rms, _read_peaks
@@ -131,6 +131,29 @@ class ScientificResult(WaveformResult):
         residual = self.trace.signal - self.heads["reconstruction"]
         return dict(model=self.model, sigma_samples=self.sigma, residual_rms=float(np.mean(residual**2) ** 0.5 / self.scale), edge_samples=int(np.ceil(3.2 * self.sigma)), iterations=ITERATIONS)
 
+    def plot_inspection(self, *, start=0, stop=None, target=None, interactive=False, time_unit=None, signal_unit=None):
+        """Inspect the measured signal, direct network samples and reconvolution.
+
+        Parameters
+        ----------
+        start, stop : int, optional
+            Half-open sample range for the initial view.
+        target : array_like, optional
+            Sharpened reference with matching signal units for physical data.
+        time_unit, signal_unit : unit or str, optional
+            Display units. Range endpoints and slider stay in sample indices.
+        interactive : bool
+            Add a sample range selector for interactive Matplotlib backends.
+
+        Returns
+        -------
+        matplotlib.figure.Figure
+            Linked axes. The timing score is a separate neural output.
+        """
+        from .joint_plots import inspection
+
+        return inspection(result=self, start=start, stop=stop, target=target, interactive=interactive, time_unit=time_unit, signal_unit=signal_unit)
+
     def _check_doublet_model(self):
         """Guard the exact sampling and shape used by the projection layer."""
         if self.model != "scientific-gaussian" or not np.isclose(self.sigma, 5, rtol=0, atol=1e-8):
@@ -246,7 +269,7 @@ class ScientificResult(WaveformResult):
             Filtered event estimates. Extraction leaves the waveform untouched.
         """
         unit = self.trace.metadata.get("signal_unit")
-        minimum = 0.1 * self.scale if threshold is None else magnitude(threshold, unit=unit)
+        minimum = 0.1 * self.scale if threshold is None else signal_magnitude(threshold, unit=unit, name="threshold")
         contrast = 0.06 if prominence is None else magnitude(prominence, unit=None)
         if min(minimum, contrast) < 0:
             raise ValueError("Nonnegative thresholds required.")
@@ -297,6 +320,14 @@ class Scientific:
     backend: str = "numpy"
     phases: int = 4
     response: str = "adaptive"
+
+    @classmethod
+    def from_instrument(cls, *, instrument, **options):
+        """Use widths, baseline, reference amplitude and noise from separate controls."""
+        if instrument.calibration is None:
+            raise ValueError("Use a calibrated instrument.")
+        return cls.from_calibration(calibration=instrument.calibration, **options)
+
     target_ratio = RATIO
 
     @property
@@ -331,9 +362,11 @@ class Scientific:
             width ratio 0.26. The target does not preserve integrated area.
         """
         unit = trace.metadata.get("signal_unit")
-        scale = magnitude(self.amplitude, unit=unit)
-        pedestal = magnitude(self.baseline, unit=unit)
-        if self.sampling_rate is not None and (trace.sampling_rate is None or not np.isclose(trace.dx * magnitude(self.sampling_rate, unit="Hz"), 1)):
+        scale = signal_magnitude(self.amplitude, unit=unit, name="amplitude")
+        pedestal = signal_magnitude(self.baseline, unit=unit, name="baseline")
+        if unit and self.sampling_rate is not None:
+            validate_quantity(self.sampling_rate, unit="Hz", name="sampling_rate", registry=ureg, scalar=True, positive=True)
+        if self.sampling_rate is not None and (trace.metadata.get("time_unit") != "s" or not np.isclose(trace.dx * magnitude(self.sampling_rate, unit="Hz"), 1)):
             raise ValueError("Trace and calibration sampling rates disagree.")
         if scale <= 0 or len(trace.signal) < 4 or not np.isfinite(trace.signal).all():
             raise ValueError("Provide positive reference height and at least four finite samples.")
@@ -342,7 +375,7 @@ class Scientific:
             raise ValueError("Scientific supports nominal sigma of 3 to 40 samples.")
         samples = np.arange(len(trace.signal))
         values = (trace.signal - pedestal) / scale
-        rms = _noise_rms(values=values) if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
+        rms = _noise_rms(values=values) if self.noise_std is None else signal_magnitude(self.noise_std, unit=unit, name="noise_std") / scale
         if rms < 0:
             raise ValueError("Use nonnegative noise RMS.")
         step = width / 5.0

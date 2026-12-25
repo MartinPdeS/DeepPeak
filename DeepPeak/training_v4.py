@@ -12,10 +12,16 @@ def _quantize(*, value, scale, limit):
     return bounded + tf.stop_gradient(tf.floor(bounded * scale + 0.5) / scale - bounded)
 
 
-def fit(*, profile, steps, seed, sigma, dataset=None):
+def fit(*, profile, steps, seed, sigma, dataset=None, scientific_teacher=False):
     """Distill a fixed-latency student with adaptive replay of high-loss windows."""
     if type(steps) is not int or steps < 1 or profile not in ("nano", "standard", "precision"):
         raise ValueError("Choose a V4 profile and a positive step count.")
+    if scientific_teacher:
+        from .scientific import Scientific
+        from .core.types import Trace
+
+        if dataset is None:
+            raise ValueError("Scientific distillation requires calibrated windows.")
     rng = np.random.default_rng(seed)
     tf.keras.utils.set_random_seed(seed)
     initial = Pipeline(model="v3-" + profile, sigma=sigma)
@@ -52,6 +58,8 @@ def fit(*, profile, steps, seed, sigma, dataset=None):
         teacher_signal = signal
         for weight, bias, dilation in teacher_layers:
             teacher_signal = tf.nn.relu(tf.nn.convolution(teacher_signal, weight, padding="SAME", dilations=[dilation]) + bias)
+        if scientific_teacher:
+            teacher_signal = tf.concat([target[:, :, 7:8], teacher_signal[:, :, 1:]], axis=2)
         with tf.GradientTape() as tape:
             x = signal
             for i, dilation in enumerate(dilations):
@@ -61,7 +69,7 @@ def fit(*, profile, steps, seed, sigma, dataset=None):
                 x = tf.nn.convolution(x, weight, padding="SAME", dilations=[dilation]) + _quantize(value=bias, scale=262144, limit=2097152)
                 x = _quantize(value=tf.nn.relu(x), scale=4096, limit=32768)
             residual = x[:, :, :3] - target[:, :, :3]
-            height, mask, width, clean = tf.unstack(target[:, :, 3:], axis=-1)
+            height, mask, width, clean = tf.unstack(target[:, :, 3:7], axis=-1)
             relative = (x[:, :, 3] - height) / (0.12 + height)
             difference = tf.stop_gradient(abs(residual[:, :, 0])) - x[:, :, 4]
             forward = tf.nn.conv1d(x[:, :, :1], blur, 1, "SAME")[:, :, 0]
@@ -86,6 +94,9 @@ def fit(*, profile, steps, seed, sigma, dataset=None):
     else:
         length = 96
         slots = 3
+    if scientific_teacher:
+        offline = Scientific(response="gaussian", sigma=sigma, noise_std=rms)
+        teacher_output = np.stack([offline.deconvolve(Trace(signal=(row - baseline) / amplitude)).output for row in dataset.signals])
     replay = None
     for step in range(steps):
         if step % 100 == 0 or step == steps - 1:
@@ -140,6 +151,8 @@ def fit(*, profile, steps, seed, sigma, dataset=None):
         nearest = np.where(heights[:, None] > 0, abs(distance), np.inf)
         index = nearest.argmin(2)
         target.extend([np.take_along_axis(heights, index, axis=1), nearest.min(2) < 0.95, np.take_along_axis(widths, index, axis=1) / declared, clean])
+        if scientific_teacher:
+            target.append(teacher_output[rows])
         target = np.stack(target, axis=2)
         if replay is not None and dataset is not None:
             signal[:5], target[:5] = replay

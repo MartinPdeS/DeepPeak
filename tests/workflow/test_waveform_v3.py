@@ -37,7 +37,7 @@ def test_literal_heads(profile, budget, delay, width):
     """Compare every returned voltage to the same hardware samples."""
     x = np.arange(256)
     values = np.exp(-0.5 * ((x - 123) / width) ** 2)
-    trace = dp.Trace(signal=values * ureg.V, sampling_rate=1e6)
+    trace = dp.Trace(signal=values * ureg.V, sampling_rate=1 * ureg.MHz)
     network = dp.models.WaveformV3(profile=profile, sigma=width, amplitude=1 * ureg.V)
     result = network.deconvolve(trace)
     core = network.to_fpga()

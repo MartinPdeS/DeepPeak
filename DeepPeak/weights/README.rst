@@ -51,3 +51,9 @@ Weight files can be large and are intentionally not required for installing
 DeepPeak. Every checked-in artifact should include a short manifest describing
 the model architecture, sequence length, training data version,
 preprocessing, loss, and validation metrics.
+
+
+The experimental joint.npz checkpoint is trained with tools/train_joint.py.
+It predicts zero to four Gaussian events from a centered 65-sample window.
+Training, calibration, evaluation and distribution limits are described in
+docs/source/joint.rst. It requires no optional runtime for inference.

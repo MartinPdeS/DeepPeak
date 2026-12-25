@@ -7,8 +7,8 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import find_peaks
 from scipy.special import expit
-from TypedUnit import ureg
-from .core.acquisition import magnitude
+from TypedUnit import ureg, validate_quantity
+from .core.acquisition import magnitude, signal_magnitude
 from .events import Events
 from .fpga import DisconnectedLayer, Pipeline, V2_RATIO
 from .kernels import Gaussian
@@ -82,7 +82,7 @@ class Calibration:
             raise ValueError("Need at least three isolated positive pulses.")
         windows = values[peaks[keep, None] + np.arange(-radius, radius + 1)]
         unit = trace.metadata.get("signal_unit")
-        return cls.from_pulses(signals=windows * ureg.Unit(unit) if unit else windows, sampling_rate=1 / trace.dx)
+        return cls.from_pulses(signals=windows * ureg.Unit(unit) if unit else windows, sampling_rate=ureg.Hz / trace.dx)
 
     @property
     def sigma_uncertainty(self):
@@ -120,6 +120,8 @@ class Calibration:
         from scipy.signal import periodogram
         from .detection.width import fit_gaussians
 
+        if hasattr(signals, "units"):
+            validate_quantity(sampling_rate, unit="Hz", name="sampling_rate", scalar=True, positive=True, registry=ureg)
         rate = magnitude(sampling_rate, unit="Hz")
         if rate <= 0:
             raise ValueError("Sampling rate must be positive.")
@@ -148,6 +150,11 @@ class Calibration:
         response = np.median(shapes, axis=0)
         asymmetry = (response[half + 1 :].sum() - response[:half].sum()) / response.sum()
         return cls(sampling_rate=rate, sigma=float(np.median(widths)), heights=heights, widths=widths, background=background, response=response, frequency=frequency, noise_psd=spectra.mean(0), noise_rms=float(np.mean(np.var(edges, axis=1, ddof=1)) ** 0.5), asymmetry=float(asymmetry), unit=unit)
+
+    @property
+    def diagnostics(self):
+        """Describe drift and amplitude dependence across accepted control pulses."""
+        return dict(width_cv=float(np.std(self.widths) / self.sigma), width_height_correlation=float(np.corrcoef(self.widths, self.heights)[0, 1]) if np.ptp(self.widths) and np.ptp(self.heights) else np.nan, baseline_drift=self.baseline_drift, asymmetry=self.asymmetry, noise_rms=self.noise_rms)
 
     def plot(self):
         """Return a figure of response, spread, background and noise density."""
@@ -322,10 +329,10 @@ class WaveformResult:
             head at the selected sample, independent of timing refinement.
         """
         unit = self.trace.metadata.get("signal_unit")
-        height = 0.2 * self.scale if threshold is None else magnitude(threshold, unit=unit)
+        height = 0.2 * self.scale if threshold is None else signal_magnitude(threshold, unit=unit, name="threshold")
         contrast = height
         if prominence is not None:
-            contrast = magnitude(prominence, unit=unit)
+            contrast = signal_magnitude(prominence, unit=unit, name="prominence")
         elif self.model != "sparse" and self.output.size >= 3:
             contrast = min(height, 0.5 * _noise_rms(values=self.trace.signal))
         if min(height, contrast) < 0:
@@ -454,7 +461,13 @@ class Waveform:
     def from_calibration(cls, *, calibration, use_noise=False):
         """Use median pedestal and width, and the 90th reference height percentile."""
         unit = ureg.Unit(calibration.unit) if calibration.unit else 1
-        return cls(noise_std=calibration.noise_rms * unit if use_noise else None, amplitude=np.percentile(calibration.heights, 90) * unit, sigma=calibration.sigma, baseline=np.median(calibration.background) * unit, sampling_rate=calibration.sampling_rate)
+        return cls(
+            noise_std=calibration.noise_rms * unit if use_noise else None,
+            amplitude=np.percentile(calibration.heights, 90) * unit,
+            sigma=calibration.sigma,
+            baseline=np.median(calibration.background) * unit,
+            sampling_rate=calibration.sampling_rate * ureg.Hz if calibration.unit else calibration.sampling_rate,
+        )
 
     def deconvolve(self, trace):
         """Infer one sharpened amplitude per original sample.
@@ -471,12 +484,14 @@ class Waveform:
             classical reference for Sparse. No network delay remains.
         """
         unit = trace.metadata.get("signal_unit")
-        scale = magnitude(self.amplitude, unit=unit)
-        baseline = magnitude(self.baseline, unit=unit)
+        scale = signal_magnitude(self.amplitude, unit=unit, name="amplitude")
+        baseline = signal_magnitude(self.baseline, unit=unit, name="baseline")
         width = trace.samples(self.sigma)
         if scale <= 0 or width <= 0 or not np.isfinite(trace.signal).all():
             raise ValueError("Expected finite data, positive amplitude and width.")
-        if self.sampling_rate is not None and (trace.sampling_rate is None or not np.isclose(trace.dx * magnitude(self.sampling_rate, unit="Hz"), 1)):
+        if unit and self.sampling_rate is not None:
+            validate_quantity(self.sampling_rate, unit="Hz", name="sampling_rate", registry=ureg, scalar=True, positive=True)
+        if self.sampling_rate is not None and (trace.metadata.get("time_unit") != "s" or not np.isclose(trace.dx * magnitude(self.sampling_rate, unit="Hz"), 1)):
             raise ValueError("Trace and calibration sampling rates disagree.")
         heads = None
         if self.name == "sparse":
@@ -488,7 +503,7 @@ class Waveform:
                 start, stop = max(0, int(position - 3 * width)), min(trace.n_samples, int(position + 3 * width) + 1)
                 output[start:stop] += height * np.exp(-0.5 * ((np.arange(start, stop) - position) / (self.target_ratio * width)) ** 2)
         else:
-            noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
+            noise = None if self.noise_std is None else signal_magnitude(self.noise_std, unit=unit, name="noise_std") / scale
             core = _core(model=self.name, width=width, weights=self.coefficients, noise_ratio=noise, arithmetic=self.arithmetic, weight_bits=self.weight_bits, prune=self.prune)
             adc = np.floor((trace.signal - baseline) * (4096 / scale) + 0.5)
             if np.any((adc < -32768) | (adc > 32767)):
@@ -559,12 +574,12 @@ class Waveform:
                 raise ValueError("Supply the sampling rate to convert sigma to samples.")
             width = magnitude(width, unit="s") * magnitude(rate, unit="Hz")
         unit = getattr(self.amplitude, "units", None)
-        scale = magnitude(self.amplitude, unit=unit)
+        scale = signal_magnitude(self.amplitude, unit=unit, name="amplitude")
         if scale <= 0:
             raise ValueError("Positive amplitude required.")
         if baseline is None:
-            baseline = int(np.floor(magnitude(self.baseline, unit=unit) * 4096 / scale + 0.5))
-        noise = None if self.noise_std is None else magnitude(self.noise_std, unit=unit) / scale
+            baseline = int(np.floor(signal_magnitude(self.baseline, unit=unit, name="baseline") * 4096 / scale + 0.5))
+        noise = None if self.noise_std is None else signal_magnitude(self.noise_std, unit=unit, name="noise_std") / scale
         core = Pipeline(
             model=self.name,
             weights=self.coefficients,
@@ -633,7 +648,7 @@ class WaveformV4(WaveformV3):
         return f"v4-{self.profile}"
 
     @classmethod
-    def train(cls, *, dataset, profile="precision", steps=1000, seed=483971):
+    def train(cls, *, dataset, profile="precision", steps=1000, seed=483971, scientific_teacher=False):
         """Train on calibrated labelled windows using optional TensorFlow.
 
         Parameters
@@ -645,6 +660,9 @@ class WaveformV4(WaveformV3):
             Hardware profile to train.
         steps, seed : int
             Adam updates and random sampling seed.
+        scientific_teacher : bool
+            Distill the offline Scientific Gaussian waveform into the first
+            quantized output. Other targets and the RTL layout stay unchanged.
 
         Returns
         -------
@@ -657,7 +675,7 @@ class WaveformV4(WaveformV3):
         if calibration is None:
             raise ValueError("Use a calibrated synthetic dataset.")
         model = cls.from_calibration(calibration=calibration, profile=profile)
-        trained = replace(model, coefficients=fit(profile=profile, sigma=model.sigma, steps=steps, seed=seed, dataset=dataset))
+        trained = replace(model, coefficients=fit(profile=profile, sigma=model.sigma, steps=steps, seed=seed, dataset=dataset, scientific_teacher=scientific_teacher))
         trained.to_fpga()
         return trained
 

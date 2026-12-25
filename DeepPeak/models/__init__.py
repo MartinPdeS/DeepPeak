@@ -9,6 +9,8 @@ from typing import Any
 
 
 __all__ = [
+    "Joint",
+    "Reference",
     "InstrumentModel",
     "Scientific",
     "Streaming",
@@ -40,6 +42,8 @@ __all__ = [
 
 
 _EXPORTS = {
+    "Joint": ("..joint", "Joint"),
+    "Reference": ("..joint", "Reference"),
     "InstrumentModel": ("..instrument_model", "InstrumentModel"),
     "Scientific": ("..scientific", "Scientific"),
     "Streaming": ("..scientific", "Streaming"),

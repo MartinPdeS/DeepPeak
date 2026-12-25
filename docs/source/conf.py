@@ -79,6 +79,16 @@ featured = {
 }
 examples = {
     **featured,
+    "gallery/inverse/inspect_network": {
+        "title": "Inspect the direct neural output",
+        "difficulty": "Beginner",
+        "tags": ["neural deconvolution", "visualization"],
+    },
+    "gallery/inverse/joint_channels": {
+        "title": "Resolve a doublet across synchronized detectors",
+        "difficulty": "Intermediate",
+        "tags": ["neural deconvolution", "uncertainty", "calibration"],
+    },
     "gallery/inverse/continuous_doublets": {
         "title": "Estimate fractional arrival times and heights",
         "difficulty": "Intermediate",

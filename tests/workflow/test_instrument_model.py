@@ -72,7 +72,7 @@ def test_validation(calibrated, trained):
     with pytest.raises(ValueError, match="units"):
         trained.deconvolve(dp.Trace(signal=np.ones(128), sampling_rate=2e6))
     with pytest.raises(ValueError, match="rates"):
-        trained.deconvolve(dp.Trace(signal=np.ones(128) * ureg.mV, sampling_rate=1e6))
+        trained.deconvolve(dp.Trace(signal=np.ones(128) * ureg.mV, sampling_rate=1 * ureg.MHz))
     with pytest.raises(ValueError, match="instrument"):
         dp.Benchmark(models=[trained]).run()
 
@@ -81,7 +81,7 @@ def test_blank_and_batch_boundary(trained):
     """A pulse spanning internal batches must be invariant to padding."""
     grid = np.arange(4097)
     values = trained.baseline + trained.scale * np.exp(-0.5 * ((grid - 2048) / 5) ** 2)
-    full = trained.deconvolve(dp.Trace(signal=values * ureg.V, sampling_rate=2e6))
-    cropped = trained.deconvolve(dp.Trace(signal=values[1948:2148] * ureg.V, sampling_rate=2e6))
+    full = trained.deconvolve(dp.Trace(signal=values * ureg.V, sampling_rate=2 * ureg.MHz))
+    cropped = trained.deconvolve(dp.Trace(signal=values[1948:2148] * ureg.V, sampling_rate=2 * ureg.MHz))
     np.testing.assert_allclose(full.output[1998:2098], cropped.output[50:150], atol=1e-6)
     assert np.max(full.output[:1000]) < 0.03 * trained.scale
