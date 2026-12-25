@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="../../_static/icon.png">
 
-    <title>Non-Maximum Suppression for Gaussian Pulse Detection &#8212; DeepPeak 0.13.0 documentation</title>
+    <title>Non-Maximum Suppression for Gaussian Pulse Detection &#8212; DeepPeak 1.0.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=d304bea3"></script>
+    <script src="../../_static/documentation_options.js?v=4ebf8126"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -74,7 +74,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.13.0" />
+  <meta name="docsearch:version" content="1.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -517,7 +517,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../inverse/compare_networks.html">Compare three neural deconvolution models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/conditioned.html">Compare direct CNN outputs on a crowded trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/inspect_network.html">Inspect the literal neural waveform on a long trace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/instrument_training.html">Train on a stable asymmetric instrument response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/joint_channels.html">Resolve a doublet across synchronized detectors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/scientific.html">See the Scientific network recover overlapping pulses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inverse/variable_width.html">Fit pulses with different widths</a></li>
@@ -697,7 +699,7 @@ the results.</p>
 <img src="../../_images/sphx_glr_non_maximum_suppression_002.png" srcset="../../_images/sphx_glr_non_maximum_suppression_002.png" alt="Detected peaks per sample" class = "sphx-glr-single-img"/><p>Plot the results</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">batch</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_plots</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">true_position</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">show_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_non_maximum_suppression_003.png" srcset="../../_images/sphx_glr_non_maximum_suppression_003.png" alt="Sample #0 (K=5, detected=3), Sample #1 (K=5, detected=3), Sample #2 (K=5, detected=3), Sample #3 (K=5, detected=3), Sample #4 (K=5, detected=3), Sample #5 (K=5, detected=3)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.419 seconds)</p>
+<img src="../../_images/sphx_glr_non_maximum_suppression_003.png" srcset="../../_images/sphx_glr_non_maximum_suppression_003.png" alt="Sample #0 (K=5, detected=3), Sample #1 (K=5, detected=3), Sample #2 (K=5, detected=3), Sample #3 (K=5, detected=3), Sample #4 (K=5, detected=3), Sample #5 (K=5, detected=3)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.541 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-detection-non-maximum-suppression-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/b2f579587e434186b0122256a638d5ec/non_maximum_suppression.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">non_maximum_suppression.ipynb</span></code></a></p>

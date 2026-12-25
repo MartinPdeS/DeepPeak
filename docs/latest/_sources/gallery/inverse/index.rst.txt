@@ -130,6 +130,23 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare a network output with known sharpened pulses and inspect a signed residual. The reference height is 100 mV at 2 MHz.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_inspect_network_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/inspect_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect the literal neural waveform on a long trace</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="An instrument measures positive pulses at 2 MHz. The rising and falling sides have Gaussian widths of 2 and 3.25 µs. A separate control acquisition supplies the pulse shape, reference height, noise spectrum and pedestal. The unknown measurement contains two doublets and an isolated event.">
 
 .. only:: html
@@ -142,6 +159,23 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Train on a stable asymmetric instrument response</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two detectors see the same particles with different brightness. Both time coordinates and all four heights are unknown. Each channel has independent noise with RMS 0.035 relative to its reference height.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_joint_channels_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/joint_channels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolve a doublet across synchronized detectors</div>
     </div>
 
 
@@ -280,7 +314,9 @@ limits of event recovery and :doc:`/pulse_width` for calibration.
    /gallery/inverse/compare_networks
    /gallery/inverse/conditioned
    /gallery/inverse/continuous_doublets
+   /gallery/inverse/inspect_network
    /gallery/inverse/instrument_training
+   /gallery/inverse/joint_channels
    /gallery/inverse/recover_doublet
    /gallery/inverse/scientific
    /gallery/inverse/variable_width

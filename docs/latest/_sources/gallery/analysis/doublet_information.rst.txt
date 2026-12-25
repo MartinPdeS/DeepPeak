@@ -74,7 +74,7 @@ known count and local unbiasedness. They do not predict CNN success.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.216 seconds)
+   **Total running time of the script:** (0 minutes 0.288 seconds)
 
 
 .. _sphx_glr_download_gallery_analysis_doublet_information.py:

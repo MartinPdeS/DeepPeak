@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>API reference &#8212; DeepPeak 0.13.0 documentation</title>
+    <title>API reference &#8212; DeepPeak 1.0.0 documentation</title>
   
   
   
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=d304bea3"></script>
+    <script src="_static/documentation_options.js?v=4ebf8126"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -59,7 +59,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.13.0" />
+  <meta name="docsearch:version" content="1.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -533,7 +533,9 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/conditioned.html">Compare direct CNN outputs on a crowded trace</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/inspect_network.html">Inspect the literal neural waveform on a long trace</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/instrument_training.html">Train on a stable asymmetric instrument response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/joint_channels.html">Resolve a doublet across synchronized detectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a></li>
@@ -594,6 +596,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="models.html">Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="joint.html">Synchronized pulse inference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="instrument_model.html">Train for a stable instrument response</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scientific_model.html">Offline neural deconvolution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="waveform_v4.html">From instrument calibration to FPGA inference</a></li>
@@ -963,7 +966,7 @@ width ratio 0.26. The target does not preserve integrated area.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#DeepPeak.scientific.ScientificResult" title="DeepPeak.scientific.ScientificResult">ScientificResult</a></p>
 </dd>
 </dl>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/inspect_network.html">Inspect the literal neural waveform on a long trace</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -976,6 +979,12 @@ width ratio 0.26. The target does not preserve integrated area.</p>
 <dt class="sig sig-object py" id="DeepPeak.models.Scientific.from_calibration">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_calibration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'numpy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phases</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adaptive'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/scientific.html#Scientific.from_calibration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.models.Scientific.from_calibration" title="Link to this definition">#</a></dt>
 <dd><p>Use independent controls to set reference scale, width, pedestal and noise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.models.Scientific.from_instrument">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_instrument</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/scientific.html#Scientific.from_instrument"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.models.Scientific.from_instrument" title="Link to this definition">#</a></dt>
+<dd><p>Use widths, baseline, reference amplitude and noise from separate controls.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -1015,7 +1024,7 @@ width ratio 0.26. The target does not preserve integrated area.</p>
 <span class="sig-name descname"><span class="pre">target_ratio</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.26</span></span><a class="headerlink" href="#DeepPeak.models.Scientific.target_ratio" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/inspect_network.html">Inspect the literal neural waveform on a long trace</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1161,6 +1170,51 @@ a damped causal oscillation.</p>
 <dd><p>Input noise RMS before conditioning limits, in signal units.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.scientific.ScientificResult.plot_inspection">
+<span class="sig-name descname"><span class="pre">plot_inspection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interactive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/scientific.html#ScientificResult.plot_inspection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.scientific.ScientificResult.plot_inspection" title="Link to this definition">#</a></dt>
+<dd><p>Inspect the measured signal, direct network samples and reconvolution.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>start</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Half-open sample range for the initial view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>stop</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Half-open sample range for the initial view.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>target</strong> (<em>array_like</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Sharpened reference with matching signal units for physical data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>time_unit</strong> (<a class="reference internal" href="#DeepPeak.models.InstrumentModel.unit" title="DeepPeak.models.InstrumentModel.unit"><em>unit</em></a><em> or </em><em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Display units. Range endpoints and slider stay in sample indices.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>signal_unit</strong> (<a class="reference internal" href="#DeepPeak.models.InstrumentModel.unit" title="DeepPeak.models.InstrumentModel.unit"><em>unit</em></a><em> or </em><em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Display units. Range endpoints and slider stay in sample indices.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>interactive</strong> (<em>bool</em>)</p></td>
+<td><p>Add a sample range selector for interactive Matplotlib backends.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Linked axes. The timing score is a separate neural output.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>matplotlib.figure.Figure</p>
+</dd>
+</dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/inspect_network.html">Inspect the literal neural waveform on a long trace</a></p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="DeepPeak.scientific.ScientificResult.reconvolved">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">reconvolved</span></span><a class="headerlink" href="#DeepPeak.scientific.ScientificResult.reconvolved" title="Link to this definition">#</a></dt>
@@ -1194,7 +1248,7 @@ are covered by the synthetic interval calibration.</p>
 <dd><p>Learned center response at each sample, not a calibrated probability.</p>
 </dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/inspect_network.html">Inspect the literal neural waveform on a long trace</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1486,6 +1540,12 @@ must map one reference amplitude to 4096 counts before the core.</p>
 <dt class="sig sig-object py" id="DeepPeak.Instrument.bit_depth">
 <span class="sig-name descname"><span class="pre">bit_depth</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.Instrument.bit_depth" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DeepPeak.Instrument.calibrate">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">calibrate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">signals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling_rate</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">electronics</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/simulation.html#Instrument.calibrate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Instrument.calibrate" title="Link to this definition">#</a></dt>
+<dd><p>Fit isolated control rows at the supplied rate in Hz.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="DeepPeak.Instrument.calibration">
@@ -1965,7 +2025,7 @@ template, assuming white noise. Unavailable errors are NaN.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="DeepPeak.models.WaveformV4.train">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">train</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'precision'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">483971</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/waveforms.html#WaveformV4.train"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.models.WaveformV4.train" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">train</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'precision'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">483971</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scientific_teacher</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/waveforms.html#WaveformV4.train"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.models.WaveformV4.train" title="Link to this definition">#</a></dt>
 <dd><p>Train on calibrated labelled windows using optional TensorFlow.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1988,6 +2048,10 @@ acquisitions before calling this method.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>seed</strong> (<em>int</em>)</p></td>
 <td><p>Adam updates and random sampling seed.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>scientific_teacher</strong> (<em>bool</em>)</p></td>
+<td><p>Distill the offline Scientific Gaussian waveform into the first
+quantized output. Other targets and the RTL layout stay unchanged.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2705,6 +2769,12 @@ Pretrained Gaussian models use the common width.</p>
 <dt class="sig sig-object py" id="DeepPeak.Calibration.changed">
 <span class="sig-name descname"><span class="pre">changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/DeepPeak/waveforms.html#Calibration.changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#DeepPeak.Calibration.changed" title="Link to this definition">#</a></dt>
 <dd><p>Flag a relative width shift above tolerance and three combined standard errors.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="DeepPeak.Calibration.diagnostics">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">diagnostics</span></span><a class="headerlink" href="#DeepPeak.Calibration.diagnostics" title="Link to this definition">#</a></dt>
+<dd><p>Describe drift and amplitude dependence across accepted control pulses.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -5143,7 +5213,7 @@ the quality filters.</p>
 <td><p>Measured coordinate of each sample in acquisition units.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>sampling_rate</strong> (<em>float</em><em> or </em><em>quantity</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Samples per second. Numeric signal storage uses base units.
+<td><p>Use frequency quantities for physical signals. Numeric signals also accept Hz as floats.
 Use values for quantities and signal for numeric processing.</p></td>
 </tr>
 </tbody>
@@ -5219,7 +5289,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="DeepPeak.core.Trace.sampling_rate">
-<span class="sig-name descname"><span class="pre">sampling_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.sampling_rate" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">sampling_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Frequency</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.sampling_rate" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -5247,7 +5317,7 @@ Use values for quantities and signal for numeric processing.</p></td>
 <span class="sig-name descname"><span class="pre">x_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#DeepPeak.core.Trace.x_values" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/analysis/instrument_resolution.html">Measure sensitivity to instrument drift</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/fpga/select_v3.html">Select a streaming model from a reference trace</a> · <a class="reference internal" href="gallery/generation/replay_instrument.html">Generate labelled windows from measured controls</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/calibrated.html">Calibrate on independent references and inspect uncertainty</a> · <a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a> · <a class="reference internal" href="gallery/inverse/conditioned.html">Compare direct CNN outputs on a crowded trace</a> · <a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/instrument_training.html">Train on a stable asymmetric instrument response</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a> · <a class="reference internal" href="gallery/inverse/waveform.html">Sharpen an overlapping waveform with a pretrained CNN</a> · <a class="reference internal" href="gallery/inverse/waveform_v2.html">Read the direct V2 waveform and check resolution</a> · <a class="reference internal" href="gallery/inverse/waveform_v3.html">See the five direct V3 outputs</a> · <a class="reference internal" href="gallery/inverse/waveform_v4.html">Compare direct V3 and V4 outputs on a long acquisition</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="gallery/analysis/csv_arrivals.html">Measure arrival times in a CSV trace</a> · <a class="reference internal" href="gallery/analysis/instrument_resolution.html">Measure sensitivity to instrument drift</a> · <a class="reference internal" href="gallery/detection/classical_detection_pipeline.html">Classical Detection Pipeline with Stable Results</a> · <a class="reference internal" href="gallery/detection/core_result_objects.html">Core Result Objects: Trace, DetectionResult, and MetricResult</a> · <a class="reference internal" href="gallery/detection/measure_arrivals.html">Measure pulse arrival times</a> · <a class="reference internal" href="gallery/fpga/select_v3.html">Select a streaming model from a reference trace</a> · <a class="reference internal" href="gallery/generation/replay_instrument.html">Generate labelled windows from measured controls</a> · <a class="reference internal" href="gallery/generation/sampling_rate.html">Sample the same pulse at three rates</a> · <a class="reference internal" href="gallery/inverse/apply_neural_deconvolution.html">Deconvolve two pulses with a pretrained neural network</a> · <a class="reference internal" href="gallery/inverse/calibrated.html">Calibrate on independent references and inspect uncertainty</a> · <a class="reference internal" href="gallery/inverse/compare_networks.html">Compare three neural deconvolution models</a> · <a class="reference internal" href="gallery/inverse/conditioned.html">Compare direct CNN outputs on a crowded trace</a> · <a class="reference internal" href="gallery/inverse/continuous_doublets.html">Estimate fractional arrival times and heights</a> · <a class="reference internal" href="gallery/inverse/inspect_network.html">Inspect the literal neural waveform on a long trace</a> · <a class="reference internal" href="gallery/inverse/instrument_training.html">Train on a stable asymmetric instrument response</a> · <a class="reference internal" href="gallery/inverse/joint_channels.html">Resolve a doublet across synchronized detectors</a> · <a class="reference internal" href="gallery/inverse/recover_doublet.html">Refine neural predictions with a Gaussian fit</a> · <a class="reference internal" href="gallery/inverse/scientific.html">See the Scientific network recover overlapping pulses</a> · <a class="reference internal" href="gallery/inverse/variable_width.html">Fit pulses with different widths</a> · <a class="reference internal" href="gallery/inverse/waveform.html">Sharpen an overlapping waveform with a pretrained CNN</a> · <a class="reference internal" href="gallery/inverse/waveform_v2.html">Read the direct V2 waveform and check resolution</a> · <a class="reference internal" href="gallery/inverse/waveform_v3.html">See the five direct V3 outputs</a> · <a class="reference internal" href="gallery/inverse/waveform_v4.html">Compare direct V3 and V4 outputs on a long acquisition</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -7901,6 +7971,7 @@ and one connecting register cycle included.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.models.Scientific.deconvolve"><code class="docutils literal notranslate"><span class="pre">Scientific.deconvolve()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.models.Scientific.detect"><code class="docutils literal notranslate"><span class="pre">Scientific.detect()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.models.Scientific.from_calibration"><code class="docutils literal notranslate"><span class="pre">Scientific.from_calibration()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.models.Scientific.from_instrument"><code class="docutils literal notranslate"><span class="pre">Scientific.from_instrument()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.models.Scientific.name"><code class="docutils literal notranslate"><span class="pre">Scientific.name</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.models.Scientific.noise_std"><code class="docutils literal notranslate"><span class="pre">Scientific.noise_std</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.models.Scientific.phases"><code class="docutils literal notranslate"><span class="pre">Scientific.phases</span></code></a></li>
@@ -7918,6 +7989,7 @@ and one connecting register cycle included.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.scientific.ScientificResult.initial"><code class="docutils literal notranslate"><span class="pre">ScientificResult.initial</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.scientific.ScientificResult.kernel_at"><code class="docutils literal notranslate"><span class="pre">ScientificResult.kernel_at()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.scientific.ScientificResult.noise"><code class="docutils literal notranslate"><span class="pre">ScientificResult.noise</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.scientific.ScientificResult.plot_inspection"><code class="docutils literal notranslate"><span class="pre">ScientificResult.plot_inspection()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.scientific.ScientificResult.reconvolved"><code class="docutils literal notranslate"><span class="pre">ScientificResult.reconvolved</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.scientific.ScientificResult.refine_doublets"><code class="docutils literal notranslate"><span class="pre">ScientificResult.refine_doublets()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.scientific.ScientificResult.timing"><code class="docutils literal notranslate"><span class="pre">ScientificResult.timing</span></code></a></li>
@@ -7958,6 +8030,7 @@ and one connecting register cycle included.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Instrument.acquire"><code class="docutils literal notranslate"><span class="pre">Instrument.acquire()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Instrument.bandwidth"><code class="docutils literal notranslate"><span class="pre">Instrument.bandwidth</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Instrument.bit_depth"><code class="docutils literal notranslate"><span class="pre">Instrument.bit_depth</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Instrument.calibrate"><code class="docutils literal notranslate"><span class="pre">Instrument.calibrate()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Instrument.calibration"><code class="docutils literal notranslate"><span class="pre">Instrument.calibration</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Instrument.from_trace"><code class="docutils literal notranslate"><span class="pre">Instrument.from_trace()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Instrument.gain_jitter"><code class="docutils literal notranslate"><span class="pre">Instrument.gain_jitter</span></code></a></li>
@@ -8107,6 +8180,7 @@ and one connecting register cycle included.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Calibration.background"><code class="docutils literal notranslate"><span class="pre">Calibration.background</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Calibration.baseline_drift"><code class="docutils literal notranslate"><span class="pre">Calibration.baseline_drift</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Calibration.changed"><code class="docutils literal notranslate"><span class="pre">Calibration.changed()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Calibration.diagnostics"><code class="docutils literal notranslate"><span class="pre">Calibration.diagnostics</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Calibration.frequency"><code class="docutils literal notranslate"><span class="pre">Calibration.frequency</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Calibration.from_pulses"><code class="docutils literal notranslate"><span class="pre">Calibration.from_pulses()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#DeepPeak.Calibration.from_trace"><code class="docutils literal notranslate"><span class="pre">Calibration.from_trace()</span></code></a></li>

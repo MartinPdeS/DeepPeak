@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.693** total execution time for 6 files **from gallery/detection**:
+**00:00.894** total execution time for 6 files **from gallery/detection**:
 
 .. container::
 
@@ -33,20 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_detection_non_maximum_suppression.py` (``non_maximum_suppression.py``)
-     - 00:00.419
+     - 00:00.541
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_compare_triggers.py` (``compare_triggers.py``)
-     - 00:00.059
+     - 00:00.077
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_detect_peaks.py` (``detect_peaks.py``)
-     - 00:00.055
+     - 00:00.070
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_measure_arrivals.py` (``measure_arrivals.py``)
-     - 00:00.054
-     - 0.0
-   * - :ref:`sphx_glr_gallery_detection_classical_detection_pipeline.py` (``classical_detection_pipeline.py``)
-     - 00:00.054
+     - 00:00.070
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_core_result_objects.py` (``core_result_objects.py``)
-     - 00:00.052
+     - 00:00.068
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_classical_detection_pipeline.py` (``classical_detection_pipeline.py``)
+     - 00:00.068
      - 0.0

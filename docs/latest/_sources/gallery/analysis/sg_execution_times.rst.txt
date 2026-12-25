@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:03.528** total execution time for 8 files **from gallery/analysis**:
+**00:04.844** total execution time for 8 files **from gallery/analysis**:
 
 .. container::
 
@@ -33,26 +33,26 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_analysis_instrument_resolution.py` (``instrument_resolution.py``)
-     - 00:01.028
+     - 00:01.439
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_resolution_map.py` (``resolution_map.py``)
-     - 00:00.954
+     - 00:01.372
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_pulse_kernel_extraction.py` (``pulse_kernel_extraction.py``)
-     - 00:00.625
+     - 00:00.804
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_amplitude_retrieval.py` (``amplitude_retrieval.py``)
-     - 00:00.455
+     - 00:00.618
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_doublet_information.py` (``doublet_information.py``)
-     - 00:00.216
+     - 00:00.288
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_noise_and_pulse_analysis.py` (``noise_and_pulse_analysis.py``)
-     - 00:00.128
+     - 00:00.163
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_overlapping_pulses.py` (``overlapping_pulses.py``)
-     - 00:00.063
+     - 00:00.080
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_csv_arrivals.py` (``csv_arrivals.py``)
-     - 00:00.058
+     - 00:00.079
      - 0.0

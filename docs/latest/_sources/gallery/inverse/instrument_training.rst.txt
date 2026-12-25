@@ -165,7 +165,7 @@ and fixed response. They exclude errors in the calibration itself.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.675 seconds)
+   **Total running time of the script:** (0 minutes 2.413 seconds)
 
 
 .. _sphx_glr_download_gallery_inverse_instrument_training.py:

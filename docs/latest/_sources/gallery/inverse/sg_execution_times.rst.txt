@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:05.352** total execution time for 14 files **from gallery/inverse**:
+**00:08.547** total execution time for 16 files **from gallery/inverse**:
 
 .. container::
 
@@ -33,44 +33,50 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_inverse_instrument_training.py` (``instrument_training.py``)
-     - 00:01.675
+     - 00:02.413
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_joint_channels.py` (``joint_channels.py``)
+     - 00:01.186
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_apply_neural_deconvolution.py` (``apply_neural_deconvolution.py``)
-     - 00:00.998
+     - 00:01.086
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_compare_networks.py` (``compare_networks.py``)
-     - 00:00.581
+     - 00:00.779
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_inspect_network.py` (``inspect_network.py``)
+     - 00:00.420
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_calibrated.py` (``calibrated.py``)
-     - 00:00.298
+     - 00:00.388
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_waveform_v2.py` (``waveform_v2.py``)
-     - 00:00.292
+     - 00:00.364
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_scientific.py` (``scientific.py``)
-     - 00:00.273
+     - 00:00.339
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_waveform.py` (``waveform.py``)
-     - 00:00.246
+     - 00:00.313
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_conditioned.py` (``conditioned.py``)
-     - 00:00.209
+     - 00:00.269
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_waveform_v3.py` (``waveform_v3.py``)
-     - 00:00.203
+     - 00:00.259
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_continuous_doublets.py` (``continuous_doublets.py``)
-     - 00:00.193
+     - 00:00.232
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_waveform_v4.py` (``waveform_v4.py``)
-     - 00:00.161
+     - 00:00.213
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_calibrate_width.py` (``calibrate_width.py``)
-     - 00:00.077
+     - 00:00.104
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_variable_width.py` (``variable_width.py``)
-     - 00:00.075
+     - 00:00.091
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_recover_doublet.py` (``recover_doublet.py``)
-     - 00:00.071
+     - 00:00.091
      - 0.0

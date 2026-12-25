@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
+<link rel="apple-touch-icon" href="_static/icon.png">
+
+    <title>Waveform deconvolution from calibration to FPGA &#8212; DeepPeak 1.0.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=e1b40498" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="_static/branding.css?v=5baebbf7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=4ebf8126"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'conditioned';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/DeepPeak/docs/latest/conditioned.html" />
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Waveform deconvolution" href="waveform.html" />
+    <link rel="prev" title="Resolving close pulses with WaveformV2" href="waveform_v2.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="DeepPeak — Peak detection and trace analysis"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DeepPeak — Peak detection and trace analysis"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="models.html">
+    Models
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/DeepPeak" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DeepPeak/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/DeepPeak" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="models.html">
+    Models
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/DeepPeak" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DeepPeak/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/DeepPeak" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="models.html">Neural models</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Use a model</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="joint.html">Synchronized pulse inference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="instrument_model.html">Train for a stable instrument response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scientific_model.html">Offline neural deconvolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waveform_v4.html">From instrument calibration to FPGA inference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waveform_cards.html">Waveform model cards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waveform_v3.html">Five simultaneous waveform outputs with V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waveform_v2.html">Resolving close pulses with WaveformV2</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Waveform deconvolution from calibration to FPGA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waveform.html">Waveform deconvolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inverse.html">Neural deconvolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compact.html">Compact pulse detector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pulse_width.html">When the pulse width is uncertain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fpga.html">Fixed-latency FPGA pulse detection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_cards.html">Experimental model cards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_card.html">Document a custom model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Train and evaluate</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_workflow.html">Neural model workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/train_wavenet.html">Choose a WaveNet target</a></li>
+</ul></div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="models.html" class="nav-link">Neural models</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Waveform deconvolution from calibration to FPGA</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <section id="waveform-deconvolution-from-calibration-to-fpga">
+<h1>Waveform deconvolution from calibration to FPGA<a class="headerlink" href="#waveform-deconvolution-from-calibration-to-fpga" title="Link to this heading">#</a></h1>
+<p>For narrower targets and sub-sample event readout see <a class="reference internal" href="waveform_v2.html"><span class="doc">Resolving close pulses with WaveformV2</span></a>.</p>
+<p>Start with <a class="reference internal" href="code.html#DeepPeak.models.Waveform" title="DeepPeak.models.Waveform"><code class="xref py py-class docutils literal notranslate"><span class="pre">DeepPeak.models.Waveform</span></code></a> for positive, baseline-corrected
+Gaussian pulses with a common standard deviation of four to six samples.
+Use <a class="reference internal" href="gallery/inverse/conditioned.html"><span class="doc">Compare direct CNN outputs on a crowded trace</span></a> to see the raw CNN outputs.
+For wider responses use the <a class="reference internal" href="waveform.html"><span class="doc">offline resampling path</span></a>.</p>
+<figure class="align-default" id="id1">
+<img alt="Three networks resolve a triplet but miss a two-microsecond doublet." src="_images/conditioned.svg" />
+<figcaption>
+<p><span class="caption-text">At 155–157 µs each network merges two pulses. A small forward residual
+tells you that the estimate can explain the measurement. Different
+pulse combinations can explain the same noisy data.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="getting-started">
+<h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Sharpen a noisy Gaussian doublet at two million samples per second."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">DeepPeak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span>
+<span class="n">pulses</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">samples</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="p">[</span><span class="mi">54</span><span class="p">,</span> <span class="mi">62</span><span class="p">])</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">signal</span> <span class="o">=</span> <span class="n">pulses</span> <span class="o">@</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span>
+<span class="n">trace</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">Trace</span><span class="p">(</span><span class="n">signal</span><span class="o">=</span><span class="n">signal</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">,</span> <span class="n">sampling_rate</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">MHz</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">Waveform</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">us</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">deconvolve</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">deconvolved</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"mV"</span><span class="p">))</span>
+<span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show_uncertainty</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Each output sample represents voltage above the pedestal. For an isolated
+Gaussian of height A and width σ, the training target has height A and
+width 0.3σ. Targets add. This convention changes integrated charge.
+The original unbroadened source is not uniquely determined by the input.
+Avoid interpreting the first or last 23 samples because of zero padding.</p>
+</section>
+<section id="neural-deconvolution">
+<h2>Neural deconvolution<a class="headerlink" href="#neural-deconvolution" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">result.deconvolved</span></code> for the direct waveform. Only <code class="docutils literal notranslate"><span class="pre">result.events</span></code>
+or <code class="docutils literal notranslate"><span class="pre">result.detect(threshold=30</span> <span class="pre">*</span> <span class="pre">ureg.mV)</span></code> selects local maxima.
+Minimum height defaults to 20% of the reference. Prominence defaults to
+half the estimated input noise RMS, capped at the minimum height.
+Strict maxima are refined with three-point interpolation. For discrete
+sample values use <code class="docutils literal notranslate"><span class="pre">result.detect(interpolate=False)</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">Sparse</span></code> comparison renders fitted events at the target width.
+Check agreement across approaches on your own traces.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">models</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">network</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mV</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">network</span> <span class="ow">in</span> <span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">WaveformTiny</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">Waveform</span><span class="p">,</span>
+                    <span class="n">dp</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">WaveformXL</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">Sparse</span><span class="p">)</span>
+<span class="p">]</span>
+<span class="n">comparison</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">trace</span><span class="o">=</span><span class="n">trace</span><span class="p">,</span> <span class="n">models</span><span class="o">=</span><span class="n">models</span><span class="p">)</span>
+<span class="n">comparison</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">result.reconvolved</span></code> restores the pedestal after smoothing with width
+σ√0.91 and gain 1/0.3. The residual is measured minus reconvolved.
+A learned offline head uses 13 input and output samples, width and model
+identity to estimate the conditional 90th percentile of absolute sample
+error. The head also scores whether a pulse within σ belongs to a pair
+closer than 1.3σ. <code class="docutils literal notranslate"><span class="pre">confidence</span></code> is one minus that ambiguity score.
+Neither score is a calibrated probability. The band concerns sample
+values, not fitted event heights. Allow 29 samples for head context.</p>
+</section>
+<section id="experimental-signals">
+<h2>Experimental signals<a class="headerlink" href="#experimental-signals" title="Link to this heading">#</a></h2>
+<p>Use <a class="reference internal" href="gallery/inverse/calibrated.html"><span class="doc">Calibrate on independent references and inspect uncertainty</span></a> with isolated references from
+a separate recording at the same acquisition settings. The fitted
+median width, median pedestal and 90th percentile height set the model
+configuration. Check width variation, asymmetry, baseline and the noise
+spectrum in <code class="docutils literal notranslate"><span class="pre">calibration.plot()</span></code>. The outer 10% at each end of a control
+must contain baseline. Observed voltage extrema cannot tell you the ADC
+rails. Use the instrument specification for those.</p>
+<p>Training heights span 0.36 to 1.32 times the reference. The diagnostic
+<code class="docutils literal notranslate"><span class="pre">exceeds_training_height</span></code> flags high output samples. Overlaps can also
+trigger this flag. Correct drift before inference. The hardware expects
+one reference height to span 4096 ADC counts above a fixed pedestal.</p>
+<p>For measured white noise set <code class="docutils literal notranslate"><span class="pre">noise_std=6</span> <span class="pre">*</span> <span class="pre">ureg.mV</span></code> on a model, or
+use <code class="docutils literal notranslate"><span class="pre">from_calibration(calibration=calibration,</span> <span class="pre">use_noise=True)</span></code>.
+This optional setting must be 0.002–0.07 of the reference. The bias
+adjustments are fixed during export, with no change in streaming delay.
+The unknown-noise default uses the original coefficients. Use
+<code class="docutils literal notranslate"><span class="pre">tools/train_noise.py</span></code> to refit slopes on synthetic records (seed 942219,
+3,000 batches per model). On independent simulations with 7% noise,
+Standard RMSE improved from 0.0517 to 0.0496. With 0.5% noise the same
+option increased error from 0.0206 to 0.0215. Check on independent
+controls before enabling it. The error head was trained without this
+option. Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tools/validate_noise.py</span></code> to reproduce the comparison.</p>
+</section>
+<section id="simulation">
+<h2>Simulation<a class="headerlink" href="#simulation" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="gallery/generation/electronics.html"><span class="doc">Simulate ringing, pink noise and ADC clipping</span></a> combines physical units, sub-sample
+Poisson arrivals, a causal ringing response, independent white noise,
+pink noise, drift and ADC limits. Set <code class="docutils literal notranslate"><span class="pre">pulse</span></code> to Gaussian, Lorentzian,
+Asymmetric, ExGaussian or Measured from <code class="docutils literal notranslate"><span class="pre">dp.pulses</span></code>. Set amplitude and
+width distributions with <code class="docutils literal notranslate"><span class="pre">dp.distributions</span></code>. Gaussian support is truncated
+at seven widths and other analytic shapes at 64 widths. Events outside
+the recording are omitted. Use non-Gaussian shapes to measure domain
+shift. The bundled networks were trained on Gaussians.</p>
+</section>
+<section id="training">
+<h2>Training<a class="headerlink" href="#training" title="Link to this heading">#</a></h2>
+<p>Install the ML extra in a source checkout. These commands create new
+archives in the working directory. Standard starts from the original
+packaged waveform weights. Tiny uses XL as its teacher.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/train_waveform.py<span class="w"> </span>--conditioned<span class="w"> </span>--channels<span class="w"> </span><span class="m">10</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--output<span class="w"> </span>standard.npz
+python<span class="w"> </span>tools/train_waveform.py<span class="w"> </span>--conditioned<span class="w"> </span>--channels<span class="w"> </span><span class="m">16</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">14000</span><span class="w"> </span>--output<span class="w"> </span>xl.npz
+python<span class="w"> </span>tools/train_waveform.py<span class="w"> </span>--conditioned<span class="w"> </span>--channels<span class="w"> </span><span class="m">5</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">12000</span><span class="w"> </span>--teacher<span class="w"> </span>xl.npz<span class="w"> </span>--output<span class="w"> </span>tiny.npz
+</pre></div>
+</div>
+<p>Training uses seed 7341 and batches of 64 synthetic windows. The Gaussian
+width is drawn uniformly from four to six samples with additional ±0.1
+variation. Every third batch concentrates on 3.5–10 sample gaps. The
+<a class="reference internal" href="waveform.html"><span class="doc">original objective</span></a> uses the width of the current batch.
+Tiny adds 0.4 times the mean squared deviation from XL. Quantization uses
+straight-through gradients. A learned per-channel slope adjusts the
+bias by the difference between configured sigma and five.</p>
+<p>Try <code class="docutils literal notranslate"><span class="pre">--mine</span> <span class="pre">--residual</span></code> to emphasize the hardest quarter of each batch
+and initialize middle layers with identity shortcuts folded into the
+kernel. On 512 new validation doublets per width (seed 433138), this
+Tiny variant increased RMSE at all five tested widths. At σ = 5, RMSE
+rose from 0.0325 to 0.0354 reference units. The bundled Tiny uses the
+original training settings. Reproduce with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tools/validate_candidate.py</span> <span class="pre">candidate.npz</span></code> after training the
+variant. For a measured response supply <code class="docutils literal notranslate"><span class="pre">--response</span> <span class="pre">pulse.npy</span></code> with a
+baseline-subtracted, single-pulse shape sampled at σ = 5. This disables
+the Gaussian consistency loss. Check the custom network using
+<code class="docutils literal notranslate"><span class="pre">dp.fpga.Pipeline(model=&quot;standard&quot;,</span> <span class="pre">weights=&quot;standard.npz&quot;,</span> <span class="pre">sigma=5)</span></code>.
+Revalidate its forward model and uncertainty separately.</p>
+<p>The optional script <code class="docutils literal notranslate"><span class="pre">tools/train_diagnostics.py</span></code> trains the diagnostic
+head on separate simulated records (seed 86524) using the installed
+model archives in the checkout. It writes the packaged diagnostic weights.</p>
+</section>
+<section id="fpga-deployment">
+<h2>FPGA deployment<a class="headerlink" href="#fpga-deployment" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">core</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">to_fpga</span><span class="p">(</span><span class="n">sampling_rate</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">MHz</span><span class="p">,</span> <span class="n">clock_frequency</span><span class="o">=</span><span class="mi">125</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">MHz</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">core</span><span class="o">.</span><span class="n">report</span><span class="p">())</span>
+<span class="n">core</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">directory</span><span class="o">=</span><span class="s2">"waveform_rtl"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Generic structural results before FPGA technology mapping</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Network</p></th>
+<th class="head"><p>Channels</p></th>
+<th class="head"><p>Delay (clocks)</p></th>
+<th class="head"><p>Nominal ns at 125 MHz</p></th>
+<th class="head"><p>Multiplications</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tiny</p></td>
+<td><p>5</p></td>
+<td><p>61</p></td>
+<td><p>488</p></td>
+<td><p>337</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard</p></td>
+<td><p>10</p></td>
+<td><p>66</p></td>
+<td><p>528</p></td>
+<td><p>931</p></td>
+</tr>
+<tr class="row-even"><td><p>XL</p></td>
+<td><p>16</p></td>
+<td><p>71</p></td>
+<td><p>568</p></td>
+<td><p>1972</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Counts use Yosys on the fixed core at a pedestal of −317 and sigma 5.75.
+Run the following inside an export directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>yosys<span class="w"> </span>-p<span class="w"> </span><span class="s1">'read_verilog -sv deeppeak.sv; hierarchy -check -top deeppeak; proc; opt; wreduce; opt; check -assert; stat'</span>
+verilator<span class="w"> </span>--binary<span class="w"> </span>--timing<span class="w"> </span>-CFLAGS<span class="w"> </span>-std<span class="o">=</span>c++20<span class="w"> </span>--top-module<span class="w"> </span>tb_axis<span class="w"> </span>deeppeak_axis.sv<span class="w"> </span>tb_axis.sv
+./obj_dir/Vtb_axis
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">deeppeak.sv</span></code> for a fixed width or <code class="docutils literal notranslate"><span class="pre">deeppeak_axis.sv</span></code> for a
+continuous AXI4-Stream interface with an always-ready receiver and no
+backpressure. Set signed <code class="docutils literal notranslate"><span class="pre">width_delta_q8</span></code> to round(256 × (σ − 5)) in
+[−256, 256]. Hold it stable during synchronous active-low reset before
+sending samples. Invalid ticks advance time and inject padding. See
+<a class="reference internal" href="fpga.html"><span class="doc">Fixed-latency FPGA pulse detection</span></a> for drain timing. Both cores accept one sample per clock.
+The diagnostic head and event extraction are offline.</p>
+<p>Use <a class="reference internal" href="gallery/fpga/waveform_precision.html"><span class="doc">Choose precision on an independent calibration stream</span></a> to explore coefficient
+rounding and pruning on independent calibration streams.
+Use <code class="docutils literal notranslate"><span class="pre">model.to_fpga(drop_channels=1)</span></code> to remove one complete channel
+per hidden layer, ranked by incoming and outgoing weight norms. Weight storage
+is signed eight-bit Q6 even when fewer effective bits are used.
+Recheck the chosen latency, held-out accuracy and resource report after
+pruning. Operations do not directly predict DSP count. Physical timing,
+power, and resource utilization need a specific FPGA and place-and-route.</p>
+</section>
+<section id="scientific-validation">
+<h2>Scientific validation<a class="headerlink" href="#scientific-validation" title="Link to this heading">#</a></h2>
+<p>On the <a class="reference internal" href="waveform.html"><span class="doc">same 100 pairs per condition</span></a> eight samples apart,
+With sampled maxima, Standard recovered both times and heights in 67, 76 and 48 trials at
+σ = 4, 5 and 6. The original fixed core achieved 0, 78 and 4. With
+offline resampling the original model reached 81 and 66 at σ = 4 and 6.
+Use measured widths. These results do not imply robustness to an
+unknown or incorrect calibration.</p>
+<p>The separate paired sweep below uses 100 trials per cell, seed 583215,
+height ratio 0.7, larger height uniform from 0.65 to 1.3, random pulse
+order and additive Gaussian noise of RMS 0.035 reference units. All
+methods receive the true width. The scoring rule requires exactly two
+maxima, both within two samples and 10% height of the injected events.
+All models use the same interpolated peak readout, including the rendered
+Sparse waveform. V2 uses a 0.26σ target. The remaining rows use 0.3σ.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id3">
+<caption><span class="caption-text">Joint successes out of 100 at σ = 5 samples</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Gap (samples)</p></th>
+<th class="head"><p>Tiny</p></th>
+<th class="head"><p>Standard</p></th>
+<th class="head"><p>V2</p></th>
+<th class="head"><p>XL</p></th>
+<th class="head"><p>Sparse</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>43</p></td>
+<td><p>51</p></td>
+<td><p>45</p></td>
+<td><p>51</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>57</p></td>
+<td><p>73</p></td>
+<td><p>74</p></td>
+<td><p>64</p></td>
+<td><p>86</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>59</p></td>
+<td><p>95</p></td>
+<td><p>95</p></td>
+<td><p>93</p></td>
+<td><p>100</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>98</p></td>
+<td><p>99</p></td>
+<td><p>100</p></td>
+<td><p>100</p></td>
+<td><p>100</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tools/benchmark_conditioned.py</span></code> for the
+<a class="reference download internal" download="" href="_downloads/af50ab18576e890eadc5fba923cb60bb/conditioned.csv"><code class="xref download docutils literal notranslate"><span class="pre">full</span> <span class="pre">sweep</span></code></a>. Relative waveform
+error is the square root of total squared error divided by target energy.
+Timing and height errors include matches only. Misses and extras are
+means per trace. Coverage is averaged over trials for samples where
+the target exceeds 0.1 reference units. Across the 15 cells the
+nominal 90% band covered 86.9–97.5% for Standard and as little as
+74.6% for Tiny. See <a class="reference internal" href="gallery/analysis/resolution_map.html"><span class="doc">Map resolution across widths and gaps</span></a> for a smaller
+executable study.</p>
+</section>
+<section id="transfer-and-blind-evaluation">
+<h2>Transfer and blind evaluation<a class="headerlink" href="#transfer-and-blind-evaluation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tools/transfer_waveforms.py</span></code> reads the first 500,000 samples in each
+of two unlabelled recordings from one run. The first file supplies a
+rough FWHM-based scale and a reference height of 0.182 V. Decimation by
+seven with antialias filtering puts sigma near 4.74 samples. Standard
+produced 36 and 120 local maxima. The first file reached 3.75 times
+the reference, outside the training range. These descriptive counts
+cannot measure precision, recall or generalization.</p>
+<p>For a blind study, hold out whole acquisition IDs before windowing.
+Collect isolated pulses, blanks and controlled doublets at known delays
+and height ratios across independent sessions. Record sample rate,
+gain, ADC rails, trigger timing, channel, instrument settings and run ID.
+Freeze model weights, calibration and detection thresholds before
+opening the test labels. Store independent timing and voltage references
+as <code class="docutils literal notranslate"><span class="pre">Dataset.events</span></code>. Compare with <code class="docutils literal notranslate"><span class="pre">dp.Benchmark(detectors={&quot;cnn&quot;:</span> <span class="pre">model},</span>
+<span class="pre">dataset=test,</span> <span class="pre">tolerance=1</span> <span class="pre">*</span> <span class="pre">ureg.us).run()</span></code>. Report acquisition-level
+intervals and failure examples. See <a class="reference internal" href="study_plan.html"><span class="doc">From simulations to acquisition studies</span></a> for the protocol.</p>
+</section>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#neural-deconvolution">Neural deconvolution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experimental-signals">Experimental signals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation">Simulation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training">Training</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fpga-deployment">FPGA deployment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-validation">Scientific validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-and-blind-evaluation">Transfer and blind evaluation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

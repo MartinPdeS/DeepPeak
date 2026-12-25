@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:12.172** total execution time for 47 files **from all galleries**:
+**00:17.776** total execution time for 49 files **from all galleries**:
 
 .. container::
 
@@ -33,121 +33,127 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_inverse_instrument_training.py` (``../examples/inverse/instrument_training.py``)
-     - 00:01.675
+     - 00:02.413
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_instrument_resolution.py` (``../examples/analysis/instrument_resolution.py``)
-     - 00:01.028
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_apply_neural_deconvolution.py` (``../examples/inverse/apply_neural_deconvolution.py``)
-     - 00:00.998
+     - 00:01.439
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_resolution_map.py` (``../examples/analysis/resolution_map.py``)
-     - 00:00.954
+     - 00:01.372
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_select_v3.py` (``../examples/fpga/select_v3.py``)
-     - 00:00.902
+     - 00:01.199
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_joint_channels.py` (``../examples/inverse/joint_channels.py``)
+     - 00:01.186
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_apply_neural_deconvolution.py` (``../examples/inverse/apply_neural_deconvolution.py``)
+     - 00:01.086
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_pulse_kernel_extraction.py` (``../examples/analysis/pulse_kernel_extraction.py``)
-     - 00:00.625
+     - 00:00.804
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_compare_networks.py` (``../examples/inverse/compare_networks.py``)
-     - 00:00.581
+     - 00:00.779
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_amplitude_retrieval.py` (``../examples/analysis/amplitude_retrieval.py``)
-     - 00:00.455
+     - 00:00.618
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_non_maximum_suppression.py` (``../examples/detection/non_maximum_suppression.py``)
-     - 00:00.419
+     - 00:00.541
      - 0.0
    * - :ref:`sphx_glr_gallery_generation_data_generation.py` (``../examples/generation/data_generation.py``)
-     - 00:00.351
+     - 00:00.467
      - 0.0
    * - :ref:`sphx_glr_gallery_generation_data_generation_custom_kernel.py` (``../examples/generation/data_generation_custom_kernel.py``)
-     - 00:00.347
+     - 00:00.464
      - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_calibrated.py` (``../examples/inverse/calibrated.py``)
-     - 00:00.298
+   * - :ref:`sphx_glr_gallery_inverse_inspect_network.py` (``../examples/inverse/inspect_network.py``)
+     - 00:00.420
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_choose_spacing.py` (``../examples/fpga/choose_spacing.py``)
-     - 00:00.294
+     - 00:00.412
      - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_waveform_v2.py` (``../examples/inverse/waveform_v2.py``)
-     - 00:00.292
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_scientific.py` (``../examples/inverse/scientific.py``)
-     - 00:00.273
+   * - :ref:`sphx_glr_gallery_inverse_calibrated.py` (``../examples/inverse/calibrated.py``)
+     - 00:00.388
      - 0.0
    * - :ref:`sphx_glr_gallery_generation_replay_instrument.py` (``../examples/generation/replay_instrument.py``)
-     - 00:00.264
+     - 00:00.372
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_waveform_v2.py` (``../examples/inverse/waveform_v2.py``)
+     - 00:00.364
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_scientific.py` (``../examples/inverse/scientific.py``)
+     - 00:00.339
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_waveform.py` (``../examples/inverse/waveform.py``)
-     - 00:00.246
+     - 00:00.313
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_doublet_information.py` (``../examples/analysis/doublet_information.py``)
-     - 00:00.216
+     - 00:00.288
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_conditioned.py` (``../examples/inverse/conditioned.py``)
-     - 00:00.209
+     - 00:00.269
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_waveform_v3.py` (``../examples/inverse/waveform_v3.py``)
-     - 00:00.203
+     - 00:00.259
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_continuous_doublets.py` (``../examples/inverse/continuous_doublets.py``)
-     - 00:00.193
+     - 00:00.232
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_waveform_v4.py` (``../examples/inverse/waveform_v4.py``)
-     - 00:00.161
+     - 00:00.213
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_noise_and_pulse_analysis.py` (``../examples/analysis/noise_and_pulse_analysis.py``)
-     - 00:00.128
+     - 00:00.163
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_waveform_precision.py` (``../examples/fpga/waveform_precision.py``)
-     - 00:00.111
+     - 00:00.148
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_compare_recovery.py` (``../examples/fpga/compare_recovery.py``)
-     - 00:00.106
+     - 00:00.132
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_calibrate_width.py` (``../examples/inverse/calibrate_width.py``)
-     - 00:00.077
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_variable_width.py` (``../examples/inverse/variable_width.py``)
-     - 00:00.075
+     - 00:00.104
      - 0.0
    * - :ref:`sphx_glr_gallery_generation_electronics.py` (``../examples/generation/electronics.py``)
-     - 00:00.073
+     - 00:00.098
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_variable_width.py` (``../examples/inverse/variable_width.py``)
+     - 00:00.091
      - 0.0
    * - :ref:`sphx_glr_gallery_inverse_recover_doublet.py` (``../examples/inverse/recover_doublet.py``)
-     - 00:00.071
+     - 00:00.091
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_overlapping_pulses.py` (``../examples/analysis/overlapping_pulses.py``)
-     - 00:00.063
-     - 0.0
-   * - :ref:`sphx_glr_gallery_detection_compare_triggers.py` (``../examples/detection/compare_triggers.py``)
-     - 00:00.059
+     - 00:00.080
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_csv_arrivals.py` (``../examples/analysis/csv_arrivals.py``)
-     - 00:00.058
+     - 00:00.079
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_compare_triggers.py` (``../examples/detection/compare_triggers.py``)
+     - 00:00.077
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_stream_timing.py` (``../examples/fpga/stream_timing.py``)
-     - 00:00.056
+     - 00:00.074
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_detect_peaks.py` (``../examples/detection/detect_peaks.py``)
-     - 00:00.055
+     - 00:00.070
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_measure_arrivals.py` (``../examples/detection/measure_arrivals.py``)
-     - 00:00.054
-     - 0.0
-   * - :ref:`sphx_glr_gallery_detection_classical_detection_pipeline.py` (``../examples/detection/classical_detection_pipeline.py``)
-     - 00:00.054
+     - 00:00.070
      - 0.0
    * - :ref:`sphx_glr_gallery_detection_core_result_objects.py` (``../examples/detection/core_result_objects.py``)
-     - 00:00.052
+     - 00:00.068
+     - 0.0
+   * - :ref:`sphx_glr_gallery_detection_classical_detection_pipeline.py` (``../examples/detection/classical_detection_pipeline.py``)
+     - 00:00.068
      - 0.0
    * - :ref:`sphx_glr_gallery_fpga_stream_gaps.py` (``../examples/fpga/stream_gaps.py``)
-     - 00:00.051
+     - 00:00.066
      - 0.0
    * - :ref:`sphx_glr_gallery_generation_sampling_rate.py` (``../examples/generation/sampling_rate.py``)
-     - 00:00.045
+     - 00:00.060
      - 0.0
    * - :ref:`sphx_glr_gallery_neural_classifier_autoencoder.py` (``../examples/neural/classifier_autoencoder.py``)
      - 00:00.000

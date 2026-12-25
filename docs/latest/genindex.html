@@ -10,7 +10,7 @@
 <meta name="twitter:image" content="https://martinpdes.github.io/DeepPeak/docs/latest/_static/thumbnail.png">
 <link rel="apple-touch-icon" href="_static/icon.png">
 
-    <title>Index &#8212; DeepPeak 0.13.0 documentation</title>
+    <title>Index &#8212; DeepPeak 1.0.0 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=d304bea3"></script>
+    <script src="_static/documentation_options.js?v=4ebf8126"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/DeepPeak/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.13.0" />
+  <meta name="docsearch:version" content="1.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -689,6 +689,8 @@
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#DeepPeak.Instrument.calibrate">calibrate() (Instrument class method)</a>
+</li>
       <li><a href="code.html#DeepPeak.Benchmark.calibrated">calibrated (Benchmark attribute)</a>
 </li>
       <li><a href="code.html#DeepPeak.Calibration">Calibration (class in DeepPeak)</a>
@@ -877,9 +879,11 @@
 </li>
       <li><a href="code.html#DeepPeak.Benchmark.detectors">detectors (Benchmark attribute)</a>
 </li>
-      <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.diagnostics">diagnostics (InstrumentResult property)</a>
+      <li><a href="code.html#DeepPeak.Calibration.diagnostics">diagnostics (Calibration property)</a>
 
       <ul>
+        <li><a href="code.html#DeepPeak.instrument_model.InstrumentResult.diagnostics">(InstrumentResult property)</a>
+</li>
         <li><a href="code.html#DeepPeak.scientific.ScientificResult.diagnostics">(ScientificResult property)</a>
 </li>
         <li><a href="code.html#DeepPeak.WaveformResult.diagnostics">(WaveformResult property)</a>
@@ -997,8 +1001,6 @@
         <li><a href="code.html#DeepPeak.models.WaveformV3.from_calibration">(WaveformV3 class method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.core.DetectionResult.from_dict">from_dict() (DetectionResult class method)</a>
 
       <ul>
@@ -1009,7 +1011,11 @@
         <li><a href="code.html#DeepPeak.core.Trace.from_dict">(Trace class method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#DeepPeak.Experiment.from_folder">from_folder() (Experiment class method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.models.Scientific.from_instrument">from_instrument() (Scientific class method)</a>
 </li>
       <li><a href="code.html#DeepPeak.kernels.Gaussian.from_isolated">from_isolated() (Gaussian class method)</a>
 </li>
@@ -1524,6 +1530,8 @@
       <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_hardware_efficiency">plot_hardware_efficiency() (InstrumentReport method)</a>
 </li>
       <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_information">plot_information() (InstrumentReport method)</a>
+</li>
+      <li><a href="code.html#DeepPeak.scientific.ScientificResult.plot_inspection">plot_inspection() (ScientificResult method)</a>
 </li>
       <li><a href="code.html#DeepPeak.instrument_benchmark.InstrumentReport.plot_noise_robustness">plot_noise_robustness() (InstrumentReport method)</a>
 </li>

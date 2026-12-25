@@ -106,7 +106,7 @@ waveform exceeds 30 mV.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.161 seconds)
+   **Total running time of the script:** (0 minutes 0.213 seconds)
 
 
 .. _sphx_glr_download_gallery_inverse_waveform_v4.py:

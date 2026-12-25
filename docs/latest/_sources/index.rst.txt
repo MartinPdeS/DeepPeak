@@ -11,6 +11,9 @@ The two pulses above are eight samples apart. Their sum has one maximum.
 to recover both events without supplying their centers. If you already
 know the centers, :doc:`solve for their heights directly <gallery/analysis/overlapping_pulses>`.
 
+:doc:`Inspect the direct neural waveform <gallery/inverse/inspect_network>` or
+:doc:`resolve a doublet across synchronized detectors <gallery/inverse/joint_channels>`.
+
 What are you working with?
 --------------------------
 
